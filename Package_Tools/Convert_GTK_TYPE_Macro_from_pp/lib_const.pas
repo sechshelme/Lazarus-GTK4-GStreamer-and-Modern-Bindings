@@ -392,8 +392,7 @@ const
 
 
     (libs: 'libraylib'; units: 'fp_raylib'),
-    (libs: 'libmb'; units: 'fp_mb'),
-
+    (libs: 'libfive'; units: 'fp_raylib'),
 
     (libs: 'libassimp'; units: 'fp_assimp'));
 
