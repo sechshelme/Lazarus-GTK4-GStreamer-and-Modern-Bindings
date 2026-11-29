@@ -80,6 +80,7 @@ distrobox enter ubuntu-dev -- distrobox-export --bin /usr/bin/wine
 distrobox enter ubuntu-dev -- distrobox-export --bin /usr/bin/meson
 distrobox enter ubuntu-dev -- distrobox-export --bin /usr/bin/blender
 distrobox enter ubuntu-dev -- distrobox-export --bin /usr/bin/yt-dlp
+distrobox enter ubuntu-dev -- distrobox-export --bin /usr/bin/meshlab
 
 distrobox enter ubuntu-dev -- distrobox-export --bin /home/tux/fpcupdeluxe_trunk/lazarus/lazarus
 ```

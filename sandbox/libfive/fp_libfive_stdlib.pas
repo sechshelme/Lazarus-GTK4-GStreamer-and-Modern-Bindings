@@ -117,8 +117,28 @@ function text(txt: Pchar; pos__0: Ttvec2): Tlibfive_tree; cdecl; external libfiv
 // === Konventiert am: 28-11-26 15:53:38 ===
 
 
+function v1(x: single): Tlibfive_tree;
+function v2(x, y: single): Ttvec2;
+function v3(x, y, z: single): Ttvec3;
+
 implementation
 
+function v1(x: single): Tlibfive_tree;
+begin
+  Result := libfive_tree_const(x);
+end;
 
+function v2(x, y: single): Ttvec2;
+begin
+  Result.x := libfive_tree_const(x);
+  Result.y := libfive_tree_const(y);
+end;
+
+function v3(x, y, z: single): Ttvec3;
+begin
+  Result.x := libfive_tree_const(x);
+  Result.y := libfive_tree_const(y);
+  Result.z := libfive_tree_const(z);
+end;
 
 end.

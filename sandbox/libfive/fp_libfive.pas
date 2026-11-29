@@ -189,6 +189,7 @@ function libfive_git_branch: Pchar; cdecl; external libfive;
 
 implementation
 
+
 // wegen "division_by_zero" in den clibs
 {$IF defined(CPUX86) or defined(CPUX64)}
 {$asmmode intel}
