@@ -5,7 +5,7 @@ uses
   fp_epoxy,
   fp_glib2,
   fp_GTK4,
-  GLAreaWidget, Manifold_Donut;
+  GLAreaWidget, Manifold_Donut, Create_Manifold_Mesh;
 
   procedure quit_cp(widget: PGtkWidget; user_data: Tgpointer); cdecl;
   var

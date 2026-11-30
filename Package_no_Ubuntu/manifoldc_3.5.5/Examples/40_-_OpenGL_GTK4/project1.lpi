@@ -51,6 +51,11 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="Manifold_Donut"/>
       </Unit>
+      <Unit>
+        <Filename Value="create_manifold_mesh.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Create_Manifold_Mesh"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>

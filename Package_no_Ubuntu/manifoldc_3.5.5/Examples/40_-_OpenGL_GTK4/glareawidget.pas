@@ -7,7 +7,7 @@ uses
   fp_glib2, fp_GTK4,
   fp_cglm,
   fp_GL_Tools, fp_epoxy,
-  Manifold_Mesh, Manifold_Donut, Manifold_Cube;
+  Manifold_Mesh, Manifold_Donut, Manifold_Cube, Create_Manifold_Mesh;
 
 type
   PGLAreaWidget = type Pointer;
@@ -101,10 +101,14 @@ const
     '  FragColor = vec4(result, 1.0);' + #10 +
     '}';
 
+var
+  createProcs: array of TDrawFunc = (@CreateCubeMash, @CreateHoleCubeMesh, @CreateDonutMesh);
+
 procedure mesh_pool_worker(data: Tgpointer; user_data: Tgpointer); cdecl;
 var
   area: PGtkGLArea;
   priv: PInstPriv;
+  n: Tgint32;
 begin
   area := GTK_GL_AREA(data);
   priv := GetPriv(area);
@@ -112,7 +116,8 @@ begin
   with priv^ do begin
     if manifoldmesh = nil then begin
       if not is_unrealized then begin
-        manifoldmesh := TManifold_Donut.Create;
+        n := g_random_int_range(0, Length(createProcs));
+        manifoldmesh := TManifold_Mesh.Create(createProcs[n]);
         mesh_ready := True;
         Exit;
       end;

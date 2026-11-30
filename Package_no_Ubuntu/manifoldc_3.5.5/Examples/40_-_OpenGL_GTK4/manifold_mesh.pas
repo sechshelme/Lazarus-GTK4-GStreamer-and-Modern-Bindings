@@ -7,13 +7,14 @@ uses
   fp_manifoldc, fp_manifold_obj;
 
 type
+  TDrawFunc = function: TManifoldClass;
+
   TManifold_Mesh = class(TObject)
   protected
     mesh: TMeshGLClass;
   public
-    constructor Create;
+    constructor Create(drawfunc: TDrawFunc);
     destructor Destroy; override;
-    function CreateMesh: TManifoldClass; virtual;
     function get_verts_data: Psingle;
     function get_n_verts: Tsize_t;
     function get_tris_data: Puint32_t;
@@ -22,14 +23,22 @@ type
 
 implementation
 
-constructor TManifold_Mesh.Create;
+constructor TManifold_Mesh.Create(drawfunc: TDrawFunc);
 var
   cube: TManifoldClass;
   er: TManifoldError;
 begin
   inherited Create;
   mesh := nil;
-  cube := CreateMesh;
+
+  if drawfunc <> nil then begin
+    cube := drawfunc();
+  end else begin
+//    drawfunc  :=@CreateCubeMash;
+//    cube := drawfunc();
+      cube:=nil;
+  end;
+
   if cube <> nil then begin
     cube := TManifoldClass.calculate_normals(cube, 0, 30.0, True);
 
@@ -51,11 +60,6 @@ destructor TManifold_Mesh.Destroy;
 begin
   mesh.Free;
   inherited Destroy;
-end;
-
-function TManifold_Mesh.CreateMesh: TManifoldClass;
-begin
-  Result := TManifoldClass.cube(10.0, 10.0, 10.0, 15);
 end;
 
 function TManifold_Mesh.get_verts_data: Psingle;
