@@ -21,7 +21,13 @@ implementation
 type
   TUBOBuffer = record
     model, view, proj: Tmat4;
-    objectColor: Tvec4;
+    lightDir: Tvec4;
+    lightDiffuse: Tvec4;
+    lightSpecular: Tvec4;
+    matDiffuse: Tvec4;
+    matSpecular: Tvec4;
+    matEmission: Tvec4;
+    matShininess: single;
   end;
 
   {$PUSH}{$CODEALIGN RECORDMIN=16}
@@ -60,7 +66,13 @@ const
     '  mat4 model;' + #10 +
     '  mat4 view;' + #10 +
     '  mat4 projection;' + #10 +
-    '  vec3 objectColor;' + #10 +
+    '  vec4 lightDir;' + #10 +
+    '  vec4 lightDiffuse;' + #10 +
+    '  vec4 lightSpecular;' + #10 +
+    '  vec4 matDiffuse;' + #10 +
+    '  vec4 matSpecular;' + #10 +
+    '  vec4 matEmission;' + #10 +
+    '  float matShininess;' + #10 +
     '};' + #10 +
     'out vec3 FragPos;' + #10 +
     'out vec3 Normal;' + #10 +
@@ -78,26 +90,26 @@ const
     '  mat4 model;' + #10 +
     '  mat4 view;' + #10 +
     '  mat4 projection;' + #10 +
-    '  vec3 objectColor;' + #10 +
+    '  vec4 lightDir;' + #10 +
+    '  vec4 lightDiffuse;' + #10 +
+    '  vec4 lightSpecular;' + #10 +
+    '  vec4 matDiffuse;' + #10 +
+    '  vec4 matSpecular;' + #10 +
+    '  vec4 matEmission;' + #10 +
+    '  float matShininess;' + #10 +
     '};' + #10 +
     'out vec4 FragColor;' + #10 +
-    'const vec3 lightDir = vec3(1.0, 1.0, 1.0);' + #10 +
-    'const vec3 lightDiffuse = vec3(1.0, 1.0, 1.0);' + #10 +
-    'const vec3 lightSpecular = vec3(1.0, 1.0, 1.0);' + #10 +
-    'const vec3 matSpecular = vec3(1.0, 1.0, 1.0);' + #10 +
-    'const vec3 matEmission = vec3(0.2, 0.0, 0.0);' + #10 +
-    'const float matShininess = 110.0;' + #10 +
     'void main() {' + #10 +
     '  vec3 norm = normalize(Normal);' + #10 +
-    '  vec3 lDir = normalize(lightDir);' + #10 +
+    '  vec3 lDir = normalize(lightDir.xyz);' + #10 +
     '  vec3 viewDir = normalize(-FragPos);' + #10 +
     '  float diff = max(dot(norm, lDir), 0.0);' + #10 +
-    '  vec3 ambient = 0.2 * objectColor;' + #10 +
-    '  vec3 diffuse = diff * lightDiffuse * objectColor;' + #10 +
+    '  vec3 ambient = 0.2 * matDiffuse.xyz;' + #10 +
+    '  vec3 diffuse = diff * lightDiffuse.xyz * matDiffuse.xyz;' + #10 +
     '  vec3 reflectDir = reflect(-lDir, norm);' + #10 +
     '  float spec = pow(max(dot(viewDir, reflectDir), 0.0), matShininess);' + #10 +
-    '  vec3 specular = spec * lightSpecular * matSpecular;' + #10 +
-    '  vec3 result = matEmission + ambient + diffuse + specular;' + #10 +
+    '  vec3 specular = spec * lightSpecular.xyz * matSpecular.xyz;' + #10 +
+    '  vec3 result = matEmission.xyz + ambient + diffuse + specular;' + #10 +
     '  FragColor = vec4(result, 1.0);' + #10 +
     '}';
 
@@ -183,7 +195,13 @@ begin
     manifoldmesh := nil;
 
     with UBOBuffer do begin
-      objectColor := [g_random_double, g_random_double, g_random_double, 0.0];
+      lightDir := [1.0, 1.0, 1.0, 0.0];
+      lightDiffuse := [1.0, 1.0, 1.0, 0.0];
+      lightSpecular := [1.0, 1.0, 1.0, 0.0];
+      matDiffuse := [g_random_double, g_random_double, g_random_double, 0.0];
+      matSpecular := [1.0, 1.0, 1.0, 0.0];
+      matEmission := [0.2, 0.0, 0.0, 0.0];
+      matShininess := 110.0;
     end;
 
     shader := shader_new;
@@ -257,6 +275,7 @@ begin
       w := w + 0.8;
 
       glBindBuffer(GL_UNIFORM_BUFFER, UBO);
+      glBindBufferBase(GL_UNIFORM_BUFFER, 0, UBO);
       glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(TUBOBuffer), @UBOBuffer);
 
       glBindVertexArray(VAO);
