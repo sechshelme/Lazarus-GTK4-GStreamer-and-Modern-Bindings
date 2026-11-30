@@ -58,59 +58,55 @@ begin
 end;
 
 const
-  VertexShaderSource: PChar =
-    '#version 330 core' + #10 +
-    'layout(location = 0) in vec3 aPos;' + #10 +
-    'layout(location = 1) in vec3 aNormal;' + #10 +
-    'layout (std140) uniform Material {' + #10 +
-    '  mat4 model;' + #10 +
-    '  mat4 view;' + #10 +
-    '  mat4 projection;' + #10 +
-    '  vec4 lightDir;' + #10 +
-    '  vec4 lightDiffuse;' + #10 +
-    '  vec4 lightSpecular;' + #10 +
-    '  vec4 matDiffuse;' + #10 +
-    '  vec4 matSpecular;' + #10 +
-    '  vec4 matEmission;' + #10 +
-    '  float matShininess;' + #10 +
-    '};' + #10 +
-    'out vec3 FragPos;' + #10 +
-    'out vec3 Normal;' + #10 +
-    'void main() {' + #10 +
-    '  FragPos = vec3(model * vec4(aPos, 1.0));' + #10 +
-    '  Normal = mat3(transpose(inverse(model))) * aNormal;' + #10 +
-    '  gl_Position = projection * view * vec4(FragPos, 1.0);' + #10 +
+  ShaderBlockUnifom =
+    'layout (std140) uniform UBO {'#10 +
+    '  mat4 model;'#10 +
+    '  mat4 view;'#10 +
+    '  mat4 projection;'#10 +
+    '  vec4 lightDir;'#10 +
+    '  vec4 lightDiffuse;'#10 +
+    '  vec4 lightSpecular;'#10 +
+    '  vec4 matDiffuse;'#10 +
+    '  vec4 matSpecular;'#10 +
+    '  vec4 matEmission;'#10 +
+    '  float matShininess;'#10 +
+    '};';
+
+  VertexShaderSource =
+    '#version 330 core'#10 +
+    'layout(location = 0) in vec3 aPos;'#10 +
+    'layout(location = 1) in vec3 aNormal;'#10 +
+    ShaderBlockUnifom +
+    'out IFACE {'#10 +
+    '  vec3 FragPos;'#10 +
+    '  vec3 Normal;'#10 +
+    '} iface;' + #10 +
+    'void main() {'#10 +
+    '  iface.FragPos = vec3(model * vec4(aPos, 1.0));'#10 +
+    '  iface.Normal = mat3(transpose(inverse(model))) * aNormal;'#10 +
+    '  gl_Position = projection * view * vec4(iface.FragPos, 1.0);'#10 +
     '}';
 
-  FragmentShaderSource: PChar =
-    '#version 330 core' + #10 +
-    'in vec3 FragPos;' + #10 +
-    'in vec3 Normal;' + #10 +
-    'layout (std140) uniform Material {' + #10 +
-    '  mat4 model;' + #10 +
-    '  mat4 view;' + #10 +
-    '  mat4 projection;' + #10 +
-    '  vec4 lightDir;' + #10 +
-    '  vec4 lightDiffuse;' + #10 +
-    '  vec4 lightSpecular;' + #10 +
-    '  vec4 matDiffuse;' + #10 +
-    '  vec4 matSpecular;' + #10 +
-    '  vec4 matEmission;' + #10 +
-    '  float matShininess;' + #10 +
-    '};' + #10 +
-    'out vec4 FragColor;' + #10 +
-    'void main() {' + #10 +
-    '  vec3 norm = normalize(Normal);' + #10 +
-    '  vec3 lDir = normalize(lightDir.xyz);' + #10 +
-    '  vec3 viewDir = normalize(-FragPos);' + #10 +
-    '  float diff = max(dot(norm, lDir), 0.0);' + #10 +
-    '  vec3 ambient = 0.2 * matDiffuse.xyz;' + #10 +
-    '  vec3 diffuse = diff * lightDiffuse.xyz * matDiffuse.xyz;' + #10 +
-    '  vec3 reflectDir = reflect(-lDir, norm);' + #10 +
-    '  float spec = pow(max(dot(viewDir, reflectDir), 0.0), matShininess);' + #10 +
-    '  vec3 specular = spec * lightSpecular.xyz * matSpecular.xyz;' + #10 +
-    '  vec3 result = matEmission.xyz + ambient + diffuse + specular;' + #10 +
-    '  FragColor = vec4(result, 1.0);' + #10 +
+  FragmentShaderSource =
+    '#version 330 core'#10 +
+    'in IFACE {'#10 +
+    '  vec3 FragPos;'#10 +
+    '  vec3 Normal;'#10 +
+    '} iface;' + #10 +
+    ShaderBlockUnifom +
+    'out vec4 FragColor;'#10 +
+    'void main() {'#10 +
+    '  vec3 norm = normalize(iface.Normal);'#10 +
+    '  vec3 lDir = normalize(lightDir.xyz);'#10 +
+    '  vec3 viewDir = normalize(-iface.FragPos);'#10 +
+    '  float diff = max(dot(norm, lDir), 0.0);'#10 +
+    '  vec3 ambient = 0.2 * matDiffuse.xyz;'#10 +
+    '  vec3 diffuse = diff * lightDiffuse.xyz * matDiffuse.xyz;'#10 +
+    '  vec3 reflectDir = reflect(-lDir, norm);'#10 +
+    '  float spec = pow(max(dot(viewDir, reflectDir), 0.0), matShininess);'#10 +
+    '  vec3 specular = spec * lightSpecular.xyz * matSpecular.xyz;'#10 +
+    '  vec3 result = matEmission.xyz + ambient + diffuse + specular;'#10 +
+    '  FragColor = vec4(result, 1.0);'#10 +
     '}';
 
 var
@@ -130,7 +126,6 @@ begin
       if not is_unrealized then begin
         n := g_random_int_range(0, Length(createProcs));
         manifoldmesh := TManifold_Mesh.Create(createProcs[n]);
-        WriteLn('-----------------', PtrUInt(manifoldmesh));
         mesh_ready := True;
         Exit;
       end;
@@ -221,7 +216,7 @@ begin
     glGenBuffers(1, @UBO);
     glBindVertexArray(VAO);
 
-    glUniformBlockBinding(shader_get_ID(shader), shader_uniform_block_index(shader, 'Material'), 0);
+    glUniformBlockBinding(shader_get_ID(shader), shader_uniform_block_index(shader, 'UBO'), 0);
 
     glBindBuffer(GL_UNIFORM_BUFFER, UBO);
     glBufferData(GL_UNIFORM_BUFFER, sizeof(TUBOBuffer), nil, GL_DYNAMIC_DRAW);
