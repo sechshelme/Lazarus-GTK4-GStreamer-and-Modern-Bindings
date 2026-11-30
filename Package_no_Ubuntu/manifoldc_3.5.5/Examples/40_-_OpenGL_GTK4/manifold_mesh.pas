@@ -34,9 +34,7 @@ begin
   if drawfunc <> nil then begin
     cube := drawfunc();
   end else begin
-//    drawfunc  :=@CreateCubeMash;
-//    cube := drawfunc();
-      cube:=nil;
+    cube := nil;
   end;
 
   if cube <> nil then begin
@@ -64,22 +62,38 @@ end;
 
 function TManifold_Mesh.get_verts_data: Psingle;
 begin
-  Result := mesh.meshgl_vert_properties;
+  if mesh = nil then begin
+    Result := nil;
+  end else begin
+    Result := mesh.meshgl_vert_properties;
+  end;
 end;
 
 function TManifold_Mesh.get_n_verts: Tsize_t;
 begin
-  Result := mesh.meshgl_num_vert;
+  if mesh = nil then begin
+    Result := 0;
+  end else begin
+    Result := mesh.meshgl_num_vert;
+  end;
 end;
 
 function TManifold_Mesh.get_tris_data: Puint32_t;
 begin
-  Result := mesh.meshgl_tri_verts;
+  if mesh = nil then begin
+    Result := nil;
+  end else begin
+    Result := mesh.meshgl_tri_verts;
+  end;
 end;
 
 function TManifold_Mesh.get_n_tris: Tsize_t;
 begin
-  Result := mesh.meshgl_num_tri;
+  if mesh = nil then begin
+    Result := 0;
+  end else begin
+    Result := mesh.meshgl_num_tri;
+  end;
 end;
 
 

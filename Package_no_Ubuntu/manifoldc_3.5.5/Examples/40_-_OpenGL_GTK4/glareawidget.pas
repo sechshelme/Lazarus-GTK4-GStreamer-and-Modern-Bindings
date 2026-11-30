@@ -7,7 +7,7 @@ uses
   fp_glib2, fp_GTK4,
   fp_cglm,
   fp_GL_Tools, fp_epoxy,
-  Manifold_Mesh, Manifold_Donut, Manifold_Cube, Create_Manifold_Mesh;
+  Manifold_Mesh, Create_Manifold_Mesh;
 
 type
   PGLAreaWidget = type Pointer;
@@ -118,6 +118,7 @@ begin
       if not is_unrealized then begin
         n := g_random_int_range(0, Length(createProcs));
         manifoldmesh := TManifold_Mesh.Create(createProcs[n]);
+        WriteLn('-----------------', PtrUInt(manifoldmesh));
         mesh_ready := True;
         Exit;
       end;

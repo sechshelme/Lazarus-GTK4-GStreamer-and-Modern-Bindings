@@ -5,7 +5,7 @@ uses
   fp_epoxy,
   fp_glib2,
   fp_GTK4,
-  GLAreaWidget, Manifold_Donut, Create_Manifold_Mesh;
+  GLAreaWidget, Create_Manifold_Mesh;
 
   procedure quit_cp(widget: PGtkWidget; user_data: Tgpointer); cdecl;
   var
@@ -19,8 +19,8 @@ uses
     window, box, button, gl_area, grid: PGtkWidget;
     i: integer;
   const
-    c = 4;
-    r = 4;
+    c = 5;
+    r = 5;
   begin
     g_object_set(gtk_settings_get_default, 'gtk-application-prefer-dark-theme', gTrue, nil);
     g_object_set(gtk_settings_get_default, 'gtk-theme-name', 'Adwaita-dark', nil);
