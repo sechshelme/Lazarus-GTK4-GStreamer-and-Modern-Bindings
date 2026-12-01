@@ -96,13 +96,12 @@ const
     JPH_PhysicsSystem_OptimizeBroadPhase(physicsSystem);
 
     deltaTime := 1.0 / 60.0;
-    for i := 0 to 120 - 1 do begin
-      JPH_PhysicsSystem_Update(physicsSystem, deltaTime, 1, tempAllocator, jobSystem);
-
+    for i := 0 to 149 do begin
+      JPH_PhysicsSystem_Update(physicsSystem, 1.0 / 60.0, 1, tempAllocator, jobSystem);
       JPH_BodyInterface_GetCenterOfMassPosition(bodyInterface, sphereID, @p);
       JPH_BodyInterface_GetLinearVelocity(bodyInterface, sphereID, @vel);
-
-      WriteLn('Schritt ', i: 3, ' Hoehe Y = ', p.y: 5: 3, 'm | Speed Y = ', vel.y: 5: 3, 'm/s');
+      WriteLn(i: 4, ' | Pos: X=', p.x: 4: 2, ' Y=', p.y: 4: 2, ' Z=', p.z: 4: 2,
+                   ' | Tempo: X=', vel.x: 5: 2, ' Y=', vel.y: 5: 2, ' Z=', vel.z: 5: 2, ' m/s');
     end;
 
     // 7. Aufräumen
