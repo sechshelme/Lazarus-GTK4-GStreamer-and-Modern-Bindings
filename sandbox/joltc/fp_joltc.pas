@@ -80,7 +80,6 @@ type
   PJPH_CharacterID = ^TJPH_CharacterID;
   TJPH_CharacterID = Tuint32_t;
 
-
   PJPH_TempAllocator = type Pointer;
   PJPH_BroadPhaseLayerInterface = type Pointer;
   PJPH_ObjectVsBroadPhaseLayerFilter = type Pointer;
@@ -142,9 +141,7 @@ type
   PJPH_BroadPhaseQuery = type Pointer;
   PJPH_NarrowPhaseQuery = type Pointer;
   PJPH_MotionProperties = type Pointer;
-  //  PJPH_MassProperties = type Pointer;
   PJPH_Body = type Pointer;
-  //  PJPH_CollideShapeResult = type Pointer;
   PJPH_ContactListener = type Pointer;
   PJPH_ContactManifold = type Pointer;
   PJPH_GroupFilter = type Pointer;
@@ -154,8 +151,6 @@ type
   PJPH_SoftBodyMotionProperties = type Pointer;
   PJPH_SoftBodyContactListener = type Pointer;
   PJPH_SoftBodyManifold = type Pointer;
-
-
 
 type
   PJPH_PhysicsUpdateError = ^TJPH_PhysicsUpdateError;
@@ -475,25 +470,23 @@ const
 type
   PJPH_Vec3 = ^TJPH_Vec3;
   TJPH_Vec3 = record
-    x: single;
-    y: single;
-    z: single;
+    case byte of
+      1: (x, y, z: single);
+      2: (items: array[0..2] of single);
   end;
 
   PJPH_Vec4 = ^TJPH_Vec4;
   TJPH_Vec4 = record
-    x: single;
-    y: single;
-    z: single;
-    w: single;
+    case byte of
+      1: (x, y, z, w: single);
+      2: (items: array[0..3] of single);
   end;
 
   PJPH_Quat = ^TJPH_Quat;
   TJPH_Quat = record
-    x: single;
-    y: single;
-    z: single;
-    w: single;
+    case byte of
+      1: (x, y, z, w: single);
+      2: (items: array[0..3] of single);
   end;
 
   PJPH_Plane = ^TJPH_Plane;
@@ -509,8 +502,9 @@ type
 
   PJPH_Point = ^TJPH_Point;
   TJPH_Point = record
-    x: single;
-    y: single;
+    case byte of
+      1: (x, y: single);
+      2: (items: array[0..1] of single);
   end;
 
 type
