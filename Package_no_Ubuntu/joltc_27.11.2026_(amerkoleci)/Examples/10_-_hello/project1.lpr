@@ -115,8 +115,6 @@ const
     JPH_TempAllocator_Destroy(tempAllocator);
     JPH_UnregisterTypes;
     JPH_DestroyFactory;
-
-    WriteLn('ende');
   end;
 
 begin

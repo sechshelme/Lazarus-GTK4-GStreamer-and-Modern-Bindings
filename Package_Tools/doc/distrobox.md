@@ -62,11 +62,7 @@ sudo apt update
 
 ## Language auf CH stellen
 ```bash
-sudo apt install -y locales language-pack-de language-pack-gnome-de
-sudo locale-gen de_CH.UTF-8
-sudo update-locale LANG=de_CH.UTF-8
-sudo update-locale LC_NUMERIC=de_CH.UTF-8 LC_TIME=de_CH.UTF-8 LC_MONETARY=de_CH.UTF-8 LC_PAPER=de_CH.UTF-8 LC_MEASUREMENT=de_CH.UTF-8
-sudo localectl set-x11-keymap ch
+
 ```
 
 ## NAS verbinden
@@ -156,6 +152,29 @@ Selection=notnone
 Extensions=lpi;lpr;pas;pp;inc;
 EscapeSpaces=false
 ```
+
+# Linux im Browser
+
+```sh
+docker run -d --name=debian-dev -e PUID=1000 -e PGID=1000 -e TZ=Europe/Zurich -p 3002:3000 -v ~/debian-dev-daten:/config --shm-size="2gb" --restart unless-stopped lscr.io/linuxserver/webtop:debian-xfce
+```
+
+
+# Ubuntu no LTS Upgraden
+
+Muss alle 6 Monate wiederholt werden
+
+```sh
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get dist-upgrade
+sudo apt-get install update-manager-core
+
+sudo do-release-upgrade
+sudo do-release-upgrade -d
+```
+
+
 
 
 
