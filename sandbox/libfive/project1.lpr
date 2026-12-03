@@ -1,8 +1,7 @@
 program project1;
 
 uses
-  fp_libfive,
-  fp_libfive_stdlib;
+  fp_libfive, fp_libfive_stdlib;
 
   function c_system(command: pansichar): integer; cdecl; external 'c' name 'system';
 
@@ -25,7 +24,6 @@ uses
     main_z, main_out, branch_out, outer_body, hole_main_z,
     hole_main, hole_branch, inner_holes, fitting_small, fitting: Tlibfive_tree;
     hole_main_len: single;
-
   begin
 
     // 1. Hauptrohr (entlang X-Achse)

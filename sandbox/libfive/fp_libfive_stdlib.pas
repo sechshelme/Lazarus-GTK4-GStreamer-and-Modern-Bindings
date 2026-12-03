@@ -57,7 +57,7 @@ function box_exact(a: Ttvec3; b: Ttvec3): Tlibfive_tree; cdecl; external libfive
 function rounded_box(a: Ttvec3; b: Ttvec3; r: Ttfloat): Tlibfive_tree; cdecl; external libfive_stdlib;
 function sphere(radius: Ttfloat; center__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function half_space(norm: Ttvec3; point__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
-function cylinder_z(r: Ttfloat; h: Ttfloat; base__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
+(**)  function cylinder_z(r: Ttfloat; h: Ttfloat; base__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function cone_ang_z(angle: Ttfloat; height: Ttfloat; base__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function cone_z(radius: Ttfloat; height: Ttfloat; base__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function pyramid_z(a: Ttvec2; b: Ttvec2; zmin: Ttfloat; height: Ttfloat): Tlibfive_tree; cdecl; external libfive_stdlib;
@@ -85,7 +85,7 @@ function scale_y(t: Tlibfive_tree; sy: Ttfloat; y0__0: Ttfloat): Tlibfive_tree; 
 function scale_z(t: Tlibfive_tree; sz: Ttfloat; z0__0: Ttfloat): Tlibfive_tree; cdecl; external libfive_stdlib;
 function scale_xyz(t: Tlibfive_tree; s: Ttvec3; center__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function rotate_x(t: Tlibfive_tree; angle: Ttfloat; center__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
-function rotate_y(t: Tlibfive_tree; angle: Ttfloat; center__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
+(**)function rotate_y(t: Tlibfive_tree; angle: Ttfloat; center__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function rotate_z(t: Tlibfive_tree; angle: Ttfloat; center__0: Ttvec3): Tlibfive_tree; cdecl; external libfive_stdlib;
 function taper_x_y(shape: Tlibfive_tree; base: Ttvec2; h: Ttfloat; scale: Ttfloat; base_scale__1: Ttfloat): Tlibfive_tree; cdecl; external libfive_stdlib;
 function taper_xy_z(shape: Tlibfive_tree; base: Ttvec3; height: Ttfloat; scale: Ttfloat; base_scale__1: Ttfloat): Tlibfive_tree; cdecl; external libfive_stdlib;
