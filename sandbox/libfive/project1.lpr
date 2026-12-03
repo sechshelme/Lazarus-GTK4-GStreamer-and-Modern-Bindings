@@ -4,6 +4,8 @@ uses
   fp_libfive,
   fp_libfive_stdlib;
 
+  function c_system(command: pansichar): integer; cdecl; external 'c' name 'system';
+
   procedure main;
   const
     path = '/tmp/test.stl';
@@ -52,13 +54,24 @@ uses
     fitting := scale_xyz(fitting_small, v3(10.0, 10.0, 10.0), v3(0.0, 0.0, 0.0));
 
     // 7. Kubische Bounding Box in Millimetern
-
     WriteLn('Berechne Mesh...');
     if (libfive_tree_save_mesh(fitting, bounds, 1.30, path)) then begin
       WriteLn('Erfolgreich gespeichert als ', path);
+      c_system('xdg-open ' + path);
     end else begin
       WriteLn('Fehler beim Speichern!');
     end;
+
+    WriteLn('========================================');
+    WriteLn(libfive_tree_print(fitting));
+    WriteLn('========================================');
+    WriteLn(libfive_tree_print(v1(1.1)));
+    WriteLn('========================================');
+    WriteLn(libfive_tree_print(inverse(v1(1.1))));
+    WriteLn('========================================');
+    WriteLn(libfive_tree_print(main_z));
+    WriteLn('========================================');
+    WriteLn(libfive_tree_print(rectangle(v2(2, 3), v2(4, 5))));
 
     libfive_tree_delete(fitting);
   end;
