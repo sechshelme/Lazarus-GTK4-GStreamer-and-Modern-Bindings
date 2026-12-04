@@ -1,7 +1,9 @@
 program project1;
 
 uses
-  fp_libfive, fp_libfive_stdlib, fp_five_obj;
+  fp_libfive,
+  fp_libfive_stdlib,
+  fp_five_obj;
 
   function c_system(command: pansichar): integer; cdecl; external 'c' name 'system';
 
@@ -21,12 +23,20 @@ uses
     bounds: Tlibfive_region3 = (X: (lower: -bnd; upper: bnd); Y: (lower: -bnd; upper: bnd); Z: (lower: -bnd; upper: bnd));
 
   var
-    main_out,
-    branch_out, outer_body, hole_main_z,
-    hole_main, hole_branch, inner_holes, fitting_small, fitting: Tlibfive_tree;
+    //    main_out,
+    //    branch_out,
+    //    outer_body,
+    //    hole_main_z,
+    //    hole_main,
+    //    hole_branch,
+    //    inner_holes,
+    //    fitting_small,
+    //      fitting: Tlibfive_tree;
     hole_main_len: single;
 
-    omain_z, omain_out: TFiveClass;
+    omain_z, omain_out, obranch_out, ohole_main_z, ohole_main,
+    ohole_branch, oinner_holes, oouter_body, ofitting_small,
+    ofitting: TFiveClass;
 
   begin
 
@@ -34,33 +44,32 @@ uses
     omain_z := TFiveClass.five_cylinder_z(r_main_out, r_main_l, [0.0, 0.0, -r_main_l / 2.0]);
     omain_out := TFiveClass.five_rotate_y(omain_z, pi / 2, [0.0, 0.0, 0.0], True);
 
-
-    main_out := omain_out.obj;
+    //    main_out := omain_out.obj;
 
     // 2. Abzweigrohr (entlang Z-Achse)
-    branch_out := cylinder_z(v1(r_branch_out), v1(r_branch_l + 0.5), v3(0.0, 0.0, -0.5));
+    obranch_out := TFiveClass.five_cylinder_z(r_branch_out, r_branch_l + 0.5, [0.0, 0.0, -0.5]);
 
     // 4. Innenbohrungen
     hole_main_len := r_main_l + 0.4;
-    hole_main_z := cylinder_z(v1(r_main_in), v1(hole_main_len), v3(0.0, 0.0, -hole_main_len / 2.0));
-    hole_main := rotate_y(hole_main_z, v1(pi / 2), v3(0.0, 0.0, 0.0));
-    hole_branch := cylinder_z(v1(r_branch_in), v1(r_branch_l + 0.4), v3(0.0, 0.0, -0.2));
-
-    //    inner_holes := _union(hole_main, hole_branch);
-    inner_holes := blend_expt_unit(hole_main, hole_branch, v1(0.75));
+    ohole_main_z := TFiveClass.five_cylinder_z(r_main_in, hole_main_len, [0.0, 0.0, -hole_main_len / 2.0]);
+    ohole_main := TFiveClass.five_rotate_y(ohole_main_z, pi / 2, [0.0, 0.0, 0.0], True);
+    ohole_branch := TFiveClass.five_cylinder_z(r_branch_in, r_branch_l + 0.4, [0.0, 0.0, -0.2]);
+    oinner_holes := TFiveClass.five_blend_expt_unit(ohole_main, ohole_branch, 0.75, True, True);
 
     // 3. Sauberes Blending im optimalen Wertebereich (0.35f entspricht ~3.5 mm Hohlkehle)
-    outer_body := blend_expt_unit(main_out, branch_out, v1(0.75));
+    oouter_body := TFiveClass.five_blend_expt_unit(omain_out, obranch_out, 0.75, True, True);
 
     // 5. Innenraum abziehen
-    fitting_small := difference(outer_body, inner_holes);
+    ofitting_small := TFiveClass.five_difference(oouter_body, oinner_holes, True, True);
 
     // 6. Wieder auf exakte Millimeter (Faktor 10) skalieren
-    fitting := scale_xyz(fitting_small, v3(10.0, 10.0, 10.0), v3(0.0, 0.0, 0.0));
+    //    fitting := scale_xyz(ofitting_small.obj, v3(10.0, 10.0, 10.0), v3(0.0, 0.0, 0.0));
+    ofitting := TFiveClass.five_scale_xyz(ofitting_small, [10.0, 10.0, 10.0], [0.0, 0.0, 0.0], True);
 
     // 7. Kubische Bounding Box in Millimetern
     WriteLn('Berechne Mesh...');
-    if (libfive_tree_save_mesh(fitting, bounds, 1.30, path)) then begin
+    //    if (libfive_tree_save_mesh(ofitting.obj, bounds, 1.30, path)) then begin
+    if ofitting.save_mesh( bounds, 1.30, path) then begin
       WriteLn('Erfolgreich gespeichert als ', path);
       c_system('xdg-open ' + path);
     end else begin
@@ -68,7 +77,7 @@ uses
     end;
 
     WriteLn('========================================');
-    WriteLn(libfive_tree_print(fitting));
+    WriteLn(libfive_tree_print(ofitting.obj));
     WriteLn('========================================');
     WriteLn(libfive_tree_print(v1(1.1)));
     WriteLn('========================================');
@@ -78,7 +87,7 @@ uses
     WriteLn('========================================');
     WriteLn(libfive_tree_print(rectangle(v2(2, 3), v2(4, 5))));
 
-    libfive_tree_delete(fitting);
+    //    libfive_tree_delete(fitting);
   end;
 
 begin

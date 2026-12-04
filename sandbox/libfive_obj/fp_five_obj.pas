@@ -33,27 +33,27 @@ type
     constructor five_tree_nullary(op: longint);
     constructor five_tree_unary(op: longint; a: TFiveClass; clean: boolean);
     constructor five_tree_binary(op: longint; a, b: TFiveClass; cleanA, cleanB: boolean);
-    constructor five_tree_load(const filename: string);
+    constructor five_tree_load(filename: PChar);
     constructor five_tree_remap(p, x, y, z: TFiveClass; cleanP, cleanX, cleanY, cleanZ: boolean);
     constructor five_tree_optimized(t: TFiveClass; clean: boolean);
 
     // --- Auswertung, Export & Dateioperationen (aus fp_libfive) ---
     function is_var: boolean;
-    function get_const(out success: boolean): single;
+    function get_const(success: Pboolean): single;
     function id: Pointer;
     function eval_f(p: Tlibfive_vec3): single;
     function eval_r(r: Tlibfive_region3): Tlibfive_interval;
     function eval_d(p: Tlibfive_vec3): Tlibfive_vec3;
-    function save_tree(const filename: string): boolean;
-    function print_tree: string;
+    function save_tree(filename: PChar): boolean;
+    function print_tree: PChar;
 
     function render_slice(R: Tlibfive_region2; z, res: single): Plibfive_contours;
     function render_slice3(R: Tlibfive_region2; z, res: single): Plibfive_contours3;
-    procedure save_slice(R: Tlibfive_region2; z, res: single; const filename: string);
+    procedure save_slice(R: Tlibfive_region2; z, res: single; filename: PChar);
     function render_mesh(R: Tlibfive_region3; res: single): Plibfive_mesh;
     function render_mesh_st(R: Tlibfive_region3; res: single): Plibfive_mesh;
     function render_mesh_coords(R: Tlibfive_region3; res: single): Plibfive_mesh_coords;
-    function save_mesh(R: Tlibfive_region3; res: single; const filename: string): boolean;
+    function save_mesh(R: Tlibfive_region3; res: single; filename: PChar): boolean;
     function render_pixels(R: Tlibfive_region2; z, res: single): Plibfive_pixels;
 
     // --- CSG & Kombinationen (aus fp_libfive_stdlib) ---
@@ -152,45 +152,6 @@ type
     constructor five_text(txt: PChar; pos__0: TVertex2f);
   end;
 
-type
-  { Repräsentiert einen einzelnen Parameter-Eintrag (Variable + aktueller Wert) }
-  TFiveVarItem = record
-    VarTree: Tlibfive_tree;
-    Value: single;
-  end;
-
-  { Objektorientierter Wrapper für libfive_evaluator und libfive_vars }
-  TFiveEvaluator = class
-  private
-    FEvaluator: Tlibfive_evaluator;
-    FsyncVars: Tlibfive_vars;
-    FItems: array of TFiveVarItem;
-    FTree: Tlibfive_tree;
-    function GetCount: integer;
-    function GetValue(Index: integer): single;
-    procedure SetValue(Index: integer; AValue: single);
-    procedure RebuildVarsStruct;
-  public
-    { Erstellt den Evaluator für einen Baum und eine Liste von Variablen-Bäumen }
-    constructor Create(ATree: Tlibfive_tree; const AVars: array of Tlibfive_tree;
-      const AInitialValues: array of single);
-    destructor Destroy; override;
-
-    { Aktualisiert einen einzelnen Variablenwert und überträgt ihn an libfive }
-    function UpdateVar(Index: integer; AValue: single): boolean; overload;
-    function UpdateVar(AVarTree: Tlibfive_tree; AValue: single): boolean; overload;
-
-    { Aktualisiert alle Variablenwerte auf einmal }
-    function UpdateAllVars(const AValues: array of single): boolean;
-
-    { Rendert und speichert das aktuelle Mesh direkt als STL-Datei }
-    function SaveMesh(const ARegion: Tlibfive_region3; const AFileName: string): boolean;
-
-    property Handle: Tlibfive_evaluator read FEvaluator;
-    property Count: integer read GetCount;
-    property Values[Index: integer]: single read GetValue write SetValue;
-  end;
-
 implementation
 
 { TFiveClass - Hilfsmethoden }
@@ -278,9 +239,9 @@ begin
   end;
 end;
 
-constructor TFiveClass.five_tree_load(const filename: string);
+constructor TFiveClass.five_tree_load(filename: PChar);
 begin
-  Fobj := libfive_tree_load(PChar(filename));
+  Fobj := libfive_tree_load(filename);
 end;
 
 constructor TFiveClass.five_tree_remap(p, x, y, z: TFiveClass; cleanP, cleanX, cleanY, cleanZ: boolean);
@@ -315,9 +276,9 @@ begin
   Result := libfive_tree_is_var(Fobj);
 end;
 
-function TFiveClass.get_const(out success: boolean): single;
+function TFiveClass.get_const(success: Pboolean): single;
 begin
-  Result := libfive_tree_get_const(Fobj, @success);
+  Result := libfive_tree_get_const(Fobj, success);
 end;
 
 function TFiveClass.id: Pointer;
@@ -340,22 +301,14 @@ begin
   Result := libfive_tree_eval_d(Fobj, p);
 end;
 
-function TFiveClass.save_tree(const filename: string): boolean;
+function TFiveClass.save_tree(filename: PChar): boolean;
 begin
-  Result := libfive_tree_save(Fobj, PChar(filename));
+  Result := libfive_tree_save(Fobj,filename);
 end;
 
-function TFiveClass.print_tree: string;
-var
-  pStr: PChar;
+function TFiveClass.print_tree: PChar;
 begin
-  pStr := libfive_tree_print(Fobj);
-  if pStr <> nil then begin
-    Result := string(pStr);
-    libfive_free_str(pStr);
-  end else begin
-    Result := '';
-  end;
+  Result := libfive_tree_print(Fobj);
 end;
 
 function TFiveClass.render_slice(R: Tlibfive_region2; z, res: single): Plibfive_contours;
@@ -368,9 +321,9 @@ begin
   Result := libfive_tree_render_slice3(Fobj, R, z, res);
 end;
 
-procedure TFiveClass.save_slice(R: Tlibfive_region2; z, res: single; const filename: string);
+procedure TFiveClass.save_slice(R: Tlibfive_region2; z, res: single; filename: PChar);
 begin
-  libfive_tree_save_slice(Fobj, R, z, res, PChar(filename));
+  libfive_tree_save_slice(Fobj, R, z, res, filename);
 end;
 
 function TFiveClass.render_mesh(R: Tlibfive_region3; res: single): Plibfive_mesh;
@@ -388,9 +341,9 @@ begin
   Result := libfive_tree_render_mesh_coords(Fobj, R, res);
 end;
 
-function TFiveClass.save_mesh(R: Tlibfive_region3; res: single; const filename: string): boolean;
+function TFiveClass.save_mesh(R: Tlibfive_region3; res: single; filename: PChar  ): boolean;
 begin
-  Result := libfive_tree_save_mesh(Fobj, R, res, PChar(filename));
+  Result := libfive_tree_save_mesh(Fobj, R, res, filename);
 end;
 
 function TFiveClass.render_pixels(R: Tlibfive_region2; z, res: single): Plibfive_pixels;
@@ -1546,132 +1499,4 @@ begin
   FreeTvec2(tpos__0);
 end;
 
-// ========================
-{ TFiveEvaluator }
-
-constructor TFiveEvaluator.Create(ATree: Tlibfive_tree;
-  const AVars: array of Tlibfive_tree; const AInitialValues: array of single);
-var
-  i, Len: integer;
-begin
-  inherited Create;
-  FTree := ATree;
-  Len := Length(AVars);
-
-  //  if Len <> Length(AInitialValues) then
-  //    raise Exception.Create('Anzahl der Variablen und Startwerte stimmt nicht überein.');
-
-  SetLength(FItems, Len);
-  for i := 0 to Len - 1 do begin
-    FItems[i].VarTree := AVars[i];
-    FItems[i].Value := AInitialValues[i];
-  end;
-
-  RebuildVarsStruct;
-  FEvaluator := libfive_tree_evaluator(FTree, FsyncVars);
-  //  if FEvaluator = nil then
-  //    raise Exception.Create('Konnte libfive_evaluator nicht initialisieren.');
-end;
-
-destructor TFiveEvaluator.Destroy;
-begin
-  if FEvaluator <> nil then begin
-    libfive_evaluator_delete(FEvaluator);
-  end;
-
-  if FsyncVars.vars <> nil then begin
-    FreeMem(FsyncVars.vars);
-  end;
-  if FsyncVars.values <> nil then begin
-    FreeMem(FsyncVars.values);
-  end;
-
-  SetLength(FItems, 0);
-  inherited Destroy;
-end;
-
-procedure TFiveEvaluator.RebuildVarsStruct;
-var
-  i, Len: integer;
-begin
-  Len := Length(FItems);
-  FsyncVars.size := Len;
-
-  if Len = 0 then begin
-    FsyncVars.vars := nil;
-    FsyncVars.values := nil;
-    Exit;
-  end;
-
-  GetMem(FsyncVars.vars, Len * SizeOf(Tlibfive_tree));
-  GetMem(FsyncVars.values, Len * SizeOf(single));
-
-  for i := 0 to Len - 1 do begin
-    FsyncVars.vars[i] := FItems[i].VarTree;
-    FsyncVars.values[i] := FItems[i].Value;
-  end;
-end;
-
-function TFiveEvaluator.GetCount: integer;
-begin
-  Result := Length(FItems);
-end;
-
-function TFiveEvaluator.GetValue(Index: integer): single;
-begin
-  //  if (Index < 0) or (Index >= Length(FItems)) then
-  //    raise ERangeError.CreateFmt('Variablen-Index %d außerhalb des Bereichs.', [Index]);
-  Result := FItems[Index].Value;
-end;
-
-procedure TFiveEvaluator.SetValue(Index: integer; AValue: single);
-begin
-  UpdateVar(Index, AValue);
-end;
-
-function TFiveEvaluator.UpdateVar(Index: integer; AValue: single): boolean;
-begin
-  //  if (Index < 0) or (Index >= Length(FItems)) then
-  //    raise ERangeError.CreateFmt('Variablen-Index %d außerhalb des Bereichs.', [Index]);
-
-  FItems[Index].Value := AValue;
-  FsyncVars.values[Index] := AValue;
-  Result := libfive_evaluator_update_vars(FEvaluator, FsyncVars);
-end;
-
-function TFiveEvaluator.UpdateVar(AVarTree: Tlibfive_tree; AValue: single): boolean;
-var
-  i: integer;
-begin
-  Result := False;
-  for i := 0 to High(FItems) do begin
-    if FItems[i].VarTree = AVarTree then begin
-      Result := UpdateVar(i, AValue);
-      Exit;
-    end;
-  end;
-end;
-
-function TFiveEvaluator.UpdateAllVars(const AValues: array of single): boolean;
-var
-  i: integer;
-begin
-  //  if Length(AValues) <> Length(FItems) then
-  //    raise Exception.Create('Anzahl der übergebenen Werte stimmt nicht mit der Variablenanzahl überein.');
-
-  for i := 0 to High(FItems) do begin
-    FItems[i].Value := AValues[i];
-    FsyncVars.values[i] := AValues[i];
-  end;
-
-  Result := libfive_evaluator_update_vars(FEvaluator, FsyncVars);
-end;
-
-function TFiveEvaluator.SaveMesh(const ARegion: Tlibfive_region3;
-  const AFileName: string): boolean;
-begin
-  Result := libfive_evaluator_save_mesh(FEvaluator, ARegion, PChar(AFileName));
-end;
-
-end.
 end.
