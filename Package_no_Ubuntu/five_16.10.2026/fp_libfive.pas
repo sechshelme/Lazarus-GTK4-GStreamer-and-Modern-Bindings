@@ -20,58 +20,60 @@ type
   Tint32_t = int32;
   Pint32_t = ^Tint32_t;
 
-
   {$IFDEF FPC}
   {$PACKRECORDS C}
   {$ENDIF}
 
-
 type
   Plibfive_interval = ^Tlibfive_interval;
   Tlibfive_interval = record
-    lower: single;
-    upper: single;
+    case byte of
+      1: (lower, upper: single);
+      2: (items: array [0..1] of single);
   end;
 
   Plibfive_region2 = ^Tlibfive_region2;
   Tlibfive_region2 = record
-    X: Tlibfive_interval;
-    Y: Tlibfive_interval;
+    case byte of
+      1: (X, Y: Tlibfive_interval);
+      2: (items: array [0..1] of Tlibfive_interval);
+      3: (items2d: array [0..1, 0..1] of single);
   end;
 
   Plibfive_region3 = ^Tlibfive_region3;
   Tlibfive_region3 = record
-    X: Tlibfive_interval;
-    Y: Tlibfive_interval;
-    Z: Tlibfive_interval;
+    case byte of
+      1: (X, Y, Z: Tlibfive_interval);
+      2: (items: array [0..2] of Tlibfive_interval);
+      3: (items2d: array [0..2, 0..1] of single);
   end;
 
   Plibfive_vec2 = ^Tlibfive_vec2;
   Tlibfive_vec2 = record
-    x: single;
-    y: single;
+    case byte of
+      1: (x, y: single);
+      2: (items: array [0..1] of single);
   end;
 
   Plibfive_vec3 = ^Tlibfive_vec3;
   Tlibfive_vec3 = record
-    x: single;
-    y: single;
-    z: single;
+    case byte of
+      1: (x, y, z: single);
+      2: (items: array [0..2] of single);
   end;
 
   Plibfive_vec4 = ^Tlibfive_vec4;
   Tlibfive_vec4 = record
-    x: single;
-    y: single;
-    z: single;
-    w: single;
+    case byte of
+      1: (x, y, z, w: single);
+      2: (items: array [0..3] of single);
   end;
 
   Plibfive_tri = ^Tlibfive_tri;
   Tlibfive_tri = record
-    a: Tuint32_t;
-    b: Tuint32_t;
-    c: Tuint32_t;
+    case byte of
+      1: (a, b, c: Tuint32_t);
+      2: (items: array [0..2] of Tuint32_t);
   end;
 
   Plibfive_contour = ^Tlibfive_contour;
