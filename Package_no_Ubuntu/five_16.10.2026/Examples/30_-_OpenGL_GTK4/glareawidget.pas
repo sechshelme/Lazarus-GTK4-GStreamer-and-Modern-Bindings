@@ -110,7 +110,7 @@ const
     '}';
 
 var
-  createProcs: array of TDrawFunc = (@CreateFittingMesh, @CreateRodWithHolesMesh);
+  createProcs: array of TDrawFunc = (@CreateFittingMesh, @CreateRodWithHolesMesh, @CreateFlangeAdapterMesh, @CreateElbowFlangeMesh);
 
 procedure mesh_pool_worker(data: Tgpointer; user_data: Tgpointer); cdecl;
 var
