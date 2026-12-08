@@ -33,9 +33,9 @@ type
   {$PUSH}{$CODEALIGN RECORDMIN=16}
   TInstPriv = record
     UBOBuffer: TUBOBuffer;
-    VAO, VBO, EBO, UBO: TGLuint;
+    VAO, VBO, UBO: TGLuint;
     shader: PShader;
-    IndexCount: TGLsizei;
+    VertCount: TGLsizei;
     ang, step: single;
     manifoldmesh: TManifold_Mesh;
     mesh_ready, is_unrealized: boolean;
@@ -110,7 +110,7 @@ const
     '}';
 
 var
-  createProcs: array of TDrawFunc = (@CreateCubeMash);
+  createProcs: array of TDrawFunc = (@CreateFittingMesh, @CreateRodWithHolesMesh);
 
 procedure mesh_pool_worker(data: Tgpointer; user_data: Tgpointer); cdecl;
 var
@@ -156,12 +156,9 @@ begin
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
         glBufferData(GL_ARRAY_BUFFER, manifoldmesh.get_verts_cnt * 6 * SizeOf(TGLfloat), manifoldmesh.get_verts_data, GL_STATIC_DRAW);
 
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, manifoldmesh.get_tris_cnt * 3 * SizeOf(TGLuint), manifoldmesh.get_tris_data, GL_STATIC_DRAW);
-
         glBindVertexArray(0);
 
-        IndexCount := manifoldmesh.get_tris_cnt * 3;
+        VertCount := manifoldmesh.get_verts_cnt;
       end;
 
       g_thread_pool_push(worker_pool, area, nil);
@@ -184,7 +181,7 @@ begin
       Exit;
     end;
 
-    IndexCount := 0;
+    VertCount := 0;
     is_unrealized := False;
     mesh_ready := False;
     manifoldmesh := nil;
@@ -212,7 +209,6 @@ begin
 
     glGenVertexArrays(1, @VAO);
     glGenBuffers(1, @VBO);
-    glGenBuffers(1, @EBO);
     glGenBuffers(1, @UBO);
     glBindVertexArray(VAO);
 
@@ -223,7 +219,6 @@ begin
     glBindBufferBase(GL_UNIFORM_BUFFER, 0, UBO);
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
 
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * SizeOf(single), Pointer(0));
     glEnableVertexAttribArray(0);
@@ -242,12 +237,9 @@ begin
 end;
 
 function on_render(area: PGtkGLArea; context: PGdkGLContext): Tgboolean; cdecl;
-const
-  scale = 1.5;
 var
   priv: PInstPriv;
-  w, h: LongInt;
-  aspect: Single;
+  w, h: longint;
 begin
   priv := GetPriv(area);
   with priv^ do begin
@@ -261,7 +253,7 @@ begin
     glClearColor(0.05, 0.05, 0.1, 1.0);
     glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT);
 
-    if IndexCount > 0 then begin
+    if VertCount > 0 then begin
       if w > h then begin
         glmc_frustum(-w / h, w / h, -1.0, 1.0, 1.5, 100.0, UBOBuffer.proj);
       end else begin
@@ -275,7 +267,6 @@ begin
       glmc_mat4_identity(UBOBuffer.model);
 
       glmc_translate(UBOBuffer.model, [0.0, 0.0, -30.0]);
-      glmc_scale_uni(UBOBuffer.model, scale);
       glmc_rotate(UBOBuffer.model, ang * pi / 360 * step, [1.0, 0.8, 0.3]);
       ang := ang + 0.8;
 
@@ -284,7 +275,7 @@ begin
       glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(TUBOBuffer), @UBOBuffer);
 
       glBindVertexArray(VAO);
-      glDrawElements(GL_TRIANGLES, IndexCount, GL_UNSIGNED_INT, nil);
+      glDrawArrays(GL_TRIANGLES, 0, VertCount);
       glBindVertexArray(0);
     end;
   end;
@@ -307,7 +298,6 @@ begin
     gtk_gl_area_make_current(area);
     glDeleteVertexArrays(1, @VAO);
     glDeleteBuffers(1, @VBO);
-    glDeleteBuffers(1, @EBO);
     glDeleteBuffers(1, @UBO);
     shader_unref(shader);
   end;
@@ -331,7 +321,7 @@ begin
   priv := GetPriv(instance);
   with priv^ do begin
     step := 0.5;
-    IndexCount := 0;
+    VertCount := 0;
     manifoldmesh := nil;
     mesh_ready := False;
     is_unrealized := False;
