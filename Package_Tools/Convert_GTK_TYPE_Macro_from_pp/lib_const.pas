@@ -394,7 +394,8 @@ const
     (libs: 'libraylib'; units: 'fp_raylib'),
     (libs: 'libfive'; units: 'fp_raylib'),
 
-    (libs: 'liblouisutdml '; units: 'fp_louis'),
+    (libs: 'liblouisutdml'; units: 'fp_louis'),
+    (libs: 'libwebgpu_dawn'; units: 'fp_louis'),
   (libs: ' '; units: ''));
 
 implementation
