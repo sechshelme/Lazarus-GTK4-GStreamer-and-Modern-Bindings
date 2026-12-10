@@ -8,7 +8,7 @@ unit fp_louis_package;
 interface
 
 uses
-  fp_liblouis, LazarusPackageIntf;
+  fp_louis, LazarusPackageIntf;
 
 implementation
 

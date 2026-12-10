@@ -12,8 +12,8 @@
     </CompilerOptions>
     <Files>
       <Item>
-        <Filename Value="fp_liblouis.pas"/>
-        <UnitName Value="fp_liblouis"/>
+        <Filename Value="fp_louis.pas"/>
+        <UnitName Value="fp_louis"/>
       </Item>
     </Files>
     <RequiredPkgs>

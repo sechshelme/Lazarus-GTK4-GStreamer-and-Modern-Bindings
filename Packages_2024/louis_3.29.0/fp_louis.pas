@@ -1,4 +1,4 @@
-unit fp_liblouis;
+unit fp_louis;
 
 interface
 

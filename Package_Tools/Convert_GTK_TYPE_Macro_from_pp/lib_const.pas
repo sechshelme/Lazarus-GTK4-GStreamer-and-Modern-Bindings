@@ -394,7 +394,8 @@ const
     (libs: 'libraylib'; units: 'fp_raylib'),
     (libs: 'libfive'; units: 'fp_raylib'),
 
-    (libs: 'libassimp'; units: 'fp_assimp'));
+    (libs: 'liblouisutdml '; units: 'fp_louis'),
+  (libs: ' '; units: ''));
 
 implementation
 
