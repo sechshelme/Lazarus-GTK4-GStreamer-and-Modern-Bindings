@@ -2,6 +2,34 @@ program Project1;
 
 {$mode objfpc}{$H+}
 
+(*
+
+// https://github.com/eliemichel/sdl3webgpu
+
+// sudo apt install libwebgpu-dawn-dev libglfw3-dev
+
+// https://dawn.googlesource.com/dawn.git/+/0da52f2/README.md
+
+/*
+
+git clone https://github.com/google/dawn
+cd dawn
+python3 tools/fetch_dawn_dependencies.py
+mkdir build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release -DDAWN_ENABLE_INSTALL=ON -DBUILD_SHARED_LIBS=OFF -DDAWN_BUILD_MONOLITHIC_LIBRARY=SHARED -DDAWN_ENABLE_ASSERTS=OFF -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG" -DCMAKE_C_FLAGS_RELEASE="-O3 -DNDEBUG"
+
+make -j20
+sudo make install
+sudo ldconfig
+
+Windows:
+https://github.com/mmozeiko/build-dawn/releases
+
+*/
+
+*)
+
 uses
   ctypes,
   fp_glfw3,
@@ -31,8 +59,6 @@ const
     '}';
 
 type
-  PApp = ^TApp;
-
   TApp = record
     instance: TWGPUInstance;
     surface: TWGPUSurface;
@@ -40,6 +66,7 @@ type
     device: TWGPUDevice;
     config: TWGPUSurfaceConfiguration;
   end;
+  PApp = ^TApp;
 
   procedure on_adapter(status: TWGPURequestAdapterStatus; adapter: TWGPUAdapter; msg: TWGPUStringView; u1: Pointer; u2: Pointer); cdecl;
   begin
@@ -71,10 +98,9 @@ type
   procedure main;
   const
     vertices: array[0..14] of cfloat = (
-      0.0, 0.5, 1.0, 0.0, 0.0, // Oben (Rot)
-      -0.5, -0.5, 0.0, 1.0, 0.0, // Unten links (Grün)
-      0.5, -0.5, 0.0, 0.0, 1.0  // Unten rechts (Blau)
-      );
+      0.0, 0.5, 1.0, 0.0, 0.0,
+      -0.5, -0.5, 0.0, 1.0, 0.0,
+      0.5, -0.5, 0.0, 0.0, 1.0);
   var
     app: TApp;
     window: PGLFWwindow;
@@ -148,7 +174,6 @@ type
       wgpuInstanceProcessEvents(app.instance);
     end;
 
-    // Adapter-Infos (GPU-Name und aktives Backend) abfragen
     FillChar(info, SizeOf(info), 0);
     wgpuAdapterGetInfo(app.adapter, @info);
     SetString(deviceName, info.device.data, info.device.length);
@@ -167,7 +192,6 @@ type
 
     queue := wgpuDeviceGetQueue(app.device);
 
-    // 2. GPU-Vertex-Buffer anlegen und Daten hochladen
     FillChar(bufDesc, SizeOf(bufDesc), 0);
     bufDesc.usage := WGPUBufferUsage_Vertex or WGPUBufferUsage_CopyDst;
     bufDesc.size := SizeOf(vertices);
@@ -175,7 +199,6 @@ type
     Assert(vertexBuffer <> nil);
     wgpuQueueWriteBuffer(queue, vertexBuffer, 0, @vertices[0], SizeOf(vertices));
 
-    // 3. Layout der Vertex-Attribute beschreiben
     FillChar(attributes, SizeOf(attributes), 0);
     attributes[0].format := WGPUVertexFormat_Float32x2;
     attributes[0].offset := 0;
@@ -243,7 +266,6 @@ type
     app.config.height := 600;
     wgpuSurfaceConfigure(app.surface, @app.config);
 
-    // Render-Schleife
     while glfwWindowShouldClose(window) = 0 do begin
       glfwPollEvents();
 
@@ -277,7 +299,6 @@ type
       pass := wgpuCommandEncoderBeginRenderPass(encoder, @passDesc);
 
       wgpuRenderPassEncoderSetPipeline(pass, pipeline);
-      // 4. Vertex-Buffer an Slot 0 binden
       wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertexBuffer, 0, SizeOf(vertices));
       wgpuRenderPassEncoderDraw(pass, 3, 1, 0, 0);
       wgpuRenderPassEncoderEnd(pass);
@@ -293,7 +314,6 @@ type
       wgpuTextureRelease(tex.texture);
     end;
 
-    // Aufräumen (inklusive Vertex-Buffer)
     wgpuBufferRelease(vertexBuffer);
     wgpuRenderPipelineRelease(pipeline);
     wgpuPipelineLayoutRelease(layout);

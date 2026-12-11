@@ -173,940 +173,6 @@ type
   TWGPUTextureView = type Pointer;
   PWGPUnitTextureView = ^TWGPUTextureView;
 
-  //  PWGPUAdapterPropertiesD3D = ^TWGPUAdapterPropertiesD3D;
-  //  PWGPUAdapterPropertiesDrm = ^TWGPUAdapterPropertiesDrm;
-  //  PWGPUAdapterPropertiesVk = ^TWGPUAdapterPropertiesVk;
-  //  PWGPUAdapterPropertiesWGPU = ^TWGPUAdapterPropertiesWGPU;
-  //  PWGPUBindingResource = ^TWGPUBindingResource;
-  //  PWGPUBlendComponent = ^TWGPUBlendComponent;
-  //  PWGPUBufferBindingLayout = ^TWGPUBufferBindingLayout;
-  //  PWGPUBufferHostMappedPointer = ^TWGPUBufferHostMappedPointer;
-  //  PWGPUColor = ^TWGPUColor;
-  //  PWGPUColorSpaceDawn = ^TWGPUColorSpaceDawn;
-  //  PWGPUColorTargetStateExpandResolveTextureDawn = ^TWGPUColorTargetStateExpandResolveTextureDawn;
-  //  PWGPUCommandBufferDescriptor = ^TWGPUCommandBufferDescriptor;
-  //  TWGPUCommandBufferDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCompatibilityModeLimits = ^TWGPUCompatibilityModeLimits;
-  //  TWGPUCompatibilityModeLimits = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUConstantEntry = ^TWGPUConstantEntry;
-  //  TWGPUConstantEntry = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCopyTextureForBrowserOptions = ^TWGPUCopyTextureForBrowserOptions;
-  //  TWGPUCopyTextureForBrowserOptions = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnAdapterPropertiesPowerPreference = ^TWGPUDawnAdapterPropertiesPowerPreference;
-  //  TWGPUDawnAdapterPropertiesPowerPreference = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnBufferDescriptorErrorInfoFromWireClient = ^TWGPUDawnBufferDescriptorErrorInfoFromWireClient;
-  //  TWGPUDawnBufferDescriptorErrorInfoFromWireClient = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnCacheDeviceDescriptor = ^TWGPUDawnCacheDeviceDescriptor;
-  //  TWGPUDawnCacheDeviceDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnCompilationMessageUtf16 = ^TWGPUDawnCompilationMessageUtf16;
-  //  TWGPUDawnCompilationMessageUtf16 = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnConsumeAdapterDescriptor = ^TWGPUDawnConsumeAdapterDescriptor;
-  //  TWGPUDawnConsumeAdapterDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnDeviceAllocatorControl = ^TWGPUDawnDeviceAllocatorControl;
-  //  TWGPUDawnDeviceAllocatorControl = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnDrmFormatProperties = ^TWGPUDawnDrmFormatProperties;
-  //  TWGPUDawnDrmFormatProperties = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnEncoderInternalUsageDescriptor = ^TWGPUDawnEncoderInternalUsageDescriptor;
-  //  TWGPUDawnEncoderInternalUsageDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnFakeBufferOOMForTesting = ^TWGPUDawnFakeBufferOOMForTesting;
-  //  TWGPUDawnFakeBufferOOMForTesting = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnFakeDeviceInitializeErrorForTesting = ^TWGPUDawnFakeDeviceInitializeErrorForTesting;
-  //  TWGPUDawnFakeDeviceInitializeErrorForTesting = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnHostMappedPointerLimits = ^TWGPUDawnHostMappedPointerLimits;
-  //  TWGPUDawnHostMappedPointerLimits = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnInjectedInvalidSType = ^TWGPUDawnInjectedInvalidSType;
-  //  TWGPUDawnInjectedInvalidSType = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnRenderPassSampleCount = ^TWGPUDawnRenderPassSampleCount;
-  //  TWGPUDawnRenderPassSampleCount = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnShaderModuleSPIRVOptionsDescriptor = ^TWGPUDawnShaderModuleSPIRVOptionsDescriptor;
-  //  TWGPUDawnShaderModuleSPIRVOptionsDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnShaderSourceSPIRV = ^TWGPUDawnShaderSourceSPIRV;
-  //  TWGPUDawnShaderSourceSPIRV = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnTexelCopyBufferRowAlignmentLimits = ^TWGPUDawnTexelCopyBufferRowAlignmentLimits;
-  //  TWGPUDawnTexelCopyBufferRowAlignmentLimits = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnTextureInternalUsageDescriptor = ^TWGPUDawnTextureInternalUsageDescriptor;
-  //  TWGPUDawnTextureInternalUsageDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnTogglesDescriptor = ^TWGPUDawnTogglesDescriptor;
-  //  TWGPUDawnTogglesDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnWGSLBlocklist = ^TWGPUDawnWGSLBlocklist;
-  //  TWGPUDawnWGSLBlocklist = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnWireWGSLControl = ^TWGPUDawnWireWGSLControl;
-  //  TWGPUDawnWireWGSLControl = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUEmscriptenSurfaceSourceCanvasHTMLSelector = ^TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector;
-  //  TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUExtent2D = ^TWGPUExtent2D;
-  //  TWGPUExtent2D = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUExtent3D = ^TWGPUExtent3D;
-  //  TWGPUExtent3D = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUExternalTextureBindingEntry = ^TWGPUExternalTextureBindingEntry;
-  //  TWGPUExternalTextureBindingEntry = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUExternalTextureBindingLayout = ^TWGPUExternalTextureBindingLayout;
-  //  TWGPUExternalTextureBindingLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUFuture = ^TWGPUFuture;
-  //  TWGPUFuture = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUInstanceLimits = ^TWGPUInstanceLimits;
-  //  TWGPUInstanceLimits = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = ^TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER;
-  //  TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUMemoryHeapInfo = ^TWGPUMemoryHeapInfo;
-  //  TWGPUMemoryHeapInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUMultisampleState = ^TWGPUMultisampleState;
-  //  TWGPUMultisampleState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUOrigin2D = ^TWGPUOrigin2D;
-  //  TWGPUOrigin2D = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUOrigin3D = ^TWGPUOrigin3D;
-  //  TWGPUOrigin3D = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPassTimestampWrites = ^TWGPUPassTimestampWrites;
-  //  TWGPUPassTimestampWrites = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPipelineLayoutResourceTable = ^TWGPUPipelineLayoutResourceTable;
-  //  TWGPUPipelineLayoutResourceTable = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPipelineLayoutStorageAttachment = ^TWGPUPipelineLayoutStorageAttachment;
-  //  TWGPUPipelineLayoutStorageAttachment = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPrimitiveState = ^TWGPUPrimitiveState;
-  //  TWGPUPrimitiveState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUQuerySetDescriptor = ^TWGPUQuerySetDescriptor;
-  //  TWGPUQuerySetDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUQueueDescriptor = ^TWGPUQueueDescriptor;
-  //  TWGPUQueueDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderBundleDescriptor = ^TWGPURenderBundleDescriptor;
-  //  TWGPURenderBundleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderBundleEncoderResourceTable = ^TWGPURenderBundleEncoderResourceTable;
-  //  TWGPURenderBundleEncoderResourceTable = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassDepthStencilAttachment = ^TWGPURenderPassDepthStencilAttachment;
-  //  TWGPURenderPassDepthStencilAttachment = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassDescriptorResolveRect = ^TWGPURenderPassDescriptorResolveRect;
-  //  TWGPURenderPassDescriptorResolveRect = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassMaxDrawCount = ^TWGPURenderPassMaxDrawCount;
-  //  TWGPURenderPassMaxDrawCount = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURequestAdapterWebGPUBackendOptions = ^TWGPURequestAdapterWebGPUBackendOptions;
-  //  TWGPURequestAdapterWebGPUBackendOptions = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURequestAdapterWebXROptions = ^TWGPURequestAdapterWebXROptions;
-  //  TWGPURequestAdapterWebXROptions = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUResourceTableDescriptor = ^TWGPUResourceTableDescriptor;
-  //  TWGPUResourceTableDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSamplerBindingLayout = ^TWGPUSamplerBindingLayout;
-  //  TWGPUSamplerBindingLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUShaderModuleCompilationOptions = ^TWGPUShaderModuleCompilationOptions;
-  //  TWGPUShaderModuleCompilationOptions = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUShaderSourceSPIRV = ^TWGPUShaderSourceSPIRV;
-  //  TWGPUShaderSourceSPIRV = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUShaderSourceWGSL = ^TWGPUShaderSourceWGSL;
-  //  TWGPUShaderSourceWGSL = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedBufferMemoryBeginAccessDescriptor = ^TWGPUSharedBufferMemoryBeginAccessDescriptor;
-  //  TWGPUSharedBufferMemoryBeginAccessDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedBufferMemoryEndAccessState = ^TWGPUSharedBufferMemoryEndAccessState;
-  //  TWGPUSharedBufferMemoryEndAccessState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedBufferMemoryFromWindowsHandleDescriptor = ^TWGPUSharedBufferMemoryFromWindowsHandleDescriptor;
-  //  TWGPUSharedBufferMemoryFromWindowsHandleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedBufferMemoryHostPointerDescriptor = ^TWGPUSharedBufferMemoryHostPointerDescriptor;
-  //  TWGPUSharedBufferMemoryHostPointerDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedBufferMemoryProperties = ^TWGPUSharedBufferMemoryProperties;
-  //  TWGPUSharedBufferMemoryProperties = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceDXGISharedHandleDescriptor = ^TWGPUSharedFenceDXGISharedHandleDescriptor;
-  //  TWGPUSharedFenceDXGISharedHandleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceDXGISharedHandleExportInfo = ^TWGPUSharedFenceDXGISharedHandleExportInfo;
-  //  TWGPUSharedFenceDXGISharedHandleExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceEGLSyncDescriptor = ^TWGPUSharedFenceEGLSyncDescriptor;
-  //  TWGPUSharedFenceEGLSyncDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceEGLSyncExportInfo = ^TWGPUSharedFenceEGLSyncExportInfo;
-  //  TWGPUSharedFenceEGLSyncExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceMTLSharedEventDescriptor = ^TWGPUSharedFenceMTLSharedEventDescriptor;
-  //  TWGPUSharedFenceMTLSharedEventDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceMTLSharedEventExportInfo = ^TWGPUSharedFenceMTLSharedEventExportInfo;
-  //  TWGPUSharedFenceMTLSharedEventExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceSyncFDDescriptor = ^TWGPUSharedFenceSyncFDDescriptor;
-  //  TWGPUSharedFenceSyncFDDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceSyncFDExportInfo = ^TWGPUSharedFenceSyncFDExportInfo;
-  //  TWGPUSharedFenceSyncFDExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = ^TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor;
-  //  TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = ^TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo;
-  //  TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceVkSemaphoreZirconHandleDescriptor = ^TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor;
-  //  TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceVkSemaphoreZirconHandleExportInfo = ^TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo;
-  //  TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryAHardwareBufferDescriptor = ^TWGPUSharedTextureMemoryAHardwareBufferDescriptor;
-  //  TWGPUSharedTextureMemoryAHardwareBufferDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryD3D11BeginState = ^TWGPUSharedTextureMemoryD3D11BeginState;
-  //  TWGPUSharedTextureMemoryD3D11BeginState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryD3DSwapchainBeginState = ^TWGPUSharedTextureMemoryD3DSwapchainBeginState;
-  //  TWGPUSharedTextureMemoryD3DSwapchainBeginState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryDmaBufPlane = ^TWGPUSharedTextureMemoryDmaBufPlane;
-  //  TWGPUSharedTextureMemoryDmaBufPlane = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryDXGISharedHandleDescriptor = ^TWGPUSharedTextureMemoryDXGISharedHandleDescriptor;
-  //  TWGPUSharedTextureMemoryDXGISharedHandleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryEGLImageDescriptor = ^TWGPUSharedTextureMemoryEGLImageDescriptor;
-  //  TWGPUSharedTextureMemoryEGLImageDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryIOSurfaceDescriptor = ^TWGPUSharedTextureMemoryIOSurfaceDescriptor;
-  //  TWGPUSharedTextureMemoryIOSurfaceDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryOpaqueFDDescriptor = ^TWGPUSharedTextureMemoryOpaqueFDDescriptor;
-  //  TWGPUSharedTextureMemoryOpaqueFDDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = ^TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor;
-  //  TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryVkImageLayoutBeginState = ^TWGPUSharedTextureMemoryVkImageLayoutBeginState;
-  //  TWGPUSharedTextureMemoryVkImageLayoutBeginState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryVkImageLayoutEndState = ^TWGPUSharedTextureMemoryVkImageLayoutEndState;
-  //  TWGPUSharedTextureMemoryVkImageLayoutEndState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryZirconHandleDescriptor = ^TWGPUSharedTextureMemoryZirconHandleDescriptor;
-  //  TWGPUSharedTextureMemoryZirconHandleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUStaticSamplerBindingLayout = ^TWGPUStaticSamplerBindingLayout;
-  //  TWGPUStaticSamplerBindingLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUStencilFaceState = ^TWGPUStencilFaceState;
-  //  TWGPUStencilFaceState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUStorageTextureBindingLayout = ^TWGPUStorageTextureBindingLayout;
-  //  TWGPUStorageTextureBindingLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSubgroupMatrixConfig = ^TWGPUSubgroupMatrixConfig;
-  //  TWGPUSubgroupMatrixConfig = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSupportedFeatures = ^TWGPUSupportedFeatures;
-  //  TWGPUSupportedFeatures = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSupportedInstanceFeatures = ^TWGPUSupportedInstanceFeatures;
-  //  TWGPUSupportedInstanceFeatures = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSupportedWGSLLanguageFeatures = ^TWGPUSupportedWGSLLanguageFeatures;
-  //  TWGPUSupportedWGSLLanguageFeatures = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceCapabilities = ^TWGPUSurfaceCapabilities;
-  //  TWGPUSurfaceCapabilities = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceColorManagement = ^TWGPUSurfaceColorManagement;
-  //  TWGPUSurfaceColorManagement = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceConfiguration = ^TWGPUSurfaceConfiguration;
-  //  TWGPUSurfaceConfiguration = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceDescriptorFromWindowsCoreWindow = ^TWGPUSurfaceDescriptorFromWindowsCoreWindow;
-  //  TWGPUSurfaceDescriptorFromWindowsCoreWindow = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = ^TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel;
-  //  TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = ^TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel;
-  //  TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceSourceAndroidNativeWindow = ^TWGPUSurfaceSourceAndroidNativeWindow;
-  //  TWGPUSurfaceSourceAndroidNativeWindow = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceSourceMetalLayer = ^TWGPUSurfaceSourceMetalLayer;
-  //  TWGPUSurfaceSourceMetalLayer = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceSourceWaylandSurface = ^TWGPUSurfaceSourceWaylandSurface;
-  //  TWGPUSurfaceSourceWaylandSurface = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceSourceWindowsHWND = ^TWGPUSurfaceSourceWindowsHWND;
-  //  TWGPUSurfaceSourceWindowsHWND = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceSourceXCBWindow = ^TWGPUSurfaceSourceXCBWindow;
-  //  TWGPUSurfaceSourceXCBWindow = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceSourceXlibWindow = ^TWGPUSurfaceSourceXlibWindow;
-  //  TWGPUSurfaceSourceXlibWindow = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceTexture = ^TWGPUSurfaceTexture;
-  //  TWGPUSurfaceTexture = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTexelBufferBindingEntry = ^TWGPUTexelBufferBindingEntry;
-  //  TWGPUTexelBufferBindingEntry = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTexelBufferBindingLayout = ^TWGPUTexelBufferBindingLayout;
-  //  TWGPUTexelBufferBindingLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTexelBufferViewDescriptor = ^TWGPUTexelBufferViewDescriptor;
-  //  TWGPUTexelBufferViewDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTexelCopyBufferLayout = ^TWGPUTexelCopyBufferLayout;
-  //  TWGPUTexelCopyBufferLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTextureBindingLayout = ^TWGPUTextureBindingLayout;
-  //  TWGPUTextureBindingLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTextureBindingViewDimension = ^TWGPUTextureBindingViewDimension;
-  //  TWGPUTextureBindingViewDimension = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTextureComponentSwizzle = ^TWGPUTextureComponentSwizzle;
-  //  TWGPUTextureComponentSwizzle = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUUsageBindingResource = ^TWGPUUsageBindingResource;
-  //  TWGPUUsageBindingResource = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUVertexAttribute = ^TWGPUVertexAttribute;
-  //  TWGPUVertexAttribute = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUYCbCrVkDescriptor = ^TWGPUYCbCrVkDescriptor;
-  //  TWGPUYCbCrVkDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUAdapterPropertiesMemoryHeaps = ^TWGPUAdapterPropertiesMemoryHeaps;
-  //  TWGPUAdapterPropertiesMemoryHeaps = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUAdapterPropertiesSubgroupMatrixConfigs = ^TWGPUAdapterPropertiesSubgroupMatrixConfigs;
-  //  TWGPUAdapterPropertiesSubgroupMatrixConfigs = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUAHardwareBufferProperties = ^TWGPUAHardwareBufferProperties;
-  //  TWGPUAHardwareBufferProperties = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUBindGroupEntry = ^TWGPUBindGroupEntry;
-  //  TWGPUBindGroupEntry = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUBindGroupLayoutEntry = ^TWGPUBindGroupLayoutEntry;
-  //  TWGPUBindGroupLayoutEntry = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUBlendState = ^TWGPUBlendState;
-  //  TWGPUBlendState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUBufferDescriptor = ^TWGPUBufferDescriptor;
-  //  TWGPUBufferDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCommandEncoderDescriptor = ^TWGPUCommandEncoderDescriptor;
-  //  TWGPUCommandEncoderDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCompilationMessage = ^TWGPUCompilationMessage;
-  //  TWGPUCompilationMessage = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUComputePassDescriptor = ^TWGPUComputePassDescriptor;
-  //  TWGPUComputePassDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUComputeState = ^TWGPUComputeState;
-  //  TWGPUComputeState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnDrmFormatCapabilities = ^TWGPUDawnDrmFormatCapabilities;
-  //  TWGPUDawnDrmFormatCapabilities = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDepthStencilState = ^TWGPUDepthStencilState;
-  //  TWGPUDepthStencilState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUExternalTextureDescriptor = ^TWGPUExternalTextureDescriptor;
-  //  TWGPUExternalTextureDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUFutureWaitInfo = ^TWGPUFutureWaitInfo;
-  //  TWGPUFutureWaitInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUImageCopyExternalTexture = ^TWGPUImageCopyExternalTexture;
-  //  TWGPUImageCopyExternalTexture = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUInstanceDescriptor = ^TWGPUInstanceDescriptor;
-  //  TWGPUInstanceDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPULimits = ^TWGPULimits;
-  //  TWGPULimits = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPipelineLayoutPixelLocalStorage = ^TWGPUPipelineLayoutPixelLocalStorage;
-  //  TWGPUPipelineLayoutPixelLocalStorage = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderBundleEncoderDescriptor = ^TWGPURenderBundleEncoderDescriptor;
-  //  TWGPURenderBundleEncoderDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassColorAttachment = ^TWGPURenderPassColorAttachment;
-  //  TWGPURenderPassColorAttachment = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassRenderAreaRect = ^TWGPURenderPassRenderAreaRect;
-  //  TWGPURenderPassRenderAreaRect = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassStorageAttachment = ^TWGPURenderPassStorageAttachment;
-  //  TWGPURenderPassStorageAttachment = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURequestAdapterOptions = ^TWGPURequestAdapterOptions;
-  //  TWGPURequestAdapterOptions = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSamplerDescriptor = ^TWGPUSamplerDescriptor;
-  //  TWGPUSamplerDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUShaderModuleDescriptor = ^TWGPUShaderModuleDescriptor;
-  //  TWGPUShaderModuleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedBufferMemoryDescriptor = ^TWGPUSharedBufferMemoryDescriptor;
-  //  TWGPUSharedBufferMemoryDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceDescriptor = ^TWGPUSharedFenceDescriptor;
-  //  TWGPUSharedFenceDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedFenceExportInfo = ^TWGPUSharedFenceExportInfo;
-  //  TWGPUSharedFenceExportInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryAHardwareBufferProperties = ^TWGPUSharedTextureMemoryAHardwareBufferProperties;
-  //  TWGPUSharedTextureMemoryAHardwareBufferProperties = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryBeginAccessDescriptor = ^TWGPUSharedTextureMemoryBeginAccessDescriptor;
-  //  TWGPUSharedTextureMemoryBeginAccessDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryDmaBufDescriptor = ^TWGPUSharedTextureMemoryDmaBufDescriptor;
-  //  TWGPUSharedTextureMemoryDmaBufDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryMetalEndAccessState = ^TWGPUSharedTextureMemoryMetalEndAccessState;
-  //  TWGPUSharedTextureMemoryMetalEndAccessState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSurfaceDescriptor = ^TWGPUSurfaceDescriptor;
-  //  TWGPUSurfaceDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTexelCopyBufferInfo = ^TWGPUTexelCopyBufferInfo;
-  //  TWGPUTexelCopyBufferInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTexelCopyTextureInfo = ^TWGPUTexelCopyTextureInfo;
-  //  TWGPUTexelCopyTextureInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTextureComponentSwizzleDescriptor = ^TWGPUTextureComponentSwizzleDescriptor;
-  //  TWGPUTextureComponentSwizzleDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTextureDescriptor = ^TWGPUTextureDescriptor;
-  //  TWGPUTextureDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUVertexBufferLayout = ^TWGPUVertexBufferLayout;
-  //  TWGPUVertexBufferLayout = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUAdapterInfo = ^TWGPUAdapterInfo;
-  //  TWGPUAdapterInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUBindGroupDescriptor = ^TWGPUBindGroupDescriptor;
-  //  TWGPUBindGroupDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUBindGroupLayoutDescriptor = ^TWGPUBindGroupLayoutDescriptor;
-  //  TWGPUBindGroupLayoutDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUColorTargetState = ^TWGPUColorTargetState;
-  //  TWGPUColorTargetState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCompilationInfo = ^TWGPUCompilationInfo;
-  //  TWGPUCompilationInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUComputePipelineDescriptor = ^TWGPUComputePipelineDescriptor;
-  //  TWGPUComputePipelineDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnFormatCapabilities = ^TWGPUDawnFormatCapabilities;
-  //  TWGPUDawnFormatCapabilities = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDeviceDescriptor = ^TWGPUDeviceDescriptor;
-  //  TWGPUDeviceDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPipelineLayoutDescriptor = ^TWGPUPipelineLayoutDescriptor;
-  //  TWGPUPipelineLayoutDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassPixelLocalStorage = ^TWGPURenderPassPixelLocalStorage;
-  //  TWGPURenderPassPixelLocalStorage = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryDescriptor = ^TWGPUSharedTextureMemoryDescriptor;
-  //  TWGPUSharedTextureMemoryDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryEndAccessState = ^TWGPUSharedTextureMemoryEndAccessState;
-  //  TWGPUSharedTextureMemoryEndAccessState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUSharedTextureMemoryProperties = ^TWGPUSharedTextureMemoryProperties;
-  //  TWGPUSharedTextureMemoryProperties = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUTextureViewDescriptor = ^TWGPUTextureViewDescriptor;
-  //  TWGPUTextureViewDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUVertexState = ^TWGPUVertexState;
-  //  TWGPUVertexState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUFragmentState = ^TWGPUFragmentState;
-  //  TWGPUFragmentState = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPassDescriptor = ^TWGPURenderPassDescriptor;
-  //  TWGPURenderPassDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURenderPipelineDescriptor = ^TWGPURenderPipelineDescriptor;
-  //  TWGPURenderPipelineDescriptor = record
-  //      {undefined structure}
-  //    end;
-  //
-  //{ Callback info structure forward declarations. }
-  //  PWGPUBufferMapCallbackInfo = ^TWGPUBufferMapCallbackInfo;
-  //  TWGPUBufferMapCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCompilationInfoCallbackInfo = ^TWGPUCompilationInfoCallbackInfo;
-  //  TWGPUCompilationInfoCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCreateComputePipelineAsyncCallbackInfo = ^TWGPUCreateComputePipelineAsyncCallbackInfo;
-  //  TWGPUCreateComputePipelineAsyncCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUCreateRenderPipelineAsyncCallbackInfo = ^TWGPUCreateRenderPipelineAsyncCallbackInfo;
-  //  TWGPUCreateRenderPipelineAsyncCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnLoadCacheDataCallbackInfo = ^TWGPUDawnLoadCacheDataCallbackInfo;
-  //  TWGPUDawnLoadCacheDataCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDawnStoreCacheDataCallbackInfo = ^TWGPUDawnStoreCacheDataCallbackInfo;
-  //  TWGPUDawnStoreCacheDataCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDeviceLostCallbackInfo = ^TWGPUDeviceLostCallbackInfo;
-  //  TWGPUDeviceLostCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUDisposeCallbackInfo = ^TWGPUDisposeCallbackInfo;
-  //  TWGPUDisposeCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPULoggingCallbackInfo = ^TWGPULoggingCallbackInfo;
-  //  TWGPULoggingCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUPopErrorScopeCallbackInfo = ^TWGPUPopErrorScopeCallbackInfo;
-  //  TWGPUPopErrorScopeCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUQueueWorkDoneCallbackInfo = ^TWGPUQueueWorkDoneCallbackInfo;
-  //  TWGPUQueueWorkDoneCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURequestAdapterCallbackInfo = ^TWGPURequestAdapterCallbackInfo;
-  //  TWGPURequestAdapterCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPURequestDeviceCallbackInfo = ^TWGPURequestDeviceCallbackInfo;
-  //  TWGPURequestDeviceCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //  PWGPUUncapturedErrorCallbackInfo = ^TWGPUUncapturedErrorCallbackInfo;
-  //  TWGPUUncapturedErrorCallbackInfo = record
-  //      {undefined structure}
-  //    end;
-  //
-  //{ NOLINTBEGIN(cppcoreguidelines-use-enum-class) }
-
 type
   PWGPUAdapterType = ^TWGPUAdapterType;
   TWGPUAdapterType = longint;
@@ -2312,14 +1378,12 @@ type
   TWGPUUncapturedErrorCallback = procedure(device: PWGPUDevice; _type: TWGPUErrorType; message: TWGPUStringView; userdata1: pointer; userdata2: pointer); cdecl;
 
   PWGPUChainedStruct = ^TWGPUChainedStruct;
-
   TWGPUChainedStruct = record
     next: PWGPUChainedStruct;
     sType: TWGPUSType;
   end;
 
   PWGPUBufferMapCallbackInfo = ^TWGPUBufferMapCallbackInfo;
-
   TWGPUBufferMapCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2329,7 +1393,6 @@ type
   end;
 
   PWGPUCompilationInfoCallbackInfo = ^TWGPUCompilationInfoCallbackInfo;
-
   TWGPUCompilationInfoCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2339,7 +1402,6 @@ type
   end;
 
   PWGPUCreateComputePipelineAsyncCallbackInfo = ^TWGPUCreateComputePipelineAsyncCallbackInfo;
-
   TWGPUCreateComputePipelineAsyncCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2349,7 +1411,6 @@ type
   end;
 
   PWGPUCreateRenderPipelineAsyncCallbackInfo = ^TWGPUCreateRenderPipelineAsyncCallbackInfo;
-
   TWGPUCreateRenderPipelineAsyncCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2359,7 +1420,6 @@ type
   end;
 
   PWGPUDawnLoadCacheDataCallbackInfo = ^TWGPUDawnLoadCacheDataCallbackInfo;
-
   TWGPUDawnLoadCacheDataCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     callback: TWGPUDawnLoadCacheDataCallback;
@@ -2368,7 +1428,6 @@ type
   end;
 
   PWGPUDawnStoreCacheDataCallbackInfo = ^TWGPUDawnStoreCacheDataCallbackInfo;
-
   TWGPUDawnStoreCacheDataCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     callback: TWGPUDawnStoreCacheDataCallback;
@@ -2377,7 +1436,6 @@ type
   end;
 
   PWGPUDeviceLostCallbackInfo = ^TWGPUDeviceLostCallbackInfo;
-
   TWGPUDeviceLostCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2387,7 +1445,6 @@ type
   end;
 
   PWGPUDisposeCallbackInfo = ^TWGPUDisposeCallbackInfo;
-
   TWGPUDisposeCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2397,7 +1454,6 @@ type
   end;
 
   PWGPULoggingCallbackInfo = ^TWGPULoggingCallbackInfo;
-
   TWGPULoggingCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     callback: TWGPULoggingCallback;
@@ -2406,7 +1462,6 @@ type
   end;
 
   PWGPUPopErrorScopeCallbackInfo = ^TWGPUPopErrorScopeCallbackInfo;
-
   TWGPUPopErrorScopeCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2416,7 +1471,6 @@ type
   end;
 
   PWGPUQueueWorkDoneCallbackInfo = ^TWGPUQueueWorkDoneCallbackInfo;
-
   TWGPUQueueWorkDoneCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2426,7 +1480,6 @@ type
   end;
 
   PWGPURequestAdapterCallbackInfo = ^TWGPURequestAdapterCallbackInfo;
-
   TWGPURequestAdapterCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2436,7 +1489,6 @@ type
   end;
 
   PWGPURequestDeviceCallbackInfo = ^TWGPURequestDeviceCallbackInfo;
-
   TWGPURequestDeviceCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     mode: TWGPUCallbackMode;
@@ -2446,17 +1498,14 @@ type
   end;
 
   PWGPUUncapturedErrorCallbackInfo = ^TWGPUUncapturedErrorCallbackInfo;
-
   TWGPUUncapturedErrorCallbackInfo = record
     nextInChain: PWGPUChainedStruct;
     callback: TWGPUUncapturedErrorCallback;
     userdata1: pointer;
     userdata2: pointer;
   end;
-  { Can be chained in WGPUAdapterInfo }
 
   PWGPUAdapterPropertiesD3D = ^TWGPUAdapterPropertiesD3D;
-
   TWGPUAdapterPropertiesD3D = record
     chain: TWGPUChainedStruct;
     shaderModel: Tuint32_t;
@@ -2465,7 +1514,6 @@ type
   end;
 
   PWGPUAdapterPropertiesDrm = ^TWGPUAdapterPropertiesDrm;
-
   TWGPUAdapterPropertiesDrm = record
     chain: TWGPUChainedStruct;
     hasPrimary: TWGPUBool;
@@ -2477,21 +1525,18 @@ type
   end;
 
   PWGPUAdapterPropertiesVk = ^TWGPUAdapterPropertiesVk;
-
   TWGPUAdapterPropertiesVk = record
     chain: TWGPUChainedStruct;
     driverVersion: Tuint32_t;
   end;
 
   PWGPUAdapterPropertiesWGPU = ^TWGPUAdapterPropertiesWGPU;
-
   TWGPUAdapterPropertiesWGPU = record
     chain: TWGPUChainedStruct;
     backendType: TWGPUBackendType;
   end;
 
   PWGPUBindingResource = ^TWGPUBindingResource;
-
   TWGPUBindingResource = record
     nextInChain: PWGPUChainedStruct;
     buffer: TWGPUBuffer;
@@ -2502,7 +1547,6 @@ type
   end;
 
   PWGPUBlendComponent = ^TWGPUBlendComponent;
-
   TWGPUBlendComponent = record
     operation: TWGPUBlendOperation;
     srcFactor: TWGPUBlendFactor;
@@ -2510,7 +1554,6 @@ type
   end;
 
   PWGPUBufferBindingLayout = ^TWGPUBufferBindingLayout;
-
   TWGPUBufferBindingLayout = record
     nextInChain: PWGPUChainedStruct;
     _type: TWGPUBufferBindingType;
@@ -2519,7 +1562,6 @@ type
   end;
 
   PWGPUBufferHostMappedPointer = ^TWGPUBufferHostMappedPointer;
-
   TWGPUBufferHostMappedPointer = record
     chain: TWGPUChainedStruct;
     pointer: pointer;
@@ -2528,7 +1570,6 @@ type
   end;
 
   PWGPUColor = ^TWGPUColor;
-
   TWGPUColor = record
     r: double;
     g: double;
@@ -2537,7 +1578,6 @@ type
   end;
 
   PWGPUColorSpaceDawn = ^TWGPUColorSpaceDawn;
-
   TWGPUColorSpaceDawn = record
     nextInChain: PWGPUChainedStruct;
     primaries: TWGPUColorSpacePrimariesDawn;
@@ -2548,21 +1588,18 @@ type
   end;
 
   PWGPUColorTargetStateExpandResolveTextureDawn = ^TWGPUColorTargetStateExpandResolveTextureDawn;
-
   TWGPUColorTargetStateExpandResolveTextureDawn = record
     chain: TWGPUChainedStruct;
     enabled: TWGPUBool;
   end;
 
   PWGPUCommandBufferDescriptor = ^TWGPUCommandBufferDescriptor;
-
   TWGPUCommandBufferDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUCompatibilityModeLimits = ^TWGPUCompatibilityModeLimits;
-
   TWGPUCompatibilityModeLimits = record
     chain: TWGPUChainedStruct;
     maxStorageBuffersInVertexStage: Tuint32_t;
@@ -2572,7 +1609,6 @@ type
   end;
 
   PWGPUConstantEntry = ^TWGPUConstantEntry;
-
   TWGPUConstantEntry = record
     nextInChain: PWGPUChainedStruct;
     key: TWGPUStringView;
@@ -2580,7 +1616,6 @@ type
   end;
 
   PWGPUCopyTextureForBrowserOptions = ^TWGPUCopyTextureForBrowserOptions;
-
   TWGPUCopyTextureForBrowserOptions = record
     nextInChain: PWGPUChainedStruct;
     flipY: TWGPUBool;
@@ -2594,21 +1629,18 @@ type
   end;
 
   PWGPUDawnAdapterPropertiesPowerPreference = ^TWGPUDawnAdapterPropertiesPowerPreference;
-
   TWGPUDawnAdapterPropertiesPowerPreference = record
     chain: TWGPUChainedStruct;
     powerPreference: TWGPUPowerPreference;
   end;
 
   PWGPUDawnBufferDescriptorErrorInfoFromWireClient = ^TWGPUDawnBufferDescriptorErrorInfoFromWireClient;
-
   TWGPUDawnBufferDescriptorErrorInfoFromWireClient = record
     chain: TWGPUChainedStruct;
     outOfMemory: TWGPUBool;
   end;
 
   PWGPUDawnCacheDeviceDescriptor = ^TWGPUDawnCacheDeviceDescriptor;
-
   TWGPUDawnCacheDeviceDescriptor = record
     chain: TWGPUChainedStruct;
     isolationKey: TWGPUStringView;
@@ -2617,7 +1649,6 @@ type
   end;
 
   PWGPUDawnCompilationMessageUtf16 = ^TWGPUDawnCompilationMessageUtf16;
-
   TWGPUDawnCompilationMessageUtf16 = record
     chain: TWGPUChainedStruct;
     linePos: Tuint64_t;
@@ -2626,35 +1657,30 @@ type
   end;
 
   PWGPUDawnConsumeAdapterDescriptor = ^TWGPUDawnConsumeAdapterDescriptor;
-
   TWGPUDawnConsumeAdapterDescriptor = record
     chain: TWGPUChainedStruct;
     consumeAdapter: TWGPUBool;
   end;
 
   PWGPUDawnDeviceAllocatorControl = ^TWGPUDawnDeviceAllocatorControl;
-
   TWGPUDawnDeviceAllocatorControl = record
     chain: TWGPUChainedStruct;
     allocatorHeapBlockSize: Tsize_t;
   end;
 
   PWGPUDawnDrmFormatProperties = ^TWGPUDawnDrmFormatProperties;
-
   TWGPUDawnDrmFormatProperties = record
     modifier: Tuint64_t;
     modifierPlaneCount: Tuint32_t;
   end;
 
   PWGPUDawnEncoderInternalUsageDescriptor = ^TWGPUDawnEncoderInternalUsageDescriptor;
-
   TWGPUDawnEncoderInternalUsageDescriptor = record
     chain: TWGPUChainedStruct;
     useInternalUsages: TWGPUBool;
   end;
 
   PWGPUDawnFakeBufferOOMForTesting = ^TWGPUDawnFakeBufferOOMForTesting;
-
   TWGPUDawnFakeBufferOOMForTesting = record
     chain: TWGPUChainedStruct;
     fakeOOMAtWireClientMap: TWGPUBool;
@@ -2663,41 +1689,35 @@ type
   end;
 
   PWGPUDawnFakeDeviceInitializeErrorForTesting = ^TWGPUDawnFakeDeviceInitializeErrorForTesting;
-
   TWGPUDawnFakeDeviceInitializeErrorForTesting = record
     chain: TWGPUChainedStruct;
   end;
 
   PWGPUDawnHostMappedPointerLimits = ^TWGPUDawnHostMappedPointerLimits;
-
   TWGPUDawnHostMappedPointerLimits = record
     chain: TWGPUChainedStruct;
     hostMappedPointerAlignment: Tuint32_t;
   end;
 
   PWGPUDawnInjectedInvalidSType = ^TWGPUDawnInjectedInvalidSType;
-
   TWGPUDawnInjectedInvalidSType = record
     chain: TWGPUChainedStruct;
     invalidSType: TWGPUSType;
   end;
 
   PWGPUDawnRenderPassSampleCount = ^TWGPUDawnRenderPassSampleCount;
-
   TWGPUDawnRenderPassSampleCount = record
     chain: TWGPUChainedStruct;
     sampleCount: Tuint32_t;
   end;
 
   PWGPUDawnShaderModuleSPIRVOptionsDescriptor = ^TWGPUDawnShaderModuleSPIRVOptionsDescriptor;
-
   TWGPUDawnShaderModuleSPIRVOptionsDescriptor = record
     chain: TWGPUChainedStruct;
     allowNonUniformDerivatives: TWGPUBool;
   end;
 
   PWGPUDawnShaderSourceSPIRV = ^TWGPUDawnShaderSourceSPIRV;
-
   TWGPUDawnShaderSourceSPIRV = record
     chain: TWGPUChainedStruct;
     codeSize: Tsize_t;
@@ -2705,21 +1725,18 @@ type
   end;
 
   PWGPUDawnTexelCopyBufferRowAlignmentLimits = ^TWGPUDawnTexelCopyBufferRowAlignmentLimits;
-
   TWGPUDawnTexelCopyBufferRowAlignmentLimits = record
     chain: TWGPUChainedStruct;
     minTexelCopyBufferRowAlignment: Tuint32_t;
   end;
 
   PWGPUDawnTextureInternalUsageDescriptor = ^TWGPUDawnTextureInternalUsageDescriptor;
-
   TWGPUDawnTextureInternalUsageDescriptor = record
     chain: TWGPUChainedStruct;
     internalUsage: TWGPUTextureUsage;
   end;
 
   PWGPUDawnTogglesDescriptor = ^TWGPUDawnTogglesDescriptor;
-
   TWGPUDawnTogglesDescriptor = record
     chain: TWGPUChainedStruct;
     enabledToggleCount: Tsize_t;
@@ -2729,7 +1746,6 @@ type
   end;
 
   PWGPUDawnWGSLBlocklist = ^TWGPUDawnWGSLBlocklist;
-
   TWGPUDawnWGSLBlocklist = record
     chain: TWGPUChainedStruct;
     blocklistedFeatureCount: Tsize_t;
@@ -2737,7 +1753,6 @@ type
   end;
 
   PWGPUDawnWireWGSLControl = ^TWGPUDawnWireWGSLControl;
-
   TWGPUDawnWireWGSLControl = record
     chain: TWGPUChainedStruct;
     enableExperimental: TWGPUBool;
@@ -2746,21 +1761,18 @@ type
   end;
 
   PWGPUEmscriptenSurfaceSourceCanvasHTMLSelector = ^TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector;
-
   TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector = record
     chain: TWGPUChainedStruct;
     selector: TWGPUStringView;
   end;
 
   PWGPUExtent2D = ^TWGPUExtent2D;
-
   TWGPUExtent2D = record
     width: Tuint32_t;
     height: Tuint32_t;
   end;
 
   PWGPUExtent3D = ^TWGPUExtent3D;
-
   TWGPUExtent3D = record
     width: Tuint32_t;
     height: Tuint32_t;
@@ -2768,46 +1780,39 @@ type
   end;
 
   PWGPUExternalTextureBindingEntry = ^TWGPUExternalTextureBindingEntry;
-
   TWGPUExternalTextureBindingEntry = record
     chain: TWGPUChainedStruct;
     externalTexture: TWGPUExternalTexture;
   end;
 
   PWGPUExternalTextureBindingLayout = ^TWGPUExternalTextureBindingLayout;
-
   TWGPUExternalTextureBindingLayout = record
     chain: TWGPUChainedStruct;
   end;
 
   PWGPUFuture = ^TWGPUFuture;
-
   TWGPUFuture = record
     id: Tuint64_t;
   end;
 
   PWGPUInstanceLimits = ^TWGPUInstanceLimits;
-
   TWGPUInstanceLimits = record
     nextInChain: PWGPUChainedStruct;
     timedWaitAnyMaxCount: Tsize_t;
   end;
 
   PWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = ^TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER;
-
   TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = record
     unused: TWGPUBool;
   end;
 
   PWGPUMemoryHeapInfo = ^TWGPUMemoryHeapInfo;
-
   TWGPUMemoryHeapInfo = record
     properties: TWGPUHeapProperty;
     size: Tuint64_t;
   end;
 
   PWGPUMultisampleState = ^TWGPUMultisampleState;
-
   TWGPUMultisampleState = record
     nextInChain: PWGPUChainedStruct;
     count: Tuint32_t;
@@ -2816,14 +1821,12 @@ type
   end;
 
   PWGPUOrigin2D = ^TWGPUOrigin2D;
-
   TWGPUOrigin2D = record
     x: Tuint32_t;
     y: Tuint32_t;
   end;
 
   PWGPUOrigin3D = ^TWGPUOrigin3D;
-
   TWGPUOrigin3D = record
     x: Tuint32_t;
     y: Tuint32_t;
@@ -2831,7 +1834,6 @@ type
   end;
 
   PWGPUPassTimestampWrites = ^TWGPUPassTimestampWrites;
-
   TWGPUPassTimestampWrites = record
     nextInChain: PWGPUChainedStruct;
     querySet: TWGPUQuerySet;
@@ -2840,14 +1842,12 @@ type
   end;
 
   PWGPUPipelineLayoutResourceTable = ^TWGPUPipelineLayoutResourceTable;
-
   TWGPUPipelineLayoutResourceTable = record
     chain: TWGPUChainedStruct;
     usesResourceTable: TWGPUBool;
   end;
 
   PWGPUPipelineLayoutStorageAttachment = ^TWGPUPipelineLayoutStorageAttachment;
-
   TWGPUPipelineLayoutStorageAttachment = record
     nextInChain: PWGPUChainedStruct;
     offset: Tuint64_t;
@@ -2855,7 +1855,6 @@ type
   end;
 
   PWGPUPrimitiveState = ^TWGPUPrimitiveState;
-
   TWGPUPrimitiveState = record
     nextInChain: PWGPUChainedStruct;
     topology: TWGPUPrimitiveTopology;
@@ -2866,7 +1865,6 @@ type
   end;
 
   PWGPUQuerySetDescriptor = ^TWGPUQuerySetDescriptor;
-
   TWGPUQuerySetDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -2875,28 +1873,24 @@ type
   end;
 
   PWGPUQueueDescriptor = ^TWGPUQueueDescriptor;
-
   TWGPUQueueDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPURenderBundleDescriptor = ^TWGPURenderBundleDescriptor;
-
   TWGPURenderBundleDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPURenderBundleEncoderResourceTable = ^TWGPURenderBundleEncoderResourceTable;
-
   TWGPURenderBundleEncoderResourceTable = record
     chain: TWGPUChainedStruct;
     usesResourceTable: TWGPUBool;
   end;
 
   PWGPURenderPassDepthStencilAttachment = ^TWGPURenderPassDepthStencilAttachment;
-
   TWGPURenderPassDepthStencilAttachment = record
     nextInChain: PWGPUChainedStruct;
     view: TWGPUTextureView;
@@ -2911,7 +1905,6 @@ type
   end;
 
   PWGPURenderPassDescriptorResolveRect = ^TWGPURenderPassDescriptorResolveRect;
-
   TWGPURenderPassDescriptorResolveRect = record
     chain: TWGPUChainedStruct;
     colorOffsetX: Tuint32_t;
@@ -2923,7 +1916,6 @@ type
   end;
 
   PWGPURenderPassMaxDrawCount = ^TWGPURenderPassMaxDrawCount;
-
   TWGPURenderPassMaxDrawCount = record
     chain: TWGPUChainedStruct;
     maxDrawCount: Tuint64_t;
@@ -2936,14 +1928,12 @@ type
   end;
 
   PWGPURequestAdapterWebXROptions = ^TWGPURequestAdapterWebXROptions;
-
   TWGPURequestAdapterWebXROptions = record
     chain: TWGPUChainedStruct;
     xrCompatible: TWGPUBool;
   end;
 
   PWGPUResourceTableDescriptor = ^TWGPUResourceTableDescriptor;
-
   TWGPUResourceTableDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -2951,21 +1941,18 @@ type
   end;
 
   PWGPUSamplerBindingLayout = ^TWGPUSamplerBindingLayout;
-
   TWGPUSamplerBindingLayout = record
     nextInChain: PWGPUChainedStruct;
     _type: TWGPUSamplerBindingType;
   end;
 
   PWGPUShaderModuleCompilationOptions = ^TWGPUShaderModuleCompilationOptions;
-
   TWGPUShaderModuleCompilationOptions = record
     chain: TWGPUChainedStruct;
     strictMath: TWGPUBool;
   end;
 
   PWGPUShaderSourceSPIRV = ^TWGPUShaderSourceSPIRV;
-
   TWGPUShaderSourceSPIRV = record
     chain: TWGPUChainedStruct;
     codeSize: Tuint32_t;
@@ -2973,14 +1960,12 @@ type
   end;
 
   PWGPUShaderSourceWGSL = ^TWGPUShaderSourceWGSL;
-
   TWGPUShaderSourceWGSL = record
     chain: TWGPUChainedStruct;
     code: TWGPUStringView;
   end;
 
   PWGPUSharedBufferMemoryBeginAccessDescriptor = ^TWGPUSharedBufferMemoryBeginAccessDescriptor;
-
   TWGPUSharedBufferMemoryBeginAccessDescriptor = record
     nextInChain: PWGPUChainedStruct;
     initialized: TWGPUBool;
@@ -2991,7 +1976,6 @@ type
   end;
 
   PWGPUSharedBufferMemoryEndAccessState = ^TWGPUSharedBufferMemoryEndAccessState;
-
   TWGPUSharedBufferMemoryEndAccessState = record
     nextInChain: PWGPUChainedStruct;
     initialized: TWGPUBool;
@@ -3002,7 +1986,6 @@ type
   end;
 
   PWGPUSharedBufferMemoryFromWindowsHandleDescriptor = ^TWGPUSharedBufferMemoryFromWindowsHandleDescriptor;
-
   TWGPUSharedBufferMemoryFromWindowsHandleDescriptor = record
     chain: TWGPUChainedStruct;
     handle: pointer;
@@ -3010,7 +1993,6 @@ type
   end;
 
   PWGPUSharedBufferMemoryHostPointerDescriptor = ^TWGPUSharedBufferMemoryHostPointerDescriptor;
-
   TWGPUSharedBufferMemoryHostPointerDescriptor = record
     chain: TWGPUChainedStruct;
     pointer: pointer;
@@ -3019,7 +2001,6 @@ type
   end;
 
   PWGPUSharedBufferMemoryProperties = ^TWGPUSharedBufferMemoryProperties;
-
   TWGPUSharedBufferMemoryProperties = record
     nextInChain: PWGPUChainedStruct;
     usage: TWGPUBufferUsage;
@@ -3027,112 +2008,96 @@ type
   end;
 
   PWGPUSharedFenceDXGISharedHandleDescriptor = ^TWGPUSharedFenceDXGISharedHandleDescriptor;
-
   TWGPUSharedFenceDXGISharedHandleDescriptor = record
     chain: TWGPUChainedStruct;
     handle: pointer;
   end;
 
   PWGPUSharedFenceDXGISharedHandleExportInfo = ^TWGPUSharedFenceDXGISharedHandleExportInfo;
-
   TWGPUSharedFenceDXGISharedHandleExportInfo = record
     chain: TWGPUChainedStruct;
     handle: pointer;
   end;
 
   PWGPUSharedFenceEGLSyncDescriptor = ^TWGPUSharedFenceEGLSyncDescriptor;
-
   TWGPUSharedFenceEGLSyncDescriptor = record
     chain: TWGPUChainedStruct;
     sync: pointer;
   end;
 
   PWGPUSharedFenceEGLSyncExportInfo = ^TWGPUSharedFenceEGLSyncExportInfo;
-
   TWGPUSharedFenceEGLSyncExportInfo = record
     chain: TWGPUChainedStruct;
     sync: pointer;
   end;
 
   PWGPUSharedFenceMTLSharedEventDescriptor = ^TWGPUSharedFenceMTLSharedEventDescriptor;
-
   TWGPUSharedFenceMTLSharedEventDescriptor = record
     chain: TWGPUChainedStruct;
     sharedEvent: pointer;
   end;
 
   PWGPUSharedFenceMTLSharedEventExportInfo = ^TWGPUSharedFenceMTLSharedEventExportInfo;
-
   TWGPUSharedFenceMTLSharedEventExportInfo = record
     chain: TWGPUChainedStruct;
     sharedEvent: pointer;
   end;
 
   PWGPUSharedFenceSyncFDDescriptor = ^TWGPUSharedFenceSyncFDDescriptor;
-
   TWGPUSharedFenceSyncFDDescriptor = record
     chain: TWGPUChainedStruct;
     handle: longint;
   end;
 
   PWGPUSharedFenceSyncFDExportInfo = ^TWGPUSharedFenceSyncFDExportInfo;
-
   TWGPUSharedFenceSyncFDExportInfo = record
     chain: TWGPUChainedStruct;
     handle: longint;
   end;
 
   PWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = ^TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor;
-
   TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = record
     chain: TWGPUChainedStruct;
     handle: longint;
   end;
 
   PWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = ^TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo;
-
   TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = record
     chain: TWGPUChainedStruct;
     handle: longint;
   end;
 
   PWGPUSharedFenceVkSemaphoreZirconHandleDescriptor = ^TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor;
-
   TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor = record
     chain: TWGPUChainedStruct;
     handle: Tuint32_t;
   end;
 
   PWGPUSharedFenceVkSemaphoreZirconHandleExportInfo = ^TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo;
-
   TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo = record
     chain: TWGPUChainedStruct;
     handle: Tuint32_t;
   end;
 
   PWGPUSharedTextureMemoryAHardwareBufferDescriptor = ^TWGPUSharedTextureMemoryAHardwareBufferDescriptor;
-
   TWGPUSharedTextureMemoryAHardwareBufferDescriptor = record
     chain: TWGPUChainedStruct;
     handle: pointer;
   end;
 
   PWGPUSharedTextureMemoryD3D11BeginState = ^TWGPUSharedTextureMemoryD3D11BeginState;
-
   TWGPUSharedTextureMemoryD3D11BeginState = record
     chain: TWGPUChainedStruct;
     requiresEndAccessFence: TWGPUBool;
   end;
 
   PWGPUSharedTextureMemoryD3DSwapchainBeginState = ^TWGPUSharedTextureMemoryD3DSwapchainBeginState;
-
   TWGPUSharedTextureMemoryD3DSwapchainBeginState = record
     chain: TWGPUChainedStruct;
     isSwapchain: TWGPUBool;
   end;
 
   PWGPUSharedTextureMemoryDmaBufPlane = ^TWGPUSharedTextureMemoryDmaBufPlane;
-
   TWGPUSharedTextureMemoryDmaBufPlane = record
     fd: longint;
     offset: Tuint64_t;
@@ -3140,7 +2105,6 @@ type
   end;
 
   PWGPUSharedTextureMemoryDXGISharedHandleDescriptor = ^TWGPUSharedTextureMemoryDXGISharedHandleDescriptor;
-
   TWGPUSharedTextureMemoryDXGISharedHandleDescriptor = record
     chain: TWGPUChainedStruct;
     handle: pointer;
@@ -3148,14 +2112,12 @@ type
   end;
 
   PWGPUSharedTextureMemoryEGLImageDescriptor = ^TWGPUSharedTextureMemoryEGLImageDescriptor;
-
   TWGPUSharedTextureMemoryEGLImageDescriptor = record
     chain: TWGPUChainedStruct;
     image: pointer;
   end;
 
   PWGPUSharedTextureMemoryIOSurfaceDescriptor = ^TWGPUSharedTextureMemoryIOSurfaceDescriptor;
-
   TWGPUSharedTextureMemoryIOSurfaceDescriptor = record
     chain: TWGPUChainedStruct;
     ioSurface: pointer;
@@ -3163,7 +2125,6 @@ type
   end;
 
   PWGPUSharedTextureMemoryOpaqueFDDescriptor = ^TWGPUSharedTextureMemoryOpaqueFDDescriptor;
-
   TWGPUSharedTextureMemoryOpaqueFDDescriptor = record
     chain: TWGPUChainedStruct;
     vkImageCreateInfo: pointer;
@@ -3174,14 +2135,12 @@ type
   end;
 
   PWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = ^TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor;
-
   TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = record
     chain: TWGPUChainedStruct;
     dedicatedAllocation: TWGPUBool;
   end;
 
   PWGPUSharedTextureMemoryVkImageLayoutBeginState = ^TWGPUSharedTextureMemoryVkImageLayoutBeginState;
-
   TWGPUSharedTextureMemoryVkImageLayoutBeginState = record
     chain: TWGPUChainedStruct;
     oldLayout: Tint32_t;
@@ -3189,7 +2148,6 @@ type
   end;
 
   PWGPUSharedTextureMemoryVkImageLayoutEndState = ^TWGPUSharedTextureMemoryVkImageLayoutEndState;
-
   TWGPUSharedTextureMemoryVkImageLayoutEndState = record
     chain: TWGPUChainedStruct;
     oldLayout: Tint32_t;
@@ -3197,7 +2155,6 @@ type
   end;
 
   PWGPUSharedTextureMemoryZirconHandleDescriptor = ^TWGPUSharedTextureMemoryZirconHandleDescriptor;
-
   TWGPUSharedTextureMemoryZirconHandleDescriptor = record
     chain: TWGPUChainedStruct;
     memoryFD: Tuint32_t;
@@ -3205,7 +2162,6 @@ type
   end;
 
   PWGPUStaticSamplerBindingLayout = ^TWGPUStaticSamplerBindingLayout;
-
   TWGPUStaticSamplerBindingLayout = record
     chain: TWGPUChainedStruct;
     sampler: TWGPUSampler;
@@ -3213,7 +2169,6 @@ type
   end;
 
   PWGPUStencilFaceState = ^TWGPUStencilFaceState;
-
   TWGPUStencilFaceState = record
     compare: TWGPUCompareFunction;
     failOp: TWGPUStencilOperation;
@@ -3222,7 +2177,6 @@ type
   end;
 
   PWGPUStorageTextureBindingLayout = ^TWGPUStorageTextureBindingLayout;
-
   TWGPUStorageTextureBindingLayout = record
     nextInChain: PWGPUChainedStruct;
     access: TWGPUStorageTextureAccess;
@@ -3231,7 +2185,6 @@ type
   end;
 
   PWGPUSubgroupMatrixConfig = ^TWGPUSubgroupMatrixConfig;
-
   TWGPUSubgroupMatrixConfig = record
     componentType: TWGPUSubgroupMatrixComponentType;
     resultComponentType: TWGPUSubgroupMatrixComponentType;
@@ -3243,28 +2196,24 @@ type
   end;
 
   PWGPUSupportedFeatures = ^TWGPUSupportedFeatures;
-
   TWGPUSupportedFeatures = record
     featureCount: Tsize_t;
     features: PWGPUFeatureName;
   end;
 
   PWGPUSupportedInstanceFeatures = ^TWGPUSupportedInstanceFeatures;
-
   TWGPUSupportedInstanceFeatures = record
     featureCount: Tsize_t;
     features: PWGPUInstanceFeatureName;
   end;
 
   PWGPUSupportedWGSLLanguageFeatures = ^TWGPUSupportedWGSLLanguageFeatures;
-
   TWGPUSupportedWGSLLanguageFeatures = record
     featureCount: Tsize_t;
     features: PWGPUWGSLLanguageFeatureName;
   end;
 
   PWGPUSurfaceCapabilities = ^TWGPUSurfaceCapabilities;
-
   TWGPUSurfaceCapabilities = record
     nextInChain: PWGPUChainedStruct;
     usages: TWGPUTextureUsage;
@@ -3277,7 +2226,6 @@ type
   end;
 
   PWGPUSurfaceColorManagement = ^TWGPUSurfaceColorManagement;
-
   TWGPUSurfaceColorManagement = record
     chain: TWGPUChainedStruct;
     colorSpace: TWGPUPredefinedColorSpace;
@@ -3285,7 +2233,6 @@ type
   end;
 
   PWGPUSurfaceConfiguration = ^TWGPUSurfaceConfiguration;
-
   TWGPUSurfaceConfiguration = record
     nextInChain: PWGPUChainedStruct;
     device: TWGPUDevice;
@@ -3300,42 +2247,36 @@ type
   end;
 
   PWGPUSurfaceDescriptorFromWindowsCoreWindow = ^TWGPUSurfaceDescriptorFromWindowsCoreWindow;
-
   TWGPUSurfaceDescriptorFromWindowsCoreWindow = record
     chain: TWGPUChainedStruct;
     coreWindow: pointer;
   end;
 
   PWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = ^TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel;
-
   TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = record
     chain: TWGPUChainedStruct;
     swapChainPanel: pointer;
   end;
 
   PWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = ^TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel;
-
   TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = record
     chain: TWGPUChainedStruct;
     swapChainPanel: pointer;
   end;
 
   PWGPUSurfaceSourceAndroidNativeWindow = ^TWGPUSurfaceSourceAndroidNativeWindow;
-
   TWGPUSurfaceSourceAndroidNativeWindow = record
     chain: TWGPUChainedStruct;
     window: pointer;
   end;
 
   PWGPUSurfaceSourceMetalLayer = ^TWGPUSurfaceSourceMetalLayer;
-
   TWGPUSurfaceSourceMetalLayer = record
     chain: TWGPUChainedStruct;
     layer: pointer;
   end;
 
   PWGPUSurfaceSourceWaylandSurface = ^TWGPUSurfaceSourceWaylandSurface;
-
   TWGPUSurfaceSourceWaylandSurface = record
     chain: TWGPUChainedStruct;
     display: pointer;
@@ -3343,7 +2284,6 @@ type
   end;
 
   PWGPUSurfaceSourceWindowsHWND = ^TWGPUSurfaceSourceWindowsHWND;
-
   TWGPUSurfaceSourceWindowsHWND = record
     chain: TWGPUChainedStruct;
     hinstance: pointer;
@@ -3351,7 +2291,6 @@ type
   end;
 
   PWGPUSurfaceSourceXCBWindow = ^TWGPUSurfaceSourceXCBWindow;
-
   TWGPUSurfaceSourceXCBWindow = record
     chain: TWGPUChainedStruct;
     connection: pointer;
@@ -3367,7 +2306,6 @@ type
   end;
 
   PWGPUSurfaceTexture = ^TWGPUSurfaceTexture;
-
   TWGPUSurfaceTexture = record
     nextInChain: PWGPUChainedStruct;
     texture: TWGPUTexture;
@@ -3375,14 +2313,12 @@ type
   end;
 
   PWGPUTexelBufferBindingEntry = ^TWGPUTexelBufferBindingEntry;
-
   TWGPUTexelBufferBindingEntry = record
     chain: TWGPUChainedStruct;
     texelBufferView: TWGPUTexelBufferView;
   end;
 
   PWGPUTexelBufferBindingLayout = ^TWGPUTexelBufferBindingLayout;
-
   TWGPUTexelBufferBindingLayout = record
     chain: TWGPUChainedStruct;
     access: TWGPUTexelBufferAccess;
@@ -3390,7 +2326,6 @@ type
   end;
 
   PWGPUTexelBufferViewDescriptor = ^TWGPUTexelBufferViewDescriptor;
-
   TWGPUTexelBufferViewDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3400,7 +2335,6 @@ type
   end;
 
   PWGPUTexelCopyBufferLayout = ^TWGPUTexelCopyBufferLayout;
-
   TWGPUTexelCopyBufferLayout = record
     offset: Tuint64_t;
     bytesPerRow: Tuint32_t;
@@ -3408,7 +2342,6 @@ type
   end;
 
   PWGPUTextureBindingLayout = ^TWGPUTextureBindingLayout;
-
   TWGPUTextureBindingLayout = record
     nextInChain: PWGPUChainedStruct;
     sampleType: TWGPUTextureSampleType;
@@ -3417,14 +2350,12 @@ type
   end;
 
   PWGPUTextureBindingViewDimension = ^TWGPUTextureBindingViewDimension;
-
   TWGPUTextureBindingViewDimension = record
     chain: TWGPUChainedStruct;
     textureBindingViewDimension: TWGPUTextureViewDimension;
   end;
 
   PWGPUTextureComponentSwizzle = ^TWGPUTextureComponentSwizzle;
-
   TWGPUTextureComponentSwizzle = record
     r: TWGPUComponentSwizzle;
     g: TWGPUComponentSwizzle;
@@ -3433,7 +2364,6 @@ type
   end;
 
   PWGPUUsageBindingResource = ^TWGPUUsageBindingResource;
-
   TWGPUUsageBindingResource = record
     nextInChain: PWGPUChainedStruct;
     buffer: TWGPUBuffer;
@@ -3441,7 +2371,6 @@ type
   end;
 
   PWGPUVertexAttribute = ^TWGPUVertexAttribute;
-
   TWGPUVertexAttribute = record
     nextInChain: PWGPUChainedStruct;
     format: TWGPUVertexFormat;
@@ -3450,7 +2379,6 @@ type
   end;
 
   PWGPUYCbCrVkDescriptor = ^TWGPUYCbCrVkDescriptor;
-
   TWGPUYCbCrVkDescriptor = record
     chain: TWGPUChainedStruct;
     vkFormat: Tuint32_t;
@@ -3468,7 +2396,6 @@ type
   end;
 
   PWGPUAdapterPropertiesMemoryHeaps = ^TWGPUAdapterPropertiesMemoryHeaps;
-
   TWGPUAdapterPropertiesMemoryHeaps = record
     chain: TWGPUChainedStruct;
     heapCount: Tsize_t;
@@ -3476,7 +2403,6 @@ type
   end;
 
   PWGPUAdapterPropertiesSubgroupMatrixConfigs = ^TWGPUAdapterPropertiesSubgroupMatrixConfigs;
-
   TWGPUAdapterPropertiesSubgroupMatrixConfigs = record
     chain: TWGPUChainedStruct;
     configCount: Tsize_t;
@@ -3484,13 +2410,11 @@ type
   end;
 
   PWGPUAHardwareBufferProperties = ^TWGPUAHardwareBufferProperties;
-
   TWGPUAHardwareBufferProperties = record
     yCbCrInfo: TWGPUYCbCrVkDescriptor;
   end;
 
   PWGPUBindGroupEntry = ^TWGPUBindGroupEntry;
-
   TWGPUBindGroupEntry = record
     nextInChain: PWGPUChainedStruct;
     binding: Tuint32_t;
@@ -3502,7 +2426,6 @@ type
   end;
 
   PWGPUBindGroupLayoutEntry = ^TWGPUBindGroupLayoutEntry;
-
   TWGPUBindGroupLayoutEntry = record
     nextInChain: PWGPUChainedStruct;
     binding: Tuint32_t;
@@ -3515,14 +2438,12 @@ type
   end;
 
   PWGPUBlendState = ^TWGPUBlendState;
-
   TWGPUBlendState = record
     color: TWGPUBlendComponent;
     alpha: TWGPUBlendComponent;
   end;
 
   PWGPUBufferDescriptor = ^TWGPUBufferDescriptor;
-
   TWGPUBufferDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3532,14 +2453,12 @@ type
   end;
 
   PWGPUCommandEncoderDescriptor = ^TWGPUCommandEncoderDescriptor;
-
   TWGPUCommandEncoderDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUCompilationMessage = ^TWGPUCompilationMessage;
-
   TWGPUCompilationMessage = record
     nextInChain: PWGPUChainedStruct;
     message: TWGPUStringView;
@@ -3551,7 +2470,6 @@ type
   end;
 
   PWGPUComputePassDescriptor = ^TWGPUComputePassDescriptor;
-
   TWGPUComputePassDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3559,7 +2477,6 @@ type
   end;
 
   PWGPUComputeState = ^TWGPUComputeState;
-
   TWGPUComputeState = record
     nextInChain: PWGPUChainedStruct;
     module: TWGPUShaderModule;
@@ -3569,7 +2486,6 @@ type
   end;
 
   PWGPUDawnDrmFormatCapabilities = ^TWGPUDawnDrmFormatCapabilities;
-
   TWGPUDawnDrmFormatCapabilities = record
     chain: TWGPUChainedStruct;
     propertiesCount: Tsize_t;
@@ -3577,7 +2493,6 @@ type
   end;
 
   PWGPUDepthStencilState = ^TWGPUDepthStencilState;
-
   TWGPUDepthStencilState = record
     nextInChain: PWGPUChainedStruct;
     format: TWGPUTextureFormat;
@@ -3593,7 +2508,6 @@ type
   end;
 
   PWGPUExternalTextureDescriptor = ^TWGPUExternalTextureDescriptor;
-
   TWGPUExternalTextureDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3612,14 +2526,12 @@ type
   end;
 
   PWGPUFutureWaitInfo = ^TWGPUFutureWaitInfo;
-
   TWGPUFutureWaitInfo = record
     future: TWGPUFuture;
     completed: TWGPUBool;
   end;
 
   PWGPUImageCopyExternalTexture = ^TWGPUImageCopyExternalTexture;
-
   TWGPUImageCopyExternalTexture = record
     nextInChain: PWGPUChainedStruct;
     externalTexture: TWGPUExternalTexture;
@@ -3628,7 +2540,6 @@ type
   end;
 
   PWGPUInstanceDescriptor = ^TWGPUInstanceDescriptor;
-
   TWGPUInstanceDescriptor = record
     nextInChain: PWGPUChainedStruct;
     requiredFeatureCount: Tsize_t;
@@ -3637,7 +2548,6 @@ type
   end;
 
   PWGPULimits = ^TWGPULimits;
-
   TWGPULimits = record
     nextInChain: PWGPUChainedStruct;
     maxTextureDimension1D: Tuint32_t;
@@ -3675,7 +2585,6 @@ type
   end;
 
   PWGPUPipelineLayoutPixelLocalStorage = ^TWGPUPipelineLayoutPixelLocalStorage;
-
   TWGPUPipelineLayoutPixelLocalStorage = record
     chain: TWGPUChainedStruct;
     totalPixelLocalStorageSize: Tuint64_t;
@@ -3684,7 +2593,6 @@ type
   end;
 
   PWGPURenderBundleEncoderDescriptor = ^TWGPURenderBundleEncoderDescriptor;
-
   TWGPURenderBundleEncoderDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3697,7 +2605,6 @@ type
   end;
 
   PWGPURenderPassColorAttachment = ^TWGPURenderPassColorAttachment;
-
   TWGPURenderPassColorAttachment = record
     nextInChain: PWGPUChainedStruct;
     view: TWGPUTextureView;
@@ -3709,7 +2616,6 @@ type
   end;
 
   PWGPURenderPassRenderAreaRect = ^TWGPURenderPassRenderAreaRect;
-
   TWGPURenderPassRenderAreaRect = record
     chain: TWGPUChainedStruct;
     origin: TWGPUOrigin2D;
@@ -3717,7 +2623,6 @@ type
   end;
 
   PWGPURenderPassStorageAttachment = ^TWGPURenderPassStorageAttachment;
-
   TWGPURenderPassStorageAttachment = record
     nextInChain: PWGPUChainedStruct;
     offset: Tuint64_t;
@@ -3728,7 +2633,6 @@ type
   end;
 
   PWGPURequestAdapterOptions = ^TWGPURequestAdapterOptions;
-
   TWGPURequestAdapterOptions = record
     nextInChain: PWGPUChainedStruct;
     featureLevel: TWGPUFeatureLevel;
@@ -3739,7 +2643,6 @@ type
   end;
 
   PWGPUSamplerDescriptor = ^TWGPUSamplerDescriptor;
-
   TWGPUSamplerDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3756,42 +2659,36 @@ type
   end;
 
   PWGPUShaderModuleDescriptor = ^TWGPUShaderModuleDescriptor;
-
   TWGPUShaderModuleDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUSharedBufferMemoryDescriptor = ^TWGPUSharedBufferMemoryDescriptor;
-
   TWGPUSharedBufferMemoryDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUSharedFenceDescriptor = ^TWGPUSharedFenceDescriptor;
-
   TWGPUSharedFenceDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUSharedFenceExportInfo = ^TWGPUSharedFenceExportInfo;
-
   TWGPUSharedFenceExportInfo = record
     nextInChain: PWGPUChainedStruct;
     _type: TWGPUSharedFenceType;
   end;
 
   PWGPUSharedTextureMemoryAHardwareBufferProperties = ^TWGPUSharedTextureMemoryAHardwareBufferProperties;
-
   TWGPUSharedTextureMemoryAHardwareBufferProperties = record
     chain: TWGPUChainedStruct;
     yCbCrInfo: TWGPUYCbCrVkDescriptor;
   end;
 
   PWGPUSharedTextureMemoryBeginAccessDescriptor = ^TWGPUSharedTextureMemoryBeginAccessDescriptor;
-
   TWGPUSharedTextureMemoryBeginAccessDescriptor = record
     nextInChain: PWGPUChainedStruct;
     concurrentRead: TWGPUBool;
@@ -3803,7 +2700,6 @@ type
   end;
 
   PWGPUSharedTextureMemoryDmaBufDescriptor = ^TWGPUSharedTextureMemoryDmaBufDescriptor;
-
   TWGPUSharedTextureMemoryDmaBufDescriptor = record
     chain: TWGPUChainedStruct;
     size: TWGPUExtent3D;
@@ -3814,28 +2710,24 @@ type
   end;
 
   PWGPUSharedTextureMemoryMetalEndAccessState = ^TWGPUSharedTextureMemoryMetalEndAccessState;
-
   TWGPUSharedTextureMemoryMetalEndAccessState = record
     chain: TWGPUChainedStruct;
     commandsScheduledFuture: TWGPUFuture;
   end;
 
   PWGPUSurfaceDescriptor = ^TWGPUSurfaceDescriptor;
-
   TWGPUSurfaceDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUTexelCopyBufferInfo = ^TWGPUTexelCopyBufferInfo;
-
   TWGPUTexelCopyBufferInfo = record
     layout: TWGPUTexelCopyBufferLayout;
     buffer: TWGPUBuffer;
   end;
 
   PWGPUTexelCopyTextureInfo = ^TWGPUTexelCopyTextureInfo;
-
   TWGPUTexelCopyTextureInfo = record
     texture: TWGPUTexture;
     mipLevel: Tuint32_t;
@@ -3844,14 +2736,12 @@ type
   end;
 
   PWGPUTextureComponentSwizzleDescriptor = ^TWGPUTextureComponentSwizzleDescriptor;
-
   TWGPUTextureComponentSwizzleDescriptor = record
     chain: TWGPUChainedStruct;
     swizzle: TWGPUTextureComponentSwizzle;
   end;
 
   PWGPUTextureDescriptor = ^TWGPUTextureDescriptor;
-
   TWGPUTextureDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3866,7 +2756,6 @@ type
   end;
 
   PWGPUVertexBufferLayout = ^TWGPUVertexBufferLayout;
-
   TWGPUVertexBufferLayout = record
     nextInChain: PWGPUChainedStruct;
     stepMode: TWGPUVertexStepMode;
@@ -3876,7 +2765,6 @@ type
   end;
 
   PWGPUAdapterInfo = ^TWGPUAdapterInfo;
-
   TWGPUAdapterInfo = record
     nextInChain: PWGPUChainedStruct;
     vendor: TWGPUStringView;
@@ -3892,7 +2780,6 @@ type
   end;
 
   PWGPUBindGroupDescriptor = ^TWGPUBindGroupDescriptor;
-
   TWGPUBindGroupDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3902,7 +2789,6 @@ type
   end;
 
   PWGPUBindGroupLayoutDescriptor = ^TWGPUBindGroupLayoutDescriptor;
-
   TWGPUBindGroupLayoutDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3911,7 +2797,6 @@ type
   end;
 
   PWGPUColorTargetState = ^TWGPUColorTargetState;
-
   TWGPUColorTargetState = record
     nextInChain: PWGPUChainedStruct;
     format: TWGPUTextureFormat;
@@ -3926,7 +2811,6 @@ type
   end;
 
   PWGPUComputePipelineDescriptor = ^TWGPUComputePipelineDescriptor;
-
   TWGPUComputePipelineDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3935,13 +2819,11 @@ type
   end;
 
   PWGPUDawnFormatCapabilities = ^TWGPUDawnFormatCapabilities;
-
   TWGPUDawnFormatCapabilities = record
     nextInChain: PWGPUChainedStruct;
   end;
 
   PWGPUDeviceDescriptor = ^TWGPUDeviceDescriptor;
-
   TWGPUDeviceDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3954,7 +2836,6 @@ type
   end;
 
   PWGPUPipelineLayoutDescriptor = ^TWGPUPipelineLayoutDescriptor;
-
   TWGPUPipelineLayoutDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -3964,7 +2845,6 @@ type
   end;
 
   PWGPURenderPassPixelLocalStorage = ^TWGPURenderPassPixelLocalStorage;
-
   TWGPURenderPassPixelLocalStorage = record
     chain: TWGPUChainedStruct;
     totalPixelLocalStorageSize: Tuint64_t;
@@ -3973,14 +2853,12 @@ type
   end;
 
   PWGPUSharedTextureMemoryDescriptor = ^TWGPUSharedTextureMemoryDescriptor;
-
   TWGPUSharedTextureMemoryDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
   end;
 
   PWGPUSharedTextureMemoryEndAccessState = ^TWGPUSharedTextureMemoryEndAccessState;
-
   TWGPUSharedTextureMemoryEndAccessState = record
     nextInChain: PWGPUChainedStruct;
     initialized: TWGPUBool;
@@ -3991,7 +2869,6 @@ type
   end;
 
   PWGPUSharedTextureMemoryProperties = ^TWGPUSharedTextureMemoryProperties;
-
   TWGPUSharedTextureMemoryProperties = record
     nextInChain: PWGPUChainedStruct;
     usage: TWGPUTextureUsage;
@@ -4000,7 +2877,6 @@ type
   end;
 
   PWGPUTextureViewDescriptor = ^TWGPUTextureViewDescriptor;
-
   TWGPUTextureViewDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -4015,7 +2891,6 @@ type
   end;
 
   PWGPUVertexState = ^TWGPUVertexState;
-
   TWGPUVertexState = record
     nextInChain: PWGPUChainedStruct;
     module: TWGPUShaderModule;
@@ -4027,7 +2902,6 @@ type
   end;
 
   PWGPUFragmentState = ^TWGPUFragmentState;
-
   TWGPUFragmentState = record
     nextInChain: PWGPUChainedStruct;
     module: TWGPUShaderModule;
@@ -4039,7 +2913,6 @@ type
   end;
 
   PWGPURenderPassDescriptor = ^TWGPURenderPassDescriptor;
-
   TWGPURenderPassDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
@@ -4051,7 +2924,6 @@ type
   end;
 
   PWGPURenderPipelineDescriptor = ^TWGPURenderPipelineDescriptor;
-
   TWGPURenderPipelineDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
