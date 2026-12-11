@@ -66,17 +66,15 @@ type
   Pint64_t = ^Tint64_t;
   PPint64_t = ^Pint64_t;
 
-
-  Tu8=uint8;
-  Pu8=^Tu8;
-  Tbe16=int16;
-
-
   Tsize_t = SizeUInt;
   Psize_t = ^Tsize_t;
 
   Tssize_t = SizeInt;
   Pssize_t = ^Tssize_t;
+
+  Tu8=uint8;
+  Pu8=^Tu8;
+  Tbe16=int16;
 
   Tgnuc_va_list = Pointer; // ????????????
   Tva_list = Pointer;      // ????????????
