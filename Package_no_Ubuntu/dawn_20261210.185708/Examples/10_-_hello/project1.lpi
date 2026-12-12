@@ -25,6 +25,9 @@
     </RunParams>
     <RequiredPackages>
       <Item>
+        <PackageName Value="fp_webgpu_package"/>
+      </Item>
+      <Item>
         <PackageName Value="fp_glfw3_package"/>
       </Item>
     </RequiredPackages>
@@ -33,10 +36,6 @@
         <Filename Value="project1.lpr"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="Project1"/>
-      </Unit>
-      <Unit>
-        <Filename Value="fp_glfw_webgpu.pas"/>
-        <IsPartOfProject Value="True"/>
       </Unit>
     </Units>
   </ProjectOptions>

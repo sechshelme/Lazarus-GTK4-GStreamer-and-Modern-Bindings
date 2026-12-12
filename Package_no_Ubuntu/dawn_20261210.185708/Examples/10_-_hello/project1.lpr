@@ -26,15 +26,23 @@ sudo ldconfig
 Windows:
 https://github.com/mmozeiko/build-dawn/releases
 
+
+https://github.com/eliemichel/glfw3webgpu
+https://github.com/eliemichel/sdl3webgpu
+
+
 */
 
 *)
 
 uses
-  ctypes,
+  {$IFDEF WINDOWS}
+  windows,
+  {$ENDIF}
   fp_glfw3,
   fp_glfw3native,
-  fp_webgpu;
+  fp_webgpu,
+  fp_glfw3webgpu;
 
 const
   shader_source =
@@ -82,7 +90,7 @@ type
     end;
   end;
 
-  procedure on_resize(window: PGLFWwindow; width, height: cint); cdecl;
+  procedure on_resize(window: PGLFWwindow; width, height: Integer); cdecl;
   var
     app: PApp;
   begin
@@ -97,15 +105,13 @@ type
 
   procedure main;
   const
-    vertices: array[0..14] of cfloat = (
+    vertices: array[0..14] of Single = (
       0.0, 0.5, 1.0, 0.0, 0.0,
       -0.5, -0.5, 0.0, 1.0, 0.0,
       0.5, -0.5, 0.0, 0.0, 1.0);
   var
     app: TApp;
     window: PGLFWwindow;
-    x11: TWGPUSurfaceSourceXlibWindow;
-    surfDesc: TWGPUSurfaceDescriptor;
     adapterOpts: TWGPURequestAdapterOptions;
     adapterCbInfo: TWGPURequestAdapterCallbackInfo;
     info: TWGPUAdapterInfo;
@@ -149,16 +155,7 @@ type
     glfwSetWindowUserPointer(window, @app);
     glfwSetFramebufferSizeCallback(window, @on_resize);
 
-    if glfwGetX11Display() <> nil then begin
-      FillChar(x11, SizeOf(x11), 0);
-      x11.chain.sType := WGPUSType_SurfaceSourceXlibWindow;
-      x11.display := glfwGetX11Display();
-      x11.window := glfwGetX11Window(window);
-
-      FillChar(surfDesc, SizeOf(surfDesc), 0);
-      surfDesc.nextInChain := @x11.chain;
-      app.surface := wgpuInstanceCreateSurface(app.instance, @surfDesc);
-    end;
+    app.surface := glfwCreateWindowWGPUSurface(app.instance, window);
     Assert(app.surface <> nil);
 
     FillChar(adapterOpts, SizeOf(adapterOpts), 0);
@@ -205,11 +202,11 @@ type
     attributes[0].shaderLocation := 0;
 
     attributes[1].format := WGPUVertexFormat_Float32x3;
-    attributes[1].offset := 2 * SizeOf(cfloat);
+    attributes[1].offset := 2 * SizeOf(Single);
     attributes[1].shaderLocation := 1;
 
     FillChar(bufferLayout, SizeOf(bufferLayout), 0);
-    bufferLayout.arrayStride := 5 * SizeOf(cfloat);
+    bufferLayout.arrayStride := 5 * SizeOf(Single);
     bufferLayout.stepMode := WGPUVertexStepMode_Vertex;
     bufferLayout.attributeCount := 2;
     bufferLayout.attributes := @attributes[0];
