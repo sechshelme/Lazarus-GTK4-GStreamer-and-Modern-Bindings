@@ -31,6 +31,7 @@ https://github.com/eliemichel/glfw3webgpu
 https://github.com/eliemichel/sdl3webgpu
 
 
+
 */
 
 *)
@@ -76,10 +77,10 @@ type
   end;
   PApp = ^TApp;
 
-  procedure on_adapter(status: TWGPURequestAdapterStatus; adapter: TWGPUAdapter; msg: TWGPUStringView; u1: Pointer; u2: Pointer); cdecl;
+  procedure on_adapter(status: TWGPURequestAdapterStatus; adapter: TWGPUAdapter; message: TWGPUStringView; userdata1: pointer; userdata2: pointer); cdecl;
   begin
     if status = WGPURequestAdapterStatus_Success then begin
-      PApp(u1)^.adapter := adapter;
+      PApp(userdata1)^.adapter := adapter;
     end;
   end;
 
@@ -90,7 +91,7 @@ type
     end;
   end;
 
-  procedure on_resize(window: PGLFWwindow; width, height: Integer); cdecl;
+  procedure on_resize(window: PGLFWwindow; width: longint; height: longint); cdecl;
   var
     app: PApp;
   begin
@@ -103,9 +104,18 @@ type
     wgpuSurfaceConfigure(app^.surface, @app^.config);
   end;
 
+  procedure on_device_error(device: PWGPUDevice; _type: TWGPUErrorType; message: TWGPUStringView; userdata1: pointer; userdata2: pointer); cdecl;
+  var
+    errStr: string;
+  begin
+    SetString(errStr, message.data, message.length);
+    WriteLn('WebGPU Device Error (', Ord(_type), '): ', errStr);
+    halt;
+  end;
+
   procedure main;
   const
-    vertices: array[0..14] of Single = (
+    vertices: array[0..14] of single = (
       0.0, 0.5, 1.0, 0.0, 0.0,
       -0.5, -0.5, 0.0, 1.0, 0.0,
       0.5, -0.5, 0.0, 0.0, 1.0);
@@ -139,6 +149,7 @@ type
     pass: TWGPURenderPassEncoder;
     cmd: TWGPUCommandBuffer;
     deviceName: string;
+    deviceDesc: TWGPUDeviceDescriptor;
   begin
     if glfwInit() = 0 then begin
       Halt(1);
@@ -156,7 +167,9 @@ type
     glfwSetFramebufferSizeCallback(window, @on_resize);
 
     app.surface := glfwCreateWindowWGPUSurface(app.instance, window);
-    Assert(app.surface <> nil);
+    if app.surface = nil then begin
+      Exit;
+    end;
 
     FillChar(adapterOpts, SizeOf(adapterOpts), 0);
     adapterOpts.compatibleSurface := app.surface;
@@ -177,12 +190,15 @@ type
     WriteLn('GPU: ', deviceName, ' | Backend-ID: ', Ord(info.backendType), ' (Vulkan=', Ord(WGPUBackendType_Vulkan), ', OpenGL=', Ord(WGPUBackendType_OpenGL), ')');
     wgpuAdapterInfoFreeMembers(info);
 
+    FillChar(deviceDesc, SizeOf(deviceDesc), 0);
+    deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
+
     FillChar(deviceCbInfo, SizeOf(deviceCbInfo), 0);
     deviceCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
     deviceCbInfo.callback := @on_device;
     deviceCbInfo.userdata1 := @app;
 
-    wgpuAdapterRequestDevice(app.adapter, nil, deviceCbInfo);
+    wgpuAdapterRequestDevice(app.adapter, @deviceDesc, deviceCbInfo);
     while app.device = nil do begin
       wgpuInstanceProcessEvents(app.instance);
     end;
@@ -202,11 +218,11 @@ type
     attributes[0].shaderLocation := 0;
 
     attributes[1].format := WGPUVertexFormat_Float32x3;
-    attributes[1].offset := 2 * SizeOf(Single);
+    attributes[1].offset := 2 * SizeOf(single);
     attributes[1].shaderLocation := 1;
 
     FillChar(bufferLayout, SizeOf(bufferLayout), 0);
-    bufferLayout.arrayStride := 5 * SizeOf(Single);
+    bufferLayout.arrayStride := 5 * SizeOf(single);
     bufferLayout.stepMode := WGPUVertexStepMode_Vertex;
     bufferLayout.attributeCount := 2;
     bufferLayout.attributes := @attributes[0];
@@ -219,7 +235,10 @@ type
     FillChar(shaderDesc, SizeOf(shaderDesc), 0);
     shaderDesc.nextInChain := @wgsl.chain;
     shader := wgpuDeviceCreateShaderModule(app.device, @shaderDesc);
-    Assert(shader <> nil);
+
+    if shader = nil then begin
+      Exit;
+    end;
 
     FillChar(caps, SizeOf(caps), 0);
     wgpuSurfaceGetCapabilities(app.surface, app.adapter, @caps);
