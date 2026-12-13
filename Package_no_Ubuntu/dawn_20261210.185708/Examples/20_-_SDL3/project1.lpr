@@ -9,6 +9,11 @@ uses
 
 const
   shader_source =
+    'struct Uniforms {' + #10 +
+    '    scale: f32,' + #10 +
+    '    angle: f32,' + #10 +
+    '};' + #10 +
+    '@group(0) @binding(0) var<uniform> u: Uniforms;' + #10 +
     'struct VertexInput {' + #10 +
     '    @location(0) pos: vec2<f32>,' + #10 +
     '    @location(1) color: vec3<f32>,' + #10 +
@@ -20,7 +25,13 @@ const
     '@vertex' + #10 +
     'fn vs_main(in: VertexInput) -> VertexOutput {' + #10 +
     '    var out: VertexOutput;' + #10 +
-    '    out.pos = vec4<f32>(in.pos, 0.0, 1.0);' + #10 +
+    '    let c = cos(u.angle);' + #10 +
+    '    let s = sin(u.angle);' + #10 +
+    '    let rotPos = vec2<f32>(' + #10 +
+    '        in.pos.x * c - in.pos.y * s,' + #10 +
+    '        in.pos.x * s + in.pos.y * c' + #10 +
+    '    );' + #10 +
+    '    out.pos = vec4<f32>(rotPos * u.scale, 0.0, 1.0);' + #10 +
     '    out.color = in.color;' + #10 +
     '    return out;' + #10 +
     '}' + #10 +
@@ -30,6 +41,12 @@ const
     '}';
 
 type
+  TUniforms = record
+    scale: single;
+    angle: single;
+    padding: array[0..1] of single;
+  end;
+
   TApp = record
     instance: TWGPUInstance;
     surface: TWGPUSurface;
@@ -39,26 +56,35 @@ type
   end;
   PApp = ^TApp;
 
-  procedure on_adapter(status: TWGPURequestAdapterStatus; adapter: TWGPUAdapter; msg: TWGPUStringView; u1: Pointer; u2: Pointer); cdecl;
+  procedure on_adapter(status: TWGPURequestAdapterStatus; adapter: TWGPUAdapter; message: TWGPUStringView; userdata1: pointer; userdata2: pointer); cdecl;
   begin
     if status = WGPURequestAdapterStatus_Success then begin
-      PApp(u1)^.adapter := adapter;
+      PApp(userdata1)^.adapter := adapter;
     end;
   end;
 
-  procedure on_device(status: TWGPURequestDeviceStatus; device: TWGPUDevice; msg: TWGPUStringView; u1: Pointer; u2: Pointer); cdecl;
+  procedure on_device(status: TWGPURequestDeviceStatus; device: TWGPUDevice; message: TWGPUStringView; userdata1: pointer; userdata2: pointer); cdecl;
   begin
     if status = WGPURequestDeviceStatus_Success then begin
-      PApp(u1)^.device := device;
+      PApp(userdata1)^.device := device;
     end;
+  end;
+
+  procedure on_device_error(device: PWGPUDevice; _type: TWGPUErrorType; message: TWGPUStringView; userdata1: pointer; userdata2: pointer); cdecl;
+  var
+    errStr: string;
+  begin
+    SetString(errStr, message.data, message.length);
+    WriteLn('WebGPU Device Error (', Ord(_type), '): ', errStr);
+    halt;
   end;
 
   procedure main;
   const
     vertices: array[0..14] of single = (
       0.0, 0.5, 1.0, 0.0, 0.0,
-      -0.5, -0.5, 0.0, 1.0, 0.0,
-      0.5, -0.5, 0.0, 0.0, 1.0);
+      -0.43, -0.25, 0.0, 1.0, 0.0,
+      0.43, -0.25, 0.0, 0.0, 1.0);
   var
     app: TApp;
     window: PSDL_Window;
@@ -72,6 +98,14 @@ type
     queue: TWGPUQueue;
     bufDesc: TWGPUBufferDescriptor;
     vertexBuffer: TWGPUBuffer;
+    uniformBuffer: TWGPUBuffer;
+    uniforms: TUniforms;
+    bglEntry: TWGPUBindGroupLayoutEntry;
+    bglDesc: TWGPUBindGroupLayoutDescriptor;
+    bindGroupLayout: TWGPUBindGroupLayout;
+    bgEntry: TWGPUBindGroupEntry;
+    bgDesc: TWGPUBindGroupDescriptor;
+    bindGroup: TWGPUBindGroup;
     attributes: array[0..1] of TWGPUVertexAttribute;
     bufferLayout: TWGPUVertexBufferLayout;
     wgsl: TWGPUShaderSourceWGSL;
@@ -92,6 +126,11 @@ type
     pass: TWGPURenderPassEncoder;
     cmd: TWGPUCommandBuffer;
     deviceName: string;
+    currentZoom: single;
+    currentAngle: single;
+    lastTime, currentTime, deltaTime, animatedScale: double;
+    keys: PBoolean;
+    deviceDesc: TWGPUDeviceDescriptor;
   begin
     SDL_SetHint('SDL_VIDEO_DRIVER', 'wayland,x11');
 
@@ -103,7 +142,7 @@ type
     app.instance := wgpuCreateInstance(nil);
     Assert(app.instance <> nil);
 
-    window := SDL_CreateWindow('WebGPU pur in Free Pascal (SDL3) - Vertex Buffer', 800, 600, SDL_WINDOW_RESIZABLE);
+    window := SDL_CreateWindow('WebGPU pur in Free Pascal (SDL3) - Zoom & Rotation', 800, 600, SDL_WINDOW_RESIZABLE);
     Assert(window <> nil);
 
     app.surface := SDL_GetWGPUSurface(app.instance, window);
@@ -128,18 +167,22 @@ type
     WriteLn('GPU: ', deviceName, ' | Backend-ID: ', Ord(info.backendType), ' (Vulkan=', Ord(WGPUBackendType_Vulkan), ', OpenGL=', Ord(WGPUBackendType_OpenGL), ')');
     wgpuAdapterInfoFreeMembers(info);
 
+    FillChar(deviceDesc, SizeOf(deviceDesc), 0);
+    deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
+
     FillChar(deviceCbInfo, SizeOf(deviceCbInfo), 0);
     deviceCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
     deviceCbInfo.callback := @on_device;
     deviceCbInfo.userdata1 := @app;
 
-    wgpuAdapterRequestDevice(app.adapter, nil, deviceCbInfo);
+    wgpuAdapterRequestDevice(app.adapter, @deviceDesc, deviceCbInfo);
     while app.device = nil do begin
       wgpuInstanceProcessEvents(app.instance);
     end;
 
     queue := wgpuDeviceGetQueue(app.device);
 
+    // Vertex Buffer anlegen
     FillChar(bufDesc, SizeOf(bufDesc), 0);
     bufDesc.usage := WGPUBufferUsage_Vertex or WGPUBufferUsage_CopyDst;
     bufDesc.size := SizeOf(vertices);
@@ -147,6 +190,38 @@ type
     Assert(vertexBuffer <> nil);
     wgpuQueueWriteBuffer(queue, vertexBuffer, 0, @vertices[0], SizeOf(vertices));
 
+    // Uniform Buffer (UBO) anlegen
+    FillChar(bufDesc, SizeOf(bufDesc), 0);
+    bufDesc.usage := WGPUBufferUsage_Uniform or WGPUBufferUsage_CopyDst;
+    bufDesc.size := SizeOf(TUniforms);
+    uniformBuffer := wgpuDeviceCreateBuffer(app.device, @bufDesc);
+    Assert(uniformBuffer <> nil);
+
+    // Bind Group Layout & Bind Group einrichten
+    FillChar(bglEntry, SizeOf(bglEntry), 0);
+    bglEntry.binding := 0;
+    bglEntry.visibility := WGPUShaderStage_Vertex;
+    bglEntry.buffer._type := WGPUBufferBindingType_Uniform;
+    bglEntry.buffer.minBindingSize := SizeOf(TUniforms);
+
+    FillChar(bglDesc, SizeOf(bglDesc), 0);
+    bglDesc.entryCount := 1;
+    bglDesc.entries := @bglEntry;
+    bindGroupLayout := wgpuDeviceCreateBindGroupLayout(app.device, @bglDesc);
+
+    FillChar(bgEntry, SizeOf(bgEntry), 0);
+    bgEntry.binding := 0;
+    bgEntry.buffer := uniformBuffer;
+    bgEntry.offset := 0;
+    bgEntry.size := SizeOf(TUniforms);
+
+    FillChar(bgDesc, SizeOf(bgDesc), 0);
+    bgDesc.layout := bindGroupLayout;
+    bgDesc.entryCount := 1;
+    bgDesc.entries := @bgEntry;
+    bindGroup := wgpuDeviceCreateBindGroup(app.device, @bgDesc);
+
+    // Vertex Attribute definieren
     FillChar(attributes, SizeOf(attributes), 0);
     attributes[0].format := WGPUVertexFormat_Float32x2;
     attributes[0].offset := 0;
@@ -175,7 +250,10 @@ type
     FillChar(caps, SizeOf(caps), 0);
     wgpuSurfaceGetCapabilities(app.surface, app.adapter, @caps);
 
+    // Pipeline Layout mit Bind Group Layout verknüpfen
     FillChar(pipelineLayoutDesc, SizeOf(pipelineLayoutDesc), 0);
+    pipelineLayoutDesc.bindGroupLayoutCount := 1;
+    pipelineLayoutDesc.bindGroupLayouts := @bindGroupLayout;
     layout := wgpuDeviceCreatePipelineLayout(app.device, @pipelineLayoutDesc);
 
     FillChar(colorTarget, SizeOf(colorTarget), 0);
@@ -215,12 +293,22 @@ type
     app.config.height := h;
     wgpuSurfaceConfigure(app.surface, @app.config);
 
+    currentZoom := 1.0;
+    currentAngle := 0.0;
+    lastTime := SDL_GetTicks / 1000.0;
+    FillChar(uniforms, SizeOf(uniforms), 0);
     running := True;
     while running do begin
       while SDL_PollEvent(@event) do begin
         case event._type of
           SDL_EVENT_QUIT: begin
             running := False;
+          end;
+          SDL_EVENT_MOUSE_WHEEL: begin
+            currentZoom := currentZoom + (event.wheel.y * 0.1);
+            if currentZoom < 0.1 then begin
+              currentZoom := 0.1;
+            end;
           end;
           SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED: begin
             if (event.window.data1 > 0) and (event.window.data2 > 0) then begin
@@ -231,11 +319,26 @@ type
           end;
         end;
       end;
-
       if not running then begin
         Break;
       end;
-
+      // Zeitmessung und Delta-Time berechnen
+      currentTime := SDL_GetTicks / 1000.0;
+      deltaTime := currentTime - lastTime;
+      lastTime := currentTime;
+      // Pfeiltasten links/rechts abfragen (2.5 rad/s Drehgeschwindigkeit)
+      keys := SDL_GetKeyboardState(nil);
+      if keys[SDL_SCANCODE_LEFT] then begin
+        currentAngle := currentAngle + (2.5 * deltaTime);
+      end;
+      if keys[SDL_SCANCODE_RIGHT] then begin
+        currentAngle := currentAngle - (2.5 * deltaTime);
+      end;
+      // Pulsierenden Zoom und Rotation ins UBO schreiben
+      animatedScale := 1.0 + (0.5 * Sin(currentTime * 3.0));
+      uniforms.scale := animatedScale * currentZoom;
+      uniforms.angle := currentAngle;
+      wgpuQueueWriteBuffer(queue, uniformBuffer, 0, @uniforms, SizeOf(TUniforms));
       FillChar(tex, SizeOf(tex), 0);
       wgpuSurfaceGetCurrentTexture(app.surface, @tex);
       if (tex.status <> WGPUSurfaceGetCurrentTextureStatus_SuccessOptimal) and
@@ -245,10 +348,8 @@ type
         end;
         Continue;
       end;
-
       view := wgpuTextureCreateView(tex.texture, nil);
       encoder := wgpuDeviceCreateCommandEncoder(app.device, nil);
-
       FillChar(colorAttach, SizeOf(colorAttach), 0);
       colorAttach.view := view;
       colorAttach.loadOp := WGPULoadOp_Clear;
@@ -258,29 +359,27 @@ type
       colorAttach.clearValue.g := 0.00;
       colorAttach.clearValue.b := 0.10;
       colorAttach.clearValue.a := 1.00;
-
       FillChar(passDesc, SizeOf(passDesc), 0);
       passDesc.colorAttachmentCount := 1;
       passDesc.colorAttachments := @colorAttach;
-
       pass := wgpuCommandEncoderBeginRenderPass(encoder, @passDesc);
-
       wgpuRenderPassEncoderSetPipeline(pass, pipeline);
+      wgpuRenderPassEncoderSetBindGroup(pass, 0, bindGroup, 0, nil);
       wgpuRenderPassEncoderSetVertexBuffer(pass, 0, vertexBuffer, 0, SizeOf(vertices));
       wgpuRenderPassEncoderDraw(pass, 3, 1, 0, 0);
       wgpuRenderPassEncoderEnd(pass);
       wgpuRenderPassEncoderRelease(pass);
-
       cmd := wgpuCommandEncoderFinish(encoder, nil);
       wgpuQueueSubmit(queue, 1, @cmd);
       wgpuSurfacePresent(app.surface);
-
       wgpuCommandBufferRelease(cmd);
       wgpuCommandEncoderRelease(encoder);
       wgpuTextureViewRelease(view);
       wgpuTextureRelease(tex.texture);
     end;
-
+    wgpuBindGroupRelease(bindGroup);
+    wgpuBindGroupLayoutRelease(bindGroupLayout);
+    wgpuBufferRelease(uniformBuffer);
     wgpuBufferRelease(vertexBuffer);
     wgpuRenderPipelineRelease(pipeline);
     wgpuPipelineLayoutRelease(layout);

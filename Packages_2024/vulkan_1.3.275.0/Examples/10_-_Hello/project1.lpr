@@ -164,8 +164,8 @@ var
     pipelineLayoutInfo: TVkPipelineLayoutCreateInfo;
     pipelineInfo: TVkGraphicsPipelineCreateInfo;
   begin
-    vertCode := PCharToSpriV(shaderc_vertex_shader, VertexShaderSource);
-    fragCode := PCharToSpriV(shaderc_fragment_shader, FragmentShaderSource);
+    vertCode := PCharToSpriV(shaderc_vertex_shader, ShaderSource);
+    fragCode := PCharToSpriV(shaderc_fragment_shader, ShaderSource);
     vertShaderModule := createShaderModule(Pointer(vertCode), Length(vertCode));
     fragShaderModule := createShaderModule(Pointer(fragCode), Length(fragCode));
 
