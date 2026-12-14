@@ -4,6 +4,7 @@ uses
   fp_glfw3,
   fp_glfw3native,
   fp_webgpu,
+//  fp_webgpu_helpers,
   fp_glfw3webgpu;
 
 const
@@ -113,23 +114,33 @@ type
       -0.43, -0.25, 0.0, 1.0, 0.0,
       0.43, -0.25, 0.0, 0.0, 1.0);
   var
+    // Core & Window
     app: TApp;
     window: PGLFWwindow;
+    queue: TWGPUQueue;
+
+    // Adapter & Device
     adapterOpts: TWGPURequestAdapterOptions;
     adapterCbInfo: TWGPURequestAdapterCallbackInfo;
     info: TWGPUAdapterInfo;
+    deviceName: string;
+    deviceDesc: TWGPUDeviceDescriptor;
     deviceCbInfo: TWGPURequestDeviceCallbackInfo;
-    queue: TWGPUQueue;
+
+    // Buffer & Uniforms
     bufDesc: TWGPUBufferDescriptor;
-    vertexBuffer: TWGPUBuffer;
-    uniformBuffer: TWGPUBuffer;
+    vertexBuffer, uniformBuffer: TWGPUBuffer;
     uniforms: TUniforms;
+
+    // Bind Group
     bglEntry: TWGPUBindGroupLayoutEntry;
     bglDesc: TWGPUBindGroupLayoutDescriptor;
     bindGroupLayout: TWGPUBindGroupLayout;
     bgEntry: TWGPUBindGroupEntry;
     bgDesc: TWGPUBindGroupDescriptor;
     bindGroup: TWGPUBindGroup;
+
+    // Shader & Pipeline
     attributes: array[0..1] of TWGPUVertexAttribute;
     bufferLayout: TWGPUVertexBufferLayout;
     wgsl: TWGPUShaderSourceWGSL;
@@ -142,6 +153,8 @@ type
     fragState: TWGPUFragmentState;
     pipelineDesc: TWGPURenderPipelineDescriptor;
     pipeline: TWGPURenderPipeline;
+
+    // Render-Loop
     tex: TWGPUSurfaceTexture;
     view: TWGPUTextureView;
     encoder: TWGPUCommandEncoder;
@@ -149,8 +162,6 @@ type
     passDesc: TWGPURenderPassDescriptor;
     pass: TWGPURenderPassEncoder;
     cmd: TWGPUCommandBuffer;
-    deviceName: string;
-    deviceDesc: TWGPUDeviceDescriptor;
     currentAngle: single;
     lastTime, currentTime, deltaTime, animatedScale: double;
   begin
@@ -177,15 +188,13 @@ type
       Exit;
     end;
 
-//    FillChar(adapterOpts, SizeOf(adapterOpts), 0);
-//    adapterOpts.compatibleSurface := app.surface;
-    adapterOpts.Init(nil,0,0,False,0,app.surface);
+    FillChar(adapterOpts, SizeOf(adapterOpts), 0);
+    adapterOpts.compatibleSurface := app.surface;
 
-    adapterCbInfo.Init(nil,WGPUCallbackMode_AllowSpontaneous,@on_adapter,@app,nil);
-    //FillChar(adapterCbInfo, SizeOf(adapterCbInfo), 0);
-    //adapterCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
-    //adapterCbInfo.callback := @on_adapter;
-    //adapterCbInfo.userdata1 := @app;
+    FillChar(adapterCbInfo, SizeOf(adapterCbInfo), 0);
+    adapterCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
+    adapterCbInfo.callback := @on_adapter;
+    adapterCbInfo.userdata1 := @app;
 
     wgpuInstanceRequestAdapter(app.instance, @adapterOpts, adapterCbInfo);
 
@@ -199,15 +208,8 @@ type
     WriteLn('GPU: ', deviceName, ' | Backend-ID: ', Ord(info.backendType), ' (Vulkan=', Ord(WGPUBackendType_Vulkan), ', OpenGL=', Ord(WGPUBackendType_OpenGL), ')');
     wgpuAdapterInfoFreeMembers(info);
 
-    deviceDesc.Init(
-      nil,      TWGPUStringView.Init(nil, 0),      0,      nil,      nil,
-      TWGPUQueueDescriptor.Init(nil, TWGPUStringView.Init(nil, 0)),
-      TWGPUDeviceLostCallbackInfo.Init(nil, 0, nil, nil, nil),
-      TWGPUUncapturedErrorCallbackInfo.Init(nil, @on_device_error, nil, nil)
-    );
-
-//    FillChar(deviceDesc, SizeOf(deviceDesc), 0);
-//    deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
+    FillChar(deviceDesc, SizeOf(deviceDesc), 0);
+    deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
 
     FillChar(deviceCbInfo, SizeOf(deviceCbInfo), 0);
     deviceCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
@@ -333,6 +335,8 @@ type
     app.config.width := 800;
     app.config.height := 600;
     wgpuSurfaceConfigure(app.surface, @app.config);
+
+    /// =============
 
     currentAngle := 0.0;
     lastTime := glfwGetTime();

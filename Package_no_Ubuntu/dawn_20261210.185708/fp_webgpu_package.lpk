@@ -19,6 +19,10 @@
         <Filename Value="fp_glfw3webgpu.pas"/>
         <UnitName Value="fp_glfw3webgpu"/>
       </Item>
+      <Item>
+        <Filename Value="fp_webgpu_helpers.pas"/>
+        <UnitName Value="fp_webgpu_helpers"/>
+      </Item>
     </Files>
     <RequiredPkgs>
       <Item>

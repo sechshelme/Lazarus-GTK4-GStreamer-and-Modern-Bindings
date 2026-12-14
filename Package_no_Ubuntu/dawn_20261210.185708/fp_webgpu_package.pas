@@ -8,7 +8,7 @@ unit fp_webgpu_package;
 interface
 
 uses
-  fp_webgpu, fp_glfw3webgpu, LazarusPackageIntf;
+  fp_webgpu, fp_glfw3webgpu, fp_webgpu_helpers, LazarusPackageIntf;
 
 implementation
 
