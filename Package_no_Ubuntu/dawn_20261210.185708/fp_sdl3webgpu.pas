@@ -77,8 +77,8 @@ begin
         Result := wgpuInstanceCreateSurface(inst, @desc);
       end;
     end;
-    {$ENDIF}
   end;
+    {$ENDIF}
 end;
 
 end.
