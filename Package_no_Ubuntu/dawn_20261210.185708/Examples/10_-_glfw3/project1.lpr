@@ -177,15 +177,18 @@ type
       Exit;
     end;
 
-    FillChar(adapterOpts, SizeOf(adapterOpts), 0);
-    adapterOpts.compatibleSurface := app.surface;
+//    FillChar(adapterOpts, SizeOf(adapterOpts), 0);
+//    adapterOpts.compatibleSurface := app.surface;
+    adapterOpts.Init(nil,0,0,False,0,app.surface);
 
-    FillChar(adapterCbInfo, SizeOf(adapterCbInfo), 0);
-    adapterCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
-    adapterCbInfo.callback := @on_adapter;
-    adapterCbInfo.userdata1 := @app;
+    adapterCbInfo.Init(nil,WGPUCallbackMode_AllowSpontaneous,@on_adapter,@app,nil);
+    //FillChar(adapterCbInfo, SizeOf(adapterCbInfo), 0);
+    //adapterCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
+    //adapterCbInfo.callback := @on_adapter;
+    //adapterCbInfo.userdata1 := @app;
 
     wgpuInstanceRequestAdapter(app.instance, @adapterOpts, adapterCbInfo);
+
     while app.adapter = nil do begin
       wgpuInstanceProcessEvents(app.instance);
     end;
@@ -196,8 +199,15 @@ type
     WriteLn('GPU: ', deviceName, ' | Backend-ID: ', Ord(info.backendType), ' (Vulkan=', Ord(WGPUBackendType_Vulkan), ', OpenGL=', Ord(WGPUBackendType_OpenGL), ')');
     wgpuAdapterInfoFreeMembers(info);
 
-    FillChar(deviceDesc, SizeOf(deviceDesc), 0);
-    deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
+    deviceDesc.Init(
+      nil,      TWGPUStringView.Init(nil, 0),      0,      nil,      nil,
+      TWGPUQueueDescriptor.Init(nil, TWGPUStringView.Init(nil, 0)),
+      TWGPUDeviceLostCallbackInfo.Init(nil, 0, nil, nil, nil),
+      TWGPUUncapturedErrorCallbackInfo.Init(nil, @on_device_error, nil, nil)
+    );
+
+//    FillChar(deviceDesc, SizeOf(deviceDesc), 0);
+//    deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
 
     FillChar(deviceCbInfo, SizeOf(deviceCbInfo), 0);
     deviceCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
