@@ -1,5 +1,7 @@
 unit fp_webgpu;
 
+{$modeswitch advancedrecords}
+
 interface
 
 const
@@ -77,16 +79,20 @@ const
 type
   PWGPUStringView = ^TWGPUStringView;
 
+
+  { TWGPUStringView }
+
   TWGPUStringView = record
     data: Pchar;
     length: Tsize_t;
+    constructor Init(Adata: Pchar; Alength: Tsize_t);
   end;
 
   PWGPUFlags = ^TWGPUFlags;
   TWGPUFlags = Tuint64_t;
 
   PWGPUBool = ^TWGPUBool;
-  TWGPUBool = Tuint32_t;
+  TWGPUBool = Boolean32;
 
 type
   TWGPUAdapter = type Pointer;
@@ -1381,6 +1387,7 @@ type
   TWGPUChainedStruct = record
     next: PWGPUChainedStruct;
     sType: TWGPUSType;
+    constructor Init(Anext: PWGPUChainedStruct; AsType: TWGPUSType);
   end;
 
   PWGPUBufferMapCallbackInfo = ^TWGPUBufferMapCallbackInfo;
@@ -1390,6 +1397,7 @@ type
     callback: TWGPUBufferMapCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUBufferMapCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUCompilationInfoCallbackInfo = ^TWGPUCompilationInfoCallbackInfo;
@@ -1399,6 +1407,7 @@ type
     callback: TWGPUCompilationInfoCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUCompilationInfoCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUCreateComputePipelineAsyncCallbackInfo = ^TWGPUCreateComputePipelineAsyncCallbackInfo;
@@ -1408,6 +1417,7 @@ type
     callback: TWGPUCreateComputePipelineAsyncCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUCreateComputePipelineAsyncCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUCreateRenderPipelineAsyncCallbackInfo = ^TWGPUCreateRenderPipelineAsyncCallbackInfo;
@@ -1417,6 +1427,7 @@ type
     callback: TWGPUCreateRenderPipelineAsyncCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUCreateRenderPipelineAsyncCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUDawnLoadCacheDataCallbackInfo = ^TWGPUDawnLoadCacheDataCallbackInfo;
@@ -1425,6 +1436,7 @@ type
     callback: TWGPUDawnLoadCacheDataCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPUDawnLoadCacheDataCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUDawnStoreCacheDataCallbackInfo = ^TWGPUDawnStoreCacheDataCallbackInfo;
@@ -1433,6 +1445,7 @@ type
     callback: TWGPUDawnStoreCacheDataCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPUDawnStoreCacheDataCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUDeviceLostCallbackInfo = ^TWGPUDeviceLostCallbackInfo;
@@ -1442,6 +1455,7 @@ type
     callback: TWGPUDeviceLostCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUDeviceLostCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUDisposeCallbackInfo = ^TWGPUDisposeCallbackInfo;
@@ -1451,6 +1465,7 @@ type
     callback: TWGPUDisposeCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUDisposeCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPULoggingCallbackInfo = ^TWGPULoggingCallbackInfo;
@@ -1459,6 +1474,7 @@ type
     callback: TWGPULoggingCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPULoggingCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUPopErrorScopeCallbackInfo = ^TWGPUPopErrorScopeCallbackInfo;
@@ -1468,6 +1484,7 @@ type
     callback: TWGPUPopErrorScopeCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUPopErrorScopeCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUQueueWorkDoneCallbackInfo = ^TWGPUQueueWorkDoneCallbackInfo;
@@ -1477,6 +1494,7 @@ type
     callback: TWGPUQueueWorkDoneCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUQueueWorkDoneCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPURequestAdapterCallbackInfo = ^TWGPURequestAdapterCallbackInfo;
@@ -1486,6 +1504,7 @@ type
     callback: TWGPURequestAdapterCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPURequestAdapterCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPURequestDeviceCallbackInfo = ^TWGPURequestDeviceCallbackInfo;
@@ -1495,6 +1514,7 @@ type
     callback: TWGPURequestDeviceCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPURequestDeviceCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUUncapturedErrorCallbackInfo = ^TWGPUUncapturedErrorCallbackInfo;
@@ -1503,6 +1523,7 @@ type
     callback: TWGPUUncapturedErrorCallback;
     userdata1: pointer;
     userdata2: pointer;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPUUncapturedErrorCallback; Auserdata1: pointer; Auserdata2: pointer);
   end;
 
   PWGPUAdapterPropertiesD3D = ^TWGPUAdapterPropertiesD3D;
@@ -1511,6 +1532,7 @@ type
     shaderModel: Tuint32_t;
     adapterLUIDLowPart: Tuint32_t;
     adapterLUIDHighPart: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AshaderModel: Tuint32_t; AadapterLUIDLowPart: Tuint32_t; AadapterLUIDHighPart: Tuint32_t);
   end;
 
   PWGPUAdapterPropertiesDrm = ^TWGPUAdapterPropertiesDrm;
@@ -1522,18 +1544,21 @@ type
     primaryMinor: Tuint64_t;
     renderMajor: Tuint64_t;
     renderMinor: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; AhasPrimary: TWGPUBool; AhasRender: TWGPUBool; AprimaryMajor: Tuint64_t; AprimaryMinor: Tuint64_t; ArenderMajor: Tuint64_t; ArenderMinor: Tuint64_t);
   end;
 
   PWGPUAdapterPropertiesVk = ^TWGPUAdapterPropertiesVk;
   TWGPUAdapterPropertiesVk = record
     chain: TWGPUChainedStruct;
     driverVersion: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AdriverVersion: Tuint32_t);
   end;
 
   PWGPUAdapterPropertiesWGPU = ^TWGPUAdapterPropertiesWGPU;
   TWGPUAdapterPropertiesWGPU = record
     chain: TWGPUChainedStruct;
     backendType: TWGPUBackendType;
+    constructor Init(Achain: TWGPUChainedStruct; AbackendType: TWGPUBackendType);
   end;
 
   PWGPUBindingResource = ^TWGPUBindingResource;
@@ -1544,6 +1569,7 @@ type
     size: Tuint64_t;
     sampler: TWGPUSampler;
     textureView: TWGPUTextureView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Abuffer: TWGPUBuffer; Aoffset: Tuint64_t; Asize: Tuint64_t; Asampler: TWGPUSampler; AtextureView: TWGPUTextureView);
   end;
 
   PWGPUBlendComponent = ^TWGPUBlendComponent;
@@ -1551,6 +1577,7 @@ type
     operation: TWGPUBlendOperation;
     srcFactor: TWGPUBlendFactor;
     dstFactor: TWGPUBlendFactor;
+    constructor Init(Aoperation: TWGPUBlendOperation; AsrcFactor: TWGPUBlendFactor; AdstFactor: TWGPUBlendFactor);
   end;
 
   PWGPUBufferBindingLayout = ^TWGPUBufferBindingLayout;
@@ -1559,6 +1586,7 @@ type
     _type: TWGPUBufferBindingType;
     hasDynamicOffset: TWGPUBool;
     minBindingSize: Tuint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Atype: TWGPUBufferBindingType; AhasDynamicOffset: TWGPUBool; AminBindingSize: Tuint64_t);
   end;
 
   PWGPUBufferHostMappedPointer = ^TWGPUBufferHostMappedPointer;
@@ -1567,6 +1595,7 @@ type
     pointer: pointer;
     disposeCallback: TWGPUCallback;
     userdata: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Apointer: pointer; AdisposeCallback: TWGPUCallback; Auserdata: pointer);
   end;
 
   PWGPUColor = ^TWGPUColor;
@@ -1575,6 +1604,7 @@ type
     g: double;
     b: double;
     a: double;
+    constructor Init(Ar: double; Ag: double; Ab: double; Aa: double);
   end;
 
   PWGPUColorSpaceDawn = ^TWGPUColorSpaceDawn;
@@ -1585,18 +1615,21 @@ type
     yCbCrRange: TWGPUColorSpaceYCbCrRangeDawn;
     yCbCrMatrix: TWGPUColorSpaceYCbCrMatrixDawn;
     hdrReferenceWhiteLuminance: single;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aprimaries: TWGPUColorSpacePrimariesDawn; Atransfer: TWGPUColorSpaceTransferDawn; AyCbCrRange: TWGPUColorSpaceYCbCrRangeDawn; AyCbCrMatrix: TWGPUColorSpaceYCbCrMatrixDawn; AhdrReferenceWhiteLuminance: single);
   end;
 
   PWGPUColorTargetStateExpandResolveTextureDawn = ^TWGPUColorTargetStateExpandResolveTextureDawn;
   TWGPUColorTargetStateExpandResolveTextureDawn = record
     chain: TWGPUChainedStruct;
     enabled: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; Aenabled: TWGPUBool);
   end;
 
   PWGPUCommandBufferDescriptor = ^TWGPUCommandBufferDescriptor;
   TWGPUCommandBufferDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUCompatibilityModeLimits = ^TWGPUCompatibilityModeLimits;
@@ -1606,6 +1639,7 @@ type
     maxStorageTexturesInVertexStage: Tuint32_t;
     maxStorageBuffersInFragmentStage: Tuint32_t;
     maxStorageTexturesInFragmentStage: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AmaxStorageBuffersInVertexStage: Tuint32_t; AmaxStorageTexturesInVertexStage: Tuint32_t; AmaxStorageBuffersInFragmentStage: Tuint32_t; AmaxStorageTexturesInFragmentStage: Tuint32_t);
   end;
 
   PWGPUConstantEntry = ^TWGPUConstantEntry;
@@ -1613,6 +1647,7 @@ type
     nextInChain: PWGPUChainedStruct;
     key: TWGPUStringView;
     value: double;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Akey: TWGPUStringView; Avalue: double);
   end;
 
   PWGPUCopyTextureForBrowserOptions = ^TWGPUCopyTextureForBrowserOptions;
@@ -1626,18 +1661,21 @@ type
     dstTransferFunctionParameters: Psingle;
     dstAlphaMode: TWGPUAlphaMode;
     internalUsage: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AflipY: TWGPUBool; AneedsColorSpaceConversion: TWGPUBool; AsrcAlphaMode: TWGPUAlphaMode; AsrcTransferFunctionParameters: Psingle; AconversionMatrix: Psingle; AdstTransferFunctionParameters: Psingle; AdstAlphaMode: TWGPUAlphaMode; AinternalUsage: TWGPUBool);
   end;
 
   PWGPUDawnAdapterPropertiesPowerPreference = ^TWGPUDawnAdapterPropertiesPowerPreference;
   TWGPUDawnAdapterPropertiesPowerPreference = record
     chain: TWGPUChainedStruct;
     powerPreference: TWGPUPowerPreference;
+    constructor Init(Achain: TWGPUChainedStruct; ApowerPreference: TWGPUPowerPreference);
   end;
 
   PWGPUDawnBufferDescriptorErrorInfoFromWireClient = ^TWGPUDawnBufferDescriptorErrorInfoFromWireClient;
   TWGPUDawnBufferDescriptorErrorInfoFromWireClient = record
     chain: TWGPUChainedStruct;
     outOfMemory: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AoutOfMemory: TWGPUBool);
   end;
 
   PWGPUDawnCacheDeviceDescriptor = ^TWGPUDawnCacheDeviceDescriptor;
@@ -1646,6 +1684,7 @@ type
     isolationKey: TWGPUStringView;
     dawnLoadCacheDataCallbackInfo: TWGPUDawnLoadCacheDataCallbackInfo;
     dawnStoreCacheDataCallbackInfo: TWGPUDawnStoreCacheDataCallbackInfo;
+    constructor Init(Achain: TWGPUChainedStruct; AisolationKey: TWGPUStringView; AdawnLoadCacheDataCallbackInfo: TWGPUDawnLoadCacheDataCallbackInfo; AdawnStoreCacheDataCallbackInfo: TWGPUDawnStoreCacheDataCallbackInfo);
   end;
 
   PWGPUDawnCompilationMessageUtf16 = ^TWGPUDawnCompilationMessageUtf16;
@@ -1654,30 +1693,35 @@ type
     linePos: Tuint64_t;
     offset: Tuint64_t;
     length: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; AlinePos: Tuint64_t; Aoffset: Tuint64_t; Alength: Tuint64_t);
   end;
 
   PWGPUDawnConsumeAdapterDescriptor = ^TWGPUDawnConsumeAdapterDescriptor;
   TWGPUDawnConsumeAdapterDescriptor = record
     chain: TWGPUChainedStruct;
     consumeAdapter: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AconsumeAdapter: TWGPUBool);
   end;
 
   PWGPUDawnDeviceAllocatorControl = ^TWGPUDawnDeviceAllocatorControl;
   TWGPUDawnDeviceAllocatorControl = record
     chain: TWGPUChainedStruct;
     allocatorHeapBlockSize: Tsize_t;
+    constructor Init(Achain: TWGPUChainedStruct; AallocatorHeapBlockSize: Tsize_t);
   end;
 
   PWGPUDawnDrmFormatProperties = ^TWGPUDawnDrmFormatProperties;
   TWGPUDawnDrmFormatProperties = record
     modifier: Tuint64_t;
     modifierPlaneCount: Tuint32_t;
+    constructor Init(Amodifier: Tuint64_t; AmodifierPlaneCount: Tuint32_t);
   end;
 
   PWGPUDawnEncoderInternalUsageDescriptor = ^TWGPUDawnEncoderInternalUsageDescriptor;
   TWGPUDawnEncoderInternalUsageDescriptor = record
     chain: TWGPUChainedStruct;
     useInternalUsages: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AuseInternalUsages: TWGPUBool);
   end;
 
   PWGPUDawnFakeBufferOOMForTesting = ^TWGPUDawnFakeBufferOOMForTesting;
@@ -1686,35 +1730,41 @@ type
     fakeOOMAtWireClientMap: TWGPUBool;
     fakeOOMAtNativeMap: TWGPUBool;
     fakeOOMAtDevice: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AfakeOOMAtWireClientMap: TWGPUBool; AfakeOOMAtNativeMap: TWGPUBool; AfakeOOMAtDevice: TWGPUBool);
   end;
 
   PWGPUDawnFakeDeviceInitializeErrorForTesting = ^TWGPUDawnFakeDeviceInitializeErrorForTesting;
   TWGPUDawnFakeDeviceInitializeErrorForTesting = record
     chain: TWGPUChainedStruct;
+    constructor Init(Achain: TWGPUChainedStruct);
   end;
 
   PWGPUDawnHostMappedPointerLimits = ^TWGPUDawnHostMappedPointerLimits;
   TWGPUDawnHostMappedPointerLimits = record
     chain: TWGPUChainedStruct;
     hostMappedPointerAlignment: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AhostMappedPointerAlignment: Tuint32_t);
   end;
 
   PWGPUDawnInjectedInvalidSType = ^TWGPUDawnInjectedInvalidSType;
   TWGPUDawnInjectedInvalidSType = record
     chain: TWGPUChainedStruct;
     invalidSType: TWGPUSType;
+    constructor Init(Achain: TWGPUChainedStruct; AinvalidSType: TWGPUSType);
   end;
 
   PWGPUDawnRenderPassSampleCount = ^TWGPUDawnRenderPassSampleCount;
   TWGPUDawnRenderPassSampleCount = record
     chain: TWGPUChainedStruct;
     sampleCount: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AsampleCount: Tuint32_t);
   end;
 
   PWGPUDawnShaderModuleSPIRVOptionsDescriptor = ^TWGPUDawnShaderModuleSPIRVOptionsDescriptor;
   TWGPUDawnShaderModuleSPIRVOptionsDescriptor = record
     chain: TWGPUChainedStruct;
     allowNonUniformDerivatives: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AallowNonUniformDerivatives: TWGPUBool);
   end;
 
   PWGPUDawnShaderSourceSPIRV = ^TWGPUDawnShaderSourceSPIRV;
@@ -1722,18 +1772,21 @@ type
     chain: TWGPUChainedStruct;
     codeSize: Tsize_t;
     code: Puint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AcodeSize: Tsize_t; Acode: Puint32_t);
   end;
 
   PWGPUDawnTexelCopyBufferRowAlignmentLimits = ^TWGPUDawnTexelCopyBufferRowAlignmentLimits;
   TWGPUDawnTexelCopyBufferRowAlignmentLimits = record
     chain: TWGPUChainedStruct;
     minTexelCopyBufferRowAlignment: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AminTexelCopyBufferRowAlignment: Tuint32_t);
   end;
 
   PWGPUDawnTextureInternalUsageDescriptor = ^TWGPUDawnTextureInternalUsageDescriptor;
   TWGPUDawnTextureInternalUsageDescriptor = record
     chain: TWGPUChainedStruct;
     internalUsage: TWGPUTextureUsage;
+    constructor Init(Achain: TWGPUChainedStruct; AinternalUsage: TWGPUTextureUsage);
   end;
 
   PWGPUDawnTogglesDescriptor = ^TWGPUDawnTogglesDescriptor;
@@ -1743,6 +1796,7 @@ type
     enabledToggles: ^Pchar;
     disabledToggleCount: Tsize_t;
     disabledToggles: ^Pchar;
+    constructor Init(Achain: TWGPUChainedStruct; AenabledToggleCount: Tsize_t; AenabledToggles: PPchar; AdisabledToggleCount: Tsize_t; AdisabledToggles: PPchar);
   end;
 
   PWGPUDawnWGSLBlocklist = ^TWGPUDawnWGSLBlocklist;
@@ -1750,6 +1804,7 @@ type
     chain: TWGPUChainedStruct;
     blocklistedFeatureCount: Tsize_t;
     blocklistedFeatures: ^Pchar;
+    constructor Init(Achain: TWGPUChainedStruct; AblocklistedFeatureCount: Tsize_t; AblocklistedFeatures: PPchar);
   end;
 
   PWGPUDawnWireWGSLControl = ^TWGPUDawnWireWGSLControl;
@@ -1758,18 +1813,21 @@ type
     enableExperimental: TWGPUBool;
     enableUnsafe: TWGPUBool;
     enableTesting: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AenableExperimental: TWGPUBool; AenableUnsafe: TWGPUBool; AenableTesting: TWGPUBool);
   end;
 
   PWGPUEmscriptenSurfaceSourceCanvasHTMLSelector = ^TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector;
   TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector = record
     chain: TWGPUChainedStruct;
     selector: TWGPUStringView;
+    constructor Init(Achain: TWGPUChainedStruct; Aselector: TWGPUStringView);
   end;
 
   PWGPUExtent2D = ^TWGPUExtent2D;
   TWGPUExtent2D = record
     width: Tuint32_t;
     height: Tuint32_t;
+    constructor Init(Awidth: Tuint32_t; Aheight: Tuint32_t);
   end;
 
   PWGPUExtent3D = ^TWGPUExtent3D;
@@ -1777,39 +1835,46 @@ type
     width: Tuint32_t;
     height: Tuint32_t;
     depthOrArrayLayers: Tuint32_t;
+    constructor Init(Awidth: Tuint32_t; Aheight: Tuint32_t; AdepthOrArrayLayers: Tuint32_t);
   end;
 
   PWGPUExternalTextureBindingEntry = ^TWGPUExternalTextureBindingEntry;
   TWGPUExternalTextureBindingEntry = record
     chain: TWGPUChainedStruct;
     externalTexture: TWGPUExternalTexture;
+    constructor Init(Achain: TWGPUChainedStruct; AexternalTexture: TWGPUExternalTexture);
   end;
 
   PWGPUExternalTextureBindingLayout = ^TWGPUExternalTextureBindingLayout;
   TWGPUExternalTextureBindingLayout = record
     chain: TWGPUChainedStruct;
+    constructor Init(Achain: TWGPUChainedStruct);
   end;
 
   PWGPUFuture = ^TWGPUFuture;
   TWGPUFuture = record
     id: Tuint64_t;
+    constructor Init(Aid: Tuint64_t);
   end;
 
   PWGPUInstanceLimits = ^TWGPUInstanceLimits;
   TWGPUInstanceLimits = record
     nextInChain: PWGPUChainedStruct;
     timedWaitAnyMaxCount: Tsize_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AtimedWaitAnyMaxCount: Tsize_t);
   end;
 
   PWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = ^TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER;
   TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER = record
     unused: TWGPUBool;
+    constructor Init(Aunused: TWGPUBool);
   end;
 
   PWGPUMemoryHeapInfo = ^TWGPUMemoryHeapInfo;
   TWGPUMemoryHeapInfo = record
     properties: TWGPUHeapProperty;
     size: Tuint64_t;
+    constructor Init(Aproperties: TWGPUHeapProperty; Asize: Tuint64_t);
   end;
 
   PWGPUMultisampleState = ^TWGPUMultisampleState;
@@ -1818,12 +1883,14 @@ type
     count: Tuint32_t;
     mask: Tuint32_t;
     alphaToCoverageEnabled: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Acount: Tuint32_t; Amask: Tuint32_t; AalphaToCoverageEnabled: TWGPUBool);
   end;
 
   PWGPUOrigin2D = ^TWGPUOrigin2D;
   TWGPUOrigin2D = record
     x: Tuint32_t;
     y: Tuint32_t;
+    constructor Init(Ax: Tuint32_t; Ay: Tuint32_t);
   end;
 
   PWGPUOrigin3D = ^TWGPUOrigin3D;
@@ -1831,6 +1898,7 @@ type
     x: Tuint32_t;
     y: Tuint32_t;
     z: Tuint32_t;
+    constructor Init(Ax: Tuint32_t; Ay: Tuint32_t; Az: Tuint32_t);
   end;
 
   PWGPUPassTimestampWrites = ^TWGPUPassTimestampWrites;
@@ -1839,12 +1907,14 @@ type
     querySet: TWGPUQuerySet;
     beginningOfPassWriteIndex: Tuint32_t;
     endOfPassWriteIndex: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AquerySet: TWGPUQuerySet; AbeginningOfPassWriteIndex: Tuint32_t; AendOfPassWriteIndex: Tuint32_t);
   end;
 
   PWGPUPipelineLayoutResourceTable = ^TWGPUPipelineLayoutResourceTable;
   TWGPUPipelineLayoutResourceTable = record
     chain: TWGPUChainedStruct;
     usesResourceTable: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AusesResourceTable: TWGPUBool);
   end;
 
   PWGPUPipelineLayoutStorageAttachment = ^TWGPUPipelineLayoutStorageAttachment;
@@ -1852,6 +1922,7 @@ type
     nextInChain: PWGPUChainedStruct;
     offset: Tuint64_t;
     format: TWGPUTextureFormat;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aoffset: Tuint64_t; Aformat: TWGPUTextureFormat);
   end;
 
   PWGPUPrimitiveState = ^TWGPUPrimitiveState;
@@ -1862,6 +1933,7 @@ type
     frontFace: TWGPUFrontFace;
     cullMode: TWGPUCullMode;
     unclippedDepth: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Atopology: TWGPUPrimitiveTopology; AstripIndexFormat: TWGPUIndexFormat; AfrontFace: TWGPUFrontFace; AcullMode: TWGPUCullMode; AunclippedDepth: TWGPUBool);
   end;
 
   PWGPUQuerySetDescriptor = ^TWGPUQuerySetDescriptor;
@@ -1870,24 +1942,28 @@ type
     _label: TWGPUStringView;
     _type: TWGPUQueryType;
     count: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Atype: TWGPUQueryType; Acount: Tuint32_t);
   end;
 
   PWGPUQueueDescriptor = ^TWGPUQueueDescriptor;
   TWGPUQueueDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPURenderBundleDescriptor = ^TWGPURenderBundleDescriptor;
   TWGPURenderBundleDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPURenderBundleEncoderResourceTable = ^TWGPURenderBundleEncoderResourceTable;
   TWGPURenderBundleEncoderResourceTable = record
     chain: TWGPUChainedStruct;
     usesResourceTable: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AusesResourceTable: TWGPUBool);
   end;
 
   PWGPURenderPassDepthStencilAttachment = ^TWGPURenderPassDepthStencilAttachment;
@@ -1902,6 +1978,7 @@ type
     stencilStoreOp: TWGPUStoreOp;
     stencilClearValue: Tuint32_t;
     stencilReadOnly: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aview: TWGPUTextureView; AdepthLoadOp: TWGPULoadOp; AdepthStoreOp: TWGPUStoreOp; AdepthClearValue: single; AdepthReadOnly: TWGPUBool; AstencilLoadOp: TWGPULoadOp; AstencilStoreOp: TWGPUStoreOp; AstencilClearValue: Tuint32_t; AstencilReadOnly: TWGPUBool);
   end;
 
   PWGPURenderPassDescriptorResolveRect = ^TWGPURenderPassDescriptorResolveRect;
@@ -1913,24 +1990,27 @@ type
     resolveOffsetY: Tuint32_t;
     width: Tuint32_t;
     height: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AcolorOffsetX: Tuint32_t; AcolorOffsetY: Tuint32_t; AresolveOffsetX: Tuint32_t; AresolveOffsetY: Tuint32_t; Awidth: Tuint32_t; Aheight: Tuint32_t);
   end;
 
   PWGPURenderPassMaxDrawCount = ^TWGPURenderPassMaxDrawCount;
   TWGPURenderPassMaxDrawCount = record
     chain: TWGPUChainedStruct;
     maxDrawCount: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; AmaxDrawCount: Tuint64_t);
   end;
 
   PWGPURequestAdapterWebGPUBackendOptions = ^TWGPURequestAdapterWebGPUBackendOptions;
-
   TWGPURequestAdapterWebGPUBackendOptions = record
     chain: TWGPUChainedStruct;
+    constructor Init(Achain: TWGPUChainedStruct);
   end;
 
   PWGPURequestAdapterWebXROptions = ^TWGPURequestAdapterWebXROptions;
   TWGPURequestAdapterWebXROptions = record
     chain: TWGPUChainedStruct;
     xrCompatible: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AxrCompatible: TWGPUBool);
   end;
 
   PWGPUResourceTableDescriptor = ^TWGPUResourceTableDescriptor;
@@ -1938,18 +2018,21 @@ type
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
     size: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Asize: Tuint32_t);
   end;
 
   PWGPUSamplerBindingLayout = ^TWGPUSamplerBindingLayout;
   TWGPUSamplerBindingLayout = record
     nextInChain: PWGPUChainedStruct;
     _type: TWGPUSamplerBindingType;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Atype: TWGPUSamplerBindingType);
   end;
 
   PWGPUShaderModuleCompilationOptions = ^TWGPUShaderModuleCompilationOptions;
   TWGPUShaderModuleCompilationOptions = record
     chain: TWGPUChainedStruct;
     strictMath: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AstrictMath: TWGPUBool);
   end;
 
   PWGPUShaderSourceSPIRV = ^TWGPUShaderSourceSPIRV;
@@ -1957,12 +2040,14 @@ type
     chain: TWGPUChainedStruct;
     codeSize: Tuint32_t;
     code: Puint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AcodeSize: Tuint32_t; Acode: Puint32_t);
   end;
 
   PWGPUShaderSourceWGSL = ^TWGPUShaderSourceWGSL;
   TWGPUShaderSourceWGSL = record
     chain: TWGPUChainedStruct;
     code: TWGPUStringView;
+    constructor Init(Achain: TWGPUChainedStruct; Acode: TWGPUStringView);
   end;
 
   PWGPUSharedBufferMemoryBeginAccessDescriptor = ^TWGPUSharedBufferMemoryBeginAccessDescriptor;
@@ -1973,6 +2058,7 @@ type
     fences: PWGPUSharedFence;
     signaledValueCount: Tsize_t;
     signaledValues: Puint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
   end;
 
   PWGPUSharedBufferMemoryEndAccessState = ^TWGPUSharedBufferMemoryEndAccessState;
@@ -1983,6 +2069,7 @@ type
     fences: PWGPUSharedFence;
     signaledValueCount: Tsize_t;
     signaledValues: Puint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
   end;
 
   PWGPUSharedBufferMemoryFromWindowsHandleDescriptor = ^TWGPUSharedBufferMemoryFromWindowsHandleDescriptor;
@@ -1990,6 +2077,7 @@ type
     chain: TWGPUChainedStruct;
     handle: pointer;
     size: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: pointer; Asize: Tuint64_t);
   end;
 
   PWGPUSharedBufferMemoryHostPointerDescriptor = ^TWGPUSharedBufferMemoryHostPointerDescriptor;
@@ -1998,6 +2086,7 @@ type
     pointer: pointer;
     size: Tuint64_t;
     disposeCallbackInfo: TWGPUDisposeCallbackInfo;
+    constructor Init(Achain: TWGPUChainedStruct; Apointer: pointer; Asize: Tuint64_t; AdisposeCallbackInfo: TWGPUDisposeCallbackInfo);
   end;
 
   PWGPUSharedBufferMemoryProperties = ^TWGPUSharedBufferMemoryProperties;
@@ -2005,96 +2094,112 @@ type
     nextInChain: PWGPUChainedStruct;
     usage: TWGPUBufferUsage;
     size: Tuint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Ausage: TWGPUBufferUsage; Asize: Tuint64_t);
   end;
 
   PWGPUSharedFenceDXGISharedHandleDescriptor = ^TWGPUSharedFenceDXGISharedHandleDescriptor;
   TWGPUSharedFenceDXGISharedHandleDescriptor = record
     chain: TWGPUChainedStruct;
     handle: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: pointer);
   end;
 
   PWGPUSharedFenceDXGISharedHandleExportInfo = ^TWGPUSharedFenceDXGISharedHandleExportInfo;
   TWGPUSharedFenceDXGISharedHandleExportInfo = record
     chain: TWGPUChainedStruct;
     handle: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: pointer);
   end;
 
   PWGPUSharedFenceEGLSyncDescriptor = ^TWGPUSharedFenceEGLSyncDescriptor;
   TWGPUSharedFenceEGLSyncDescriptor = record
     chain: TWGPUChainedStruct;
     sync: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Async: pointer);
   end;
 
   PWGPUSharedFenceEGLSyncExportInfo = ^TWGPUSharedFenceEGLSyncExportInfo;
   TWGPUSharedFenceEGLSyncExportInfo = record
     chain: TWGPUChainedStruct;
     sync: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Async: pointer);
   end;
 
   PWGPUSharedFenceMTLSharedEventDescriptor = ^TWGPUSharedFenceMTLSharedEventDescriptor;
   TWGPUSharedFenceMTLSharedEventDescriptor = record
     chain: TWGPUChainedStruct;
     sharedEvent: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; AsharedEvent: pointer);
   end;
 
   PWGPUSharedFenceMTLSharedEventExportInfo = ^TWGPUSharedFenceMTLSharedEventExportInfo;
   TWGPUSharedFenceMTLSharedEventExportInfo = record
     chain: TWGPUChainedStruct;
     sharedEvent: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; AsharedEvent: pointer);
   end;
 
   PWGPUSharedFenceSyncFDDescriptor = ^TWGPUSharedFenceSyncFDDescriptor;
   TWGPUSharedFenceSyncFDDescriptor = record
     chain: TWGPUChainedStruct;
     handle: longint;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: longint);
   end;
 
   PWGPUSharedFenceSyncFDExportInfo = ^TWGPUSharedFenceSyncFDExportInfo;
   TWGPUSharedFenceSyncFDExportInfo = record
     chain: TWGPUChainedStruct;
     handle: longint;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: longint);
   end;
 
   PWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = ^TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor;
   TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor = record
     chain: TWGPUChainedStruct;
     handle: longint;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: longint);
   end;
 
   PWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = ^TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo;
   TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo = record
     chain: TWGPUChainedStruct;
     handle: longint;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: longint);
   end;
 
   PWGPUSharedFenceVkSemaphoreZirconHandleDescriptor = ^TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor;
   TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor = record
     chain: TWGPUChainedStruct;
     handle: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: Tuint32_t);
   end;
 
   PWGPUSharedFenceVkSemaphoreZirconHandleExportInfo = ^TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo;
   TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo = record
     chain: TWGPUChainedStruct;
     handle: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: Tuint32_t);
   end;
 
   PWGPUSharedTextureMemoryAHardwareBufferDescriptor = ^TWGPUSharedTextureMemoryAHardwareBufferDescriptor;
   TWGPUSharedTextureMemoryAHardwareBufferDescriptor = record
     chain: TWGPUChainedStruct;
     handle: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: pointer);
   end;
 
   PWGPUSharedTextureMemoryD3D11BeginState = ^TWGPUSharedTextureMemoryD3D11BeginState;
   TWGPUSharedTextureMemoryD3D11BeginState = record
     chain: TWGPUChainedStruct;
     requiresEndAccessFence: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; ArequiresEndAccessFence: TWGPUBool);
   end;
 
   PWGPUSharedTextureMemoryD3DSwapchainBeginState = ^TWGPUSharedTextureMemoryD3DSwapchainBeginState;
   TWGPUSharedTextureMemoryD3DSwapchainBeginState = record
     chain: TWGPUChainedStruct;
     isSwapchain: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AisSwapchain: TWGPUBool);
   end;
 
   PWGPUSharedTextureMemoryDmaBufPlane = ^TWGPUSharedTextureMemoryDmaBufPlane;
@@ -2102,6 +2207,7 @@ type
     fd: longint;
     offset: Tuint64_t;
     stride: Tuint32_t;
+    constructor Init(Afd: longint; Aoffset: Tuint64_t; Astride: Tuint32_t);
   end;
 
   PWGPUSharedTextureMemoryDXGISharedHandleDescriptor = ^TWGPUSharedTextureMemoryDXGISharedHandleDescriptor;
@@ -2109,12 +2215,14 @@ type
     chain: TWGPUChainedStruct;
     handle: pointer;
     useKeyedMutex: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; Ahandle: pointer; AuseKeyedMutex: TWGPUBool);
   end;
 
   PWGPUSharedTextureMemoryEGLImageDescriptor = ^TWGPUSharedTextureMemoryEGLImageDescriptor;
   TWGPUSharedTextureMemoryEGLImageDescriptor = record
     chain: TWGPUChainedStruct;
     image: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Aimage: pointer);
   end;
 
   PWGPUSharedTextureMemoryIOSurfaceDescriptor = ^TWGPUSharedTextureMemoryIOSurfaceDescriptor;
@@ -2122,6 +2230,7 @@ type
     chain: TWGPUChainedStruct;
     ioSurface: pointer;
     allowStorageBinding: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AioSurface: pointer; AallowStorageBinding: TWGPUBool);
   end;
 
   PWGPUSharedTextureMemoryOpaqueFDDescriptor = ^TWGPUSharedTextureMemoryOpaqueFDDescriptor;
@@ -2132,12 +2241,14 @@ type
     memoryTypeIndex: Tuint32_t;
     allocationSize: Tuint64_t;
     dedicatedAllocation: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AvkImageCreateInfo: pointer; AmemoryFD: longint; AmemoryTypeIndex: Tuint32_t; AallocationSize: Tuint64_t; AdedicatedAllocation: TWGPUBool);
   end;
 
   PWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = ^TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor;
   TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor = record
     chain: TWGPUChainedStruct;
     dedicatedAllocation: TWGPUBool;
+    constructor Init(Achain: TWGPUChainedStruct; AdedicatedAllocation: TWGPUBool);
   end;
 
   PWGPUSharedTextureMemoryVkImageLayoutBeginState = ^TWGPUSharedTextureMemoryVkImageLayoutBeginState;
@@ -2145,6 +2256,7 @@ type
     chain: TWGPUChainedStruct;
     oldLayout: Tint32_t;
     newLayout: Tint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AoldLayout: Tint32_t; AnewLayout: Tint32_t);
   end;
 
   PWGPUSharedTextureMemoryVkImageLayoutEndState = ^TWGPUSharedTextureMemoryVkImageLayoutEndState;
@@ -2152,6 +2264,7 @@ type
     chain: TWGPUChainedStruct;
     oldLayout: Tint32_t;
     newLayout: Tint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; AoldLayout: Tint32_t; AnewLayout: Tint32_t);
   end;
 
   PWGPUSharedTextureMemoryZirconHandleDescriptor = ^TWGPUSharedTextureMemoryZirconHandleDescriptor;
@@ -2159,6 +2272,7 @@ type
     chain: TWGPUChainedStruct;
     memoryFD: Tuint32_t;
     allocationSize: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; AmemoryFD: Tuint32_t; AallocationSize: Tuint64_t);
   end;
 
   PWGPUStaticSamplerBindingLayout = ^TWGPUStaticSamplerBindingLayout;
@@ -2166,6 +2280,7 @@ type
     chain: TWGPUChainedStruct;
     sampler: TWGPUSampler;
     sampledTextureBinding: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; Asampler: TWGPUSampler; AsampledTextureBinding: Tuint32_t);
   end;
 
   PWGPUStencilFaceState = ^TWGPUStencilFaceState;
@@ -2174,6 +2289,7 @@ type
     failOp: TWGPUStencilOperation;
     depthFailOp: TWGPUStencilOperation;
     passOp: TWGPUStencilOperation;
+    constructor Init(Acompare: TWGPUCompareFunction; AfailOp: TWGPUStencilOperation; AdepthFailOp: TWGPUStencilOperation; ApassOp: TWGPUStencilOperation);
   end;
 
   PWGPUStorageTextureBindingLayout = ^TWGPUStorageTextureBindingLayout;
@@ -2182,6 +2298,7 @@ type
     access: TWGPUStorageTextureAccess;
     format: TWGPUTextureFormat;
     viewDimension: TWGPUTextureViewDimension;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aaccess: TWGPUStorageTextureAccess; Aformat: TWGPUTextureFormat; AviewDimension: TWGPUTextureViewDimension);
   end;
 
   PWGPUSubgroupMatrixConfig = ^TWGPUSubgroupMatrixConfig;
@@ -2193,24 +2310,28 @@ type
     K: Tuint32_t;
     minSubgroupSize: Tuint32_t;
     maxSubgroupSize: Tuint32_t;
+    constructor Init(AcomponentType: TWGPUSubgroupMatrixComponentType; AresultComponentType: TWGPUSubgroupMatrixComponentType; AM: Tuint32_t; AN: Tuint32_t; AK: Tuint32_t; AminSubgroupSize: Tuint32_t; AmaxSubgroupSize: Tuint32_t);
   end;
 
   PWGPUSupportedFeatures = ^TWGPUSupportedFeatures;
   TWGPUSupportedFeatures = record
     featureCount: Tsize_t;
     features: PWGPUFeatureName;
+    constructor Init(AfeatureCount: Tsize_t; Afeatures: PWGPUFeatureName);
   end;
 
   PWGPUSupportedInstanceFeatures = ^TWGPUSupportedInstanceFeatures;
   TWGPUSupportedInstanceFeatures = record
     featureCount: Tsize_t;
     features: PWGPUInstanceFeatureName;
+    constructor Init(AfeatureCount: Tsize_t; Afeatures: PWGPUInstanceFeatureName);
   end;
 
   PWGPUSupportedWGSLLanguageFeatures = ^TWGPUSupportedWGSLLanguageFeatures;
   TWGPUSupportedWGSLLanguageFeatures = record
     featureCount: Tsize_t;
     features: PWGPUWGSLLanguageFeatureName;
+    constructor Init(AfeatureCount: Tsize_t; Afeatures: PWGPUWGSLLanguageFeatureName);
   end;
 
   PWGPUSurfaceCapabilities = ^TWGPUSurfaceCapabilities;
@@ -2223,6 +2344,7 @@ type
     presentModes: PWGPUPresentMode;
     alphaModeCount: Tsize_t;
     alphaModes: PWGPUCompositeAlphaMode;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Ausages: TWGPUTextureUsage; AformatCount: Tsize_t; Aformats: PWGPUTextureFormat; ApresentModeCount: Tsize_t; ApresentModes: PWGPUPresentMode; AalphaModeCount: Tsize_t; AalphaModes: PWGPUCompositeAlphaMode);
   end;
 
   PWGPUSurfaceColorManagement = ^TWGPUSurfaceColorManagement;
@@ -2230,6 +2352,7 @@ type
     chain: TWGPUChainedStruct;
     colorSpace: TWGPUPredefinedColorSpace;
     toneMappingMode: TWGPUToneMappingMode;
+    constructor Init(Achain: TWGPUChainedStruct; AcolorSpace: TWGPUPredefinedColorSpace; AtoneMappingMode: TWGPUToneMappingMode);
   end;
 
   PWGPUSurfaceConfiguration = ^TWGPUSurfaceConfiguration;
@@ -2244,36 +2367,42 @@ type
     viewFormats: PWGPUTextureFormat;
     alphaMode: TWGPUCompositeAlphaMode;
     presentMode: TWGPUPresentMode;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Adevice: TWGPUDevice; Aformat: TWGPUTextureFormat; Ausage: TWGPUTextureUsage; Awidth: Tuint32_t; Aheight: Tuint32_t; AviewFormatCount: Tsize_t; AviewFormats: PWGPUTextureFormat; AalphaMode: TWGPUCompositeAlphaMode; ApresentMode: TWGPUPresentMode);
   end;
 
   PWGPUSurfaceDescriptorFromWindowsCoreWindow = ^TWGPUSurfaceDescriptorFromWindowsCoreWindow;
   TWGPUSurfaceDescriptorFromWindowsCoreWindow = record
     chain: TWGPUChainedStruct;
     coreWindow: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; AcoreWindow: pointer);
   end;
 
   PWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = ^TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel;
   TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel = record
     chain: TWGPUChainedStruct;
     swapChainPanel: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; AswapChainPanel: pointer);
   end;
 
   PWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = ^TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel;
   TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel = record
     chain: TWGPUChainedStruct;
     swapChainPanel: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; AswapChainPanel: pointer);
   end;
 
   PWGPUSurfaceSourceAndroidNativeWindow = ^TWGPUSurfaceSourceAndroidNativeWindow;
   TWGPUSurfaceSourceAndroidNativeWindow = record
     chain: TWGPUChainedStruct;
     window: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Awindow: pointer);
   end;
 
   PWGPUSurfaceSourceMetalLayer = ^TWGPUSurfaceSourceMetalLayer;
   TWGPUSurfaceSourceMetalLayer = record
     chain: TWGPUChainedStruct;
     layer: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Alayer: pointer);
   end;
 
   PWGPUSurfaceSourceWaylandSurface = ^TWGPUSurfaceSourceWaylandSurface;
@@ -2281,6 +2410,7 @@ type
     chain: TWGPUChainedStruct;
     display: pointer;
     surface: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Adisplay: pointer; Asurface: pointer);
   end;
 
   PWGPUSurfaceSourceWindowsHWND = ^TWGPUSurfaceSourceWindowsHWND;
@@ -2288,6 +2418,7 @@ type
     chain: TWGPUChainedStruct;
     hinstance: pointer;
     hwnd: pointer;
+    constructor Init(Achain: TWGPUChainedStruct; Ahinstance: pointer; Ahwnd: pointer);
   end;
 
   PWGPUSurfaceSourceXCBWindow = ^TWGPUSurfaceSourceXCBWindow;
@@ -2295,14 +2426,15 @@ type
     chain: TWGPUChainedStruct;
     connection: pointer;
     window: Tuint32_t;
+    constructor Init(Achain: TWGPUChainedStruct; Aconnection: pointer; Awindow: Tuint32_t);
   end;
 
   PWGPUSurfaceSourceXlibWindow = ^TWGPUSurfaceSourceXlibWindow;
-
   TWGPUSurfaceSourceXlibWindow = record
     chain: TWGPUChainedStruct;
     display: pointer;
     window: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; Adisplay: pointer; Awindow: Tuint64_t);
   end;
 
   PWGPUSurfaceTexture = ^TWGPUSurfaceTexture;
@@ -2310,12 +2442,14 @@ type
     nextInChain: PWGPUChainedStruct;
     texture: TWGPUTexture;
     status: TWGPUSurfaceGetCurrentTextureStatus;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Atexture: TWGPUTexture; Astatus: TWGPUSurfaceGetCurrentTextureStatus);
   end;
 
   PWGPUTexelBufferBindingEntry = ^TWGPUTexelBufferBindingEntry;
   TWGPUTexelBufferBindingEntry = record
     chain: TWGPUChainedStruct;
     texelBufferView: TWGPUTexelBufferView;
+    constructor Init(Achain: TWGPUChainedStruct; AtexelBufferView: TWGPUTexelBufferView);
   end;
 
   PWGPUTexelBufferBindingLayout = ^TWGPUTexelBufferBindingLayout;
@@ -2323,6 +2457,7 @@ type
     chain: TWGPUChainedStruct;
     access: TWGPUTexelBufferAccess;
     format: TWGPUTextureFormat;
+    constructor Init(Achain: TWGPUChainedStruct; Aaccess: TWGPUTexelBufferAccess; Aformat: TWGPUTextureFormat);
   end;
 
   PWGPUTexelBufferViewDescriptor = ^TWGPUTexelBufferViewDescriptor;
@@ -2332,6 +2467,7 @@ type
     format: TWGPUTextureFormat;
     offset: Tuint64_t;
     size: Tuint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Aformat: TWGPUTextureFormat; Aoffset: Tuint64_t; Asize: Tuint64_t);
   end;
 
   PWGPUTexelCopyBufferLayout = ^TWGPUTexelCopyBufferLayout;
@@ -2339,6 +2475,7 @@ type
     offset: Tuint64_t;
     bytesPerRow: Tuint32_t;
     rowsPerImage: Tuint32_t;
+    constructor Init(Aoffset: Tuint64_t; AbytesPerRow: Tuint32_t; ArowsPerImage: Tuint32_t);
   end;
 
   PWGPUTextureBindingLayout = ^TWGPUTextureBindingLayout;
@@ -2347,12 +2484,14 @@ type
     sampleType: TWGPUTextureSampleType;
     viewDimension: TWGPUTextureViewDimension;
     multisampled: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AsampleType: TWGPUTextureSampleType; AviewDimension: TWGPUTextureViewDimension; Amultisampled: TWGPUBool);
   end;
 
   PWGPUTextureBindingViewDimension = ^TWGPUTextureBindingViewDimension;
   TWGPUTextureBindingViewDimension = record
     chain: TWGPUChainedStruct;
     textureBindingViewDimension: TWGPUTextureViewDimension;
+    constructor Init(Achain: TWGPUChainedStruct; AtextureBindingViewDimension: TWGPUTextureViewDimension);
   end;
 
   PWGPUTextureComponentSwizzle = ^TWGPUTextureComponentSwizzle;
@@ -2361,6 +2500,7 @@ type
     g: TWGPUComponentSwizzle;
     b: TWGPUComponentSwizzle;
     a: TWGPUComponentSwizzle;
+    constructor Init(Ar: TWGPUComponentSwizzle; Ag: TWGPUComponentSwizzle; Ab: TWGPUComponentSwizzle; Aa: TWGPUComponentSwizzle);
   end;
 
   PWGPUUsageBindingResource = ^TWGPUUsageBindingResource;
@@ -2368,6 +2508,7 @@ type
     nextInChain: PWGPUChainedStruct;
     buffer: TWGPUBuffer;
     texture: TWGPUTexture;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Abuffer: TWGPUBuffer; Atexture: TWGPUTexture);
   end;
 
   PWGPUVertexAttribute = ^TWGPUVertexAttribute;
@@ -2376,6 +2517,7 @@ type
     format: TWGPUVertexFormat;
     offset: Tuint64_t;
     shaderLocation: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aformat: TWGPUVertexFormat; Aoffset: Tuint64_t; AshaderLocation: Tuint32_t);
   end;
 
   PWGPUYCbCrVkDescriptor = ^TWGPUYCbCrVkDescriptor;
@@ -2393,6 +2535,7 @@ type
     vkChromaFilter: TWGPUFilterMode;
     forceExplicitReconstruction: TWGPUBool;
     externalFormat: Tuint64_t;
+    constructor Init(Achain: TWGPUChainedStruct; AvkFormat: Tuint32_t; AvkYCbCrModel: Tuint32_t; AvkYCbCrRange: Tuint32_t; AvkComponentSwizzleRed: Tuint32_t; AvkComponentSwizzleGreen: Tuint32_t; AvkComponentSwizzleBlue: Tuint32_t; AvkComponentSwizzleAlpha: Tuint32_t; AvkXChromaOffset: Tuint32_t; AvkYChromaOffset: Tuint32_t; AvkChromaFilter: TWGPUFilterMode; AforceExplicitReconstruction: TWGPUBool; AexternalFormat: Tuint64_t);
   end;
 
   PWGPUAdapterPropertiesMemoryHeaps = ^TWGPUAdapterPropertiesMemoryHeaps;
@@ -2400,6 +2543,7 @@ type
     chain: TWGPUChainedStruct;
     heapCount: Tsize_t;
     heapInfo: PWGPUMemoryHeapInfo;
+    constructor Init(Achain: TWGPUChainedStruct; AheapCount: Tsize_t; AheapInfo: PWGPUMemoryHeapInfo);
   end;
 
   PWGPUAdapterPropertiesSubgroupMatrixConfigs = ^TWGPUAdapterPropertiesSubgroupMatrixConfigs;
@@ -2407,11 +2551,13 @@ type
     chain: TWGPUChainedStruct;
     configCount: Tsize_t;
     configs: PWGPUSubgroupMatrixConfig;
+    constructor Init(Achain: TWGPUChainedStruct; AconfigCount: Tsize_t; Aconfigs: PWGPUSubgroupMatrixConfig);
   end;
 
   PWGPUAHardwareBufferProperties = ^TWGPUAHardwareBufferProperties;
   TWGPUAHardwareBufferProperties = record
     yCbCrInfo: TWGPUYCbCrVkDescriptor;
+    constructor Init(AyCbCrInfo: TWGPUYCbCrVkDescriptor);
   end;
 
   PWGPUBindGroupEntry = ^TWGPUBindGroupEntry;
@@ -2423,6 +2569,7 @@ type
     size: Tuint64_t;
     sampler: TWGPUSampler;
     textureView: TWGPUTextureView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Abinding: Tuint32_t; Abuffer: TWGPUBuffer; Aoffset: Tuint64_t; Asize: Tuint64_t; Asampler: TWGPUSampler; AtextureView: TWGPUTextureView);
   end;
 
   PWGPUBindGroupLayoutEntry = ^TWGPUBindGroupLayoutEntry;
@@ -2435,12 +2582,14 @@ type
     sampler: TWGPUSamplerBindingLayout;
     texture: TWGPUTextureBindingLayout;
     storageTexture: TWGPUStorageTextureBindingLayout;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Abinding: Tuint32_t; Avisibility: TWGPUShaderStage; AbindingArraySize: Tuint32_t; Abuffer: TWGPUBufferBindingLayout; Asampler: TWGPUSamplerBindingLayout; Atexture: TWGPUTextureBindingLayout; AstorageTexture: TWGPUStorageTextureBindingLayout);
   end;
 
   PWGPUBlendState = ^TWGPUBlendState;
   TWGPUBlendState = record
     color: TWGPUBlendComponent;
     alpha: TWGPUBlendComponent;
+    constructor Init(Acolor: TWGPUBlendComponent; Aalpha: TWGPUBlendComponent);
   end;
 
   PWGPUBufferDescriptor = ^TWGPUBufferDescriptor;
@@ -2450,12 +2599,14 @@ type
     usage: TWGPUBufferUsage;
     size: Tuint64_t;
     mappedAtCreation: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Ausage: TWGPUBufferUsage; Asize: Tuint64_t; AmappedAtCreation: TWGPUBool);
   end;
 
   PWGPUCommandEncoderDescriptor = ^TWGPUCommandEncoderDescriptor;
   TWGPUCommandEncoderDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUCompilationMessage = ^TWGPUCompilationMessage;
@@ -2467,6 +2618,7 @@ type
     linePos: Tuint64_t;
     offset: Tuint64_t;
     length: Tuint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amessage: TWGPUStringView; Atype: TWGPUCompilationMessageType; AlineNum: Tuint64_t; AlinePos: Tuint64_t; Aoffset: Tuint64_t; Alength: Tuint64_t);
   end;
 
   PWGPUComputePassDescriptor = ^TWGPUComputePassDescriptor;
@@ -2474,6 +2626,7 @@ type
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
     timestampWrites: PWGPUPassTimestampWrites;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AtimestampWrites: PWGPUPassTimestampWrites);
   end;
 
   PWGPUComputeState = ^TWGPUComputeState;
@@ -2483,6 +2636,7 @@ type
     entryPoint: TWGPUStringView;
     constantCount: Tsize_t;
     constants: PWGPUConstantEntry;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amodule: TWGPUShaderModule; AentryPoint: TWGPUStringView; AconstantCount: Tsize_t; Aconstants: PWGPUConstantEntry);
   end;
 
   PWGPUDawnDrmFormatCapabilities = ^TWGPUDawnDrmFormatCapabilities;
@@ -2490,6 +2644,7 @@ type
     chain: TWGPUChainedStruct;
     propertiesCount: Tsize_t;
     properties: PWGPUDawnDrmFormatProperties;
+    constructor Init(Achain: TWGPUChainedStruct; ApropertiesCount: Tsize_t; Aproperties: PWGPUDawnDrmFormatProperties);
   end;
 
   PWGPUDepthStencilState = ^TWGPUDepthStencilState;
@@ -2505,6 +2660,7 @@ type
     depthBias: Tint32_t;
     depthBiasSlopeScale: single;
     depthBiasClamp: single;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aformat: TWGPUTextureFormat; AdepthWriteEnabled: TWGPUOptionalBool; AdepthCompare: TWGPUCompareFunction; AstencilFront: TWGPUStencilFaceState; AstencilBack: TWGPUStencilFaceState; AstencilReadMask: Tuint32_t; AstencilWriteMask: Tuint32_t; AdepthBias: Tint32_t; AdepthBiasSlopeScale: single; AdepthBiasClamp: single);
   end;
 
   PWGPUExternalTextureDescriptor = ^TWGPUExternalTextureDescriptor;
@@ -2523,12 +2679,14 @@ type
     gamutConversionMatrix: Psingle;
     mirrored: TWGPUBool;
     rotation: TWGPUExternalTextureRotation;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Aplane0: TWGPUTextureView; Aplane1: TWGPUTextureView; AcropOrigin: TWGPUOrigin2D; AcropSize: TWGPUExtent2D; AapparentSize: TWGPUExtent2D; AdoYuvToRgbConversionOnly: TWGPUBool; AyuvToRgbConversionMatrix: Psingle; AsrcTransferFunctionParameters: Psingle; AdstTransferFunctionParameters: Psingle; AgamutConversionMatrix: Psingle; Amirrored: TWGPUBool; Arotation: TWGPUExternalTextureRotation);
   end;
 
   PWGPUFutureWaitInfo = ^TWGPUFutureWaitInfo;
   TWGPUFutureWaitInfo = record
     future: TWGPUFuture;
     completed: TWGPUBool;
+    constructor Init(Afuture: TWGPUFuture; Acompleted: TWGPUBool);
   end;
 
   PWGPUImageCopyExternalTexture = ^TWGPUImageCopyExternalTexture;
@@ -2537,6 +2695,7 @@ type
     externalTexture: TWGPUExternalTexture;
     origin: TWGPUOrigin3D;
     naturalSize: TWGPUExtent2D;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AexternalTexture: TWGPUExternalTexture; Aorigin: TWGPUOrigin3D; AnaturalSize: TWGPUExtent2D);
   end;
 
   PWGPUInstanceDescriptor = ^TWGPUInstanceDescriptor;
@@ -2545,6 +2704,7 @@ type
     requiredFeatureCount: Tsize_t;
     requiredFeatures: PWGPUInstanceFeatureName;
     requiredLimits: PWGPUInstanceLimits;
+    constructor Init(AnextInChain: PWGPUChainedStruct; ArequiredFeatureCount: Tsize_t; ArequiredFeatures: PWGPUInstanceFeatureName; ArequiredLimits: PWGPUInstanceLimits);
   end;
 
   PWGPULimits = ^TWGPULimits;
@@ -2582,6 +2742,7 @@ type
     maxComputeWorkgroupSizeZ: Tuint32_t;
     maxComputeWorkgroupsPerDimension: Tuint32_t;
     maxImmediateSize: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AmaxTextureDimension1D: Tuint32_t; AmaxTextureDimension2D: Tuint32_t; AmaxTextureDimension3D: Tuint32_t; AmaxTextureArrayLayers: Tuint32_t; AmaxBindGroups: Tuint32_t; AmaxBindGroupsPlusVertexBuffers: Tuint32_t; AmaxBindingsPerBindGroup: Tuint32_t; AmaxDynamicUniformBuffersPerPipelineLayout: Tuint32_t; AmaxDynamicStorageBuffersPerPipelineLayout: Tuint32_t; AmaxSampledTexturesPerShaderStage: Tuint32_t; AmaxSamplersPerShaderStage: Tuint32_t; AmaxStorageBuffersPerShaderStage: Tuint32_t; AmaxStorageTexturesPerShaderStage: Tuint32_t; AmaxUniformBuffersPerShaderStage: Tuint32_t; AmaxUniformBufferBindingSize: Tuint64_t; AmaxStorageBufferBindingSize: Tuint64_t; AminUniformBufferOffsetAlignment: Tuint32_t; AminStorageBufferOffsetAlignment: Tuint32_t; AmaxVertexBuffers: Tuint32_t; AmaxBufferSize: Tuint64_t; AmaxVertexAttributes: Tuint32_t; AmaxVertexBufferArrayStride: Tuint32_t; AmaxInterStageShaderVariables: Tuint32_t; AmaxColorAttachments: Tuint32_t; AmaxColorAttachmentBytesPerSample: Tuint32_t; AmaxComputeWorkgroupStorageSize: Tuint32_t; AmaxComputeInvocationsPerWorkgroup: Tuint32_t; AmaxComputeWorkgroupSizeX: Tuint32_t; AmaxComputeWorkgroupSizeY: Tuint32_t; AmaxComputeWorkgroupSizeZ: Tuint32_t; AmaxComputeWorkgroupsPerDimension: Tuint32_t; AmaxImmediateSize: Tuint32_t);
   end;
 
   PWGPUPipelineLayoutPixelLocalStorage = ^TWGPUPipelineLayoutPixelLocalStorage;
@@ -2590,6 +2751,7 @@ type
     totalPixelLocalStorageSize: Tuint64_t;
     storageAttachmentCount: Tsize_t;
     storageAttachments: PWGPUPipelineLayoutStorageAttachment;
+    constructor Init(Achain: TWGPUChainedStruct; AtotalPixelLocalStorageSize: Tuint64_t; AstorageAttachmentCount: Tsize_t; AstorageAttachments: PWGPUPipelineLayoutStorageAttachment);
   end;
 
   PWGPURenderBundleEncoderDescriptor = ^TWGPURenderBundleEncoderDescriptor;
@@ -2602,6 +2764,7 @@ type
     sampleCount: Tuint32_t;
     depthReadOnly: TWGPUBool;
     stencilReadOnly: TWGPUBool;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AcolorFormatCount: Tsize_t; AcolorFormats: PWGPUTextureFormat; AdepthStencilFormat: TWGPUTextureFormat; AsampleCount: Tuint32_t; AdepthReadOnly: TWGPUBool; AstencilReadOnly: TWGPUBool);
   end;
 
   PWGPURenderPassColorAttachment = ^TWGPURenderPassColorAttachment;
@@ -2613,6 +2776,7 @@ type
     loadOp: TWGPULoadOp;
     storeOp: TWGPUStoreOp;
     clearValue: TWGPUColor;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aview: TWGPUTextureView; AdepthSlice: Tuint32_t; AresolveTarget: TWGPUTextureView; AloadOp: TWGPULoadOp; AstoreOp: TWGPUStoreOp; AclearValue: TWGPUColor);
   end;
 
   PWGPURenderPassRenderAreaRect = ^TWGPURenderPassRenderAreaRect;
@@ -2620,6 +2784,7 @@ type
     chain: TWGPUChainedStruct;
     origin: TWGPUOrigin2D;
     size: TWGPUExtent2D;
+    constructor Init(Achain: TWGPUChainedStruct; Aorigin: TWGPUOrigin2D; Asize: TWGPUExtent2D);
   end;
 
   PWGPURenderPassStorageAttachment = ^TWGPURenderPassStorageAttachment;
@@ -2630,6 +2795,7 @@ type
     loadOp: TWGPULoadOp;
     storeOp: TWGPUStoreOp;
     clearValue: TWGPUColor;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aoffset: Tuint64_t; Astorage: TWGPUTextureView; AloadOp: TWGPULoadOp; AstoreOp: TWGPUStoreOp; AclearValue: TWGPUColor);
   end;
 
   PWGPURequestAdapterOptions = ^TWGPURequestAdapterOptions;
@@ -2640,6 +2806,7 @@ type
     forceFallbackAdapter: TWGPUBool;
     backendType: TWGPUBackendType;
     compatibleSurface: TWGPUSurface;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AfeatureLevel: TWGPUFeatureLevel; ApowerPreference: TWGPUPowerPreference; AforceFallbackAdapter: TWGPUBool; AbackendType: TWGPUBackendType; AcompatibleSurface: TWGPUSurface);
   end;
 
   PWGPUSamplerDescriptor = ^TWGPUSamplerDescriptor;
@@ -2656,36 +2823,42 @@ type
     lodMaxClamp: single;
     compare: TWGPUCompareFunction;
     maxAnisotropy: Tuint16_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AaddressModeU: TWGPUAddressMode; AaddressModeV: TWGPUAddressMode; AaddressModeW: TWGPUAddressMode; AmagFilter: TWGPUFilterMode; AminFilter: TWGPUFilterMode; AmipmapFilter: TWGPUMipmapFilterMode; AlodMinClamp: single; AlodMaxClamp: single; Acompare: TWGPUCompareFunction; AmaxAnisotropy: Tuint16_t);
   end;
 
   PWGPUShaderModuleDescriptor = ^TWGPUShaderModuleDescriptor;
   TWGPUShaderModuleDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUSharedBufferMemoryDescriptor = ^TWGPUSharedBufferMemoryDescriptor;
   TWGPUSharedBufferMemoryDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUSharedFenceDescriptor = ^TWGPUSharedFenceDescriptor;
   TWGPUSharedFenceDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUSharedFenceExportInfo = ^TWGPUSharedFenceExportInfo;
   TWGPUSharedFenceExportInfo = record
     nextInChain: PWGPUChainedStruct;
     _type: TWGPUSharedFenceType;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Atype: TWGPUSharedFenceType);
   end;
 
   PWGPUSharedTextureMemoryAHardwareBufferProperties = ^TWGPUSharedTextureMemoryAHardwareBufferProperties;
   TWGPUSharedTextureMemoryAHardwareBufferProperties = record
     chain: TWGPUChainedStruct;
     yCbCrInfo: TWGPUYCbCrVkDescriptor;
+    constructor Init(Achain: TWGPUChainedStruct; AyCbCrInfo: TWGPUYCbCrVkDescriptor);
   end;
 
   PWGPUSharedTextureMemoryBeginAccessDescriptor = ^TWGPUSharedTextureMemoryBeginAccessDescriptor;
@@ -2697,6 +2870,7 @@ type
     fences: PWGPUSharedFence;
     signaledValueCount: Tsize_t;
     signaledValues: Puint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AconcurrentRead: TWGPUBool; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
   end;
 
   PWGPUSharedTextureMemoryDmaBufDescriptor = ^TWGPUSharedTextureMemoryDmaBufDescriptor;
@@ -2707,24 +2881,28 @@ type
     drmModifier: Tuint64_t;
     planeCount: Tsize_t;
     planes: PWGPUSharedTextureMemoryDmaBufPlane;
+    constructor Init(Achain: TWGPUChainedStruct; Asize: TWGPUExtent3D; AdrmFormat: Tuint32_t; AdrmModifier: Tuint64_t; AplaneCount: Tsize_t; Aplanes: PWGPUSharedTextureMemoryDmaBufPlane);
   end;
 
   PWGPUSharedTextureMemoryMetalEndAccessState = ^TWGPUSharedTextureMemoryMetalEndAccessState;
   TWGPUSharedTextureMemoryMetalEndAccessState = record
     chain: TWGPUChainedStruct;
     commandsScheduledFuture: TWGPUFuture;
+    constructor Init(Achain: TWGPUChainedStruct; AcommandsScheduledFuture: TWGPUFuture);
   end;
 
   PWGPUSurfaceDescriptor = ^TWGPUSurfaceDescriptor;
   TWGPUSurfaceDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUTexelCopyBufferInfo = ^TWGPUTexelCopyBufferInfo;
   TWGPUTexelCopyBufferInfo = record
     layout: TWGPUTexelCopyBufferLayout;
     buffer: TWGPUBuffer;
+    constructor Init(Alayout: TWGPUTexelCopyBufferLayout; Abuffer: TWGPUBuffer);
   end;
 
   PWGPUTexelCopyTextureInfo = ^TWGPUTexelCopyTextureInfo;
@@ -2733,12 +2911,14 @@ type
     mipLevel: Tuint32_t;
     origin: TWGPUOrigin3D;
     aspect: TWGPUTextureAspect;
+    constructor Init(Atexture: TWGPUTexture; AmipLevel: Tuint32_t; Aorigin: TWGPUOrigin3D; Aaspect: TWGPUTextureAspect);
   end;
 
   PWGPUTextureComponentSwizzleDescriptor = ^TWGPUTextureComponentSwizzleDescriptor;
   TWGPUTextureComponentSwizzleDescriptor = record
     chain: TWGPUChainedStruct;
     swizzle: TWGPUTextureComponentSwizzle;
+    constructor Init(Achain: TWGPUChainedStruct; Aswizzle: TWGPUTextureComponentSwizzle);
   end;
 
   PWGPUTextureDescriptor = ^TWGPUTextureDescriptor;
@@ -2753,6 +2933,7 @@ type
     sampleCount: Tuint32_t;
     viewFormatCount: Tsize_t;
     viewFormats: PWGPUTextureFormat;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Ausage: TWGPUTextureUsage; Adimension: TWGPUTextureDimension; Asize: TWGPUExtent3D; Aformat: TWGPUTextureFormat; AmipLevelCount: Tuint32_t; AsampleCount: Tuint32_t; AviewFormatCount: Tsize_t; AviewFormats: PWGPUTextureFormat);
   end;
 
   PWGPUVertexBufferLayout = ^TWGPUVertexBufferLayout;
@@ -2762,6 +2943,7 @@ type
     arrayStride: Tuint64_t;
     attributeCount: Tsize_t;
     attributes: PWGPUVertexAttribute;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AstepMode: TWGPUVertexStepMode; AarrayStride: Tuint64_t; AattributeCount: Tsize_t; Aattributes: PWGPUVertexAttribute);
   end;
 
   PWGPUAdapterInfo = ^TWGPUAdapterInfo;
@@ -2777,6 +2959,7 @@ type
     deviceID: Tuint32_t;
     subgroupMinSize: Tuint32_t;
     subgroupMaxSize: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Avendor: TWGPUStringView; Aarchitecture: TWGPUStringView; Adevice: TWGPUStringView; Adescription: TWGPUStringView; AbackendType: TWGPUBackendType; AadapterType: TWGPUAdapterType; AvendorID: Tuint32_t; AdeviceID: Tuint32_t; AsubgroupMinSize: Tuint32_t; AsubgroupMaxSize: Tuint32_t);
   end;
 
   PWGPUBindGroupDescriptor = ^TWGPUBindGroupDescriptor;
@@ -2786,6 +2969,7 @@ type
     layout: TWGPUBindGroupLayout;
     entryCount: Tsize_t;
     entries: PWGPUBindGroupEntry;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Alayout: TWGPUBindGroupLayout; AentryCount: Tsize_t; Aentries: PWGPUBindGroupEntry);
   end;
 
   PWGPUBindGroupLayoutDescriptor = ^TWGPUBindGroupLayoutDescriptor;
@@ -2794,6 +2978,7 @@ type
     _label: TWGPUStringView;
     entryCount: Tsize_t;
     entries: PWGPUBindGroupLayoutEntry;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AentryCount: Tsize_t; Aentries: PWGPUBindGroupLayoutEntry);
   end;
 
   PWGPUColorTargetState = ^TWGPUColorTargetState;
@@ -2802,12 +2987,14 @@ type
     format: TWGPUTextureFormat;
     blend: PWGPUBlendState;
     writeMask: TWGPUColorWriteMask;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Aformat: TWGPUTextureFormat; Ablend: PWGPUBlendState; AwriteMask: TWGPUColorWriteMask);
   end;
 
   TWGPUCompilationInfo = record
     nextInChain: PWGPUChainedStruct;
     messageCount: Tsize_t;
     messages: PWGPUCompilationMessage;
+    constructor Init(AnextInChain: PWGPUChainedStruct; AmessageCount: Tsize_t; Amessages: PWGPUCompilationMessage);
   end;
 
   PWGPUComputePipelineDescriptor = ^TWGPUComputePipelineDescriptor;
@@ -2816,11 +3003,13 @@ type
     _label: TWGPUStringView;
     layout: TWGPUPipelineLayout;
     compute: TWGPUComputeState;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Alayout: TWGPUPipelineLayout; Acompute: TWGPUComputeState);
   end;
 
   PWGPUDawnFormatCapabilities = ^TWGPUDawnFormatCapabilities;
   TWGPUDawnFormatCapabilities = record
     nextInChain: PWGPUChainedStruct;
+    constructor Init(AnextInChain: PWGPUChainedStruct);
   end;
 
   PWGPUDeviceDescriptor = ^TWGPUDeviceDescriptor;
@@ -2833,6 +3022,7 @@ type
     defaultQueue: TWGPUQueueDescriptor;
     deviceLostCallbackInfo: TWGPUDeviceLostCallbackInfo;
     uncapturedErrorCallbackInfo: TWGPUUncapturedErrorCallbackInfo;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; ArequiredFeatureCount: Tsize_t; ArequiredFeatures: PWGPUFeatureName; ArequiredLimits: PWGPULimits; AdefaultQueue: TWGPUQueueDescriptor; AdeviceLostCallbackInfo: TWGPUDeviceLostCallbackInfo; AuncapturedErrorCallbackInfo: TWGPUUncapturedErrorCallbackInfo);
   end;
 
   PWGPUPipelineLayoutDescriptor = ^TWGPUPipelineLayoutDescriptor;
@@ -2842,6 +3032,7 @@ type
     bindGroupLayoutCount: Tsize_t;
     bindGroupLayouts: PWGPUBindGroupLayout;
     immediateSize: Tuint32_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AbindGroupLayoutCount: Tsize_t; AbindGroupLayouts: PWGPUBindGroupLayout; AimmediateSize: Tuint32_t);
   end;
 
   PWGPURenderPassPixelLocalStorage = ^TWGPURenderPassPixelLocalStorage;
@@ -2850,12 +3041,14 @@ type
     totalPixelLocalStorageSize: Tuint64_t;
     storageAttachmentCount: Tsize_t;
     storageAttachments: PWGPURenderPassStorageAttachment;
+    constructor Init(Achain: TWGPUChainedStruct; AtotalPixelLocalStorageSize: Tuint64_t; AstorageAttachmentCount: Tsize_t; AstorageAttachments: PWGPURenderPassStorageAttachment);
   end;
 
   PWGPUSharedTextureMemoryDescriptor = ^TWGPUSharedTextureMemoryDescriptor;
   TWGPUSharedTextureMemoryDescriptor = record
     nextInChain: PWGPUChainedStruct;
     _label: TWGPUStringView;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
   end;
 
   PWGPUSharedTextureMemoryEndAccessState = ^TWGPUSharedTextureMemoryEndAccessState;
@@ -2866,6 +3059,7 @@ type
     fences: PWGPUSharedFence;
     signaledValueCount: Tsize_t;
     signaledValues: Puint64_t;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
   end;
 
   PWGPUSharedTextureMemoryProperties = ^TWGPUSharedTextureMemoryProperties;
@@ -2874,6 +3068,7 @@ type
     usage: TWGPUTextureUsage;
     size: TWGPUExtent3D;
     format: TWGPUTextureFormat;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Ausage: TWGPUTextureUsage; Asize: TWGPUExtent3D; Aformat: TWGPUTextureFormat);
   end;
 
   PWGPUTextureViewDescriptor = ^TWGPUTextureViewDescriptor;
@@ -2888,6 +3083,7 @@ type
     arrayLayerCount: Tuint32_t;
     aspect: TWGPUTextureAspect;
     usage: TWGPUTextureUsage;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Aformat: TWGPUTextureFormat; Adimension: TWGPUTextureViewDimension; AbaseMipLevel: Tuint32_t; AmipLevelCount: Tuint32_t; AbaseArrayLayer: Tuint32_t; AarrayLayerCount: Tuint32_t; Aaspect: TWGPUTextureAspect; Ausage: TWGPUTextureUsage);
   end;
 
   PWGPUVertexState = ^TWGPUVertexState;
@@ -2899,6 +3095,7 @@ type
     constants: PWGPUConstantEntry;
     bufferCount: Tsize_t;
     buffers: PWGPUVertexBufferLayout;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amodule: TWGPUShaderModule; AentryPoint: TWGPUStringView; AconstantCount: Tsize_t; Aconstants: PWGPUConstantEntry; AbufferCount: Tsize_t; Abuffers: PWGPUVertexBufferLayout);
   end;
 
   PWGPUFragmentState = ^TWGPUFragmentState;
@@ -2910,6 +3107,7 @@ type
     constants: PWGPUConstantEntry;
     targetCount: Tsize_t;
     targets: PWGPUColorTargetState;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Amodule: TWGPUShaderModule; AentryPoint: TWGPUStringView; AconstantCount: Tsize_t; Aconstants: PWGPUConstantEntry; AtargetCount: Tsize_t; Atargets: PWGPUColorTargetState);
   end;
 
   PWGPURenderPassDescriptor = ^TWGPURenderPassDescriptor;
@@ -2921,6 +3119,7 @@ type
     depthStencilAttachment: PWGPURenderPassDepthStencilAttachment;
     occlusionQuerySet: TWGPUQuerySet;
     timestampWrites: PWGPUPassTimestampWrites;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AcolorAttachmentCount: Tsize_t; AcolorAttachments: PWGPURenderPassColorAttachment; AdepthStencilAttachment: PWGPURenderPassDepthStencilAttachment; AocclusionQuerySet: TWGPUQuerySet; AtimestampWrites: PWGPUPassTimestampWrites);
   end;
 
   PWGPURenderPipelineDescriptor = ^TWGPURenderPipelineDescriptor;
@@ -2933,6 +3132,7 @@ type
     depthStencil: PWGPUDepthStencilState;
     multisample: TWGPUMultisampleState;
     fragment: PWGPUFragmentState;
+    constructor Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Alayout: TWGPUPipelineLayout; Avertex: TWGPUVertexState; Aprimitive: TWGPUPrimitiveState; AdepthStencil: PWGPUDepthStencilState; Amultisample: TWGPUMultisampleState; Afragment: PWGPUFragmentState);
   end;
 
 function emscripten_webgpu_get_device: TWGPUDevice; cdecl; external libwebgpu_dawn;
@@ -3548,5 +3748,1568 @@ procedure wgpuTextureViewRelease(textureView: TWGPUTextureView); cdecl; external
 
 
 implementation
+
+constructor TWGPUStringView.Init(Adata: Pchar; Alength: Tsize_t);
+begin
+  Self.data := Adata;
+  Self.length := Alength;
+end;
+
+constructor TWGPUChainedStruct.Init(Anext: PWGPUChainedStruct; AsType: TWGPUSType);
+begin
+  Self.next := Anext;
+  Self.sType := AsType;
+end;
+
+constructor TWGPUBufferMapCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUBufferMapCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUCompilationInfoCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUCompilationInfoCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUCreateComputePipelineAsyncCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUCreateComputePipelineAsyncCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUCreateRenderPipelineAsyncCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUCreateRenderPipelineAsyncCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUDawnLoadCacheDataCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPUDawnLoadCacheDataCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUDawnStoreCacheDataCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPUDawnStoreCacheDataCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUDeviceLostCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUDeviceLostCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUDisposeCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUDisposeCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPULoggingCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPULoggingCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUPopErrorScopeCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUPopErrorScopeCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUQueueWorkDoneCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPUQueueWorkDoneCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPURequestAdapterCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPURequestAdapterCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPURequestDeviceCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Amode: TWGPUCallbackMode; Acallback: TWGPURequestDeviceCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.mode := Amode;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUUncapturedErrorCallbackInfo.Init(AnextInChain: PWGPUChainedStruct; Acallback: TWGPUUncapturedErrorCallback; Auserdata1: pointer; Auserdata2: pointer);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.callback := Acallback;
+  Self.userdata1 := Auserdata1;
+  Self.userdata2 := Auserdata2;
+end;
+
+constructor TWGPUAdapterPropertiesD3D.Init(Achain: TWGPUChainedStruct; AshaderModel: Tuint32_t; AadapterLUIDLowPart: Tuint32_t; AadapterLUIDHighPart: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.shaderModel := AshaderModel;
+  Self.adapterLUIDLowPart := AadapterLUIDLowPart;
+  Self.adapterLUIDHighPart := AadapterLUIDHighPart;
+end;
+
+constructor TWGPUAdapterPropertiesDrm.Init(Achain: TWGPUChainedStruct; AhasPrimary: TWGPUBool; AhasRender: TWGPUBool; AprimaryMajor: Tuint64_t; AprimaryMinor: Tuint64_t; ArenderMajor: Tuint64_t; ArenderMinor: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.hasPrimary := AhasPrimary;
+  Self.hasRender := AhasRender;
+  Self.primaryMajor := AprimaryMajor;
+  Self.primaryMinor := AprimaryMinor;
+  Self.renderMajor := ArenderMajor;
+  Self.renderMinor := ArenderMinor;
+end;
+
+constructor TWGPUAdapterPropertiesVk.Init(Achain: TWGPUChainedStruct; AdriverVersion: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.driverVersion := AdriverVersion;
+end;
+
+constructor TWGPUAdapterPropertiesWGPU.Init(Achain: TWGPUChainedStruct; AbackendType: TWGPUBackendType);
+begin
+  Self.chain := Achain;
+  Self.backendType := AbackendType;
+end;
+
+constructor TWGPUBindingResource.Init(AnextInChain: PWGPUChainedStruct; Abuffer: TWGPUBuffer; Aoffset: Tuint64_t; Asize: Tuint64_t; Asampler: TWGPUSampler; AtextureView: TWGPUTextureView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.buffer := Abuffer;
+  Self.offset := Aoffset;
+  Self.size := Asize;
+  Self.sampler := Asampler;
+  Self.textureView := AtextureView;
+end;
+
+constructor TWGPUBlendComponent.Init(Aoperation: TWGPUBlendOperation; AsrcFactor: TWGPUBlendFactor; AdstFactor: TWGPUBlendFactor);
+begin
+  Self.operation := Aoperation;
+  Self.srcFactor := AsrcFactor;
+  Self.dstFactor := AdstFactor;
+end;
+
+constructor TWGPUBufferBindingLayout.Init(AnextInChain: PWGPUChainedStruct; Atype: TWGPUBufferBindingType; AhasDynamicOffset: TWGPUBool; AminBindingSize: Tuint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._type := Atype;
+  Self.hasDynamicOffset := AhasDynamicOffset;
+  Self.minBindingSize := AminBindingSize;
+end;
+
+constructor TWGPUBufferHostMappedPointer.Init(Achain: TWGPUChainedStruct; Apointer: pointer; AdisposeCallback: TWGPUCallback; Auserdata: pointer);
+begin
+  Self.chain := Achain;
+  Self.pointer := Apointer;
+  Self.disposeCallback := AdisposeCallback;
+  Self.userdata := Auserdata;
+end;
+
+constructor TWGPUColor.Init(Ar: double; Ag: double; Ab: double; Aa: double);
+begin
+  Self.r := Ar;
+  Self.g := Ag;
+  Self.b := Ab;
+  Self.a := Aa;
+end;
+
+constructor TWGPUColorSpaceDawn.Init(AnextInChain: PWGPUChainedStruct; Aprimaries: TWGPUColorSpacePrimariesDawn; Atransfer: TWGPUColorSpaceTransferDawn; AyCbCrRange: TWGPUColorSpaceYCbCrRangeDawn; AyCbCrMatrix: TWGPUColorSpaceYCbCrMatrixDawn; AhdrReferenceWhiteLuminance: single);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.primaries := Aprimaries;
+  Self.transfer := Atransfer;
+  Self.yCbCrRange := AyCbCrRange;
+  Self.yCbCrMatrix := AyCbCrMatrix;
+  Self.hdrReferenceWhiteLuminance := AhdrReferenceWhiteLuminance;
+end;
+
+constructor TWGPUColorTargetStateExpandResolveTextureDawn.Init(Achain: TWGPUChainedStruct; Aenabled: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.enabled := Aenabled;
+end;
+
+constructor TWGPUCommandBufferDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUCompatibilityModeLimits.Init(Achain: TWGPUChainedStruct; AmaxStorageBuffersInVertexStage: Tuint32_t; AmaxStorageTexturesInVertexStage: Tuint32_t; AmaxStorageBuffersInFragmentStage: Tuint32_t; AmaxStorageTexturesInFragmentStage: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.maxStorageBuffersInVertexStage := AmaxStorageBuffersInVertexStage;
+  Self.maxStorageTexturesInVertexStage := AmaxStorageTexturesInVertexStage;
+  Self.maxStorageBuffersInFragmentStage := AmaxStorageBuffersInFragmentStage;
+  Self.maxStorageTexturesInFragmentStage := AmaxStorageTexturesInFragmentStage;
+end;
+
+constructor TWGPUConstantEntry.Init(AnextInChain: PWGPUChainedStruct; Akey: TWGPUStringView; Avalue: double);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.key := Akey;
+  Self.value := Avalue;
+end;
+
+constructor TWGPUCopyTextureForBrowserOptions.Init(AnextInChain: PWGPUChainedStruct; AflipY: TWGPUBool; AneedsColorSpaceConversion: TWGPUBool; AsrcAlphaMode: TWGPUAlphaMode; AsrcTransferFunctionParameters: Psingle; AconversionMatrix: Psingle; AdstTransferFunctionParameters: Psingle; AdstAlphaMode: TWGPUAlphaMode; AinternalUsage: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.flipY := AflipY;
+  Self.needsColorSpaceConversion := AneedsColorSpaceConversion;
+  Self.srcAlphaMode := AsrcAlphaMode;
+  Self.srcTransferFunctionParameters := AsrcTransferFunctionParameters;
+  Self.conversionMatrix := AconversionMatrix;
+  Self.dstTransferFunctionParameters := AdstTransferFunctionParameters;
+  Self.dstAlphaMode := AdstAlphaMode;
+  Self.internalUsage := AinternalUsage;
+end;
+
+constructor TWGPUDawnAdapterPropertiesPowerPreference.Init(Achain: TWGPUChainedStruct; ApowerPreference: TWGPUPowerPreference);
+begin
+  Self.chain := Achain;
+  Self.powerPreference := ApowerPreference;
+end;
+
+constructor TWGPUDawnBufferDescriptorErrorInfoFromWireClient.Init(Achain: TWGPUChainedStruct; AoutOfMemory: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.outOfMemory := AoutOfMemory;
+end;
+
+constructor TWGPUDawnCacheDeviceDescriptor.Init(Achain: TWGPUChainedStruct; AisolationKey: TWGPUStringView; AdawnLoadCacheDataCallbackInfo: TWGPUDawnLoadCacheDataCallbackInfo; AdawnStoreCacheDataCallbackInfo: TWGPUDawnStoreCacheDataCallbackInfo);
+begin
+  Self.chain := Achain;
+  Self.isolationKey := AisolationKey;
+  Self.dawnLoadCacheDataCallbackInfo := AdawnLoadCacheDataCallbackInfo;
+  Self.dawnStoreCacheDataCallbackInfo := AdawnStoreCacheDataCallbackInfo;
+end;
+
+constructor TWGPUDawnCompilationMessageUtf16.Init(Achain: TWGPUChainedStruct; AlinePos: Tuint64_t; Aoffset: Tuint64_t; Alength: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.linePos := AlinePos;
+  Self.offset := Aoffset;
+  Self.length := Alength;
+end;
+
+constructor TWGPUDawnConsumeAdapterDescriptor.Init(Achain: TWGPUChainedStruct; AconsumeAdapter: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.consumeAdapter := AconsumeAdapter;
+end;
+
+constructor TWGPUDawnDeviceAllocatorControl.Init(Achain: TWGPUChainedStruct; AallocatorHeapBlockSize: Tsize_t);
+begin
+  Self.chain := Achain;
+  Self.allocatorHeapBlockSize := AallocatorHeapBlockSize;
+end;
+
+constructor TWGPUDawnDrmFormatProperties.Init(Amodifier: Tuint64_t; AmodifierPlaneCount: Tuint32_t);
+begin
+  Self.modifier := Amodifier;
+  Self.modifierPlaneCount := AmodifierPlaneCount;
+end;
+
+constructor TWGPUDawnEncoderInternalUsageDescriptor.Init(Achain: TWGPUChainedStruct; AuseInternalUsages: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.useInternalUsages := AuseInternalUsages;
+end;
+
+constructor TWGPUDawnFakeBufferOOMForTesting.Init(Achain: TWGPUChainedStruct; AfakeOOMAtWireClientMap: TWGPUBool; AfakeOOMAtNativeMap: TWGPUBool; AfakeOOMAtDevice: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.fakeOOMAtWireClientMap := AfakeOOMAtWireClientMap;
+  Self.fakeOOMAtNativeMap := AfakeOOMAtNativeMap;
+  Self.fakeOOMAtDevice := AfakeOOMAtDevice;
+end;
+
+constructor TWGPUDawnFakeDeviceInitializeErrorForTesting.Init(Achain: TWGPUChainedStruct);
+begin
+  Self.chain := Achain;
+end;
+
+constructor TWGPUDawnHostMappedPointerLimits.Init(Achain: TWGPUChainedStruct; AhostMappedPointerAlignment: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.hostMappedPointerAlignment := AhostMappedPointerAlignment;
+end;
+
+constructor TWGPUDawnInjectedInvalidSType.Init(Achain: TWGPUChainedStruct; AinvalidSType: TWGPUSType);
+begin
+  Self.chain := Achain;
+  Self.invalidSType := AinvalidSType;
+end;
+
+constructor TWGPUDawnRenderPassSampleCount.Init(Achain: TWGPUChainedStruct; AsampleCount: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.sampleCount := AsampleCount;
+end;
+
+constructor TWGPUDawnShaderModuleSPIRVOptionsDescriptor.Init(Achain: TWGPUChainedStruct; AallowNonUniformDerivatives: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.allowNonUniformDerivatives := AallowNonUniformDerivatives;
+end;
+
+constructor TWGPUDawnShaderSourceSPIRV.Init(Achain: TWGPUChainedStruct; AcodeSize: Tsize_t; Acode: Puint32_t);
+begin
+  Self.chain := Achain;
+  Self.codeSize := AcodeSize;
+  Self.code := Acode;
+end;
+
+constructor TWGPUDawnTexelCopyBufferRowAlignmentLimits.Init(Achain: TWGPUChainedStruct; AminTexelCopyBufferRowAlignment: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.minTexelCopyBufferRowAlignment := AminTexelCopyBufferRowAlignment;
+end;
+
+constructor TWGPUDawnTextureInternalUsageDescriptor.Init(Achain: TWGPUChainedStruct; AinternalUsage: TWGPUTextureUsage);
+begin
+  Self.chain := Achain;
+  Self.internalUsage := AinternalUsage;
+end;
+
+constructor TWGPUDawnTogglesDescriptor.Init(Achain: TWGPUChainedStruct; AenabledToggleCount: Tsize_t; AenabledToggles: PPchar; AdisabledToggleCount: Tsize_t; AdisabledToggles: PPchar);
+begin
+  Self.chain := Achain;
+  Self.enabledToggleCount := AenabledToggleCount;
+  Self.enabledToggles := AenabledToggles;
+  Self.disabledToggleCount := AdisabledToggleCount;
+  Self.disabledToggles := AdisabledToggles;
+end;
+
+constructor TWGPUDawnWGSLBlocklist.Init(Achain: TWGPUChainedStruct; AblocklistedFeatureCount: Tsize_t; AblocklistedFeatures: PPchar);
+begin
+  Self.chain := Achain;
+  Self.blocklistedFeatureCount := AblocklistedFeatureCount;
+  Self.blocklistedFeatures := AblocklistedFeatures;
+end;
+
+constructor TWGPUDawnWireWGSLControl.Init(Achain: TWGPUChainedStruct; AenableExperimental: TWGPUBool; AenableUnsafe: TWGPUBool; AenableTesting: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.enableExperimental := AenableExperimental;
+  Self.enableUnsafe := AenableUnsafe;
+  Self.enableTesting := AenableTesting;
+end;
+
+constructor TWGPUEmscriptenSurfaceSourceCanvasHTMLSelector.Init(Achain: TWGPUChainedStruct; Aselector: TWGPUStringView);
+begin
+  Self.chain := Achain;
+  Self.selector := Aselector;
+end;
+
+constructor TWGPUExtent2D.Init(Awidth: Tuint32_t; Aheight: Tuint32_t);
+begin
+  Self.width := Awidth;
+  Self.height := Aheight;
+end;
+
+constructor TWGPUExtent3D.Init(Awidth: Tuint32_t; Aheight: Tuint32_t; AdepthOrArrayLayers: Tuint32_t);
+begin
+  Self.width := Awidth;
+  Self.height := Aheight;
+  Self.depthOrArrayLayers := AdepthOrArrayLayers;
+end;
+
+constructor TWGPUExternalTextureBindingEntry.Init(Achain: TWGPUChainedStruct; AexternalTexture: TWGPUExternalTexture);
+begin
+  Self.chain := Achain;
+  Self.externalTexture := AexternalTexture;
+end;
+
+constructor TWGPUExternalTextureBindingLayout.Init(Achain: TWGPUChainedStruct);
+begin
+  Self.chain := Achain;
+end;
+
+constructor TWGPUFuture.Init(Aid: Tuint64_t);
+begin
+  Self.id := Aid;
+end;
+
+constructor TWGPUInstanceLimits.Init(AnextInChain: PWGPUChainedStruct; AtimedWaitAnyMaxCount: Tsize_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.timedWaitAnyMaxCount := AtimedWaitAnyMaxCount;
+end;
+
+constructor TWGPUINTERNAL_HAVE_EMDAWNWEBGPU_HEADER.Init(Aunused: TWGPUBool);
+begin
+  Self.unused := Aunused;
+end;
+
+constructor TWGPUMemoryHeapInfo.Init(Aproperties: TWGPUHeapProperty; Asize: Tuint64_t);
+begin
+  Self.properties := Aproperties;
+  Self.size := Asize;
+end;
+
+constructor TWGPUMultisampleState.Init(AnextInChain: PWGPUChainedStruct; Acount: Tuint32_t; Amask: Tuint32_t; AalphaToCoverageEnabled: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.count := Acount;
+  Self.mask := Amask;
+  Self.alphaToCoverageEnabled := AalphaToCoverageEnabled;
+end;
+
+constructor TWGPUOrigin2D.Init(Ax: Tuint32_t; Ay: Tuint32_t);
+begin
+  Self.x := Ax;
+  Self.y := Ay;
+end;
+
+constructor TWGPUOrigin3D.Init(Ax: Tuint32_t; Ay: Tuint32_t; Az: Tuint32_t);
+begin
+  Self.x := Ax;
+  Self.y := Ay;
+  Self.z := Az;
+end;
+
+constructor TWGPUPassTimestampWrites.Init(AnextInChain: PWGPUChainedStruct; AquerySet: TWGPUQuerySet; AbeginningOfPassWriteIndex: Tuint32_t; AendOfPassWriteIndex: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.querySet := AquerySet;
+  Self.beginningOfPassWriteIndex := AbeginningOfPassWriteIndex;
+  Self.endOfPassWriteIndex := AendOfPassWriteIndex;
+end;
+
+constructor TWGPUPipelineLayoutResourceTable.Init(Achain: TWGPUChainedStruct; AusesResourceTable: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.usesResourceTable := AusesResourceTable;
+end;
+
+constructor TWGPUPipelineLayoutStorageAttachment.Init(AnextInChain: PWGPUChainedStruct; Aoffset: Tuint64_t; Aformat: TWGPUTextureFormat);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.offset := Aoffset;
+  Self.format := Aformat;
+end;
+
+constructor TWGPUPrimitiveState.Init(AnextInChain: PWGPUChainedStruct; Atopology: TWGPUPrimitiveTopology; AstripIndexFormat: TWGPUIndexFormat; AfrontFace: TWGPUFrontFace; AcullMode: TWGPUCullMode; AunclippedDepth: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.topology := Atopology;
+  Self.stripIndexFormat := AstripIndexFormat;
+  Self.frontFace := AfrontFace;
+  Self.cullMode := AcullMode;
+  Self.unclippedDepth := AunclippedDepth;
+end;
+
+constructor TWGPUQuerySetDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Atype: TWGPUQueryType; Acount: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self._type := Atype;
+  Self.count := Acount;
+end;
+
+constructor TWGPUQueueDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPURenderBundleDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPURenderBundleEncoderResourceTable.Init(Achain: TWGPUChainedStruct; AusesResourceTable: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.usesResourceTable := AusesResourceTable;
+end;
+
+constructor TWGPURenderPassDepthStencilAttachment.Init(AnextInChain: PWGPUChainedStruct; Aview: TWGPUTextureView; AdepthLoadOp: TWGPULoadOp; AdepthStoreOp: TWGPUStoreOp; AdepthClearValue: single; AdepthReadOnly: TWGPUBool; AstencilLoadOp: TWGPULoadOp; AstencilStoreOp: TWGPUStoreOp; AstencilClearValue: Tuint32_t; AstencilReadOnly: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.view := Aview;
+  Self.depthLoadOp := AdepthLoadOp;
+  Self.depthStoreOp := AdepthStoreOp;
+  Self.depthClearValue := AdepthClearValue;
+  Self.depthReadOnly := AdepthReadOnly;
+  Self.stencilLoadOp := AstencilLoadOp;
+  Self.stencilStoreOp := AstencilStoreOp;
+  Self.stencilClearValue := AstencilClearValue;
+  Self.stencilReadOnly := AstencilReadOnly;
+end;
+
+constructor TWGPURenderPassDescriptorResolveRect.Init(Achain: TWGPUChainedStruct; AcolorOffsetX: Tuint32_t; AcolorOffsetY: Tuint32_t; AresolveOffsetX: Tuint32_t; AresolveOffsetY: Tuint32_t; Awidth: Tuint32_t; Aheight: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.colorOffsetX := AcolorOffsetX;
+  Self.colorOffsetY := AcolorOffsetY;
+  Self.resolveOffsetX := AresolveOffsetX;
+  Self.resolveOffsetY := AresolveOffsetY;
+  Self.width := Awidth;
+  Self.height := Aheight;
+end;
+
+constructor TWGPURenderPassMaxDrawCount.Init(Achain: TWGPUChainedStruct; AmaxDrawCount: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.maxDrawCount := AmaxDrawCount;
+end;
+
+constructor TWGPURequestAdapterWebGPUBackendOptions.Init(Achain: TWGPUChainedStruct);
+begin
+  Self.chain := Achain;
+end;
+
+constructor TWGPURequestAdapterWebXROptions.Init(Achain: TWGPUChainedStruct; AxrCompatible: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.xrCompatible := AxrCompatible;
+end;
+
+constructor TWGPUResourceTableDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Asize: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.size := Asize;
+end;
+
+constructor TWGPUSamplerBindingLayout.Init(AnextInChain: PWGPUChainedStruct; Atype: TWGPUSamplerBindingType);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._type := Atype;
+end;
+
+constructor TWGPUShaderModuleCompilationOptions.Init(Achain: TWGPUChainedStruct; AstrictMath: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.strictMath := AstrictMath;
+end;
+
+constructor TWGPUShaderSourceSPIRV.Init(Achain: TWGPUChainedStruct; AcodeSize: Tuint32_t; Acode: Puint32_t);
+begin
+  Self.chain := Achain;
+  Self.codeSize := AcodeSize;
+  Self.code := Acode;
+end;
+
+constructor TWGPUShaderSourceWGSL.Init(Achain: TWGPUChainedStruct; Acode: TWGPUStringView);
+begin
+  Self.chain := Achain;
+  Self.code := Acode;
+end;
+
+constructor TWGPUSharedBufferMemoryBeginAccessDescriptor.Init(AnextInChain: PWGPUChainedStruct; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.initialized := Ainitialized;
+  Self.fenceCount := AfenceCount;
+  Self.fences := Afences;
+  Self.signaledValueCount := AsignaledValueCount;
+  Self.signaledValues := AsignaledValues;
+end;
+
+constructor TWGPUSharedBufferMemoryEndAccessState.Init(AnextInChain: PWGPUChainedStruct; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.initialized := Ainitialized;
+  Self.fenceCount := AfenceCount;
+  Self.fences := Afences;
+  Self.signaledValueCount := AsignaledValueCount;
+  Self.signaledValues := AsignaledValues;
+end;
+
+constructor TWGPUSharedBufferMemoryFromWindowsHandleDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: pointer; Asize: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+  Self.size := Asize;
+end;
+
+constructor TWGPUSharedBufferMemoryHostPointerDescriptor.Init(Achain: TWGPUChainedStruct; Apointer: pointer; Asize: Tuint64_t; AdisposeCallbackInfo: TWGPUDisposeCallbackInfo);
+begin
+  Self.chain := Achain;
+  Self.pointer := Apointer;
+  Self.size := Asize;
+  Self.disposeCallbackInfo := AdisposeCallbackInfo;
+end;
+
+constructor TWGPUSharedBufferMemoryProperties.Init(AnextInChain: PWGPUChainedStruct; Ausage: TWGPUBufferUsage; Asize: Tuint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.usage := Ausage;
+  Self.size := Asize;
+end;
+
+constructor TWGPUSharedFenceDXGISharedHandleDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: pointer);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceDXGISharedHandleExportInfo.Init(Achain: TWGPUChainedStruct; Ahandle: pointer);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceEGLSyncDescriptor.Init(Achain: TWGPUChainedStruct; Async: pointer);
+begin
+  Self.chain := Achain;
+  Self.sync := Async;
+end;
+
+constructor TWGPUSharedFenceEGLSyncExportInfo.Init(Achain: TWGPUChainedStruct; Async: pointer);
+begin
+  Self.chain := Achain;
+  Self.sync := Async;
+end;
+
+constructor TWGPUSharedFenceMTLSharedEventDescriptor.Init(Achain: TWGPUChainedStruct; AsharedEvent: pointer);
+begin
+  Self.chain := Achain;
+  Self.sharedEvent := AsharedEvent;
+end;
+
+constructor TWGPUSharedFenceMTLSharedEventExportInfo.Init(Achain: TWGPUChainedStruct; AsharedEvent: pointer);
+begin
+  Self.chain := Achain;
+  Self.sharedEvent := AsharedEvent;
+end;
+
+constructor TWGPUSharedFenceSyncFDDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: longint);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceSyncFDExportInfo.Init(Achain: TWGPUChainedStruct; Ahandle: longint);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceVkSemaphoreOpaqueFDDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: longint);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceVkSemaphoreOpaqueFDExportInfo.Init(Achain: TWGPUChainedStruct; Ahandle: longint);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceVkSemaphoreZirconHandleDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedFenceVkSemaphoreZirconHandleExportInfo.Init(Achain: TWGPUChainedStruct; Ahandle: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedTextureMemoryAHardwareBufferDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: pointer);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+end;
+
+constructor TWGPUSharedTextureMemoryD3D11BeginState.Init(Achain: TWGPUChainedStruct; ArequiresEndAccessFence: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.requiresEndAccessFence := ArequiresEndAccessFence;
+end;
+
+constructor TWGPUSharedTextureMemoryD3DSwapchainBeginState.Init(Achain: TWGPUChainedStruct; AisSwapchain: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.isSwapchain := AisSwapchain;
+end;
+
+constructor TWGPUSharedTextureMemoryDmaBufPlane.Init(Afd: longint; Aoffset: Tuint64_t; Astride: Tuint32_t);
+begin
+  Self.fd := Afd;
+  Self.offset := Aoffset;
+  Self.stride := Astride;
+end;
+
+constructor TWGPUSharedTextureMemoryDXGISharedHandleDescriptor.Init(Achain: TWGPUChainedStruct; Ahandle: pointer; AuseKeyedMutex: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.handle := Ahandle;
+  Self.useKeyedMutex := AuseKeyedMutex;
+end;
+
+constructor TWGPUSharedTextureMemoryEGLImageDescriptor.Init(Achain: TWGPUChainedStruct; Aimage: pointer);
+begin
+  Self.chain := Achain;
+  Self.image := Aimage;
+end;
+
+constructor TWGPUSharedTextureMemoryIOSurfaceDescriptor.Init(Achain: TWGPUChainedStruct; AioSurface: pointer; AallowStorageBinding: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.ioSurface := AioSurface;
+  Self.allowStorageBinding := AallowStorageBinding;
+end;
+
+constructor TWGPUSharedTextureMemoryOpaqueFDDescriptor.Init(Achain: TWGPUChainedStruct; AvkImageCreateInfo: pointer; AmemoryFD: longint; AmemoryTypeIndex: Tuint32_t; AallocationSize: Tuint64_t; AdedicatedAllocation: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.vkImageCreateInfo := AvkImageCreateInfo;
+  Self.memoryFD := AmemoryFD;
+  Self.memoryTypeIndex := AmemoryTypeIndex;
+  Self.allocationSize := AallocationSize;
+  Self.dedicatedAllocation := AdedicatedAllocation;
+end;
+
+constructor TWGPUSharedTextureMemoryVkDedicatedAllocationDescriptor.Init(Achain: TWGPUChainedStruct; AdedicatedAllocation: TWGPUBool);
+begin
+  Self.chain := Achain;
+  Self.dedicatedAllocation := AdedicatedAllocation;
+end;
+
+constructor TWGPUSharedTextureMemoryVkImageLayoutBeginState.Init(Achain: TWGPUChainedStruct; AoldLayout: Tint32_t; AnewLayout: Tint32_t);
+begin
+  Self.chain := Achain;
+  Self.oldLayout := AoldLayout;
+  Self.newLayout := AnewLayout;
+end;
+
+constructor TWGPUSharedTextureMemoryVkImageLayoutEndState.Init(Achain: TWGPUChainedStruct; AoldLayout: Tint32_t; AnewLayout: Tint32_t);
+begin
+  Self.chain := Achain;
+  Self.oldLayout := AoldLayout;
+  Self.newLayout := AnewLayout;
+end;
+
+constructor TWGPUSharedTextureMemoryZirconHandleDescriptor.Init(Achain: TWGPUChainedStruct; AmemoryFD: Tuint32_t; AallocationSize: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.memoryFD := AmemoryFD;
+  Self.allocationSize := AallocationSize;
+end;
+
+constructor TWGPUStaticSamplerBindingLayout.Init(Achain: TWGPUChainedStruct; Asampler: TWGPUSampler; AsampledTextureBinding: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.sampler := Asampler;
+  Self.sampledTextureBinding := AsampledTextureBinding;
+end;
+
+constructor TWGPUStencilFaceState.Init(Acompare: TWGPUCompareFunction; AfailOp: TWGPUStencilOperation; AdepthFailOp: TWGPUStencilOperation; ApassOp: TWGPUStencilOperation);
+begin
+  Self.compare := Acompare;
+  Self.failOp := AfailOp;
+  Self.depthFailOp := AdepthFailOp;
+  Self.passOp := ApassOp;
+end;
+
+constructor TWGPUStorageTextureBindingLayout.Init(AnextInChain: PWGPUChainedStruct; Aaccess: TWGPUStorageTextureAccess; Aformat: TWGPUTextureFormat; AviewDimension: TWGPUTextureViewDimension);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.access := Aaccess;
+  Self.format := Aformat;
+  Self.viewDimension := AviewDimension;
+end;
+
+constructor TWGPUSubgroupMatrixConfig.Init(AcomponentType: TWGPUSubgroupMatrixComponentType; AresultComponentType: TWGPUSubgroupMatrixComponentType; AM: Tuint32_t; AN: Tuint32_t; AK: Tuint32_t; AminSubgroupSize: Tuint32_t; AmaxSubgroupSize: Tuint32_t);
+begin
+  Self.componentType := AcomponentType;
+  Self.resultComponentType := AresultComponentType;
+  Self.M := AM;
+  Self.N := AN;
+  Self.K := AK;
+  Self.minSubgroupSize := AminSubgroupSize;
+  Self.maxSubgroupSize := AmaxSubgroupSize;
+end;
+
+constructor TWGPUSupportedFeatures.Init(AfeatureCount: Tsize_t; Afeatures: PWGPUFeatureName);
+begin
+  Self.featureCount := AfeatureCount;
+  Self.features := Afeatures;
+end;
+
+constructor TWGPUSupportedInstanceFeatures.Init(AfeatureCount: Tsize_t; Afeatures: PWGPUInstanceFeatureName);
+begin
+  Self.featureCount := AfeatureCount;
+  Self.features := Afeatures;
+end;
+
+constructor TWGPUSupportedWGSLLanguageFeatures.Init(AfeatureCount: Tsize_t; Afeatures: PWGPUWGSLLanguageFeatureName);
+begin
+  Self.featureCount := AfeatureCount;
+  Self.features := Afeatures;
+end;
+
+constructor TWGPUSurfaceCapabilities.Init(AnextInChain: PWGPUChainedStruct; Ausages: TWGPUTextureUsage; AformatCount: Tsize_t; Aformats: PWGPUTextureFormat; ApresentModeCount: Tsize_t; ApresentModes: PWGPUPresentMode; AalphaModeCount: Tsize_t; AalphaModes: PWGPUCompositeAlphaMode);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.usages := Ausages;
+  Self.formatCount := AformatCount;
+  Self.formats := Aformats;
+  Self.presentModeCount := ApresentModeCount;
+  Self.presentModes := ApresentModes;
+  Self.alphaModeCount := AalphaModeCount;
+  Self.alphaModes := AalphaModes;
+end;
+
+constructor TWGPUSurfaceColorManagement.Init(Achain: TWGPUChainedStruct; AcolorSpace: TWGPUPredefinedColorSpace; AtoneMappingMode: TWGPUToneMappingMode);
+begin
+  Self.chain := Achain;
+  Self.colorSpace := AcolorSpace;
+  Self.toneMappingMode := AtoneMappingMode;
+end;
+
+constructor TWGPUSurfaceConfiguration.Init(AnextInChain: PWGPUChainedStruct; Adevice: TWGPUDevice; Aformat: TWGPUTextureFormat; Ausage: TWGPUTextureUsage; Awidth: Tuint32_t; Aheight: Tuint32_t; AviewFormatCount: Tsize_t; AviewFormats: PWGPUTextureFormat; AalphaMode: TWGPUCompositeAlphaMode; ApresentMode: TWGPUPresentMode);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.device := Adevice;
+  Self.format := Aformat;
+  Self.usage := Ausage;
+  Self.width := Awidth;
+  Self.height := Aheight;
+  Self.viewFormatCount := AviewFormatCount;
+  Self.viewFormats := AviewFormats;
+  Self.alphaMode := AalphaMode;
+  Self.presentMode := ApresentMode;
+end;
+
+constructor TWGPUSurfaceDescriptorFromWindowsCoreWindow.Init(Achain: TWGPUChainedStruct; AcoreWindow: pointer);
+begin
+  Self.chain := Achain;
+  Self.coreWindow := AcoreWindow;
+end;
+
+constructor TWGPUSurfaceDescriptorFromWindowsUWPSwapChainPanel.Init(Achain: TWGPUChainedStruct; AswapChainPanel: pointer);
+begin
+  Self.chain := Achain;
+  Self.swapChainPanel := AswapChainPanel;
+end;
+
+constructor TWGPUSurfaceDescriptorFromWindowsWinUISwapChainPanel.Init(Achain: TWGPUChainedStruct; AswapChainPanel: pointer);
+begin
+  Self.chain := Achain;
+  Self.swapChainPanel := AswapChainPanel;
+end;
+
+constructor TWGPUSurfaceSourceAndroidNativeWindow.Init(Achain: TWGPUChainedStruct; Awindow: pointer);
+begin
+  Self.chain := Achain;
+  Self.window := Awindow;
+end;
+
+constructor TWGPUSurfaceSourceMetalLayer.Init(Achain: TWGPUChainedStruct; Alayer: pointer);
+begin
+  Self.chain := Achain;
+  Self.layer := Alayer;
+end;
+
+constructor TWGPUSurfaceSourceWaylandSurface.Init(Achain: TWGPUChainedStruct; Adisplay: pointer; Asurface: pointer);
+begin
+  Self.chain := Achain;
+  Self.display := Adisplay;
+  Self.surface := Asurface;
+end;
+
+constructor TWGPUSurfaceSourceWindowsHWND.Init(Achain: TWGPUChainedStruct; Ahinstance: pointer; Ahwnd: pointer);
+begin
+  Self.chain := Achain;
+  Self.hinstance := Ahinstance;
+  Self.hwnd := Ahwnd;
+end;
+
+constructor TWGPUSurfaceSourceXCBWindow.Init(Achain: TWGPUChainedStruct; Aconnection: pointer; Awindow: Tuint32_t);
+begin
+  Self.chain := Achain;
+  Self.connection := Aconnection;
+  Self.window := Awindow;
+end;
+
+constructor TWGPUSurfaceSourceXlibWindow.Init(Achain: TWGPUChainedStruct; Adisplay: pointer; Awindow: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.display := Adisplay;
+  Self.window := Awindow;
+end;
+
+constructor TWGPUSurfaceTexture.Init(AnextInChain: PWGPUChainedStruct; Atexture: TWGPUTexture; Astatus: TWGPUSurfaceGetCurrentTextureStatus);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.texture := Atexture;
+  Self.status := Astatus;
+end;
+
+constructor TWGPUTexelBufferBindingEntry.Init(Achain: TWGPUChainedStruct; AtexelBufferView: TWGPUTexelBufferView);
+begin
+  Self.chain := Achain;
+  Self.texelBufferView := AtexelBufferView;
+end;
+
+constructor TWGPUTexelBufferBindingLayout.Init(Achain: TWGPUChainedStruct; Aaccess: TWGPUTexelBufferAccess; Aformat: TWGPUTextureFormat);
+begin
+  Self.chain := Achain;
+  Self.access := Aaccess;
+  Self.format := Aformat;
+end;
+
+constructor TWGPUTexelBufferViewDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Aformat: TWGPUTextureFormat; Aoffset: Tuint64_t; Asize: Tuint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.format := Aformat;
+  Self.offset := Aoffset;
+  Self.size := Asize;
+end;
+
+constructor TWGPUTexelCopyBufferLayout.Init(Aoffset: Tuint64_t; AbytesPerRow: Tuint32_t; ArowsPerImage: Tuint32_t);
+begin
+  Self.offset := Aoffset;
+  Self.bytesPerRow := AbytesPerRow;
+  Self.rowsPerImage := ArowsPerImage;
+end;
+
+constructor TWGPUTextureBindingLayout.Init(AnextInChain: PWGPUChainedStruct; AsampleType: TWGPUTextureSampleType; AviewDimension: TWGPUTextureViewDimension; Amultisampled: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.sampleType := AsampleType;
+  Self.viewDimension := AviewDimension;
+  Self.multisampled := Amultisampled;
+end;
+
+constructor TWGPUTextureBindingViewDimension.Init(Achain: TWGPUChainedStruct; AtextureBindingViewDimension: TWGPUTextureViewDimension);
+begin
+  Self.chain := Achain;
+  Self.textureBindingViewDimension := AtextureBindingViewDimension;
+end;
+
+constructor TWGPUTextureComponentSwizzle.Init(Ar: TWGPUComponentSwizzle; Ag: TWGPUComponentSwizzle; Ab: TWGPUComponentSwizzle; Aa: TWGPUComponentSwizzle);
+begin
+  Self.r := Ar;
+  Self.g := Ag;
+  Self.b := Ab;
+  Self.a := Aa;
+end;
+
+constructor TWGPUUsageBindingResource.Init(AnextInChain: PWGPUChainedStruct; Abuffer: TWGPUBuffer; Atexture: TWGPUTexture);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.buffer := Abuffer;
+  Self.texture := Atexture;
+end;
+
+constructor TWGPUVertexAttribute.Init(AnextInChain: PWGPUChainedStruct; Aformat: TWGPUVertexFormat; Aoffset: Tuint64_t; AshaderLocation: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.format := Aformat;
+  Self.offset := Aoffset;
+  Self.shaderLocation := AshaderLocation;
+end;
+
+constructor TWGPUYCbCrVkDescriptor.Init(Achain: TWGPUChainedStruct; AvkFormat: Tuint32_t; AvkYCbCrModel: Tuint32_t; AvkYCbCrRange: Tuint32_t; AvkComponentSwizzleRed: Tuint32_t; AvkComponentSwizzleGreen: Tuint32_t; AvkComponentSwizzleBlue: Tuint32_t; AvkComponentSwizzleAlpha: Tuint32_t; AvkXChromaOffset: Tuint32_t; AvkYChromaOffset: Tuint32_t; AvkChromaFilter: TWGPUFilterMode; AforceExplicitReconstruction: TWGPUBool; AexternalFormat: Tuint64_t);
+begin
+  Self.chain := Achain;
+  Self.vkFormat := AvkFormat;
+  Self.vkYCbCrModel := AvkYCbCrModel;
+  Self.vkYCbCrRange := AvkYCbCrRange;
+  Self.vkComponentSwizzleRed := AvkComponentSwizzleRed;
+  Self.vkComponentSwizzleGreen := AvkComponentSwizzleGreen;
+  Self.vkComponentSwizzleBlue := AvkComponentSwizzleBlue;
+  Self.vkComponentSwizzleAlpha := AvkComponentSwizzleAlpha;
+  Self.vkXChromaOffset := AvkXChromaOffset;
+  Self.vkYChromaOffset := AvkYChromaOffset;
+  Self.vkChromaFilter := AvkChromaFilter;
+  Self.forceExplicitReconstruction := AforceExplicitReconstruction;
+  Self.externalFormat := AexternalFormat;
+end;
+
+constructor TWGPUAdapterPropertiesMemoryHeaps.Init(Achain: TWGPUChainedStruct; AheapCount: Tsize_t; AheapInfo: PWGPUMemoryHeapInfo);
+begin
+  Self.chain := Achain;
+  Self.heapCount := AheapCount;
+  Self.heapInfo := AheapInfo;
+end;
+
+constructor TWGPUAdapterPropertiesSubgroupMatrixConfigs.Init(Achain: TWGPUChainedStruct; AconfigCount: Tsize_t; Aconfigs: PWGPUSubgroupMatrixConfig);
+begin
+  Self.chain := Achain;
+  Self.configCount := AconfigCount;
+  Self.configs := Aconfigs;
+end;
+
+constructor TWGPUAHardwareBufferProperties.Init(AyCbCrInfo: TWGPUYCbCrVkDescriptor);
+begin
+  Self.yCbCrInfo := AyCbCrInfo;
+end;
+
+constructor TWGPUBindGroupEntry.Init(AnextInChain: PWGPUChainedStruct; Abinding: Tuint32_t; Abuffer: TWGPUBuffer; Aoffset: Tuint64_t; Asize: Tuint64_t; Asampler: TWGPUSampler; AtextureView: TWGPUTextureView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.binding := Abinding;
+  Self.buffer := Abuffer;
+  Self.offset := Aoffset;
+  Self.size := Asize;
+  Self.sampler := Asampler;
+  Self.textureView := AtextureView;
+end;
+
+constructor TWGPUBindGroupLayoutEntry.Init(AnextInChain: PWGPUChainedStruct; Abinding: Tuint32_t; Avisibility: TWGPUShaderStage; AbindingArraySize: Tuint32_t; Abuffer: TWGPUBufferBindingLayout; Asampler: TWGPUSamplerBindingLayout; Atexture: TWGPUTextureBindingLayout; AstorageTexture: TWGPUStorageTextureBindingLayout);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.binding := Abinding;
+  Self.visibility := Avisibility;
+  Self.bindingArraySize := AbindingArraySize;
+  Self.buffer := Abuffer;
+  Self.sampler := Asampler;
+  Self.texture := Atexture;
+  Self.storageTexture := AstorageTexture;
+end;
+
+constructor TWGPUBlendState.Init(Acolor: TWGPUBlendComponent; Aalpha: TWGPUBlendComponent);
+begin
+  Self.color := Acolor;
+  Self.alpha := Aalpha;
+end;
+
+constructor TWGPUBufferDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Ausage: TWGPUBufferUsage; Asize: Tuint64_t; AmappedAtCreation: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.usage := Ausage;
+  Self.size := Asize;
+  Self.mappedAtCreation := AmappedAtCreation;
+end;
+
+constructor TWGPUCommandEncoderDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUCompilationMessage.Init(AnextInChain: PWGPUChainedStruct; Amessage: TWGPUStringView; Atype: TWGPUCompilationMessageType; AlineNum: Tuint64_t; AlinePos: Tuint64_t; Aoffset: Tuint64_t; Alength: Tuint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.message := Amessage;
+  Self._type := Atype;
+  Self.lineNum := AlineNum;
+  Self.linePos := AlinePos;
+  Self.offset := Aoffset;
+  Self.length := Alength;
+end;
+
+constructor TWGPUComputePassDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AtimestampWrites: PWGPUPassTimestampWrites);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.timestampWrites := AtimestampWrites;
+end;
+
+constructor TWGPUComputeState.Init(AnextInChain: PWGPUChainedStruct; Amodule: TWGPUShaderModule; AentryPoint: TWGPUStringView; AconstantCount: Tsize_t; Aconstants: PWGPUConstantEntry);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.module := Amodule;
+  Self.entryPoint := AentryPoint;
+  Self.constantCount := AconstantCount;
+  Self.constants := Aconstants;
+end;
+
+constructor TWGPUDawnDrmFormatCapabilities.Init(Achain: TWGPUChainedStruct; ApropertiesCount: Tsize_t; Aproperties: PWGPUDawnDrmFormatProperties);
+begin
+  Self.chain := Achain;
+  Self.propertiesCount := ApropertiesCount;
+  Self.properties := Aproperties;
+end;
+
+constructor TWGPUDepthStencilState.Init(AnextInChain: PWGPUChainedStruct; Aformat: TWGPUTextureFormat; AdepthWriteEnabled: TWGPUOptionalBool; AdepthCompare: TWGPUCompareFunction; AstencilFront: TWGPUStencilFaceState; AstencilBack: TWGPUStencilFaceState; AstencilReadMask: Tuint32_t; AstencilWriteMask: Tuint32_t; AdepthBias: Tint32_t; AdepthBiasSlopeScale: single; AdepthBiasClamp: single);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.format := Aformat;
+  Self.depthWriteEnabled := AdepthWriteEnabled;
+  Self.depthCompare := AdepthCompare;
+  Self.stencilFront := AstencilFront;
+  Self.stencilBack := AstencilBack;
+  Self.stencilReadMask := AstencilReadMask;
+  Self.stencilWriteMask := AstencilWriteMask;
+  Self.depthBias := AdepthBias;
+  Self.depthBiasSlopeScale := AdepthBiasSlopeScale;
+  Self.depthBiasClamp := AdepthBiasClamp;
+end;
+
+constructor TWGPUExternalTextureDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Aplane0: TWGPUTextureView; Aplane1: TWGPUTextureView; AcropOrigin: TWGPUOrigin2D; AcropSize: TWGPUExtent2D; AapparentSize: TWGPUExtent2D; AdoYuvToRgbConversionOnly: TWGPUBool; AyuvToRgbConversionMatrix: Psingle; AsrcTransferFunctionParameters: Psingle; AdstTransferFunctionParameters: Psingle; AgamutConversionMatrix: Psingle; Amirrored: TWGPUBool; Arotation: TWGPUExternalTextureRotation);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.plane0 := Aplane0;
+  Self.plane1 := Aplane1;
+  Self.cropOrigin := AcropOrigin;
+  Self.cropSize := AcropSize;
+  Self.apparentSize := AapparentSize;
+  Self.doYuvToRgbConversionOnly := AdoYuvToRgbConversionOnly;
+  Self.yuvToRgbConversionMatrix := AyuvToRgbConversionMatrix;
+  Self.srcTransferFunctionParameters := AsrcTransferFunctionParameters;
+  Self.dstTransferFunctionParameters := AdstTransferFunctionParameters;
+  Self.gamutConversionMatrix := AgamutConversionMatrix;
+  Self.mirrored := Amirrored;
+  Self.rotation := Arotation;
+end;
+
+constructor TWGPUFutureWaitInfo.Init(Afuture: TWGPUFuture; Acompleted: TWGPUBool);
+begin
+  Self.future := Afuture;
+  Self.completed := Acompleted;
+end;
+
+constructor TWGPUImageCopyExternalTexture.Init(AnextInChain: PWGPUChainedStruct; AexternalTexture: TWGPUExternalTexture; Aorigin: TWGPUOrigin3D; AnaturalSize: TWGPUExtent2D);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.externalTexture := AexternalTexture;
+  Self.origin := Aorigin;
+  Self.naturalSize := AnaturalSize;
+end;
+
+constructor TWGPUInstanceDescriptor.Init(AnextInChain: PWGPUChainedStruct; ArequiredFeatureCount: Tsize_t; ArequiredFeatures: PWGPUInstanceFeatureName; ArequiredLimits: PWGPUInstanceLimits);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.requiredFeatureCount := ArequiredFeatureCount;
+  Self.requiredFeatures := ArequiredFeatures;
+  Self.requiredLimits := ArequiredLimits;
+end;
+
+constructor TWGPULimits.Init(AnextInChain: PWGPUChainedStruct; AmaxTextureDimension1D: Tuint32_t; AmaxTextureDimension2D: Tuint32_t; AmaxTextureDimension3D: Tuint32_t; AmaxTextureArrayLayers: Tuint32_t; AmaxBindGroups: Tuint32_t; AmaxBindGroupsPlusVertexBuffers: Tuint32_t; AmaxBindingsPerBindGroup: Tuint32_t; AmaxDynamicUniformBuffersPerPipelineLayout: Tuint32_t; AmaxDynamicStorageBuffersPerPipelineLayout: Tuint32_t; AmaxSampledTexturesPerShaderStage: Tuint32_t; AmaxSamplersPerShaderStage: Tuint32_t; AmaxStorageBuffersPerShaderStage: Tuint32_t; AmaxStorageTexturesPerShaderStage: Tuint32_t; AmaxUniformBuffersPerShaderStage: Tuint32_t; AmaxUniformBufferBindingSize: Tuint64_t; AmaxStorageBufferBindingSize: Tuint64_t; AminUniformBufferOffsetAlignment: Tuint32_t; AminStorageBufferOffsetAlignment: Tuint32_t; AmaxVertexBuffers: Tuint32_t; AmaxBufferSize: Tuint64_t; AmaxVertexAttributes: Tuint32_t; AmaxVertexBufferArrayStride: Tuint32_t; AmaxInterStageShaderVariables: Tuint32_t; AmaxColorAttachments: Tuint32_t; AmaxColorAttachmentBytesPerSample: Tuint32_t; AmaxComputeWorkgroupStorageSize: Tuint32_t; AmaxComputeInvocationsPerWorkgroup: Tuint32_t; AmaxComputeWorkgroupSizeX: Tuint32_t; AmaxComputeWorkgroupSizeY: Tuint32_t; AmaxComputeWorkgroupSizeZ: Tuint32_t; AmaxComputeWorkgroupsPerDimension: Tuint32_t; AmaxImmediateSize: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.maxTextureDimension1D := AmaxTextureDimension1D;
+  Self.maxTextureDimension2D := AmaxTextureDimension2D;
+  Self.maxTextureDimension3D := AmaxTextureDimension3D;
+  Self.maxTextureArrayLayers := AmaxTextureArrayLayers;
+  Self.maxBindGroups := AmaxBindGroups;
+  Self.maxBindGroupsPlusVertexBuffers := AmaxBindGroupsPlusVertexBuffers;
+  Self.maxBindingsPerBindGroup := AmaxBindingsPerBindGroup;
+  Self.maxDynamicUniformBuffersPerPipelineLayout := AmaxDynamicUniformBuffersPerPipelineLayout;
+  Self.maxDynamicStorageBuffersPerPipelineLayout := AmaxDynamicStorageBuffersPerPipelineLayout;
+  Self.maxSampledTexturesPerShaderStage := AmaxSampledTexturesPerShaderStage;
+  Self.maxSamplersPerShaderStage := AmaxSamplersPerShaderStage;
+  Self.maxStorageBuffersPerShaderStage := AmaxStorageBuffersPerShaderStage;
+  Self.maxStorageTexturesPerShaderStage := AmaxStorageTexturesPerShaderStage;
+  Self.maxUniformBuffersPerShaderStage := AmaxUniformBuffersPerShaderStage;
+  Self.maxUniformBufferBindingSize := AmaxUniformBufferBindingSize;
+  Self.maxStorageBufferBindingSize := AmaxStorageBufferBindingSize;
+  Self.minUniformBufferOffsetAlignment := AminUniformBufferOffsetAlignment;
+  Self.minStorageBufferOffsetAlignment := AminStorageBufferOffsetAlignment;
+  Self.maxVertexBuffers := AmaxVertexBuffers;
+  Self.maxBufferSize := AmaxBufferSize;
+  Self.maxVertexAttributes := AmaxVertexAttributes;
+  Self.maxVertexBufferArrayStride := AmaxVertexBufferArrayStride;
+  Self.maxInterStageShaderVariables := AmaxInterStageShaderVariables;
+  Self.maxColorAttachments := AmaxColorAttachments;
+  Self.maxColorAttachmentBytesPerSample := AmaxColorAttachmentBytesPerSample;
+  Self.maxComputeWorkgroupStorageSize := AmaxComputeWorkgroupStorageSize;
+  Self.maxComputeInvocationsPerWorkgroup := AmaxComputeInvocationsPerWorkgroup;
+  Self.maxComputeWorkgroupSizeX := AmaxComputeWorkgroupSizeX;
+  Self.maxComputeWorkgroupSizeY := AmaxComputeWorkgroupSizeY;
+  Self.maxComputeWorkgroupSizeZ := AmaxComputeWorkgroupSizeZ;
+  Self.maxComputeWorkgroupsPerDimension := AmaxComputeWorkgroupsPerDimension;
+  Self.maxImmediateSize := AmaxImmediateSize;
+end;
+
+constructor TWGPUPipelineLayoutPixelLocalStorage.Init(Achain: TWGPUChainedStruct; AtotalPixelLocalStorageSize: Tuint64_t; AstorageAttachmentCount: Tsize_t; AstorageAttachments: PWGPUPipelineLayoutStorageAttachment);
+begin
+  Self.chain := Achain;
+  Self.totalPixelLocalStorageSize := AtotalPixelLocalStorageSize;
+  Self.storageAttachmentCount := AstorageAttachmentCount;
+  Self.storageAttachments := AstorageAttachments;
+end;
+
+constructor TWGPURenderBundleEncoderDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AcolorFormatCount: Tsize_t; AcolorFormats: PWGPUTextureFormat; AdepthStencilFormat: TWGPUTextureFormat; AsampleCount: Tuint32_t; AdepthReadOnly: TWGPUBool; AstencilReadOnly: TWGPUBool);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.colorFormatCount := AcolorFormatCount;
+  Self.colorFormats := AcolorFormats;
+  Self.depthStencilFormat := AdepthStencilFormat;
+  Self.sampleCount := AsampleCount;
+  Self.depthReadOnly := AdepthReadOnly;
+  Self.stencilReadOnly := AstencilReadOnly;
+end;
+
+constructor TWGPURenderPassColorAttachment.Init(AnextInChain: PWGPUChainedStruct; Aview: TWGPUTextureView; AdepthSlice: Tuint32_t; AresolveTarget: TWGPUTextureView; AloadOp: TWGPULoadOp; AstoreOp: TWGPUStoreOp; AclearValue: TWGPUColor);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.view := Aview;
+  Self.depthSlice := AdepthSlice;
+  Self.resolveTarget := AresolveTarget;
+  Self.loadOp := AloadOp;
+  Self.storeOp := AstoreOp;
+  Self.clearValue := AclearValue;
+end;
+
+constructor TWGPURenderPassRenderAreaRect.Init(Achain: TWGPUChainedStruct; Aorigin: TWGPUOrigin2D; Asize: TWGPUExtent2D);
+begin
+  Self.chain := Achain;
+  Self.origin := Aorigin;
+  Self.size := Asize;
+end;
+
+constructor TWGPURenderPassStorageAttachment.Init(AnextInChain: PWGPUChainedStruct; Aoffset: Tuint64_t; Astorage: TWGPUTextureView; AloadOp: TWGPULoadOp; AstoreOp: TWGPUStoreOp; AclearValue: TWGPUColor);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.offset := Aoffset;
+  Self.storage := Astorage;
+  Self.loadOp := AloadOp;
+  Self.storeOp := AstoreOp;
+  Self.clearValue := AclearValue;
+end;
+
+constructor TWGPURequestAdapterOptions.Init(AnextInChain: PWGPUChainedStruct; AfeatureLevel: TWGPUFeatureLevel; ApowerPreference: TWGPUPowerPreference; AforceFallbackAdapter: TWGPUBool; AbackendType: TWGPUBackendType; AcompatibleSurface: TWGPUSurface);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.featureLevel := AfeatureLevel;
+  Self.powerPreference := ApowerPreference;
+  Self.forceFallbackAdapter := AforceFallbackAdapter;
+  Self.backendType := AbackendType;
+  Self.compatibleSurface := AcompatibleSurface;
+end;
+
+constructor TWGPUSamplerDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AaddressModeU: TWGPUAddressMode; AaddressModeV: TWGPUAddressMode; AaddressModeW: TWGPUAddressMode; AmagFilter: TWGPUFilterMode; AminFilter: TWGPUFilterMode; AmipmapFilter: TWGPUMipmapFilterMode; AlodMinClamp: single; AlodMaxClamp: single; Acompare: TWGPUCompareFunction; AmaxAnisotropy: Tuint16_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.addressModeU := AaddressModeU;
+  Self.addressModeV := AaddressModeV;
+  Self.addressModeW := AaddressModeW;
+  Self.magFilter := AmagFilter;
+  Self.minFilter := AminFilter;
+  Self.mipmapFilter := AmipmapFilter;
+  Self.lodMinClamp := AlodMinClamp;
+  Self.lodMaxClamp := AlodMaxClamp;
+  Self.compare := Acompare;
+  Self.maxAnisotropy := AmaxAnisotropy;
+end;
+
+constructor TWGPUShaderModuleDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUSharedBufferMemoryDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUSharedFenceDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUSharedFenceExportInfo.Init(AnextInChain: PWGPUChainedStruct; Atype: TWGPUSharedFenceType);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._type := Atype;
+end;
+
+constructor TWGPUSharedTextureMemoryAHardwareBufferProperties.Init(Achain: TWGPUChainedStruct; AyCbCrInfo: TWGPUYCbCrVkDescriptor);
+begin
+  Self.chain := Achain;
+  Self.yCbCrInfo := AyCbCrInfo;
+end;
+
+constructor TWGPUSharedTextureMemoryBeginAccessDescriptor.Init(AnextInChain: PWGPUChainedStruct; AconcurrentRead: TWGPUBool; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.concurrentRead := AconcurrentRead;
+  Self.initialized := Ainitialized;
+  Self.fenceCount := AfenceCount;
+  Self.fences := Afences;
+  Self.signaledValueCount := AsignaledValueCount;
+  Self.signaledValues := AsignaledValues;
+end;
+
+constructor TWGPUSharedTextureMemoryDmaBufDescriptor.Init(Achain: TWGPUChainedStruct; Asize: TWGPUExtent3D; AdrmFormat: Tuint32_t; AdrmModifier: Tuint64_t; AplaneCount: Tsize_t; Aplanes: PWGPUSharedTextureMemoryDmaBufPlane);
+begin
+  Self.chain := Achain;
+  Self.size := Asize;
+  Self.drmFormat := AdrmFormat;
+  Self.drmModifier := AdrmModifier;
+  Self.planeCount := AplaneCount;
+  Self.planes := Aplanes;
+end;
+
+constructor TWGPUSharedTextureMemoryMetalEndAccessState.Init(Achain: TWGPUChainedStruct; AcommandsScheduledFuture: TWGPUFuture);
+begin
+  Self.chain := Achain;
+  Self.commandsScheduledFuture := AcommandsScheduledFuture;
+end;
+
+constructor TWGPUSurfaceDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUTexelCopyBufferInfo.Init(Alayout: TWGPUTexelCopyBufferLayout; Abuffer: TWGPUBuffer);
+begin
+  Self.layout := Alayout;
+  Self.buffer := Abuffer;
+end;
+
+constructor TWGPUTexelCopyTextureInfo.Init(Atexture: TWGPUTexture; AmipLevel: Tuint32_t; Aorigin: TWGPUOrigin3D; Aaspect: TWGPUTextureAspect);
+begin
+  Self.texture := Atexture;
+  Self.mipLevel := AmipLevel;
+  Self.origin := Aorigin;
+  Self.aspect := Aaspect;
+end;
+
+constructor TWGPUTextureComponentSwizzleDescriptor.Init(Achain: TWGPUChainedStruct; Aswizzle: TWGPUTextureComponentSwizzle);
+begin
+  Self.chain := Achain;
+  Self.swizzle := Aswizzle;
+end;
+
+constructor TWGPUTextureDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Ausage: TWGPUTextureUsage; Adimension: TWGPUTextureDimension; Asize: TWGPUExtent3D; Aformat: TWGPUTextureFormat; AmipLevelCount: Tuint32_t; AsampleCount: Tuint32_t; AviewFormatCount: Tsize_t; AviewFormats: PWGPUTextureFormat);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.usage := Ausage;
+  Self.dimension := Adimension;
+  Self.size := Asize;
+  Self.format := Aformat;
+  Self.mipLevelCount := AmipLevelCount;
+  Self.sampleCount := AsampleCount;
+  Self.viewFormatCount := AviewFormatCount;
+  Self.viewFormats := AviewFormats;
+end;
+
+constructor TWGPUVertexBufferLayout.Init(AnextInChain: PWGPUChainedStruct; AstepMode: TWGPUVertexStepMode; AarrayStride: Tuint64_t; AattributeCount: Tsize_t; Aattributes: PWGPUVertexAttribute);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.stepMode := AstepMode;
+  Self.arrayStride := AarrayStride;
+  Self.attributeCount := AattributeCount;
+  Self.attributes := Aattributes;
+end;
+
+constructor TWGPUAdapterInfo.Init(AnextInChain: PWGPUChainedStruct; Avendor: TWGPUStringView; Aarchitecture: TWGPUStringView; Adevice: TWGPUStringView; Adescription: TWGPUStringView; AbackendType: TWGPUBackendType; AadapterType: TWGPUAdapterType; AvendorID: Tuint32_t; AdeviceID: Tuint32_t; AsubgroupMinSize: Tuint32_t; AsubgroupMaxSize: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.vendor := Avendor;
+  Self.architecture := Aarchitecture;
+  Self.device := Adevice;
+  Self.description := Adescription;
+  Self.backendType := AbackendType;
+  Self.adapterType := AadapterType;
+  Self.vendorID := AvendorID;
+  Self.deviceID := AdeviceID;
+  Self.subgroupMinSize := AsubgroupMinSize;
+  Self.subgroupMaxSize := AsubgroupMaxSize;
+end;
+
+constructor TWGPUBindGroupDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Alayout: TWGPUBindGroupLayout; AentryCount: Tsize_t; Aentries: PWGPUBindGroupEntry);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.layout := Alayout;
+  Self.entryCount := AentryCount;
+  Self.entries := Aentries;
+end;
+
+constructor TWGPUBindGroupLayoutDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AentryCount: Tsize_t; Aentries: PWGPUBindGroupLayoutEntry);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.entryCount := AentryCount;
+  Self.entries := Aentries;
+end;
+
+constructor TWGPUColorTargetState.Init(AnextInChain: PWGPUChainedStruct; Aformat: TWGPUTextureFormat; Ablend: PWGPUBlendState; AwriteMask: TWGPUColorWriteMask);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.format := Aformat;
+  Self.blend := Ablend;
+  Self.writeMask := AwriteMask;
+end;
+
+constructor TWGPUCompilationInfo.Init(AnextInChain: PWGPUChainedStruct; AmessageCount: Tsize_t; Amessages: PWGPUCompilationMessage);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.messageCount := AmessageCount;
+  Self.messages := Amessages;
+end;
+
+constructor TWGPUComputePipelineDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Alayout: TWGPUPipelineLayout; Acompute: TWGPUComputeState);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.layout := Alayout;
+  Self.compute := Acompute;
+end;
+
+constructor TWGPUDawnFormatCapabilities.Init(AnextInChain: PWGPUChainedStruct);
+begin
+  Self.nextInChain := AnextInChain;
+end;
+
+constructor TWGPUDeviceDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; ArequiredFeatureCount: Tsize_t; ArequiredFeatures: PWGPUFeatureName; ArequiredLimits: PWGPULimits; AdefaultQueue: TWGPUQueueDescriptor; AdeviceLostCallbackInfo: TWGPUDeviceLostCallbackInfo; AuncapturedErrorCallbackInfo: TWGPUUncapturedErrorCallbackInfo);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.requiredFeatureCount := ArequiredFeatureCount;
+  Self.requiredFeatures := ArequiredFeatures;
+  Self.requiredLimits := ArequiredLimits;
+  Self.defaultQueue := AdefaultQueue;
+  Self.deviceLostCallbackInfo := AdeviceLostCallbackInfo;
+  Self.uncapturedErrorCallbackInfo := AuncapturedErrorCallbackInfo;
+end;
+
+constructor TWGPUPipelineLayoutDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AbindGroupLayoutCount: Tsize_t; AbindGroupLayouts: PWGPUBindGroupLayout; AimmediateSize: Tuint32_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.bindGroupLayoutCount := AbindGroupLayoutCount;
+  Self.bindGroupLayouts := AbindGroupLayouts;
+  Self.immediateSize := AimmediateSize;
+end;
+
+constructor TWGPURenderPassPixelLocalStorage.Init(Achain: TWGPUChainedStruct; AtotalPixelLocalStorageSize: Tuint64_t; AstorageAttachmentCount: Tsize_t; AstorageAttachments: PWGPURenderPassStorageAttachment);
+begin
+  Self.chain := Achain;
+  Self.totalPixelLocalStorageSize := AtotalPixelLocalStorageSize;
+  Self.storageAttachmentCount := AstorageAttachmentCount;
+  Self.storageAttachments := AstorageAttachments;
+end;
+
+constructor TWGPUSharedTextureMemoryDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+end;
+
+constructor TWGPUSharedTextureMemoryEndAccessState.Init(AnextInChain: PWGPUChainedStruct; Ainitialized: TWGPUBool; AfenceCount: Tsize_t; Afences: PWGPUSharedFence; AsignaledValueCount: Tsize_t; AsignaledValues: Puint64_t);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.initialized := Ainitialized;
+  Self.fenceCount := AfenceCount;
+  Self.fences := Afences;
+  Self.signaledValueCount := AsignaledValueCount;
+  Self.signaledValues := AsignaledValues;
+end;
+
+constructor TWGPUSharedTextureMemoryProperties.Init(AnextInChain: PWGPUChainedStruct; Ausage: TWGPUTextureUsage; Asize: TWGPUExtent3D; Aformat: TWGPUTextureFormat);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.usage := Ausage;
+  Self.size := Asize;
+  Self.format := Aformat;
+end;
+
+constructor TWGPUTextureViewDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Aformat: TWGPUTextureFormat; Adimension: TWGPUTextureViewDimension; AbaseMipLevel: Tuint32_t; AmipLevelCount: Tuint32_t; AbaseArrayLayer: Tuint32_t; AarrayLayerCount: Tuint32_t; Aaspect: TWGPUTextureAspect; Ausage: TWGPUTextureUsage);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.format := Aformat;
+  Self.dimension := Adimension;
+  Self.baseMipLevel := AbaseMipLevel;
+  Self.mipLevelCount := AmipLevelCount;
+  Self.baseArrayLayer := AbaseArrayLayer;
+  Self.arrayLayerCount := AarrayLayerCount;
+  Self.aspect := Aaspect;
+  Self.usage := Ausage;
+end;
+
+constructor TWGPUVertexState.Init(AnextInChain: PWGPUChainedStruct; Amodule: TWGPUShaderModule; AentryPoint: TWGPUStringView; AconstantCount: Tsize_t; Aconstants: PWGPUConstantEntry; AbufferCount: Tsize_t; Abuffers: PWGPUVertexBufferLayout);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.module := Amodule;
+  Self.entryPoint := AentryPoint;
+  Self.constantCount := AconstantCount;
+  Self.constants := Aconstants;
+  Self.bufferCount := AbufferCount;
+  Self.buffers := Abuffers;
+end;
+
+constructor TWGPUFragmentState.Init(AnextInChain: PWGPUChainedStruct; Amodule: TWGPUShaderModule; AentryPoint: TWGPUStringView; AconstantCount: Tsize_t; Aconstants: PWGPUConstantEntry; AtargetCount: Tsize_t; Atargets: PWGPUColorTargetState);
+begin
+  Self.nextInChain := AnextInChain;
+  Self.module := Amodule;
+  Self.entryPoint := AentryPoint;
+  Self.constantCount := AconstantCount;
+  Self.constants := Aconstants;
+  Self.targetCount := AtargetCount;
+  Self.targets := Atargets;
+end;
+
+constructor TWGPURenderPassDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; AcolorAttachmentCount: Tsize_t; AcolorAttachments: PWGPURenderPassColorAttachment; AdepthStencilAttachment: PWGPURenderPassDepthStencilAttachment; AocclusionQuerySet: TWGPUQuerySet; AtimestampWrites: PWGPUPassTimestampWrites);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.colorAttachmentCount := AcolorAttachmentCount;
+  Self.colorAttachments := AcolorAttachments;
+  Self.depthStencilAttachment := AdepthStencilAttachment;
+  Self.occlusionQuerySet := AocclusionQuerySet;
+  Self.timestampWrites := AtimestampWrites;
+end;
+
+constructor TWGPURenderPipelineDescriptor.Init(AnextInChain: PWGPUChainedStruct; Alabel: TWGPUStringView; Alayout: TWGPUPipelineLayout; Avertex: TWGPUVertexState; Aprimitive: TWGPUPrimitiveState; AdepthStencil: PWGPUDepthStencilState; Amultisample: TWGPUMultisampleState; Afragment: PWGPUFragmentState);
+begin
+  Self.nextInChain := AnextInChain;
+  Self._label := Alabel;
+  Self.layout := Alayout;
+  Self.vertex := Avertex;
+  Self.primitive := Aprimitive;
+  Self.depthStencil := AdepthStencil;
+  Self.multisample := Amultisample;
+  Self.fragment := Afragment;
+end;
 
 end.
