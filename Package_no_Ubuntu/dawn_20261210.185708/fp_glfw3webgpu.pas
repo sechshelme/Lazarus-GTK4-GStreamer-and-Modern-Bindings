@@ -72,7 +72,7 @@ begin
     end;
 
     GLFW_PLATFORM_X11: begin
-      WriteLn('--- Wayland ---');
+      WriteLn('--- X11 ---');
       FillChar(srcX11, SizeOf(srcX11), 0);
       srcX11.chain.sType := WGPUSType_SurfaceSourceXlibWindow;
       srcX11.display := glfwGetX11Display();
