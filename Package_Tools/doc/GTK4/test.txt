@@ -1,0 +1,117 @@
+Holen:1 https://changelogs.ubuntu.com dawn 0.0~git20260909.1a75cb7f-2 Changelog [4’522 B]
+dawn (0.0~git20260909.1a75cb7f-2) unstable; urgency=medium
+
+  * Rename debian/tint-tools.manpages to debian/dawn-tools.manpages so
+    the tint and tint_info man pages are installed into dawn-tools again
+    after the package rename
+  * Fix cpp-module-cxx23 autopkgtest with CMake 4.4 (Closes: #1153582)
+  * Add man pages for dawn-info and dawn_end2end_tests
+
+ -- Dominique Belhachemi <domibel@debian.org>  Tue, 10 Nov 2026 09:19:49 -0500
+
+dawn (0.0~git20260909.1a75cb7f-1) unstable; urgency=medium
+
+  * New upstream snapshot
+  * Rename tint-tools package to dawn-tools and add Replaces/Breaks
+  * Add DEBIAN_DAWN_RAISE_LIMITS env var for debugging real hardware ceilings
+  * Add libgbm-dev to Build-Depends for dawn_end2end_tests
+  * Add vulkan-utility-libraries-dev to Build-Depends
+  * Update debian/copyright
+  * Add debian/lrc.config
+  * Add fix-gcc-initializer-list-array.patch
+  * Add -D_GLIBCXX_ASSERTIONS hardening flag to debian/rules
+  * Wire dawn_unittests into the build via override_dh_auto_test
+  * Add loong64 to Architecture (Closes: #1147184)
+
+ -- Dominique Belhachemi <domibel@debian.org>  Thu, 10 Sep 2026 01:42:24 -0400
+
+dawn (0.0~git20260724.1e897275-4) unstable; urgency=medium
+
+  * Add fix-tint-info-uninitialized.patch: fix tint_info crash
+  * debian/control: Drop explicit ${misc:Depends}/${shlibs:Depends}
+  * Make tests respect ${CXX:-g++}/${CC:-cc}
+
+ -- Dominique Belhachemi <domibel@debian.org>  Thu, 13 Aug 2026 19:35:26 -0400
+
+dawn (0.0~git20260724.1e897275-3) unstable; urgency=medium
+
+  * Switch build system to Ninja to support the C++ module interface
+  * Add dawncpp-module-install.patch: install the C++ module interface
+    as dawn::cpp_module, so users can `import wgpu;`
+  * Add autopkgtest to test `import wgpu;`
+  * Drop fix-dawnconfig-threads.patch: not needed anymore
+  * Add autopkgtest to exercise tint and tint_info against WGSL shaders
+  * Bump debhelper-compat to 14
+
+ -- Dominique Belhachemi <domibel@debian.org>  Fri, 07 Aug 2026 13:03:54 -0400
+
+dawn (0.0~git20260724.1e897275-2) unstable; urgency=medium
+
+  * Add autopkgtests that create and destroy a Vulkan device,
+    directly and via Dawn
+  * Add patch to silence NormalizeLimits() stderr warnings
+
+ -- Dominique Belhachemi <domibel@debian.org>  Wed, 29 Jul 2026 15:11:17 -0400
+
+dawn (0.0~git20260724.1e897275-1) unstable; urgency=medium
+
+  * New upstream snapshot
+  * Drop fix-gcc16.patch and fix-ityp-array-equality.patch, fixed upstream
+  * Drop -DDAWN_USE_WAYLAND=ON, default upstream
+  * Add tint-cmake-flags.patch
+  * Add riscv64 to Architecture in debian/control
+
+ -- Dominique Belhachemi <domibel@debian.org>  Fri, 24 Jul 2026 23:36:05 -0400
+
+dawn (0.0~git20260529.432db5d7-1) unstable; urgency=medium
+
+  * New upstream snapshot
+  * Drop fix-pic-option.patch (merged upstream)
+  * Add fix-ityp-array-equality.patch (GCC 15/16 fix)
+  * Refresh fix-bundle-libraries.patch (merged upstream, 1 hunk remains)
+  * Disable LTO (optimize=-lto)
+  * Update adapter-info autopkgtest
+  * Add libegl-dev to Build-Depends
+
+ -- Dominique Belhachemi <domibel@debian.org>  Sat, 30 May 2026 20:11:08 -0400
+
+dawn (0.0~git20260408.f7dcd67a-6) unstable; urgency=medium
+
+  * Drop obsolete abseil patches, require now libabsl-dev >= 20260107
+
+ -- Dominique Belhachemi <domibel@debian.org>  Sun, 19 Apr 2026 18:25:32 -0400
+
+dawn (0.0~git20260408.f7dcd67a-5) unstable; urgency=medium
+
+  * Add tint-tools binary package with tint and tint_info command-line tools
+
+ -- Dominique Belhachemi <domibel@debian.org>  Fri, 17 Apr 2026 21:44:20 -0400
+
+dawn (0.0~git20260408.f7dcd67a-4) unstable; urgency=medium
+
+  * Fix FTBFS with GCC 16: suppress -Winvalid-constexpr in Tint
+  * Fix warning noise: guard Clang-only flags
+  * Fix patch metadata: correct Forwarded fields for all patches
+
+ -- Dominique Belhachemi <domibel@debian.org>  Wed, 15 Apr 2026 19:05:40 -0400
+
+dawn (0.0~git20260408.f7dcd67a-3) unstable; urgency=medium
+
+  * Enable RTTI: required for users of DawnNative.h
+  * Enable Wayland surface support
+  * Set DAWN_ENABLE_PIC explicitly to ON by default
+
+ -- Dominique Belhachemi <domibel@debian.org>  Tue, 14 Apr 2026 00:01:51 -0400
+
+dawn (0.0~git20260408.f7dcd67a-2) unstable; urgency=medium
+
+  * debian/copyright: Fix copyright entries (Closes: #1133301)
+
+ -- Dominique Belhachemi <domibel@debian.org>  Sun, 12 Apr 2026 19:37:48 -0400
+
+dawn (0.0~git20260408.f7dcd67a-1) unstable; urgency=medium
+
+  * Initial Debian packaging. (Closes: #1133301)
+
+ -- Dominique Belhachemi <domibel@debian.org>  Sat, 11 Apr 2026 17:57:43 -0400
+Es wurden 4’522 B in 0 s geholt (25.6 kB/s).

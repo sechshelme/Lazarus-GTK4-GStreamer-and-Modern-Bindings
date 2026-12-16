@@ -71,6 +71,18 @@ hash -r
 ## Ganze History eines Paketes
 `apt changelog libsdl3-dev`
 
+# Pakete mit Abhängigkeit
+
+```sh
+apt-cache rdepends libgtk-4-1 | grep lib
+apt-cache rdepends libgmp10 | grep lib
+apt-cache rdepends libgmp-dev | grep lib
+apt-cache rdepends libvirt-dev | grep lib
+apt-cache rdepends libvirt-glib-1.0-0
+```
+
+
+
 
 # Programm Zeilen auswerten.
 sudo apt install cloc

@@ -37,6 +37,11 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="Project1"/>
       </Unit>
+      <Unit>
+        <Filename Value="webgpuutils.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="WebGPUUtils"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -48,9 +53,6 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
-    <CodeGeneration>
-      <TargetOS Value="win64"/>
-    </CodeGeneration>
     <Linking>
       <Debugging>
         <GenerateDebugInfo Value="False"/>

@@ -96,6 +96,12 @@ Ogre3D oder IrrLicht:  // Games Engines
 # Lib zum bearbeiten
 
 libassimp6
+libhomfly
+
+libassimp
+libdart
+libdeal.ii-dev
+
 libgcrypt20
 libtasn1-6 
 libxslt1
@@ -224,6 +230,8 @@ libspirv-cross-c-shared.so
 libgpg-error
 libfilezilla
 libwebsockets 
+libeot
+librygel
 
 
 
@@ -494,35 +502,6 @@ https://github.com/longradix/gnuplot_i
 sudo apt install libgif-dev 
 
 
-# Ubuntu no LTS Upgraden
-
-Um von Ubuntu 25.04 (kein LTS) auf Ubuntu 25.10 zu aktualisieren, kannst du wie folgt vorgehen:
-
-1. Updates installieren und System vorbereiten
-
-Öffne ein Terminal (Strg + Alt + T)
-
-Führe folgende Befehle aus:
-
-text
-sudo apt-get update
-sudo apt-get upgrade
-sudo apt-get dist-upgrade
-sudo apt-get install update-manager-core
-sudo do-release-upgrade
-
-2. Upgrade starten
-
-Sobald Ubuntu 25.10 offiziell verfügbar ist, kannst du das Upgrade mit folgendem Befehl starten:
-
-text
-sudo do-release-upgrade
-Falls das Upgrade noch nicht offiziell freigeschaltet ist, kannst du es mit dem Parameter -d erzwingen (auf eigenes Risiko):
-
-text
-sudo do-release-upgrade -d
-Folge den Anweisungen im Terminal und bestätige nötige Rückfragen.
-
 
 # Programm Zeilen auswerten.
 
@@ -687,6 +666,21 @@ ls -d /usr/share/themes/*/gtk-4.0 2>/dev/null | cut -d'/' -f5
     g_object_set(gtk_settings_get_default, 'gtk-theme-name', 'Adwaita-dark', nil);
 //    g_object_set(gtk_settings_get_default, 'gtk-theme-name', 'Mint-Y-Dark-Red', nil);
 ```
+
+# ==========================================
+
+
+
+Bibliothek	In apt enthalten?	Fertiges .deb verfügbar?	Aufwand für Free Pascal
+manifold	Ab Ubuntu 24.10+	Nein (Quellcode / CMake)	Läuft bereits bei dir
+MeshLib	Nein	Ja (über Hersteller-Website)	C-Header nach Pascal portieren
+MCUT	Nein	Nein (nur GitHub-Quellcode)	Selbst bauen + Header portieren
+
+Urho3D (mit C-Wrapper)
+Ogre3D (mit C-Bindings):
+Horde3D
+
+
 
 
 
