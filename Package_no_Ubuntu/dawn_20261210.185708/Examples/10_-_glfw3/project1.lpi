@@ -25,6 +25,9 @@
     </RunParams>
     <RequiredPackages>
       <Item>
+        <PackageName Value="fp_cglm_package"/>
+      </Item>
+      <Item>
         <PackageName Value="fp_webgpu_package"/>
       </Item>
       <Item>
