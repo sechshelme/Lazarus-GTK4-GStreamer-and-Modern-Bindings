@@ -40,7 +40,7 @@ procedure ResizeWGPUContext(ctx: PWGPUContext; width, height: integer);
 procedure FreeWGPUContext(ctx: PWGPUContext);
 procedure PrintAdapterInfo(adapter: TWGPUAdapter);
 
-// Ressourcen-Erstellung (Einzeiler-Wrapper)
+// Ressourcen-Erstellung
 function CreateShaderFromWGSL(device: TWGPUDevice; code: PChar): TWGPUShaderModule;
 function CreateVertexBuffer(device: TWGPUDevice; queue: TWGPUQueue; data: pointer; size: uint64): TWGPUBuffer;
 function CreateIndexBuffer(device: TWGPUDevice; queue: TWGPUQueue; data: pointer; size: uint64): TWGPUBuffer;
@@ -81,11 +81,6 @@ begin
   end;
 end;
 
-function StringViewToStr(const sv: TWGPUStringView): string;
-begin
-  SetString(Result, sv.data, sv.length);
-end;
-
 procedure PrintAdapterInfo(adapter: TWGPUAdapter);
 var
   info: TWGPUAdapterInfo;
@@ -93,10 +88,10 @@ begin
   FillChar(info, SizeOf(info), 0);
   wgpuAdapterGetInfo(adapter, @info);
   WriteLn('--- Adapter Info ---');
-  WriteLn('Device:       ', StringViewToStr(info.device));
-  WriteLn('Vendor:       ', StringViewToStr(info.vendor), ' (ID: 0x', info.vendorID, ')');
-  WriteLn('Architecture: ', StringViewToStr(info.architecture));
-  WriteLn('Description:  ', StringViewToStr(info.description));
+  WriteLn('Device:       ', info.device.data);
+  WriteLn('Vendor:       ', info.vendor.data, ' (ID: 0x', info.vendorID, ')');
+  WriteLn('Architecture: ', info.architecture.data);
+  WriteLn('Description:  ', info.description.data);
   WriteLn('Backend-ID:   ', Ord(info.backendType));
   WriteLn('--------------------');
   wgpuAdapterInfoFreeMembers(info);

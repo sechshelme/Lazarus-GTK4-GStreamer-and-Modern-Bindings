@@ -9,7 +9,7 @@ Direkt ab git zum selbst bauen:
 https://dawn.googlesource.com/dawn.git/+/0da52f2/README.md
 
 ```sh
-git clone https://dawn.googlesource.com/dawn dawn 
+git clone https://dawn.googlesource.com/dawn 
 # oder
 git clone https://github.com/google/dawn
 
