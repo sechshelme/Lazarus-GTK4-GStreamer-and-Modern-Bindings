@@ -33,9 +33,9 @@ type
   {$PUSH}{$CODEALIGN RECORDMIN=16}
   TInstPriv = record
     UBOBuffer: TUBOBuffer;
-    VAO, VBO, UBO: TGLuint;
+    VAO, VBO, EBO, UBO: TGLuint;
     shader: PShader;
-    VertCount: TGLsizei;
+    IndexCount: TGLsizei;
     ang, step: single;
     manifoldmesh: TManifold_Mesh;
     mesh_ready, is_unrealized: boolean;
@@ -72,18 +72,16 @@ const
     '  float matShininess;'#10 +
     '};';
 
+const
   VertexShaderSource =
     '#version 330 core'#10 +
     'layout(location = 0) in vec3 aPos;'#10 +
-    'layout(location = 1) in vec3 aNormal;'#10 +
     ShaderBlockUnifom +
     'out IFACE {'#10 +
     '  vec3 FragPos;'#10 +
-    '  vec3 Normal;'#10 +
-    '} iface;' + #10 +
+    '} iface;'#10 +
     'void main() {'#10 +
     '  iface.FragPos = vec3(model * vec4(aPos, 1.0));'#10 +
-    '  iface.Normal = mat3(transpose(inverse(model))) * aNormal;'#10 +
     '  gl_Position = projection * view * vec4(iface.FragPos, 1.0);'#10 +
     '}';
 
@@ -91,12 +89,14 @@ const
     '#version 330 core'#10 +
     'in IFACE {'#10 +
     '  vec3 FragPos;'#10 +
-    '  vec3 Normal;'#10 +
-    '} iface;' + #10 +
+    '} iface;'#10 +
     ShaderBlockUnifom +
     'out vec4 FragColor;'#10 +
     'void main() {'#10 +
-    '  vec3 norm = normalize(iface.Normal);'#10 +
+    '  vec3 n = cross(dFdx(iface.FragPos), dFdy(iface.FragPos));'#10 +
+    '  float len = length(n);'#10 +
+    '  if (len == 0.0) discard;'#10 +
+    '  vec3 norm = n / len;'#10 +
     '  vec3 lDir = normalize(lightDir.xyz);'#10 +
     '  vec3 viewDir = normalize(-iface.FragPos);'#10 +
     '  float diff = max(dot(norm, lDir), 0.0);'#10 +
@@ -154,16 +154,22 @@ begin
         glBindVertexArray(VAO);
 
         glBindBuffer(GL_ARRAY_BUFFER, VBO);
-        glBufferData(GL_ARRAY_BUFFER, manifoldmesh.get_verts_cnt * 6 * SizeOf(TGLfloat), manifoldmesh.get_verts_data, GL_STATIC_DRAW);
+        glBufferData(GL_ARRAY_BUFFER,
+          manifoldmesh.get_verts_cnt * 3 * SizeOf(TGLfloat),
+          manifoldmesh.get_verts_data, GL_STATIC_DRAW);
+
+        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+        glBufferData(GL_ELEMENT_ARRAY_BUFFER,
+          manifoldmesh.get_tris_cnt * SizeOf(TGLuint),
+          manifoldmesh.get_tris_data, GL_STATIC_DRAW);
 
         glBindVertexArray(0);
 
-        VertCount := manifoldmesh.get_verts_cnt;
+        IndexCount := manifoldmesh.get_tris_cnt;
       end;
 
       g_thread_pool_push(worker_pool, area, nil);
-    end;
-  end;
+    end;  end;
 
   gtk_gl_area_queue_render(area);
   Result := G_SOURCE_CONTINUE;
@@ -181,7 +187,6 @@ begin
       Exit;
     end;
 
-    VertCount := 0;
     is_unrealized := False;
     mesh_ready := False;
     manifoldmesh := nil;
@@ -209,6 +214,7 @@ begin
 
     glGenVertexArrays(1, @VAO);
     glGenBuffers(1, @VBO);
+    glGenBuffers(1, @EBO);
     glGenBuffers(1, @UBO);
     glBindVertexArray(VAO);
 
@@ -220,10 +226,8 @@ begin
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
 
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * SizeOf(single), Pointer(0));
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * SizeOf(single), Pointer(0));
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * SizeOf(single), Pointer(3 * SizeOf(TGLfloat)));
-    glEnableVertexAttribArray(1);
     glBindVertexArray(0);
 
     if worker_pool = nil then begin
@@ -253,7 +257,7 @@ begin
     glClearColor(0.05, 0.05, 0.1, 1.0);
     glClear(GL_COLOR_BUFFER_BIT or GL_DEPTH_BUFFER_BIT);
 
-    if VertCount > 0 then begin
+    if IndexCount > 0 then begin
       if w > h then begin
         glmc_frustum(-w / h, w / h, -1.0, 1.0, 1.5, 100.0, UBOBuffer.proj);
       end else begin
@@ -275,7 +279,7 @@ begin
       glBufferSubData(GL_UNIFORM_BUFFER, 0, sizeof(TUBOBuffer), @UBOBuffer);
 
       glBindVertexArray(VAO);
-      glDrawArrays(GL_TRIANGLES, 0, VertCount);
+      glDrawElements(GL_TRIANGLES, IndexCount, GL_UNSIGNED_INT, nil);
       glBindVertexArray(0);
     end;
   end;
@@ -298,6 +302,7 @@ begin
     gtk_gl_area_make_current(area);
     glDeleteVertexArrays(1, @VAO);
     glDeleteBuffers(1, @VBO);
+    glDeleteBuffers(1, @EBO);
     glDeleteBuffers(1, @UBO);
     shader_unref(shader);
   end;
@@ -321,7 +326,7 @@ begin
   priv := GetPriv(instance);
   with priv^ do begin
     step := 0.5;
-    VertCount := 0;
+    IndexCount := 0;
     manifoldmesh := nil;
     mesh_ready := False;
     is_unrealized := False;
