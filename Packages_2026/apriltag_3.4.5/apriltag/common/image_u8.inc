@@ -25,11 +25,11 @@ procedure image_u8_fill_line_max(im: Pimage_u8_t; lut: Pimage_u8_lut_t; xy0: Psi
 procedure image_u8_clear(im: Pimage_u8_t); cdecl; external libapriltag_utils;
 procedure image_u8_darken(im: Pimage_u8_t); cdecl; external libapriltag_utils;
 procedure image_u8_convolve_2D(im: Pimage_u8_t; k: Puint8_t; ksz: longint); cdecl; external libapriltag_utils;
-procedure image_u8_gaussian_blur(im: Pimage_u8_t; sigma: Tdouble; k: longint); cdecl; external libapriltag_utils;
+procedure image_u8_gaussian_blur(im: Pimage_u8_t; sigma: double; k: longint); cdecl; external libapriltag_utils;
 function image_u8_decimate(im: Pimage_u8_t; factor: single): Pimage_u8_t; cdecl; external libapriltag_utils;
 procedure image_u8_destroy(im: Pimage_u8_t); cdecl; external libapriltag_utils;
 function image_u8_write_pnm(im: Pimage_u8_t; path: pchar): longint; cdecl; external libapriltag_utils;
-function image_u8_rotate(in_: Pimage_u8_t; rad: Tdouble; pad: Tuint8_t): Pimage_u8_t; cdecl; external libapriltag_utils;
+function image_u8_rotate(in_: Pimage_u8_t; rad: double; pad: Tuint8_t): Pimage_u8_t; cdecl; external libapriltag_utils;
 
 // === Konventiert am: 12-9-26 17:14:16 ===
 

@@ -23,6 +23,8 @@
 {$include apriltag/common/string_util.inc}
 {$include apriltag/common/unionfind.inc}
 {$include apriltag/common/zhash.inc}
+{$include apriltag/common/image_u8_parallel.inc}
+
 //doubles,                 -> static inline
 //doubles_floats_impl,     -> static inline
 //floats,                  -> static inline

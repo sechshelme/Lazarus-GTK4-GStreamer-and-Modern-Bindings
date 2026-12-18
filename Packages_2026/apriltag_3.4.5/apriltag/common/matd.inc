@@ -16,24 +16,25 @@ function matd_create(rows: longint; cols: longint): Pmatd_t; cdecl; external lib
 function matd_create_data(rows: longint; cols: longint; data: Pdouble): Pmatd_t; cdecl; external libapriltag;
 function matd_create_dataf(rows: longint; cols: longint; data: Psingle): Pmatd_t; cdecl; external libapriltag;
 function matd_identity(dim: longint): Pmatd_t; cdecl; external libapriltag;
-function matd_create_scalar(v: Tdouble): Pmatd_t; cdecl; external libapriltag;
-function matd_get(m: Pmatd_t; row: longint; col: longint): Tdouble; cdecl; external libapriltag;
-procedure matd_put(m: Pmatd_t; row: longint; col: longint; value: Tdouble); cdecl; external libapriltag;
-function matd_get_scalar(m: Pmatd_t): Tdouble; cdecl; external libapriltag;
-procedure matd_put_scalar(m: Pmatd_t; value: Tdouble); cdecl; external libapriltag;
+function matd_create_scalar(v: double): Pmatd_t; cdecl; external libapriltag;
+function matd_get(m: Pmatd_t; row: LongWord; col: LongWord): double; cdecl; external libapriltag;
+procedure matd_put(m: Pmatd_t; row: LongWord; col: LongWord; value: double); cdecl; external libapriltag;
+function matd_get_scalar(m: Pmatd_t): double; cdecl; external libapriltag;
+procedure matd_put_scalar(m: Pmatd_t; value: double); cdecl; external libapriltag;
 function matd_copy(m: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
-function matd_select(a: Pmatd_t; r0: longint; r1: longint; c0: longint; c1: longint): Pmatd_t; cdecl; external libapriltag;
+function matd_select(a: Pmatd_t; r0: LongWord; r1: longint; c0: LongWord; c1: longint): Pmatd_t; cdecl; external libapriltag;
+
 procedure matd_print(m: Pmatd_t; fmt: pchar); cdecl; external libapriltag;
 procedure matd_print_transpose(m: Pmatd_t; fmt: pchar); cdecl; external libapriltag;
 function matd_add(a: Pmatd_t; b: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
 procedure matd_add_inplace(a: Pmatd_t; b: Pmatd_t); cdecl; external libapriltag;
 function matd_subtract(a: Pmatd_t; b: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
 procedure matd_subtract_inplace(a: Pmatd_t; b: Pmatd_t); cdecl; external libapriltag;
-function matd_scale(a: Pmatd_t; s: Tdouble): Pmatd_t; cdecl; external libapriltag;
-procedure matd_scale_inplace(a: Pmatd_t; s: Tdouble); cdecl; external libapriltag;
+function matd_scale(a: Pmatd_t; s: double): Pmatd_t; cdecl; external libapriltag;
+procedure matd_scale_inplace(a: Pmatd_t; s: double); cdecl; external libapriltag;
 function matd_multiply(a: Pmatd_t; b: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
 function matd_transpose(a: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
-function matd_det(a: Pmatd_t): Tdouble; cdecl; external libapriltag;
+function matd_det(a: Pmatd_t): double; cdecl; external libapriltag;
 function matd_inverse(a: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
 
 procedure matd_set_data(m: Pmatd_t; data: PDouble);
@@ -41,13 +42,13 @@ function matd_is_scalar(a: Pmatd_t): boolean;
 function matd_is_vector(a: Pmatd_t): boolean;
 function matd_is_vector_len(a: Pmatd_t; len: integer): boolean;
 
-function matd_vec_mag(a: Pmatd_t): Tdouble; cdecl; external libapriltag;
-function matd_vec_dist(a: Pmatd_t; b: Pmatd_t): Tdouble; cdecl; external libapriltag;
-function matd_vec_dist_n(a: Pmatd_t; b: Pmatd_t; n: longint): Tdouble; cdecl; external libapriltag;
-function matd_vec_dot_product(a: Pmatd_t; b: Pmatd_t): Tdouble; cdecl; external libapriltag;
+function matd_vec_mag(a: Pmatd_t): double; cdecl; external libapriltag;
+function matd_vec_dist(a: Pmatd_t; b: Pmatd_t): double; cdecl; external libapriltag;
+function matd_vec_dist_n(a: Pmatd_t; b: Pmatd_t; n: longint): double; cdecl; external libapriltag;
+function matd_vec_dot_product(a: Pmatd_t; b: Pmatd_t): double; cdecl; external libapriltag;
 function matd_vec_normalize(a: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
 function matd_crossproduct(a: Pmatd_t; b: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
-function matd_err_inf(a: Pmatd_t; b: Pmatd_t): Tdouble; cdecl; external libapriltag;
+function matd_err_inf(a: Pmatd_t; b: Pmatd_t): double; cdecl; external libapriltag;
 function matd_op(expr: pchar): Pmatd_t; cdecl; varargs; external libapriltag;
 procedure matd_destroy(m: Pmatd_t); cdecl; external libapriltag;
 
@@ -77,7 +78,7 @@ type
 
 function matd_plu(a: Pmatd_t): Pmatd_plu_t; cdecl; external libapriltag;
 procedure matd_plu_destroy(mlu: Pmatd_plu_t); cdecl; external libapriltag;
-function matd_plu_det(lu: Pmatd_plu_t): Tdouble; cdecl; external libapriltag;
+function matd_plu_det(lu: Pmatd_plu_t): double; cdecl; external libapriltag;
 function matd_plu_p(lu: Pmatd_plu_t): Pmatd_t; cdecl; external libapriltag;
 function matd_plu_l(lu: Pmatd_plu_t): Pmatd_t; cdecl; external libapriltag;
 function matd_plu_u(lu: Pmatd_plu_t): Pmatd_t; cdecl; external libapriltag;
@@ -98,7 +99,7 @@ function matd_chol_inverse(a: Pmatd_t): Pmatd_t; cdecl; external libapriltag;
 procedure matd_ltransposetriangle_solve(u: Pmatd_t; b: Pdouble; x: Pdouble); cdecl; external libapriltag;
 procedure matd_ltriangle_solve(u: Pmatd_t; b: Pdouble; x: Pdouble); cdecl; external libapriltag;
 procedure matd_utriangle_solve(u: Pmatd_t; b: Pdouble; x: Pdouble); cdecl; external libapriltag;
-function matd_max(m: Pmatd_t): Tdouble; cdecl; external libapriltag;
+function matd_max(m: Pmatd_t): double; cdecl; external libapriltag;
 
 // === Konventiert am: 12-9-26 17:22:38 ===
 

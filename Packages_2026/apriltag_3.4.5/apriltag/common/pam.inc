@@ -15,10 +15,9 @@ type
     height: longint;
     depth: longint;
     maxval: longint;
-    datalen: longint;
+    datalen: Tsize_t;
     data: Puint8_t;
   end;
-
 
 function pam_create_from_file(inpath: pchar): Ppam_t; cdecl; external libapriltag_utils;
 function pam_write_file(pam: Ppam_t; outpath: pchar): longint; cdecl; external libapriltag_utils;
