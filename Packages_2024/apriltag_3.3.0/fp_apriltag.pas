@@ -49,12 +49,6 @@ type
   PFILE = type Pointer;
   Tva_list = Pointer; // ??????
 
-  // am ende umbennen
-  Tbool = boolean;
-  Tdouble = double;
-
-
-
 type
   Tcompar_fn_t = function(para1: pointer; para2: pointer): longint; cdecl;
 

@@ -12,8 +12,11 @@ type
 
 
 function zstrcmp(a_pp: pointer; b_pp: pointer): longint; cdecl; external libapriltag_utils;
-procedure zarray_vmap(za: Pzarray_t; f: Pointer); cdecl; external libapriltag_utils;
 
+type
+  Tzarray_vmap_cb = procedure(p: Pointer); cdecl;
+
+procedure zarray_vmap(za: Pzarray_t; f: Tzarray_vmap_cb); cdecl; external libapriltag_utils;
 function zarray_create(el_sz: SizeInt): Pzarray_t;
 procedure zarray_destroy(za: Pzarray_t);
 function zarray_copy(za: Pzarray_t): Pzarray_t;
@@ -40,7 +43,7 @@ function zarray_contains(za: Pzarray_t; p: Pointer): integer;
 procedure zarray_sort(za: Pzarray_t; compar: Tzarray_compar_func);
 function zarray_index_of(za: Pzarray_t; p: Pointer): integer;
 procedure zarray_add_all(dest: Pzarray_t; source: Pzarray_t);
-
+procedure zarray_add_range(dest: Pzarray_t; source: Pzarray_t; start, end_: integer);
 
 // === Konventiert am: 12-9-26 17:28:31 ===
 
@@ -54,7 +57,9 @@ function zarray_create(el_sz: SizeInt): Pzarray_t;
 var
   za: Pzarray_t;
 begin
-  if el_sz <= 0 then begin Halt(1); end;
+  if el_sz <= 0 then begin
+    Halt(1);
+  end;
   za := Pzarray_t(calloc(1, SizeOf(Tzarray_t)));
   za^.el_sz := el_sz;
   Result := za;
@@ -62,8 +67,12 @@ end;
 
 procedure zarray_destroy(za: Pzarray_t);
 begin
-  if za = nil then  begin Exit; end;
-  if za^.data <> nil then  begin free(za^.data); end;
+  if za = nil then  begin
+    Exit;
+  end;
+  if za^.data <> nil then  begin
+    free(za^.data);
+  end;
   memset(za, 0, SizeOf(Tzarray_t));
   free(za);
 end;
@@ -72,7 +81,9 @@ function zarray_copy(za: Pzarray_t): Pzarray_t;
 var
   zb: Pzarray_t;
 begin
-  if za = nil then begin Halt(1); end;
+  if za = nil then begin
+    Halt(1);
+  end;
 
   zb := Pzarray_t(calloc(1, SizeOf(Tzarray_t)));
   zb^.el_sz := za^.el_sz;
@@ -110,108 +121,99 @@ end;
 
 function zarray_size(za: Pzarray_t): integer;
 begin
-  if za = nil then begin Halt(1); end;
+  if za = nil then begin
+    Halt(1);
+  end;
   Result := za^.size;
 end;
 
 procedure zarray_ensure_capacity(za: Pzarray_t; capacity: integer);
 begin
-  if za = nil then begin Halt(1); end;
+  if za = nil then begin
+    Halt(1);
+  end;
 
-  if capacity <= za^.alloc then  begin Exit; end;
+  if capacity <= za^.alloc then  begin
+    Exit;
+  end;
 
   while za^.alloc < capacity do begin
     za^.alloc := za^.alloc * 2;
-    if za^.alloc < 8 then begin za^.alloc := 8; end;
+    if za^.alloc < 8 then begin
+      za^.alloc := 8;
+    end;
   end;
 
   za^.data := realloc(za^.data, za^.alloc * za^.el_sz);
 end;
 
 procedure zarray_add(za: Pzarray_t; p: Pointer);
-var
-  dest_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) then begin Halt(1); end;
-
+  if (za = nil) or (p = nil) then begin
+    Halt(1);
+  end;
   zarray_ensure_capacity(za, za^.size + 1);
-
-  //  dest_ptr := PByte(za^.data) + (za^.size * za^.el_sz);
-  //  memcpy(dest_ptr, p, za^.el_sz);
   memcpy(@za^.data[za^.size * za^.el_sz], p, za^.el_sz);
   Inc(za^.size);
 end;
 
 procedure zarray_get(za: Pzarray_t; idx: integer; p: Pointer);
-var
-  src_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) or (idx < 0) or (idx >= za^.size) then begin Halt(1); end;
+  if (za = nil) or (p = nil) or (idx < 0) or (idx >= za^.size) then begin
+    Halt(1);
+  end;
 
-  //  src_ptr := PByte(za^.data) + (idx * za^.el_sz);
-  //  memcpy(p, src_ptr, za^.el_sz);
   memcpy(p, @za^.data[idx * za^.el_sz], za^.el_sz);
 end;
 
 procedure zarray_get_volatile(za: Pzarray_t; idx: integer; p: Pointer);
-var
-  src_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) or (idx < 0) or (idx >= za^.size) then begin Halt(1); end;
-
-  //  src_ptr := PByte(za^.data) + (idx * za^.el_sz);
-  //  PPointer(p)^ := src_ptr;
+  if (za = nil) or (p = nil) or (idx < 0) or (idx >= za^.size) then begin
+    Halt(1);
+  end;
 
   PPointer(p)^ := @za^.data[idx * za^.el_sz];
-
 end;
 
 procedure zarray_truncate(za: Pzarray_t; sz: integer);
 begin
-  if (za = nil) or (sz > za^.size) then begin Halt(1); end;
+  if (za = nil) or (sz > za^.size) then begin
+    Halt(1);
+  end;
   za^.size := sz;
 end;
 
 procedure zarray_remove_index(za: Pzarray_t; idx: integer; shuffle: integer);
 var
-  dest_ptr, src_ptr: Pointer;
   ncopy: integer;
 begin
-  if (za = nil) or (idx < 0) or (idx >= za^.size) then begin Halt(1); end;
+  if (za = nil) or (idx < 0) or (idx >= za^.size) then begin
+    Halt(1);
+  end;
 
   if shuffle <> 0 then  begin
     if idx < (za^.size - 1) then  begin
-      //      dest_ptr := PByte(za^.data) + (idx * za^.el_sz);
-      //      src_ptr := PByte(za^.data) + ((za^.size - 1) * za^.el_sz);
-      //      memcpy(dest_ptr, src_ptr, za^.el_sz);
-
       memcpy(@za^.data[idx * za^.el_sz], @za^.data[(za^.size - 1) * za^.el_sz], za^.el_sz);
       Dec(za^.size);
     end;
   end else begin
     ncopy := za^.size - idx - 1;
     if ncopy > 0 then  begin
-      //      dest_ptr := PByte(za^.data) + (idx * za^.el_sz);
-      //      src_ptr := PByte(za^.data) + ((idx + 1) * za^.el_sz);
-      //      memmove(dest_ptr, src_ptr, ncopy * za^.el_sz);
       memmove(@za^.data[idx * za^.el_sz], @za^.data[(idx + 1) * za^.el_sz], ncopy * za^.el_sz);
       Dec(za^.size);
     end;
   end;
 end;
 
-function zarray_remove_value(za: Pzarray_t; p: Pointer; shuffle: integer
-  ): integer;
+function zarray_remove_value(za: Pzarray_t; p: Pointer; shuffle: integer): integer;
 var
   idx: SizeInt;
-  current_item_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) then begin Halt(1); end;
+  if (za = nil) or (p = nil) then begin
+    Halt(1);
+  end;
 
   for idx := 0 to za^.size - 1 do begin
-    //    current_item_ptr := PByte(za^.data) + (idx * za^.el_sz);
-
-    //      if memcmp(p, current_item_ptr, za^.el_sz) = 0 then    begin
     if memcmp(p, @za^.data[idx * za^.el_sz], za^.el_sz) = 0 then  begin
       zarray_remove_index(za, idx, shuffle);
       Exit(1);
@@ -223,19 +225,16 @@ end;
 
 procedure zarray_insert(za: Pzarray_t; idx: integer; p: Pointer);
 var
-  dest_ptr, src_ptr: Pointer;
   ncopy: integer;
 begin
-  if (za = nil) or (p = nil) or (idx < 0) or (idx > za^.size) then begin Halt(1); end;
+  if (za = nil) or (p = nil) or (idx < 0) or (idx > za^.size) then begin
+    Halt(1);
+  end;
 
   zarray_ensure_capacity(za, za^.size + 1);
 
   ncopy := za^.size - idx;
 
-  //  dest_ptr := PByte(za^.data) + ((idx + 1) * za^.el_sz);
-  //  src_ptr := PByte(za^.data) + (idx * za^.el_sz);
-  //  memmove(dest_ptr, src_ptr, ncopy * za^.el_sz);
-  //  memcpy(src_ptr, p, za^.el_sz);
   memmove(@za^.data[(idx + 1) * za^.el_sz], @za^.data[idx * za^.el_sz], ncopy * za^.el_sz);
   memcpy(@za^.data[idx * za^.el_sz], p, za^.el_sz);
 
@@ -243,19 +242,14 @@ begin
 end;
 
 procedure zarray_set(za: Pzarray_t; idx: integer; p: Pointer; outp: Pointer);
-var
-  item_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) or (idx < 0) or (idx >= za^.size) then begin Halt(1); end;
-
-  //  item_ptr := PByte(za^.data) + (idx * za^.el_sz);
-
-  if outp <> nil then  begin
-    //    memcpy(outp, item_ptr, za^.el_sz);
-    memcpy(outp, @za^.data[idx * za^.el_sz], za^.el_sz);
+  if (za = nil) or (p = nil) or (idx < 0) or (idx >= za^.size) then begin
+    Halt(1);
   end;
 
-  //  memcpy(item_ptr, p, za^.el_sz);
+  if outp <> nil then  begin
+    memcpy(outp, @za^.data[idx * za^.el_sz], za^.el_sz);
+  end;
   memcpy(@za^.data[idx * za^.el_sz], p, za^.el_sz);
 end;
 
@@ -264,7 +258,9 @@ var
   idx: integer;
   item_ptr: Pointer;
 begin
-  if (za = nil) or (f = nil) then begin Halt(1); end;
+  if (za = nil) or (f = nil) then begin
+    Halt(1);
+  end;
 
   for idx := 0 to za^.size - 1 do begin
     item_ptr := pbyte(za^.data) + (idx * za^.el_sz);
@@ -272,10 +268,11 @@ begin
   end;
 end;
 
-
 procedure zarray_clear(za: Pzarray_t);
 begin
-  if za = nil then begin Halt(1); end;
+  if za = nil then begin
+    Halt(1);
+  end;
   za^.size := 0;
 end;
 
@@ -283,14 +280,12 @@ end;
 function zarray_contains(za: Pzarray_t; p: Pointer): integer;
 var
   idx: integer;
-  current_item_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) then begin Halt(1); end;
+  if (za = nil) or (p = nil) then begin
+    Halt(1);
+  end;
 
   for idx := 0 to za^.size - 1 do begin
-    //    current_item_ptr := PByte(za^.data) + (idx * za^.el_sz);
-
-    //    if memcmp(p, current_item_ptr, za^.el_sz) = 0 then    begin
     if memcmp(p, @za^.data[idx * za^.el_sz], za^.el_sz) = 0 then  begin
       Exit(1);
     end;
@@ -301,9 +296,13 @@ end;
 
 procedure zarray_sort(za: Pzarray_t; compar: Tzarray_compar_func);
 begin
-  if (za = nil) or (compar = nil) then begin Halt(1); end;
+  if (za = nil) or (compar = nil) then begin
+    Halt(1);
+  end;
 
-  if za^.size = 0 then  begin Exit; end;
+  if za^.size = 0 then  begin
+    Exit;
+  end;
 
   qsort(za^.data, za^.size, za^.el_sz, compar);
 end;
@@ -311,14 +310,12 @@ end;
 function zarray_index_of(za: Pzarray_t; p: Pointer): integer;
 var
   i: integer;
-  current_item_ptr: Pointer;
 begin
-  if (za = nil) or (p = nil) then begin Halt(1); end;
+  if (za = nil) or (p = nil) then begin
+    Halt(1);
+  end;
 
   for i := 0 to za^.size - 1 do begin
-    //    current_item_ptr := PByte(za^.data) + (i * za^.el_sz);
-
-    //      if memcmp(p, current_item_ptr, za^.el_sz) = 0 then    begin
     if memcmp(p, @za^.data[i * za^.el_sz], za^.el_sz) = 0 then  begin
       Exit(i);
     end;
@@ -332,7 +329,9 @@ var
   tmp: pansichar;
   i: integer;
 begin
-  if (dest = nil) or (source = nil) then begin Halt(1); end;
+  if (dest = nil) or (source = nil) then begin
+    Halt(1);
+  end;
 
   tmp := pansichar(calloc(1, dest^.el_sz));
 
@@ -343,5 +342,26 @@ begin
   free(tmp);
 end;
 
+procedure zarray_add_range(dest: Pzarray_t; source: Pzarray_t; start, end_: integer);
+var
+  count: integer;
+begin
+  if (dest = nil) or (source = nil) or (dest^.el_sz <> source^.el_sz) or
+    (start < 0) or (end_ > source^.size) then begin
+    Halt(1);
+  end;
+  if start = end_ then begin
+    Exit;
+  end;
+  if start >= end_ then begin
+    Halt(1);
+  end;
+
+  count := end_ - start;
+  zarray_ensure_capacity(dest, dest^.size + count);
+
+  memcpy(@dest^.data[dest^.size * dest^.el_sz], @source^.data[source^.el_sz * start], dest^.el_sz * count);
+  Inc(dest^.size, count);
+end;
 
 {$ENDIF read_implementation}

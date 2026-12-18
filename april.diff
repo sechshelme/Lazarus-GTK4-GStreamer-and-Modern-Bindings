@@ -1,0 +1,29 @@
+
+
+
+Nur in Packages_2026/apriltag_3.4.5/C-include/apriltag/common: image_u8_parallel.h.
+
+
+
+diff -r Packages_2024/apriltag_3.3.0/C-include/apriltag/common/zhash.h Packages_2026/apriltag_3.4.5/C-include/apriltag/common/zhash.h
+262c262
+< void zhash_map_keys(zhash_t *zh, void (*f)());
+---
+> void zhash_map_keys(zhash_t *zh, void (*f)(void *));
+270c270
+< void zhash_map_values(zhash_t *zh, void (*f)());
+---
+> void zhash_map_values(zhash_t *zh, void (*f)(void *));
+283c283
+< void zhash_vmap_keys(zhash_t *vh, void (*f)());
+---
+> void zhash_vmap_keys(zhash_t *vh, void (*f)(void *));
+296c296
+< void zhash_vmap_values(zhash_t *vh, void (*f)());
+---
+> void zhash_vmap_values(zhash_t *vh, void (*f)(void *));
+diff -r Packages_2024/apriltag_3.3.0/C-include/apriltag/common/zmaxheap.h Packages_2026/apriltag_3.4.5/C-include/apriltag/common/zmaxheap.h
+42c42
+< void zmaxheap_vmap(zmaxheap_t *heap, void (*f)());
+---
+> void zmaxheap_vmap(zmaxheap_t *heap, void (*f)(void *));

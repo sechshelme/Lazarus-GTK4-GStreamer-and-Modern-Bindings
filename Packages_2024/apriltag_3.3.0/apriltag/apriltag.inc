@@ -8,7 +8,7 @@ type
   Pquad = ^Tquad;
   Tquad = record
     p: array[0..3] of array[0..1] of single;
-    reversed_border: Tbool;
+    reversed_border: Boolean;
     H: Pmatd_t;
     Hinv: Pmatd_t;
   end;
@@ -19,7 +19,7 @@ type
     codes: Puint64_t;
     width_at_border: longint;
     total_width: longint;
-    reversed_border: Tbool;
+    reversed_border: Boolean;
     nbits: Tuint32_t;
     bit_x: Puint32_t;
     bit_y: Puint32_t;
@@ -44,9 +44,9 @@ type
     nthreads: longint;
     quad_decimate: single;
     quad_sigma: single;
-    refine_edges: Tbool;
-    decode_sharpening: Tdouble;
-    debug: Tbool;
+    refine_edges: Boolean;
+    decode_sharpening: double;
+    debug: Boolean;
     qtp: Tapriltag_quad_thresh_params;
     tp: Ptimeprofile_t;
     nedges: Tuint32_t;
@@ -64,8 +64,8 @@ type
     hamming: longint;
     decision_margin: single;
     H: Pmatd_t;
-    c: array[0..1] of Tdouble;
-    p: array[0..3] of array[0..1] of Tdouble;
+    c: array[0..1] of double;
+    p: array[0..3] of array[0..1] of double;
   end;
 
 function apriltag_detector_create: Papriltag_detector_t; cdecl; external libapriltag;
@@ -79,7 +79,7 @@ procedure apriltag_detector_destroy(td: Papriltag_detector_t); cdecl; external l
 function apriltag_detector_detect(td: Papriltag_detector_t; im_orig: Pimage_u8_t): Pzarray_t; cdecl; external libapriltag;
 procedure apriltag_detection_destroy(det: Papriltag_detection_t); cdecl; external libapriltag;
 procedure apriltag_detections_destroy(detections: Pzarray_t); cdecl; external libapriltag;
-function apriltag_to_image(fam: Papriltag_family_t; idx: longint): Pimage_u8_t; cdecl; external libapriltag;
+function apriltag_to_image(fam: Papriltag_family_t; idx: Tuint32_t): Pimage_u8_t; cdecl; external libapriltag;
 
 // === Konventiert am: 12-9-26 17:04:36 ===
 

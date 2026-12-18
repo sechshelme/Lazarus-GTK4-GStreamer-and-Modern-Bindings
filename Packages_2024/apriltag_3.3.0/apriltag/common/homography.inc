@@ -7,9 +7,8 @@ const
 
 function homography_compute(correspondences: Pzarray_t; flags: longint): Pmatd_t; cdecl; external libapriltag;
 
-function homography_to_pose(H: Pmatd_t; fx: Tdouble; fy: Tdouble; cx: Tdouble; cy: Tdouble): Pmatd_t; cdecl; external libapriltag;
-function homography_to_model_view(H: Pmatd_t; F: Tdouble; G: Tdouble; A: Tdouble; B: Tdouble;
-  C: Tdouble; D: Tdouble): Pmatd_t; cdecl; external libapriltag;
+function homography_to_pose(H: Pmatd_t; fx: double; fy: double; cx: double; cy: double): Pmatd_t; cdecl; external libapriltag;
+function homography_to_model_view(H: Pmatd_t; F: double; G: double; A: double; B: double): Pmatd_t; cdecl; external libapriltag;
 
 procedure homography_project(const H: Pmatd_t; x, y: double; out ox, oy: double);
 
