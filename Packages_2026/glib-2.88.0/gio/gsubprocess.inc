@@ -3,8 +3,7 @@
 {$IFDEF read_function}
 function g_subprocess_get_type: TGType; cdecl; external libgio2;
 
-function g_subprocess_new(flags: TGSubprocessFlags; error: PPGError; argv0: Pgchar; args: array of const): PGSubprocess; cdecl; external libgio2;
-function g_subprocess_new(flags: TGSubprocessFlags; error: PPGError; argv0: Pgchar): PGSubprocess; cdecl; external libgio2;
+function g_subprocess_new(flags: TGSubprocessFlags; error: PPGError; argv0: Pgchar): PGSubprocess; cdecl; varargs; external libgio2;
 function g_subprocess_newv(argv: PPgchar; flags: TGSubprocessFlags; error: PPGError): PGSubprocess; cdecl; external libgio2;
 function g_subprocess_get_stdin_pipe(subprocess: PGSubprocess): PGOutputStream; cdecl; external libgio2;
 function g_subprocess_get_stdout_pipe(subprocess: PGSubprocess): PGInputStream; cdecl; external libgio2;

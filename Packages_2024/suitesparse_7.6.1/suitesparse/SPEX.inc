@@ -144,10 +144,8 @@ function SPEX_matrix_mul(x: PSPEX_matrix; scalar: Tmpz): TSPEX_info; cdecl; exte
 function SPEX_check_solution(A: PSPEX_matrix; x: PSPEX_matrix; b: PSPEX_matrix; option: PSPEX_options): TSPEX_info; cdecl; external libspex;
 function SPEX_cumsum(p: Pint64_t; c: Pint64_t; n: Tint64_t): TSPEX_info; cdecl; external libspex;
 
-function SPEX_mpfr_asprintf(str: PPchar; format: pchar; args: array of const): TSPEX_info; cdecl; external libspex;
-function SPEX_mpfr_asprintf(str: PPchar; format: pchar): TSPEX_info; cdecl; external libspex;
-function SPEX_gmp_fscanf(fp: PFILE; format: pchar; args: array of const): TSPEX_info; cdecl; external libspex;
-function SPEX_gmp_fscanf(fp: PFILE; format: pchar): TSPEX_info; cdecl; external libspex;
+function SPEX_mpfr_asprintf(str: PPchar; format: pchar): TSPEX_info; cdecl; varargs; external libspex;
+function SPEX_gmp_fscanf(fp: PFILE; format: pchar): TSPEX_info; cdecl; varargs; external libspex;
 function SPEX_mpz_init(x: Tmpz): TSPEX_info; cdecl; external libspex;
 function SPEX_mpz_init2(x: Tmpz; size: Tsize_t): TSPEX_info; cdecl; external libspex;
 function SPEX_mpz_set(x: Tmpz; y: Tmpz): TSPEX_info; cdecl; external libspex;

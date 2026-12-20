@@ -36,9 +36,7 @@ procedure TCOD_console_fill_char(con: TTCOD_console_t; arr: Plongint); cdecl; ex
 procedure TCOD_console_double_hline(con: TTCOD_console_t; x: longint; y: longint; l: longint; flag: TTCOD_bkgnd_flag_t); cdecl; external libtcod;
 procedure TCOD_console_double_vline(con: TTCOD_console_t; x: longint; y: longint; l: longint; flag: TTCOD_bkgnd_flag_t); cdecl; external libtcod;
 procedure TCOD_console_print_double_frame(con: TTCOD_console_t; x: longint; y: longint; w: longint; h: longint;
-  empty: Tbool; flag: TTCOD_bkgnd_flag_t; fmt: pchar; args: array of const); cdecl; external libtcod;
-procedure TCOD_console_print_double_frame(con: TTCOD_console_t; x: longint; y: longint; w: longint; h: longint;
-  empty: Tbool; flag: TTCOD_bkgnd_flag_t; fmt: pchar); cdecl; external libtcod;
+  empty: Tbool; flag: TTCOD_bkgnd_flag_t; fmt: pchar); cdecl; varargs; external libtcod;
 function TCOD_console_print_return_string(con: TTCOD_console_t; x: longint; y: longint; rw: longint; rh: longint;
   flag: TTCOD_bkgnd_flag_t; align: TTCOD_alignment_t; msg: pchar; can_split: Tbool; count_only: Tbool): pchar; cdecl; external libtcod;
 procedure TCOD_console_set_key_color_wrapper(con: TTCOD_console_t; c: Tcolornum_t); cdecl; external libtcod;

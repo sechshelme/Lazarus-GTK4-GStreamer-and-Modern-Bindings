@@ -34,8 +34,7 @@ function gtk_builder_scope_get_type: TGType; cdecl; external libgtk4;
 function gtk_builder_cscope_get_type: TGType; cdecl; external libgtk4;
 function gtk_builder_cscope_new: PGtkBuilderScope; cdecl; external libgtk4;
 procedure gtk_builder_cscope_add_callback_symbol(self: PGtkBuilderCScope; callback_name: pchar; callback_symbol: TGCallback); cdecl; external libgtk4;
-procedure gtk_builder_cscope_add_callback_symbols(self: PGtkBuilderCScope; first_callback_name: pchar; first_callback_symbol: TGCallback; args: array of const); cdecl; external libgtk4;
-procedure gtk_builder_cscope_add_callback_symbols(self: PGtkBuilderCScope; first_callback_name: pchar; first_callback_symbol: TGCallback); cdecl; external libgtk4;
+procedure gtk_builder_cscope_add_callback_symbols(self: PGtkBuilderCScope; first_callback_name: pchar; first_callback_symbol: TGCallback); cdecl; varargs; external libgtk4;
 function gtk_builder_cscope_lookup_callback_symbol(self: PGtkBuilderCScope; callback_name: pchar): TGCallback; cdecl; external libgtk4;
 
 // === Konventiert am: 6-7-26 13:53:29 ===

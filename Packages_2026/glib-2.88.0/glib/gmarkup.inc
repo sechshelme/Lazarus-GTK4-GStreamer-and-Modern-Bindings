@@ -52,8 +52,7 @@ function g_markup_parse_context_get_offset(context: PGMarkupParseContext): Tgsiz
 procedure g_markup_parse_context_get_tag_start(context: PGMarkupParseContext; line_number: Pgsize; char_number: Pgsize; offset: Pgsize); cdecl; external libglib2;
 function g_markup_parse_context_get_user_data(context: PGMarkupParseContext): Tgpointer; cdecl; external libglib2;
 function g_markup_escape_text(text: Pgchar; length: Tgssize): Pgchar; cdecl; external libglib2;
-function g_markup_printf_escaped(format: pchar; args: array of const): Pgchar; cdecl; external libglib2;
-function g_markup_printf_escaped(format: pchar): Pgchar; cdecl; external libglib2;
+function g_markup_printf_escaped(format: pchar): Pgchar; cdecl; varargs; external libglib2;
 function g_markup_vprintf_escaped(format: pchar; args: Tva_list): Pgchar; cdecl; external libglib2;
 
 type

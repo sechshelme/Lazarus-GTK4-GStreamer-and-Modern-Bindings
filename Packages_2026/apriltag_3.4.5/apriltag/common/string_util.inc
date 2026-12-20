@@ -39,8 +39,7 @@ procedure string_buffer_destroy(sb: Pstring_buffer_t); cdecl; external libaprilt
 procedure string_buffer_append(sb: Pstring_buffer_t; c: char); cdecl; external libapriltag_utils;
 function string_buffer_pop_back(sb: Pstring_buffer_t): char; cdecl; external libapriltag_utils;
 procedure string_buffer_append_string(sb: Pstring_buffer_t; str: pchar); cdecl; external libapriltag_utils;
-procedure string_buffer_appendf(sb: Pstring_buffer_t; fmt: pchar; args: array of const); cdecl; external libapriltag_utils;
-procedure string_buffer_appendf(sb: Pstring_buffer_t; fmt: pchar); cdecl; external libapriltag_utils;
+procedure string_buffer_appendf(sb: Pstring_buffer_t; fmt: pchar); cdecl; varargs; external libapriltag_utils;
 function string_buffer_ends_with(sb: Pstring_buffer_t; str: pchar): Boolean; cdecl; external libapriltag_utils;
 function string_buffer_size(sb: Pstring_buffer_t): Tsize_t; cdecl; external libapriltag_utils;
 function string_buffer_to_string(sb: Pstring_buffer_t): pchar; cdecl; external libapriltag_utils;

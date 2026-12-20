@@ -22,11 +22,9 @@ function sd_is_socket_sockaddr(fd: longint; _type: longint; addr: Psockaddr; add
 function sd_is_socket_unix(fd: longint; _type: longint; listening: longint; path: pchar; length: Tsize_t): longint; cdecl; external libsystemd;
 function sd_is_mq(fd: longint; path: pchar): longint; cdecl; external libsystemd;
 function sd_notify(unset_environment: longint; state: pchar): longint; cdecl; external libsystemd;
-function sd_notifyf(unset_environment: longint; format: pchar; args: array of const): longint; cdecl; external libsystemd;
-function sd_notifyf(unset_environment: longint; format: pchar): longint; cdecl; external libsystemd;
+function sd_notifyf(unset_environment: longint; format: pchar): longint; cdecl; varargs; external libsystemd;
 function sd_pid_notify(pid: Tpid_t; unset_environment: longint; state: pchar): longint; cdecl; external libsystemd;
-function sd_pid_notifyf(pid: Tpid_t; unset_environment: longint; format: pchar; args: array of const): longint; cdecl; external libsystemd;
-function sd_pid_notifyf(pid: Tpid_t; unset_environment: longint; format: pchar): longint; cdecl; external libsystemd;
+function sd_pid_notifyf(pid: Tpid_t; unset_environment: longint; format: pchar): longint; cdecl; varargs; external libsystemd;
 function sd_pid_notify_with_fds(pid: Tpid_t; unset_environment: longint; state: pchar; fds: Plongint; n_fds: dword): longint; cdecl; external libsystemd;
 function sd_pid_notifyf_with_fds(pid: Tpid_t; unset_environment: longint; fds: Plongint; n_fds: Tsize_t; format: pchar): longint; cdecl; varargs; external libsystemd;
 function sd_notify_barrier(unset_environment: longint; timeout: uint64): longint; cdecl; external libsystemd;

@@ -436,8 +436,7 @@ function raptor_xml_escape_string_write(_string: pbyte; len: Tsize_t; quote: cha
 function raptor_xml_name_check(_string: pbyte; length: Tsize_t; xml_version: longint): longint; cdecl; external libraptor2;
 function raptor_vsnprintf(format: pchar; arguments: Tva_list): pchar; cdecl; external libraptor2; deprecated;
 function raptor_vsnprintf2(buffer: pchar; size: Tsize_t; format: pchar; arguments: Tva_list): longint; cdecl; external libraptor2;
-function raptor_snprintf(buffer: pchar; size: Tsize_t; format: pchar; args: array of const): longint; cdecl; external libraptor2;
-function raptor_snprintf(buffer: pchar; size: Tsize_t; format: pchar): longint; cdecl; external libraptor2;
+function raptor_snprintf(buffer: pchar; size: Tsize_t; format: pchar): longint; cdecl; varargs; external libraptor2;
 function raptor_vasprintf(ret: PPchar; format: pchar; arguments: Tva_list): longint; cdecl; external libraptor2;
 function raptor_uri_resolve_uri_reference(base_uri: pbyte; reference_uri: pbyte; buffer: pbyte; length: Tsize_t): Tsize_t; cdecl; external libraptor2;
 function raptor_uri_counted_filename_to_uri_string(filename: pchar; filename_len: Tsize_t): pbyte; cdecl; external libraptor2;

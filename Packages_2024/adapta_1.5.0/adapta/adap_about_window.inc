@@ -58,10 +58,8 @@ procedure adap_about_window_set_license_type(self: PAdapAboutWindow; license_typ
 function adap_about_window_get_license(self: PAdapAboutWindow): pchar; cdecl; external libadapta;
 procedure adap_about_window_set_license(self: PAdapAboutWindow; license: pchar); cdecl; external libadapta;
 procedure adap_about_window_add_legal_section(self: PAdapAboutWindow; title: pchar; copyright: pchar; license_type: TGtkLicense; license: pchar); cdecl; external libadapta;
-procedure adap_show_about_window(parent: PGtkWindow; first_property_name: pchar; args: array of const); cdecl; external libadapta;
-procedure adap_show_about_window(parent: PGtkWindow; first_property_name: pchar); cdecl; external libadapta;
-procedure adap_show_about_window_from_appdata(parent: PGtkWindow; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar; args: array of const); cdecl; external libadapta;
-procedure adap_show_about_window_from_appdata(parent: PGtkWindow; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl; external libadapta;
+procedure adap_show_about_window(parent: PGtkWindow; first_property_name: pchar); cdecl; varargs; external libadapta;
+procedure adap_show_about_window_from_appdata(parent: PGtkWindow; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl;  varargs; external libadapta;
 
 // === Konventiert am: 4-12-25 16:59:44 ===
 

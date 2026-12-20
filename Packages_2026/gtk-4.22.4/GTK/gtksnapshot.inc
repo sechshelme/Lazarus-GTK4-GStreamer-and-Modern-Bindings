@@ -7,8 +7,7 @@ function gtk_snapshot_free_to_node(snapshot: PGtkSnapshot): PGskRenderNode; cdec
 function gtk_snapshot_free_to_paintable(snapshot: PGtkSnapshot; size: Pgraphene_size_t): PGdkPaintable; cdecl; external libgtk4;
 function gtk_snapshot_to_node(snapshot: PGtkSnapshot): PGskRenderNode; cdecl; external libgtk4;
 function gtk_snapshot_to_paintable(snapshot: PGtkSnapshot; size: Pgraphene_size_t): PGdkPaintable; cdecl; external libgtk4;
-procedure gtk_snapshot_push_debug(snapshot: PGtkSnapshot; message: pchar; args: array of const); cdecl; external libgtk4;
-procedure gtk_snapshot_push_debug(snapshot: PGtkSnapshot; message: pchar); cdecl; external libgtk4;
+procedure gtk_snapshot_push_debug(snapshot: PGtkSnapshot; message: pchar); cdecl; varargs; external libgtk4;
 procedure gtk_snapshot_push_opacity(snapshot: PGtkSnapshot; opacity: double); cdecl; external libgtk4;
 procedure gtk_snapshot_push_isolation(snapshot: PGtkSnapshot; features: TGskIsolation); cdecl; external libgtk4;
 procedure gtk_snapshot_push_blur(snapshot: PGtkSnapshot; radius: double); cdecl; external libgtk4;

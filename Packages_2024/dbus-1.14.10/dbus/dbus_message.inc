@@ -44,8 +44,7 @@ function dbus_message_new_method_call(bus_name: pchar; path: pchar; iface: pchar
 function dbus_message_new_method_return(method_call: PDBusMessage): PDBusMessage; cdecl; external libdbus_1;
 function dbus_message_new_signal(path: pchar; iface: pchar; name: pchar): PDBusMessage; cdecl; external libdbus_1;
 function dbus_message_new_error(reply_to: PDBusMessage; error_name: pchar; error_message: pchar): PDBusMessage; cdecl; external libdbus_1;
-function dbus_message_new_error_printf(reply_to: PDBusMessage; error_name: pchar; error_format: pchar; args: array of const): PDBusMessage; cdecl; external libdbus_1;
-function dbus_message_new_error_printf(reply_to: PDBusMessage; error_name: pchar; error_format: pchar): PDBusMessage; cdecl; external libdbus_1;
+function dbus_message_new_error_printf(reply_to: PDBusMessage; error_name: pchar; error_format: pchar): PDBusMessage; cdecl; varargs; external libdbus_1;
 function dbus_message_copy(message: PDBusMessage): PDBusMessage; cdecl; external libdbus_1;
 function dbus_message_ref(message: PDBusMessage): PDBusMessage; cdecl; external libdbus_1;
 procedure dbus_message_unref(message: PDBusMessage); cdecl; external libdbus_1;

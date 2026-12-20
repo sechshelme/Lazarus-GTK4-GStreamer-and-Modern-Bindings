@@ -116,8 +116,7 @@ function TCOD_parser_new_struct(parser: TTCOD_parser_t; name: pchar): TTCOD_pars
 function TCOD_parser_new_custom_type(parser: TTCOD_parser_t; custom_type_parser: TTCOD_parser_custom_t): TTCOD_value_type_t; cdecl; external libtcod;
 procedure TCOD_parser_run(parser: TTCOD_parser_t; filename: pchar; listener: PTCOD_parser_listener_t); cdecl; external libtcod;
 procedure TCOD_parser_delete(parser: TTCOD_parser_t); cdecl; external libtcod;
-procedure TCOD_parser_error(msg: pchar; args: array of const); cdecl; external libtcod;
-procedure TCOD_parser_error(msg: pchar); cdecl; external libtcod;
+procedure TCOD_parser_error(msg: pchar); cdecl; varargs; external libtcod;
 function TCOD_parser_has_property(parser: TTCOD_parser_t; name: pchar): Tbool; cdecl; external libtcod;
 function TCOD_parser_get_bool_property(parser: TTCOD_parser_t; name: pchar): Tbool; cdecl; external libtcod;
 function TCOD_parser_get_char_property(parser: TTCOD_parser_t; name: pchar): longint; cdecl; external libtcod;

@@ -25,8 +25,7 @@ procedure g_simple_async_result_run_in_thread(simple: PGSimpleAsyncResult; func:
 procedure g_simple_async_result_set_from_error(simple: PGSimpleAsyncResult; error: PGError); cdecl; external libgio2; deprecated;
 procedure g_simple_async_result_take_error(simple: PGSimpleAsyncResult; error: PGError); cdecl; external libgio2; deprecated;
 function g_simple_async_result_propagate_error(simple: PGSimpleAsyncResult; dest: PPGError): Tgboolean; cdecl; external libgio2; deprecated;
-procedure g_simple_async_result_set_error(simple: PGSimpleAsyncResult; domain: TGQuark; code: Tgint; format: pchar; args: array of const); cdecl; external libgio2; deprecated;
-procedure g_simple_async_result_set_error(simple: PGSimpleAsyncResult; domain: TGQuark; code: Tgint; format: pchar); cdecl; external libgio2; deprecated;
+procedure g_simple_async_result_set_error(simple: PGSimpleAsyncResult; domain: TGQuark; code: Tgint; format: pchar); cdecl; varargs; external libgio2; deprecated;
 procedure g_simple_async_result_set_error_va(simple: PGSimpleAsyncResult; domain: TGQuark; code: Tgint; format: pchar; args: Tva_list); cdecl; external libgio2; deprecated;
 function g_simple_async_result_is_valid(result: PGAsyncResult; source: PGObject; source_tag: Tgpointer): Tgboolean; cdecl; external libgio2; deprecated;
 procedure g_simple_async_report_error_in_idle(obj: PGObject; callback: TGAsyncReadyCallback; user_data: Tgpointer; domain: TGQuark; code: Tgint; format: pchar); cdecl; varargs; external libgio2; deprecated;

@@ -887,8 +887,7 @@ procedure SetConfigFlags(flags: dword); cdecl; external libraylib;
 procedure OpenURL(url: Pchar); cdecl; external libraylib;
 
 procedure SetTraceLogLevel(logLevel: longint); cdecl; external libraylib;
-procedure TraceLog(logLevel: longint; text: Pchar; args: array of const); cdecl; external libraylib;
-procedure TraceLog(logLevel: longint; text: Pchar); cdecl; external libraylib;
+procedure TraceLog(logLevel: longint; text: Pchar); cdecl; varargs; external libraylib;
 
 procedure SetTraceLogCallback(callback: TTraceLogCallback); cdecl; external libraylib;
 function MemAlloc(size: dword): pointer; cdecl; external libraylib;

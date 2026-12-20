@@ -463,11 +463,9 @@ var
 function caca_conio_cgets(str: pchar): pchar; cdecl; external libcaca;
 procedure caca_conio_clreol; cdecl; external libcaca;
 procedure caca_conio_clrscr; cdecl; external libcaca;
-function caca_conio_cprintf(format: pchar; args: array of const): longint; cdecl; external libcaca;
-function caca_conio_cprintf(format: pchar): longint; cdecl; external libcaca;
+function caca_conio_cprintf(format: pchar): longint; cdecl; varargs; external libcaca;
 function caca_conio_cputs(str: pchar): longint; cdecl; external libcaca;
-function caca_conio_cscanf(format: pchar; args: array of const): longint; cdecl; external libcaca;
-function caca_conio_cscanf(format: pchar): longint; cdecl; external libcaca;
+function caca_conio_cscanf(format: pchar): longint; cdecl; varargs; external libcaca;
 procedure caca_conio_delay(para1: dword); cdecl; external libcaca;
 procedure caca_conio_delline; cdecl; external libcaca;
 function caca_conio_getch: longint; cdecl; external libcaca;
@@ -484,8 +482,7 @@ function caca_conio_movetext(left: longint; top: longint; right: longint; bottom
   desttop: longint): longint; cdecl; external libcaca;
 procedure caca_conio_normvideo; cdecl; external libcaca;
 procedure caca_conio_nosound; cdecl; external libcaca;
-function caca_conio_printf(format: pchar; args: array of const): longint; cdecl; external libcaca;
-function caca_conio_printf(format: pchar): longint; cdecl; external libcaca;
+function caca_conio_printf(format: pchar): longint; cdecl; varargs; external libcaca;
 function caca_conio_putch(ch: longint): longint; cdecl; external libcaca;
 function caca_conio_puttext(left: longint; top: longint; right: longint; bottom: longint; destin: pointer): longint; cdecl; external libcaca;
 procedure caca_conio__setcursortype(cur_t: longint); cdecl; external libcaca;

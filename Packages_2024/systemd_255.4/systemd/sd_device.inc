@@ -75,8 +75,7 @@ function sd_device_get_property_value(device: Psd_device; key: pchar; value: PPc
 function sd_device_get_trigger_uuid(device: Psd_device; ret: Psd_id128_t): longint; cdecl; external libsystemd;
 function sd_device_get_sysattr_value(device: Psd_device; sysattr: pchar; _value: PPchar): longint; cdecl; external libsystemd;
 function sd_device_set_sysattr_value(device: Psd_device; sysattr: pchar; value: pchar): longint; cdecl; external libsystemd;
-function sd_device_set_sysattr_valuef(device: Psd_device; sysattr: pchar; format: pchar; args: array of const): longint; cdecl; external libsystemd;
-function sd_device_set_sysattr_valuef(device: Psd_device; sysattr: pchar; format: pchar): longint; cdecl; external libsystemd;
+function sd_device_set_sysattr_valuef(device: Psd_device; sysattr: pchar; format: pchar): longint; cdecl; varargs; external libsystemd;
 function sd_device_trigger(device: Psd_device; action: Tsd_device_action_t): longint; cdecl; external libsystemd;
 function sd_device_trigger_with_uuid(device: Psd_device; action: Tsd_device_action_t; ret_uuid: Psd_id128_t): longint; cdecl; external libsystemd;
 function sd_device_open(device: Psd_device; flags: longint): longint; cdecl; external libsystemd;

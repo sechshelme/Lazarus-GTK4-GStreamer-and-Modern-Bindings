@@ -55,8 +55,7 @@ procedure ibus_panel_service_property_show(panel: PIBusPanelService; prop_name: 
 procedure ibus_panel_service_property_hide(panel: PIBusPanelService; prop_name: Pgchar); cdecl; external libibus;
 procedure ibus_panel_service_commit_text(panel: PIBusPanelService; text: PIBusText); cdecl; external libibus;
 procedure ibus_panel_service_panel_extension(panel: PIBusPanelService; event: PIBusExtensionEvent); cdecl; external libibus;
-procedure ibus_panel_service_panel_extension_register_keys(panel: PIBusPanelService; first_property_name: Pgchar; args: array of const); cdecl; external libibus;
-procedure ibus_panel_service_panel_extension_register_keys(panel: PIBusPanelService; first_property_name: Pgchar); cdecl; external libibus;
+procedure ibus_panel_service_panel_extension_register_keys(panel: PIBusPanelService; first_property_name: Pgchar); cdecl; varargs; external libibus;
 procedure ibus_panel_service_update_preedit_text_received(panel: PIBusPanelService; text: PIBusText; cursor_pos: Tguint; visible: Tgboolean); cdecl; external libibus;
 procedure ibus_panel_service_show_preedit_text_received(panel: PIBusPanelService); cdecl; external libibus;
 procedure ibus_panel_service_hide_preedit_text_received(panel: PIBusPanelService); cdecl; external libibus;

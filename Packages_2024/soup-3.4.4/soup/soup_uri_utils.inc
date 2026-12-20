@@ -19,8 +19,7 @@ const
 
 function soup_uri_decode_data_uri(uri: pchar; content_type: PPchar): PGBytes; cdecl; external libsoup;
 function soup_uri_equal(uri1: PGUri; uri2: PGUri): Tgboolean; cdecl; external libsoup;
-function soup_uri_copy(uri: PGUri; first_component: TSoupURIComponent; args: array of const): PGUri; cdecl; external libsoup;
-function soup_uri_copy(uri: PGUri; first_component: TSoupURIComponent): PGUri; cdecl; external libsoup;
+function soup_uri_copy(uri: PGUri; first_component: TSoupURIComponent): PGUri; cdecl; varargs; external libsoup;
 
 const
   SOUP_HTTP_URI_FLAGS = G_URI_FLAGS_HAS_PASSWORD or G_URI_FLAGS_ENCODED_PATH or G_URI_FLAGS_ENCODED_QUERY or G_URI_FLAGS_ENCODED_FRAGMENT or G_URI_FLAGS_SCHEME_NORMALIZE;

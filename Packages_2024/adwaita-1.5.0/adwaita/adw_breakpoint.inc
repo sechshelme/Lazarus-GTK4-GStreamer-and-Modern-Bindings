@@ -49,8 +49,7 @@ function adw_breakpoint_new(condition: PAdwBreakpointCondition): PAdwBreakpoint;
 function adw_breakpoint_get_condition(self: PAdwBreakpoint): PAdwBreakpointCondition; cdecl; external libadwaita;
 procedure adw_breakpoint_set_condition(self: PAdwBreakpoint; condition: PAdwBreakpointCondition); cdecl; external libadwaita;
 procedure adw_breakpoint_add_setter(self: PAdwBreakpoint; obj: PGObject; _property: pchar; Value: PGValue); cdecl; external libadwaita;
-procedure adw_breakpoint_add_setters(self: PAdwBreakpoint; first_object: PGObject; first_property: pchar; args: array of const); cdecl; external libadwaita;
-procedure adw_breakpoint_add_setters(self: PAdwBreakpoint; first_object: PGObject; first_property: pchar); cdecl; external libadwaita;
+procedure adw_breakpoint_add_setters(self: PAdwBreakpoint; first_object: PGObject; first_property: pchar); cdecl; varargs; external libadwaita;
 procedure adw_breakpoint_add_settersv(self: PAdwBreakpoint; n_setters: longint; objects: PPGObject; names: PPchar; values: PPGValue); cdecl; external libadwaita;
 procedure adw_breakpoint_add_setters_valist(self: PAdwBreakpoint; first_object: PGObject; first_property: pchar; args: Tva_list); cdecl; external libadwaita;
 

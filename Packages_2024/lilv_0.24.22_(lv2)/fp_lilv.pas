@@ -240,8 +240,7 @@ function lilv_plugin_has_extension_data(plugin: PLilvPlugin; uri: PLilvNode): bo
 function lilv_plugin_get_extension_data(plugin: PLilvPlugin): PLilvNodes; cdecl; external liblilv0;
 function lilv_plugin_get_num_ports(plugin: PLilvPlugin): Tuint32_t; cdecl; external liblilv0;
 procedure lilv_plugin_get_port_ranges_float(plugin: PLilvPlugin; min_values: Psingle; max_values: Psingle; def_values: Psingle); cdecl; external liblilv0;
-function lilv_plugin_get_num_ports_of_class(plugin: PLilvPlugin; class_1: PLilvNode; args: array of const): Tuint32_t; cdecl; external liblilv0;
-function lilv_plugin_get_num_ports_of_class(plugin: PLilvPlugin; class_1: PLilvNode): Tuint32_t; cdecl; external liblilv0;
+function lilv_plugin_get_num_ports_of_class(plugin: PLilvPlugin; class_1: PLilvNode): Tuint32_t; cdecl; varargs; external liblilv0;
 function lilv_plugin_get_num_ports_of_class_va(plugin: PLilvPlugin; class_1: PLilvNode; args: Tva_list): Tuint32_t; cdecl; external liblilv0;
 function lilv_plugin_has_latency(plugin: PLilvPlugin): boolean; cdecl; external liblilv0;
 function lilv_plugin_get_latency_port_index(plugin: PLilvPlugin): Tuint32_t; cdecl; external liblilv0;

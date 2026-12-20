@@ -58,10 +58,8 @@ procedure adap_about_dialog_set_license_type(self: PAdapAboutDialog; license_typ
 function adap_about_dialog_get_license(self: PAdapAboutDialog): pchar; cdecl; external libadapta;
 procedure adap_about_dialog_set_license(self: PAdapAboutDialog; license: pchar); cdecl; external libadapta;
 procedure adap_about_dialog_add_legal_section(self: PAdapAboutDialog; title: pchar; copyright: pchar; license_type: TGtkLicense; license: pchar); cdecl; external libadapta;
-procedure adap_show_about_dialog(parent: PGtkWidget; first_property_name: pchar; args: array of const); cdecl; external libadapta;
-procedure adap_show_about_dialog(parent: PGtkWidget; first_property_name: pchar); cdecl; external libadapta;
-procedure adap_show_about_dialog_from_appdata(parent: PGtkWidget; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar; args: array of const); cdecl; external libadapta;
-procedure adap_show_about_dialog_from_appdata(parent: PGtkWidget; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl; external libadapta;
+procedure adap_show_about_dialog(parent: PGtkWidget; first_property_name: pchar); cdecl; varargs; external libadapta;
+procedure adap_show_about_dialog_from_appdata(parent: PGtkWidget; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl;  varargs; external libadapta;
 
 // === Konventiert am: 4-12-25 16:59:20 ===
 

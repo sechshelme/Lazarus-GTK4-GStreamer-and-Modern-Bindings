@@ -114,8 +114,7 @@ procedure gst_query_set_seeking(query: PGstQuery; format: TGstFormat; seekable: 
 procedure gst_query_parse_seeking(query: PGstQuery; format: PGstFormat; seekable: Pgboolean; segment_start: Pgint64; segment_end: Pgint64); cdecl; external libgstreamer;
 
 function gst_query_new_formats: PGstQuery; cdecl; external libgstreamer;
-procedure gst_query_set_formats(query: PGstQuery; n_formats: Tgint; args: array of const); cdecl; external libgstreamer;
-procedure gst_query_set_formats(query: PGstQuery; n_formats: Tgint); cdecl; external libgstreamer;
+procedure gst_query_set_formats(query: PGstQuery; n_formats: Tgint); cdecl; varargs; external libgstreamer;
 procedure gst_query_set_formatsv(query: PGstQuery; n_formats: Tgint; formats: PGstFormat); cdecl; external libgstreamer;
 procedure gst_query_parse_n_formats(query: PGstQuery; n_formats: Pguint); cdecl; external libgstreamer;
 procedure gst_query_parse_nth_format(query: PGstQuery; nth: Tguint; format: PGstFormat); cdecl; external libgstreamer;

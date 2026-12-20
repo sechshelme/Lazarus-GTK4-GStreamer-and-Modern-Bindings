@@ -29,8 +29,7 @@ function peas_engine_provides_extension(engine: PPeasEngine; info: PPeasPluginIn
 function peas_engine_create_extension_with_properties(engine: PPeasEngine; info: PPeasPluginInfo; extension_type: TGType; n_properties: Tguint; prop_names: PPchar;
   prop_values: PGValue): PGObject; cdecl; external libpeas2;
 function peas_engine_create_extension_valist(engine: PPeasEngine; info: PPeasPluginInfo; extension_type: TGType; first_property: pchar; var_args: Tva_list): PGObject; cdecl; external libpeas2;
-function peas_engine_create_extension(engine: PPeasEngine; info: PPeasPluginInfo; extension_type: TGType; first_property: pchar; args: array of const): PGObject; cdecl; external libpeas2;
-function peas_engine_create_extension(engine: PPeasEngine; info: PPeasPluginInfo; extension_type: TGType; first_property: pchar): PGObject; cdecl; external libpeas2;
+function peas_engine_create_extension(engine: PPeasEngine; info: PPeasPluginInfo; extension_type: TGType; first_property: pchar): PGObject; cdecl; varargs; external libpeas2;
 
 // === Konventiert am: 3-9-25 15:44:49 ===
 

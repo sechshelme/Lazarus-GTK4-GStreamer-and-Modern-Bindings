@@ -59,10 +59,8 @@ procedure adw_about_dialog_set_license_type(self: PAdwAboutDialog; license_type:
 function adw_about_dialog_get_license(self: PAdwAboutDialog): pchar; cdecl; external libadwaita;
 procedure adw_about_dialog_set_license(self: PAdwAboutDialog; license: pchar); cdecl; external libadwaita;
 procedure adw_about_dialog_add_legal_section(self: PAdwAboutDialog; title: pchar; copyright: pchar; license_type: TGtkLicense; license: pchar); cdecl; external libadwaita;
-procedure adw_show_about_dialog(parent: PGtkWidget; first_property_name: pchar; args: array of const); cdecl; external libadwaita;
-procedure adw_show_about_dialog(parent: PGtkWidget; first_property_name: pchar); cdecl; external libadwaita;
-procedure adw_show_about_dialog_from_appdata(parent: PGtkWidget; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar; args: array of const); cdecl; external libadwaita;
-procedure adw_show_about_dialog_from_appdata(parent: PGtkWidget; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl; external libadwaita;
+procedure adw_show_about_dialog(parent: PGtkWidget; first_property_name: pchar); cdecl; varargs; external libadwaita;
+procedure adw_show_about_dialog_from_appdata(parent: PGtkWidget; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl; varargs; external libadwaita;
 
 // === Konventiert am: 9-1-25 19:14:52 ===
 

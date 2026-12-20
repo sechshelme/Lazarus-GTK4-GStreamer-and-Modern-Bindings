@@ -1596,8 +1596,7 @@ function xkb_state_mod_name_is_active(state:Pxkb_state; name:Pchar; _type:Txkb_s
  *
  * @memberof xkb_state
   }
-function xkb_state_mod_names_are_active(state:Pxkb_state; _type:Txkb_state_component; match:Txkb_state_match; args:array of const):longint;cdecl;external libxkbcommon;
-function xkb_state_mod_names_are_active(state:Pxkb_state; _type:Txkb_state_component; match:Txkb_state_match):longint;cdecl;external libxkbcommon;
+function xkb_state_mod_names_are_active(state:Pxkb_state; _type:Txkb_state_component; match:Txkb_state_match):longint;cdecl; varargs; external libxkbcommon;
 {*
  * Test whether a modifier is active in a given keyboard state by index.
  *
@@ -1624,8 +1623,7 @@ function xkb_state_mod_index_is_active(state:Pxkb_state; idx:Txkb_mod_index_t; _
  *
  * @memberof xkb_state
   }
-function xkb_state_mod_indices_are_active(state:Pxkb_state; _type:Txkb_state_component; match:Txkb_state_match; args:array of const):longint;cdecl;external libxkbcommon;
-function xkb_state_mod_indices_are_active(state:Pxkb_state; _type:Txkb_state_component; match:Txkb_state_match):longint;cdecl;external libxkbcommon;
+function xkb_state_mod_indices_are_active(state:Pxkb_state; _type:Txkb_state_component; match:Txkb_state_match):longint;cdecl; varargs;external libxkbcommon;
 {*
  * @page consumed-modifiers Consumed Modifiers
  * @parblock

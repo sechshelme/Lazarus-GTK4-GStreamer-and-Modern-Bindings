@@ -125,8 +125,7 @@ const
   CURLMOPT_MAX_CONCURRENT_STREAMS = CURLOPTTYPE_LONG + 16;
   CURLMOPT_LASTENTRY = (CURLOPTTYPE_LONG + 16) + 1;
 
-function curl_multi_setopt(multi_handle: PCURLM; option: TCURLMoption; args: array of const): TCURLMcode; cdecl; external libcurl;
-function curl_multi_setopt(multi_handle: PCURLM; option: TCURLMoption): TCURLMcode; cdecl; external libcurl;
+function curl_multi_setopt(multi_handle: PCURLM; option: TCURLMoption): TCURLMcode; cdecl; varargs; external libcurl;
 function curl_multi_assign(multi_handle: PCURLM; sockfd: Tcurl_socket_t; sockp: pointer): TCURLMcode; cdecl; external libcurl;
 function curl_multi_get_handles(multi_handle: PCURLM): PPCURL; cdecl; external libcurl;
 

@@ -74,22 +74,16 @@ type
   end;
   Pbcon_extract_ctx_t = ^Tbcon_extract_ctx_t;
 
-procedure bcon_append(bson: Pbson_t; args: array of const); cdecl; external libbson;
-procedure bcon_append(bson: Pbson_t); cdecl; external libbson;
-procedure bcon_append_ctx(bson: Pbson_t; ctx: Pbcon_append_ctx_t; args: array of const); cdecl; external libbson;
-procedure bcon_append_ctx(bson: Pbson_t; ctx: Pbcon_append_ctx_t); cdecl; external libbson;
+procedure bcon_append(bson: Pbson_t); cdecl; varargs; external libbson;
+procedure bcon_append_ctx(bson: Pbson_t; ctx: Pbcon_append_ctx_t); cdecl; varargs; external libbson;
 procedure bcon_append_ctx_va(bson: Pbson_t; ctx: Pbcon_append_ctx_t; va: Pva_list); cdecl; external libbson;
 procedure bcon_append_ctx_init(ctx: Pbcon_append_ctx_t); cdecl; external libbson;
 procedure bcon_extract_ctx_init(ctx: Pbcon_extract_ctx_t); cdecl; external libbson;
-procedure bcon_extract_ctx(bson: Pbson_t; ctx: Pbcon_extract_ctx_t; args: array of const); cdecl; external libbson;
-procedure bcon_extract_ctx(bson: Pbson_t; ctx: Pbcon_extract_ctx_t); cdecl; external libbson;
+procedure bcon_extract_ctx(bson: Pbson_t; ctx: Pbcon_extract_ctx_t); cdecl; varargs; external libbson;
 function bcon_extract_ctx_va(bson: Pbson_t; ctx: Pbcon_extract_ctx_t; ap: Pva_list): Boolean; cdecl; external libbson;
-function bcon_extract(bson: Pbson_t; args: array of const): Boolean; cdecl; external libbson;
-function bcon_extract(bson: Pbson_t): Boolean; cdecl; external libbson;
-function bcon_extract_va(bson: Pbson_t; ctx: Pbcon_extract_ctx_t; args: array of const): Boolean; cdecl; external libbson;
-function bcon_extract_va(bson: Pbson_t; ctx: Pbcon_extract_ctx_t): Boolean; cdecl; external libbson;
-function bcon_new(unused: pointer; args: array of const): Pbson_t; cdecl; external libbson;
-function bcon_new(unused: pointer): Pbson_t; cdecl; external libbson;
+function bcon_extract(bson: Pbson_t): Boolean; cdecl; varargs; external libbson;
+function bcon_extract_va(bson: Pbson_t; ctx: Pbcon_extract_ctx_t): Boolean; cdecl; varargs; external libbson;
+function bcon_new(unused: pointer): Pbson_t; cdecl; varargs; external libbson;
 function bson_bcon_magic: pchar; cdecl; external libbson;
 function bson_bcone_magic: pchar; cdecl; external libbson;
 

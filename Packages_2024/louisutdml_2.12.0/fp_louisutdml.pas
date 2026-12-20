@@ -58,8 +58,7 @@ procedure lbu_registerLogCallback(callback: Tlogcallback); cdecl; external liblo
 procedure lbu_setLogLevel(level: TlogLevels); cdecl; external liblouisutdml;
 procedure lbu_logFile(fileName: Pchar); cdecl; external liblouisutdml;
 procedure lbu_logEnd; cdecl; external liblouisutdml;
-procedure logMessage(level: TlogLevels; format: Pchar; args: array of const); cdecl; external liblouisutdml;
-procedure logMessage(level: TlogLevels; format: Pchar); cdecl; external liblouisutdml;
+procedure logMessage(level: TlogLevels; format: Pchar); cdecl; varargs; external liblouisutdml;
 procedure lbu_free; cdecl; external liblouisutdml;
 
 // === Konventiert am: 10-12-26 15:30:38 ===

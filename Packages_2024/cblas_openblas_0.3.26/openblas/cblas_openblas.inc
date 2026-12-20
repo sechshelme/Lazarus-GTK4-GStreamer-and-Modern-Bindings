@@ -393,9 +393,7 @@ procedure cblas_cher2k(Order: TCBLAS_ORDER; Uplo: TCBLAS_UPLO; Trans: TCBLAS_TRA
 procedure cblas_zher2k(Order: TCBLAS_ORDER; Uplo: TCBLAS_UPLO; Trans: TCBLAS_TRANSPOSE; N: Tblasint; K: Tblasint;
   alpha: pointer; A: pointer; lda: Tblasint; B: pointer; ldb: Tblasint;
   beta: double; C: pointer; ldc: Tblasint); cdecl; external libopenblas;
-procedure cblas_xerbla(p: Tblasint; rout: pchar; form: pchar; args: array of const); cdecl; external libopenblas;
-procedure cblas_xerbla(p: Tblasint; rout: pchar; form: pchar); cdecl; external libopenblas;
-{** BLAS extensions ** }
+procedure cblas_xerbla(p: Tblasint; rout: pchar; form: pchar); cdecl; varargs; external libopenblas;
 procedure cblas_saxpby(n: Tblasint; alpha: single; x: Psingle; incx: Tblasint; beta: single;
   y: Psingle; incy: Tblasint); cdecl; external libopenblas;
 procedure cblas_daxpby(n: Tblasint; alpha: double; x: Pdouble; incx: Tblasint; beta: double;

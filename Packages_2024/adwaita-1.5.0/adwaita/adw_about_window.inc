@@ -59,10 +59,8 @@ procedure adw_about_window_set_license_type(self: PAdwAboutWindow; license_type:
 function adw_about_window_get_license(self: PAdwAboutWindow): pchar; cdecl; external libadwaita;
 procedure adw_about_window_set_license(self: PAdwAboutWindow; license: pchar); cdecl; external libadwaita;
 procedure adw_about_window_add_legal_section(self: PAdwAboutWindow; title: pchar; copyright: pchar; license_type: TGtkLicense; license: pchar); cdecl; external libadwaita;
-procedure adw_show_about_window(parent: PGtkWindow; first_property_name: pchar; args: array of const); cdecl; external libadwaita;
-procedure adw_show_about_window(parent: PGtkWindow; first_property_name: pchar); cdecl; external libadwaita;
-procedure adw_show_about_window_from_appdata(parent: PGtkWindow; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar; args: array of const); cdecl; external libadwaita;
-procedure adw_show_about_window_from_appdata(parent: PGtkWindow; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl; external libadwaita;
+procedure adw_show_about_window(parent: PGtkWindow; first_property_name: pchar); cdecl; varargs; external libadwaita;
+procedure adw_show_about_window_from_appdata(parent: PGtkWindow; resource_path: pchar; release_notes_version: pchar; first_property_name: pchar); cdecl; varargs; external libadwaita;
 
 // === Konventiert am: 9-1-25 17:43:38 ===
 

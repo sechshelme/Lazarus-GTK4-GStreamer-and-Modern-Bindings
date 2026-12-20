@@ -15,6 +15,7 @@ type
 
   Tgshort = int16;
   Pgshort = ^Tgshort;
+  PPgshort = ^Pgshort;
 
   Tgint = int32;
   Pgint = ^Tgint;
@@ -44,6 +45,7 @@ type
   {$ENDIF}
   Pglong = ^Tglong;
   Pgulong = ^Tgulong;
+  PPgulong = ^Pgulong;
 
   Tguint = uint32;
   Pguint = ^Tguint;
@@ -55,6 +57,7 @@ type
 
   Tgdouble = double;
   Pgdouble = ^Tgdouble;
+  PPgdouble = ^Pgdouble;
 
 const
   gFalse = Tgboolean(0);
@@ -69,7 +72,6 @@ type
   Tgconstpointer = pointer;
 
 // =====
-
 
 
 const

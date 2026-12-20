@@ -3064,8 +3064,7 @@ function stringCopySegment(src: pchar; start: Tl_int32; nbytes: Tl_int32): pchar
 function stringReplace(pdest: PPchar; src: pchar): Tl_ok; cdecl; external libleptb;
 function stringLength(src: pchar; size: Tsize_t): Tl_int32; cdecl; external libleptb;
 function stringCat(dest: pchar; size: Tsize_t; src: pchar): Tl_int32; cdecl; external libleptb;
-function stringConcatNew(first: pchar; args: array of const): pchar; cdecl; external libleptb;
-function stringConcatNew(first: pchar): pchar; cdecl; external libleptb;
+function stringConcatNew(first: pchar): pchar; cdecl; varargs; external libleptb;
 function stringJoin(src1: pchar; src2: pchar): pchar; cdecl; external libleptb;
 function stringJoinIP(psrc1: PPchar; src2: pchar): Tl_ok; cdecl; external libleptb;
 function stringReverse(src: pchar): pchar; cdecl; external libleptb;

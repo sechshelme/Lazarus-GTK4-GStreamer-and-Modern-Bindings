@@ -1347,8 +1347,7 @@ function PMPI_Pack_external_size(datarep: pchar; incount: longint; datatype: TMP
 function PMPI_Pack(inbuf: pointer; incount: longint; datatype: TMPI_Datatype; outbuf: pointer; outsize: longint;
   position: Plongint; comm: TMPI_Comm): longint; cdecl; external libmpi;
 function PMPI_Pack_size(incount: longint; datatype: TMPI_Datatype; comm: TMPI_Comm; size: Plongint): longint; cdecl; external libmpi;
-function PMPI_Pcontrol(level: longint; args: array of const): longint; cdecl; external libmpi;
-function PMPI_Pcontrol(level: longint): longint; cdecl; external libmpi;
+function PMPI_Pcontrol(level: longint): longint; cdecl; varargs; external libmpi;
 function PMPI_Probe(source: longint; tag: longint; comm: TMPI_Comm; status: PMPI_Status): longint; cdecl; external libmpi;
 function PMPI_Publish_name(service_name: pchar; info: TMPI_Info; port_name: pchar): longint; cdecl; external libmpi;
 function PMPI_Put(origin_addr: pointer; origin_count: longint; origin_datatype: TMPI_Datatype; target_rank: longint; target_disp: TMPI_Aint;

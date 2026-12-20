@@ -21,8 +21,7 @@ type
 
 function adw_toast_get_type: TGType; cdecl; external libadwaita;
 function adw_toast_new(title: pchar): PAdwToast; cdecl; external libadwaita;
-function adw_toast_new_format(format: pchar; args: array of const): PAdwToast; cdecl; external libadwaita;
-function adw_toast_new_format(format: pchar): PAdwToast; cdecl; external libadwaita;
+function adw_toast_new_format(format: pchar): PAdwToast; cdecl; varargs; external libadwaita;
 function adw_toast_get_title(self: PAdwToast): pchar; cdecl; external libadwaita;
 procedure adw_toast_set_title(self: PAdwToast; title: pchar); cdecl; external libadwaita;
 function adw_toast_get_button_label(self: PAdwToast): pchar; cdecl; external libadwaita;
@@ -31,8 +30,7 @@ function adw_toast_get_action_name(self: PAdwToast): pchar; cdecl; external liba
 procedure adw_toast_set_action_name(self: PAdwToast; action_name: pchar); cdecl; external libadwaita;
 function adw_toast_get_action_target_value(self: PAdwToast): PGVariant; cdecl; external libadwaita;
 procedure adw_toast_set_action_target_value(self: PAdwToast; action_target: PGVariant); cdecl; external libadwaita;
-procedure adw_toast_set_action_target(self: PAdwToast; format_string: pchar; args: array of const); cdecl; external libadwaita;
-procedure adw_toast_set_action_target(self: PAdwToast; format_string: pchar); cdecl; external libadwaita;
+procedure adw_toast_set_action_target(self: PAdwToast; format_string: pchar); cdecl; varargs; external libadwaita;
 procedure adw_toast_set_detailed_action_name(self: PAdwToast; detailed_action_name: pchar); cdecl; external libadwaita;
 function adw_toast_get_priority(self: PAdwToast): TAdwToastPriority; cdecl; external libadwaita;
 procedure adw_toast_set_priority(self: PAdwToast; priority: TAdwToastPriority); cdecl; external libadwaita;

@@ -74,8 +74,7 @@ procedure gtk_source_buffer_join_lines(buffer: PGtkSourceBuffer; start: PGtkText
 procedure gtk_source_buffer_sort_lines(buffer: PGtkSourceBuffer; start: PGtkTextIter; end_: PGtkTextIter; flags: TGtkSourceSortFlags; column: Tgint); cdecl; external libgtksourceview5;
 procedure gtk_source_buffer_set_implicit_trailing_newline(buffer: PGtkSourceBuffer; implicit_trailing_newline: Tgboolean); cdecl; external libgtksourceview5;
 function gtk_source_buffer_get_implicit_trailing_newline(buffer: PGtkSourceBuffer): Tgboolean; cdecl; external libgtksourceview5;
-function gtk_source_buffer_create_source_tag(buffer: PGtkSourceBuffer; tag_name: Pgchar; first_property_name: Pgchar; args: array of const): PGtkTextTag; cdecl; external libgtksourceview5;
-function gtk_source_buffer_create_source_tag(buffer: PGtkSourceBuffer; tag_name: Pgchar; first_property_name: Pgchar): PGtkTextTag; cdecl; external libgtksourceview5;
+function gtk_source_buffer_create_source_tag(buffer: PGtkSourceBuffer; tag_name: Pgchar; first_property_name: Pgchar): PGtkTextTag; cdecl; varargs; external libgtksourceview5;
 
 // === Konventiert am: 29-3-25 13:52:38 ===
 

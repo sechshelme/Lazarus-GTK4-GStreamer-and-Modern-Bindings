@@ -1,21 +1,24 @@
 {$IFDEF read_interface}
 
 type
-  PGBytes = type Pointer;
   PPGBytes = ^PGBytes;
+  PGBytes = type Pointer;
 
+  PPGArray = ^PGArray;
   PGArray = ^TGArray;
   TGArray = record
     data: Pgchar;
     len: Tguint;
   end;
 
+  PPGByteArray = ^PGByteArray;
   PGByteArray = ^TGByteArray;
   TGByteArray = record
     data: Pguint8;
     len: Tguint;
   end;
 
+  PPGPtrArray = ^PGPtrArray;
   PGPtrArray = ^TGPtrArray;
   TGPtrArray = record
     pdata: Pgpointer;

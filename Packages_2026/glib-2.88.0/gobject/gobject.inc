@@ -1,9 +1,6 @@
 {$IFDEF read_interface}
 
 type
-  PGInitiallyUnowned = type Pointer;
-  PGInitiallyUnownedClass = type Pointer;
-
   PPGObject = ^PGObject;
   PGObject = ^TGObject;
   PGObjectConstructParam = ^TGObjectConstructParam;
@@ -26,7 +23,7 @@ type
     constructor_: function(_type: TGType; n_construct_properties: Tguint; construct_properties: PGObjectConstructParam): PGObject; cdecl;
     set_property: procedure(obj: PGObject; property_id: Tguint; value: PGValue; pspec: PGParamSpec); cdecl;
     get_property: procedure(obj: PGObject; property_id: Tguint; value: PGValue; pspec: PGParamSpec); cdecl;
-    _dispose: procedure(obj: PGObject); cdecl;
+    dispose: procedure(obj: PGObject); cdecl;
     finalize: procedure(obj: PGObject); cdecl;
     dispatch_properties_changed: procedure(obj: PGObject; n_pspecs: Tguint; pspecs: PPGParamSpec); cdecl;
     notify: procedure(obj: PGObject; pspec: PGParamSpec); cdecl;
@@ -43,6 +40,11 @@ type
     value: PGValue;
   end;
 
+  TGInitiallyUnowned = TGObject;
+  PGInitiallyUnowned = ^TGInitiallyUnowned;
+  TGInitiallyUnownedClass = TGObjectClass;
+  PGInitiallyUnownedClass = ^TGInitiallyUnownedClass;
+
 function g_initially_unowned_get_type: TGType; cdecl; external libgobject2_0;
 procedure g_object_class_install_property(oclass: PGObjectClass; property_id: Tguint; pspec: PGParamSpec); cdecl; external libgobject2_0;
 function g_object_class_find_property(oclass: PGObjectClass; property_name: Pgchar): PGParamSpec; cdecl; external libgobject2_0;
@@ -53,19 +55,14 @@ procedure g_object_interface_install_property(g_iface: Tgpointer; pspec: PGParam
 function g_object_interface_find_property(g_iface: Tgpointer; property_name: Pgchar): PGParamSpec; cdecl; external libgobject2_0;
 function g_object_interface_list_properties(g_iface: Tgpointer; n_properties_p: Pguint): PPGParamSpec; cdecl; external libgobject2_0;
 function g_object_get_type: TGType; cdecl; external libgobject2_0;
-function g_object_new(obj_type: TGType; first_property_name: Pgchar; args: array of const): Tgpointer; cdecl; external libgobject2_0;
-function g_object_new(obj_type: TGType; first_property_name: Pgchar): Tgpointer; cdecl; external libgobject2_0;
+function g_object_new(obj_type: TGType; first_property_name: Pgchar): Tgpointer; cdecl; varargs; external libgobject2_0;
 function g_object_new_with_properties(obj_type: TGType; n_properties: Tguint; names: PPchar; values: PGValue): PGObject; cdecl; external libgobject2_0;
 function g_object_newv(obj_type: TGType; n_parameters: Tguint; parameters: PGParameter): Tgpointer; cdecl; external libgobject2_0; deprecated;
 function g_object_new_valist(obj_type: TGType; first_property_name: Pgchar; var_args: Tva_list): PGObject; cdecl; external libgobject2_0;
-procedure g_object_set(obj: Tgpointer; first_property_name: Pgchar; args: array of const); cdecl; external libgobject2_0;
-procedure g_object_set(obj: Tgpointer; first_property_name: Pgchar); cdecl; external libgobject2_0;
-procedure g_object_get(obj: Tgpointer; first_property_name: Pgchar; args: array of const); cdecl; external libgobject2_0;
-procedure g_object_get(obj: Tgpointer; first_property_name: Pgchar); cdecl; external libgobject2_0;
-function g_object_connect(obj: Tgpointer; signal_spec: Pgchar; args: array of const): Tgpointer; cdecl; external libgobject2_0;
-function g_object_connect(obj: Tgpointer; signal_spec: Pgchar): Tgpointer; cdecl; external libgobject2_0;
-procedure g_object_disconnect(obj: Tgpointer; signal_spec: Pgchar; args: array of const); cdecl; external libgobject2_0;
-procedure g_object_disconnect(obj: Tgpointer; signal_spec: Pgchar); cdecl; external libgobject2_0;
+procedure g_object_set(obj: Tgpointer; first_property_name: Pgchar); cdecl; varargs; external libgobject2_0;
+procedure g_object_get(obj: Tgpointer; first_property_name: Pgchar); cdecl; varargs external libgobject2_0;
+function g_object_connect(obj: Tgpointer; signal_spec: Pgchar): Tgpointer; cdecl; varargs external libgobject2_0;
+procedure g_object_disconnect(obj: Tgpointer; signal_spec: Pgchar); cdecl; varargs; external libgobject2_0;
 procedure g_object_setv(obj: PGObject; n_properties: Tguint; names: PPgchar; values: PGValue); cdecl; external libgobject2_0;
 procedure g_object_set_valist(obj: PGObject; first_property_name: Pgchar; var_args: Tva_list); cdecl; external libgobject2_0;
 procedure g_object_getv(obj: PGObject; n_properties: Tguint; names: PPgchar; values: PGValue); cdecl; external libgobject2_0;

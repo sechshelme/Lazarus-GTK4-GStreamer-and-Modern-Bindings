@@ -19,8 +19,7 @@ function gtk_actionable_get_action_name(actionable: PGtkActionable): pchar; cdec
 procedure gtk_actionable_set_action_name(actionable: PGtkActionable; action_name: pchar); cdecl; external libgtk4;
 function gtk_actionable_get_action_target_value(actionable: PGtkActionable): PGVariant; cdecl; external libgtk4;
 procedure gtk_actionable_set_action_target_value(actionable: PGtkActionable; target_value: PGVariant); cdecl; external libgtk4;
-procedure gtk_actionable_set_action_target(actionable: PGtkActionable; format_string: pchar; args: array of const); cdecl; external libgtk4;
-procedure gtk_actionable_set_action_target(actionable: PGtkActionable; format_string: pchar); cdecl; external libgtk4;
+procedure gtk_actionable_set_action_target(actionable: PGtkActionable; format_string: pchar); cdecl; varargs; external libgtk4;
 procedure gtk_actionable_set_detailed_action_name(actionable: PGtkActionable; detailed_action_name: pchar); cdecl; external libgtk4;
 
 // === Konventiert am: 5-7-26 16:28:19 ===

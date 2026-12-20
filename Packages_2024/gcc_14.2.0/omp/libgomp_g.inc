@@ -138,11 +138,9 @@ function GOMP_loop_ull_doacross_start(para1: dword; para2: Pqword; para3: longin
 procedure GOMP_ordered_start; cdecl; external libgomp;
 procedure GOMP_ordered_end; cdecl; external libgomp;
 procedure GOMP_doacross_post(para1: Plongint); cdecl; external libgomp;
-procedure GOMP_doacross_wait(para1: longint; args: array of const); cdecl; external libgomp;
-procedure GOMP_doacross_wait(para1: longint); cdecl; external libgomp;
+procedure GOMP_doacross_wait(para1: longint); cdecl; varargs; external libgomp;
 procedure GOMP_doacross_ull_post(para1: Pqword); cdecl; external libgomp;
-procedure GOMP_doacross_ull_wait(para1: qword; args: array of const); cdecl; external libgomp;
-procedure GOMP_doacross_ull_wait(para1: qword); cdecl; external libgomp;
+procedure GOMP_doacross_ull_wait(para1: qword); cdecl; varargs; external libgomp;
 
 { parallel.c  }
 procedure GOMP_parallel_start(para1: T1Pointer_func; para2: pointer; para3: dword); cdecl; external libgomp;

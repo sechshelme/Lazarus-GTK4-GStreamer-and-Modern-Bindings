@@ -712,8 +712,7 @@ function libusb_hotplug_register_callback(ctx: Plibusb_context; events: longint;
   dev_class: longint; cb_fn: Tlibusb_hotplug_callback_fn; user_data: pointer; callback_handle: Plibusb_hotplug_callback_handle): longint; cdecl; external libusb;
 procedure libusb_hotplug_deregister_callback(ctx: Plibusb_context; callback_handle: Tlibusb_hotplug_callback_handle); cdecl; external libusb;
 function libusb_hotplug_get_user_data(ctx: Plibusb_context; callback_handle: Tlibusb_hotplug_callback_handle): pointer; cdecl; external libusb;
-function libusb_set_option(ctx: Plibusb_context; option: Tlibusb_option; args: array of const): longint; cdecl; external libusb;
-function libusb_set_option(ctx: Plibusb_context; option: Tlibusb_option): longint; cdecl; external libusb;
+function libusb_set_option(ctx: Plibusb_context; option: Tlibusb_option): longint; cdecl; varargs; external libusb;
 
 // === Konventiert am: 11-11-25 14:00:25 ===
 

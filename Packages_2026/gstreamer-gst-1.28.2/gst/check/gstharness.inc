@@ -98,10 +98,8 @@ function gst_harness_push_to_sink(h: PGstHarness): TGstFlowReturn; cdecl; extern
 function gst_harness_sink_push_many(h: PGstHarness; pushes: Tgint): TGstFlowReturn; cdecl; external libgstcheck;
 
 function gst_harness_find_element(h: PGstHarness; element_name: Pgchar): PGstElement; cdecl; external libgstcheck;
-procedure gst_harness_set(h: PGstHarness; element_name: Pgchar; first_property_name: Pgchar; args: array of const); cdecl; external libgstcheck;
-procedure gst_harness_set(h: PGstHarness; element_name: Pgchar; first_property_name: Pgchar); cdecl; external libgstcheck;
-procedure gst_harness_get(h: PGstHarness; element_name: Pgchar; first_property_name: Pgchar; args: array of const); cdecl; external libgstcheck;
-procedure gst_harness_get(h: PGstHarness; element_name: Pgchar; first_property_name: Pgchar); cdecl; external libgstcheck;
+procedure gst_harness_set(h: PGstHarness; element_name: Pgchar; first_property_name: Pgchar); cdecl; varargs; external libgstcheck;
+procedure gst_harness_get(h: PGstHarness; element_name: Pgchar; first_property_name: Pgchar); cdecl; varargs; external libgstcheck;
 procedure gst_harness_add_probe(h: PGstHarness; element_name: Pgchar; pad_name: Pgchar; mask: TGstPadProbeType; callback: TGstPadProbeCallback;
   user_data: Tgpointer; destroy_data: TGDestroyNotify); cdecl; external libgstcheck;
 

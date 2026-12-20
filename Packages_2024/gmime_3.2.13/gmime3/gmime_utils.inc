@@ -8,8 +8,7 @@ function g_mime_utils_generate_message_id(fqdn: pchar): pchar; cdecl; external l
 function g_mime_utils_decode_message_id(message_id: pchar): pchar; cdecl; external libgmime3;
 function g_mime_utils_structured_header_fold(options: PGMimeParserOptions; format: PGMimeFormatOptions; header: pchar): pchar; cdecl; external libgmime3;
 function g_mime_utils_unstructured_header_fold(options: PGMimeParserOptions; format: PGMimeFormatOptions; header: pchar): pchar; cdecl; external libgmime3;
-function g_mime_utils_header_printf(options: PGMimeParserOptions; format: PGMimeFormatOptions; text: pchar; args: array of const): pchar; cdecl; external libgmime3;
-function g_mime_utils_header_printf(options: PGMimeParserOptions; format: PGMimeFormatOptions; text: pchar): pchar; cdecl; external libgmime3;
+function g_mime_utils_header_printf(options: PGMimeParserOptions; format: PGMimeFormatOptions; text: pchar): pchar; cdecl; varargs; external libgmime3;
 function g_mime_utils_header_unfold(value: pchar): pchar; cdecl; external libgmime3;
 function g_mime_utils_quote_string(str: pchar): pchar; cdecl; external libgmime3;
 procedure g_mime_utils_unquote_string(str: pchar); cdecl; external libgmime3;

@@ -117,8 +117,7 @@ procedure lua_pushunsigned(L: Plua_State; n: Tlua_Unsigned); cdecl; external lib
 function lua_pushlstring(L: Plua_State; s: pchar; l_: Tsize_t): pchar; cdecl; external liblua;
 function lua_pushstring(L: Plua_State; s: pchar): pchar; cdecl; external liblua;
 function lua_pushvfstring(L: Plua_State; fmt: pchar; argp: Tva_list): pchar; cdecl; external liblua;
-function lua_pushfstring(L: Plua_State; fmt: pchar; args: array of const): pchar; cdecl; external liblua;
-function lua_pushfstring(L: Plua_State; fmt: pchar): pchar; cdecl; external liblua;
+function lua_pushfstring(L: Plua_State; fmt: pchar): pchar; cdecl; varargs; external liblua;
 procedure lua_pushcclosure(L: Plua_State; fn: Tlua_CFunction; n: longint); cdecl; external liblua;
 procedure lua_pushboolean(L: Plua_State; b: longint); cdecl; external liblua;
 procedure lua_pushlightuserdata(L: Plua_State; p: pointer); cdecl; external liblua;

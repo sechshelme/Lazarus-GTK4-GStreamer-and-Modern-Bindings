@@ -25,8 +25,7 @@ type
 
 {$IFDEF read_function}
 procedure mongoc_log_set_handler(log_func: Tmongoc_log_func_t; user_data: pointer); cdecl; external libmongoc;
-procedure mongoc_log(log_level: Tmongoc_log_level_t; log_domain: pchar; format: pchar; args: array of const); cdecl; external libmongoc;
-procedure mongoc_log(log_level: Tmongoc_log_level_t; log_domain: pchar; format: pchar); cdecl; external libmongoc;
+procedure mongoc_log(log_level: Tmongoc_log_level_t; log_domain: pchar; format: pchar); cdecl; varargs; external libmongoc;
 procedure mongoc_log_default_handler(log_level: Tmongoc_log_level_t; log_domain: pchar; message: pchar; user_data: pointer); cdecl; external libmongoc;
 function mongoc_log_level_str(log_level: Tmongoc_log_level_t): pchar; cdecl; external libmongoc;
 procedure mongoc_log_trace_enable; cdecl; external libmongoc;

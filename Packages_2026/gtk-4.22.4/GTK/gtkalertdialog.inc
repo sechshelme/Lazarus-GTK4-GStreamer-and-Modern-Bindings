@@ -12,8 +12,7 @@ type
 
 {$IFDEF read_function}
 function gtk_alert_dialog_get_type: TGType; cdecl; external libgtk4;
-function gtk_alert_dialog_new(format: pchar; args: array of const): PGtkAlertDialog; cdecl; external libgtk4;
-function gtk_alert_dialog_new(format: pchar): PGtkAlertDialog; cdecl; external libgtk4;
+function gtk_alert_dialog_new(format: pchar): PGtkAlertDialog; cdecl; varargs; external libgtk4;
 function gtk_alert_dialog_get_modal(self: PGtkAlertDialog): Tgboolean; cdecl; external libgtk4;
 procedure gtk_alert_dialog_set_modal(self: PGtkAlertDialog; modal: Tgboolean); cdecl; external libgtk4;
 function gtk_alert_dialog_get_message(self: PGtkAlertDialog): pchar; cdecl; external libgtk4;

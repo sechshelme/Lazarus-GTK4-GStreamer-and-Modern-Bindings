@@ -335,9 +335,7 @@ procedure cblas_zherk(Order: TCBLAS_ORDER; Uplo: TCBLAS_UPLO; Trans: TCBLAS_TRAN
 procedure cblas_zher2k(Order: TCBLAS_ORDER; Uplo: TCBLAS_UPLO; Trans: TCBLAS_TRANSPOSE; N: longint; K: longint;
   alpha: pointer; A: pointer; lda: longint; B: pointer; ldb: longint;
   beta: double; C: pointer; ldc: longint); cdecl; external libgslcblas;
-procedure cblas_xerbla(p: longint; rout: pchar; form: pchar; args: array of const); cdecl; external libgslcblas;
-procedure cblas_xerbla(p: longint; rout: pchar; form: pchar); cdecl; external libgslcblas
-;
+procedure cblas_xerbla(p: longint; rout: pchar; form: pchar); cdecl; varargs; external libgslcblas;
 
 // === Konventiert am: 18-8-25 16:11:32 ===
 

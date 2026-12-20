@@ -38,10 +38,8 @@ type
 
 function xb_builder_node_get_type: TGType; cdecl; external libxmlb;
 function xb_builder_node_new(element: Pgchar): PXbBuilderNode; cdecl; external libxmlb;
-function xb_builder_node_insert(parent: PXbBuilderNode; element: Pgchar; args: array of const): PXbBuilderNode; cdecl; external libxmlb;
-function xb_builder_node_insert(parent: PXbBuilderNode; element: Pgchar): PXbBuilderNode; cdecl; external libxmlb;
-procedure xb_builder_node_insert_text(parent: PXbBuilderNode; element: Pgchar; text: Pgchar; args: array of const); cdecl; external libxmlb;
-procedure xb_builder_node_insert_text(parent: PXbBuilderNode; element: Pgchar; text: Pgchar); cdecl; external libxmlb;
+function xb_builder_node_insert(parent: PXbBuilderNode; element: Pgchar): PXbBuilderNode; cdecl; varargs; external libxmlb;
+procedure xb_builder_node_insert_text(parent: PXbBuilderNode; element: Pgchar; text: Pgchar); cdecl; varargs; external libxmlb;
 function xb_builder_node_has_flag(self: PXbBuilderNode; flag: TXbBuilderNodeFlags): Tgboolean; cdecl; external libxmlb;
 procedure xb_builder_node_add_flag(self: PXbBuilderNode; flag: TXbBuilderNodeFlags); cdecl; external libxmlb;
 function xb_builder_node_get_element(self: PXbBuilderNode): Pgchar; cdecl; external libxmlb;

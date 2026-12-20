@@ -33,8 +33,7 @@ type
 {$IFDEF read_function}
 function gtk_about_dialog_get_type: TGType; cdecl; external libgtk4;
 function gtk_about_dialog_new: PGtkWidget; cdecl; external libgtk4;
-procedure gtk_show_about_dialog(parent: PGtkWindow; first_property_name: pchar; args: array of const); cdecl; external libgtk4;
-procedure gtk_show_about_dialog(parent: PGtkWindow; first_property_name: pchar); cdecl; external libgtk4;
+procedure gtk_show_about_dialog(parent: PGtkWindow; first_property_name: pchar); cdecl; varargs; external libgtk4;
 function gtk_about_dialog_get_program_name(about: PGtkAboutDialog): pchar; cdecl; external libgtk4;
 procedure gtk_about_dialog_set_program_name(about: PGtkAboutDialog; name: pchar); cdecl; external libgtk4;
 function gtk_about_dialog_get_version(about: PGtkAboutDialog): pchar; cdecl; external libgtk4;

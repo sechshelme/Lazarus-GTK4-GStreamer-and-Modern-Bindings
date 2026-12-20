@@ -39,8 +39,7 @@ procedure as_relation_check_result_set_status(relcr: PAsRelationCheckResult; sta
 function as_relation_check_result_get_relation(relcr: PAsRelationCheckResult): PAsRelation; cdecl; external libappstream;
 procedure as_relation_check_result_set_relation(relcr: PAsRelationCheckResult; relation: PAsRelation); cdecl; external libappstream;
 function as_relation_check_result_get_message(relcr: PAsRelationCheckResult): Pgchar; cdecl; external libappstream;
-procedure as_relation_check_result_set_message(relcr: PAsRelationCheckResult; format: Pgchar; args: array of const); cdecl; external libappstream;
-procedure as_relation_check_result_set_message(relcr: PAsRelationCheckResult; format: Pgchar); cdecl; external libappstream;
+procedure as_relation_check_result_set_message(relcr: PAsRelationCheckResult; format: Pgchar); cdecl; varargs; external libappstream;
 function as_relation_check_result_get_error_code(relcr: PAsRelationCheckResult): TAsRelationError; cdecl; external libappstream;
 procedure as_relation_check_result_set_error_code(relcr: PAsRelationCheckResult; ecode: TAsRelationError); cdecl; external libappstream;
 function as_relation_check_results_get_compatibility_score(rc_results: PGPtrArray): Tgint; cdecl; external libappstream;

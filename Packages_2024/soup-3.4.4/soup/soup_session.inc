@@ -36,8 +36,7 @@ const
   SOUP_SESSION_ERROR_MESSAGE_ALREADY_IN_QUEUE = 6;
 
 function soup_session_new: PSoupSession; cdecl; external libsoup;
-function soup_session_new_with_options(optname1: pchar; args: array of const): PSoupSession; cdecl; external libsoup;
-function soup_session_new_with_options(optname1: pchar): PSoupSession; cdecl; external libsoup;
+function soup_session_new_with_options(optname1: pchar): PSoupSession; cdecl; varargs; external libsoup;
 function soup_session_get_local_address(session: PSoupSession): PGInetSocketAddress; cdecl; external libsoup;
 function soup_session_get_max_conns(session: PSoupSession): Tguint; cdecl; external libsoup;
 function soup_session_get_max_conns_per_host(session: PSoupSession): Tguint; cdecl; external libsoup;

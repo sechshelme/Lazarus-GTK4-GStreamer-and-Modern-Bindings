@@ -46,10 +46,7 @@ function ga_entry_group_add_service_full_strlist(group: PGaEntryGroup; iface: TA
   txt: PAvahiStringList): PGaEntryGroupService; cdecl; external libavahi_gobject;
 function ga_entry_group_add_service(group: PGaEntryGroup; name: Pgchar; _type: Pgchar; port: Tguint16; error: PPGError): PGaEntryGroupService; cdecl; varargs; external libavahi_gobject;
 function ga_entry_group_add_service_full(group: PGaEntryGroup; iface: TAvahiIfIndex; protocol: TAvahiProtocol; flags: TAvahiPublishFlags; name: Pgchar;
-  _type: Pgchar; domain: Pgchar; host: Pgchar; port: Tguint16; error: PPGError;
-  args: array of const): PGaEntryGroupService; cdecl; external libavahi_gobject;
-function ga_entry_group_add_service_full(group: PGaEntryGroup; iface: TAvahiIfIndex; protocol: TAvahiProtocol; flags: TAvahiPublishFlags; name: Pgchar;
-  _type: Pgchar; domain: Pgchar; host: Pgchar; port: Tguint16; error: PPGError): PGaEntryGroupService; cdecl; external libavahi_gobject;
+  _type: Pgchar; domain: Pgchar; host: Pgchar; port: Tguint16; error: PPGError): PGaEntryGroupService; cdecl; varargs; external libavahi_gobject;
 function ga_entry_group_add_record(group: PGaEntryGroup; flags: TAvahiPublishFlags; name: Pgchar; _type: Tguint16; ttl: Tguint32;
   rdata: pointer; size: Tgsize; error: PPGError): Tgboolean; cdecl; external libavahi_gobject;
 function ga_entry_group_add_record_full(group: PGaEntryGroup; iface: TAvahiIfIndex; protocol: TAvahiProtocol; flags: TAvahiPublishFlags; name: Pgchar;

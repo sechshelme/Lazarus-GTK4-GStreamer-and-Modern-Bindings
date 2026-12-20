@@ -76,14 +76,12 @@ function CPLStrlcat(pszDest: pchar; pszSrc: pchar; nDestSize: Tsize_t): Tsize_t;
 function CPLStrnlen(pszStr: pchar; nMaxLen: Tsize_t): Tsize_t; cdecl; external libgdal;
 
 function CPLvsnprintf(str: pchar; size: Tsize_t; fmt: pchar; args: Tva_list): longint; cdecl; external libgdal;
-function CPLsnprintf(str: pchar; size: Tsize_t; fmt: pchar; args: array of const): longint; cdecl; external libgdal;
-function CPLsnprintf(str: pchar; size: Tsize_t; fmt: pchar): longint; cdecl; external libgdal;
+function CPLsnprintf(str: pchar; size: Tsize_t; fmt: pchar): longint; cdecl; varargs; external libgdal;
 
 function CPLsprintf(str: pchar; fmt: pchar): longint; cdecl; varargs; external libgdal;
 function CPLprintf(fmt: pchar): longint; cdecl; varargs; external libgdal;
 
-function CPLsscanf(str: pchar; fmt: pchar; args: array of const): longint; cdecl; external libgdal;
-function CPLsscanf(str: pchar; fmt: pchar): longint; cdecl; external libgdal;
+function CPLsscanf(str: pchar; fmt: pchar): longint; cdecl; varargs; external libgdal;
 
 function CPLSPrintf(fmt: pchar): pchar; cdecl; varargs; external libgdal;
 function CSLAppendPrintf(papszStrList: PPchar; fmt: pchar): PPchar; cdecl; varargs; external libgdal;

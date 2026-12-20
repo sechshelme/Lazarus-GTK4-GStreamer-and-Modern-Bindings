@@ -1416,8 +1416,7 @@ const
   CURLSHOPT_LAST = 6;
 
 function curl_share_init: PCURLSH; cdecl; external libcurl;
-function curl_share_setopt(share: PCURLSH; option: TCURLSHoption; args: array of const): TCURLSHcode; cdecl; external libcurl;
-function curl_share_setopt(share: PCURLSH; option: TCURLSHoption): TCURLSHcode; cdecl; external libcurl;
+function curl_share_setopt(share: PCURLSH; option: TCURLSHoption): TCURLSHcode; cdecl; varargs; external libcurl;
 function curl_share_cleanup(share: PCURLSH): TCURLSHcode; cdecl; external libcurl;
 
 type

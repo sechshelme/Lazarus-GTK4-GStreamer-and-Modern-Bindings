@@ -40,6 +40,7 @@ const
   G_TYPE_RESERVED_USER_FIRST = 49;
 
 type
+  PPGValue = ^PGValue;
   PGValue = ^TGValue;
   TGValue = record
     g_type: TGType;

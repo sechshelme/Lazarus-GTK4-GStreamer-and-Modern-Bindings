@@ -840,15 +840,12 @@ procedure qh_printhelp_wide(qh: PqhT; fp: PFILE); cdecl; external libqhull_r;
 procedure qh_user_memsizes(qh: PqhT); cdecl; external libqhull_r;
 
 procedure qh_exit(exitcode: longint); cdecl; external libqhull_r;
-procedure qh_fprintf_stderr(msgcode: longint; fmt: pchar; args: array of const); cdecl; external libqhull_r;
-procedure qh_fprintf_stderr(msgcode: longint; fmt: pchar); cdecl; external libqhull_r;
+procedure qh_fprintf_stderr(msgcode: longint; fmt: pchar); cdecl; varargs; external libqhull_r;
 procedure qh_free(mem: pointer); cdecl; external libqhull_r;
 function qh_malloc(size: Tsize_t): pointer; cdecl; external libqhull_r;
 
-procedure qh_fprintf(qh: PqhT; fp: PFILE; msgcode: longint; fmt: pchar; args: array of const); cdecl; external libqhull_r;
-procedure qh_fprintf(qh: PqhT; fp: PFILE; msgcode: longint; fmt: pchar); cdecl; external libqhull_r;
-procedure qh_fprintf_rbox(qh: PqhT; fp: PFILE; msgcode: longint; fmt: pchar; args: array of const); cdecl; external libqhull_r;
-procedure qh_fprintf_rbox(qh: PqhT; fp: PFILE; msgcode: longint; fmt: pchar); cdecl; external libqhull_r;
+procedure qh_fprintf(qh: PqhT; fp: PFILE; msgcode: longint; fmt: pchar); cdecl; varargs; external libqhull_r;
+procedure qh_fprintf_rbox(qh: PqhT; fp: PFILE; msgcode: longint; fmt: pchar); cdecl; varargs; external libqhull_r;
 
 procedure qh_setdelaunay(qh: PqhT; dim: longint; count: longint; points: PpointT); cdecl; external libqhull_r;
 

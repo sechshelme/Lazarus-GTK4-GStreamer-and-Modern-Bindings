@@ -109,8 +109,7 @@ procedure wl_client_add_destroy_late_listener(client: Pwl_client; listener: Pwl_
 function wl_client_get_destroy_late_listener(client: Pwl_client; notify: Twl_notify_func_t): Pwl_listener; cdecl; external libwayland_server;
 function wl_client_get_object(client: Pwl_client; id: Tuint32_t): Pwl_resource; cdecl; external libwayland_server;
 procedure wl_client_post_no_memory(client: Pwl_client); cdecl; external libwayland_server;
-procedure wl_client_post_implementation_error(client: Pwl_client; msg: pchar; args: array of const); cdecl; external libwayland_server;
-procedure wl_client_post_implementation_error(client: Pwl_client; msg: pchar); cdecl; external libwayland_server;
+procedure wl_client_post_implementation_error(client: Pwl_client; msg: pchar); cdecl; varargs; external libwayland_server;
 procedure wl_client_add_resource_created_listener(client: Pwl_client; listener: Pwl_listener); cdecl; external libwayland_server;
 {$ENDIF read_function}
 
@@ -132,11 +131,9 @@ type
 {$IFDEF read_function}
 procedure wl_resource_post_event(resource: Pwl_resource; opcode: Tuint32_t); cdecl; varargs; external libwayland_server;
 procedure wl_resource_post_event_array(resource: Pwl_resource; opcode: Tuint32_t; args: Pwl_argument); cdecl; external libwayland_server;
-procedure wl_resource_queue_event(resource: Pwl_resource; opcode: Tuint32_t; args: array of const); cdecl; external libwayland_server;
-procedure wl_resource_queue_event(resource: Pwl_resource; opcode: Tuint32_t); cdecl; external libwayland_server;
+procedure wl_resource_queue_event(resource: Pwl_resource; opcode: Tuint32_t); cdecl; varargs; external libwayland_server;
 procedure wl_resource_queue_event_array(resource: Pwl_resource; opcode: Tuint32_t; args: Pwl_argument); cdecl; external libwayland_server;
-procedure wl_resource_post_error(resource: Pwl_resource; code: Tuint32_t; msg: pchar; args: array of const); cdecl; external libwayland_server;
-procedure wl_resource_post_error(resource: Pwl_resource; code: Tuint32_t; msg: pchar); cdecl; external libwayland_server;
+procedure wl_resource_post_error(resource: Pwl_resource; code: Tuint32_t; msg: pchar); cdecl; varargs; external libwayland_server;
 procedure wl_resource_post_no_memory(resource: Pwl_resource); cdecl; external libwayland_server;
 function wl_client_get_display(client: Pwl_client): Pwl_display; cdecl; external libwayland_server;
 function wl_resource_create(client: Pwl_client; iface: Pwl_interface; version: longint; id: Tuint32_t): Pwl_resource; cdecl; external libwayland_server;

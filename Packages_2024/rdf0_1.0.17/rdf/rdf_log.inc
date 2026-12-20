@@ -62,9 +62,7 @@ function librdf_log_message_locator(message: Plibrdf_log_message): Praptor_locat
 procedure librdf_log_simple(world: Plibrdf_world; code: longint; level: Tlibrdf_log_level; facility: Tlibrdf_log_facility; locator: pointer;
   message: pchar); cdecl; external librdf;
 procedure librdf_log(world: Plibrdf_world; code: longint; level: Tlibrdf_log_level; facility: Tlibrdf_log_facility; locator: pointer;
-  message: pchar; args: array of const); cdecl; external librdf;
-procedure librdf_log(world: Plibrdf_world; code: longint; level: Tlibrdf_log_level; facility: Tlibrdf_log_facility; locator: pointer;
-  message: pchar); cdecl; external librdf;
+  message: pchar); cdecl; varargs; external librdf;
 
 // === Konventiert am: 27-11-25 17:39:30 ===
 

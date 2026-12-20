@@ -688,11 +688,9 @@ function DestroyLocaleOptions(para1: PLinkedListInfo): PLinkedListInfo; cdecl; e
 function GetLocaleOptions(para1: pchar; para2: PExceptionInfo): PLinkedListInfo; cdecl; external libmagickcore;
 function ListLocaleInfo(para1: PFILE; para2: PExceptionInfo): TMagickBooleanType; cdecl; external libmagickcore;
 function LocaleComponentGenesis: TMagickBooleanType; cdecl; external libmagickcore;
-function FormatLocaleFile(para1: PFILE; magick_restrict: pchar; args: array of const): Tssize_t; cdecl; external libmagickcore;
-function FormatLocaleFile(para1: PFILE; magick_restrict: pchar): Tssize_t; cdecl; external libmagickcore;
+function FormatLocaleFile(para1: PFILE; magick_restrict: pchar): Tssize_t; cdecl; varargs; external libmagickcore;
 function FormatLocaleFileList(para1: PFILE; magick_restrict: pchar; para3: Tva_list): Tssize_t; cdecl; external libmagickcore;
-function FormatLocaleString(magick_restrict: pchar; para2: Tsize_t; magick_restrict2: pchar; args: array of const): Tssize_t; cdecl; external libmagickcore;
-function FormatLocaleString(magick_restrict: pchar; para2: Tsize_t; magick_restrict2: pchar): Tssize_t; cdecl; external libmagickcore;
+function FormatLocaleString(magick_restrict: pchar; para2: Tsize_t; magick_restrict2: pchar): Tssize_t; cdecl; varargs; external libmagickcore;
 function FormatLocaleStringList(magick_restrict: pchar; para2: Tsize_t; magick_restrict2: pchar; para4: Tva_list): Tssize_t; cdecl; external libmagickcore;
 procedure LocaleComponentTerminus; cdecl; external libmagickcore;
 procedure LocaleLower(para1: pchar); cdecl; external libmagickcore;
@@ -938,8 +936,7 @@ function GetMagickProperty(para1: PImageInfo; para2: PImage; para3: pchar): pcha
 function CloneImageProperties(para1: PImage; para2: PImage): TMagickBooleanType; cdecl; external libmagickcore;
 function DefineImageProperty(para1: PImage; para2: pchar): TMagickBooleanType; cdecl; external libmagickcore;
 function DeleteImageProperty(para1: PImage; para2: pchar): TMagickBooleanType; cdecl; external libmagickcore;
-function FormatImageProperty(para1: PImage; para2: pchar; para3: pchar; args: array of const): TMagickBooleanType; cdecl; external libmagickcore;
-function FormatImageProperty(para1: PImage; para2: pchar; para3: pchar): TMagickBooleanType; cdecl; external libmagickcore;
+function FormatImageProperty(para1: PImage; para2: pchar; para3: pchar): TMagickBooleanType; cdecl; varargs; external libmagickcore;
 function SetImageProperty(para1: PImage; para2: pchar; para3: pchar): TMagickBooleanType; cdecl; external libmagickcore;
 procedure DestroyImageProperties(para1: PImage); cdecl; external libmagickcore;
 procedure ResetImagePropertyIterator(para1: PImage); cdecl; external libmagickcore;
@@ -1747,8 +1744,7 @@ function ConstituteComponentGenesis: TMagickBooleanType; cdecl; external libmagi
 function DeleteImageAttribute(para1: PImage; para2: pchar): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
 function DeleteMagickRegistry(para1: Tssize_t): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
 function DescribeImage(para1: PImage; para2: PFILE; para3: TMagickBooleanType): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
-function FormatImageAttribute(para1: PImage; para2: pchar; para3: pchar; args: array of const): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
-function FormatImageAttribute(para1: PImage; para2: pchar; para3: pchar): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
+function FormatImageAttribute(para1: PImage; para2: pchar; para3: pchar): TMagickBooleanType; cdecl; varargs; external libmagickcore; deprecated;
 function FormatImageAttributeList(para1: PImage; para2: pchar; para3: pchar; para4: Tva_list): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
 function FormatImagePropertyList(para1: PImage; para2: pchar; para3: pchar; para4: Tva_list): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
 function FuzzyColorCompare(para1: PImage; para2: PPixelPacket; para3: PPixelPacket): TMagickBooleanType; cdecl; external libmagickcore; deprecated;
@@ -1791,8 +1787,7 @@ function sRGBCompandor(para1: TMagickRealType): TMagickRealType; cdecl; external
 function GetImageListSize(para1: PImage): Tsize_t; cdecl; external libmagickcore; deprecated;
 function PopImagePixels(para1: PImage; para2: TQuantumType; para3: pbyte): Tsize_t; cdecl; external libmagickcore; deprecated;
 function PushImagePixels(para1: PImage; para2: TQuantumType; para3: pbyte): Tsize_t; cdecl; external libmagickcore; deprecated;
-function FormatMagickString(para1: pchar; para2: Tsize_t; para3: pchar; args: array of const): Tssize_t; cdecl; external libmagickcore; deprecated;
-function FormatMagickString(para1: pchar; para2: Tsize_t; para3: pchar): Tssize_t; cdecl; external libmagickcore; deprecated;
+function FormatMagickString(para1: pchar; para2: Tsize_t; para3: pchar): Tssize_t; cdecl; varargs; external libmagickcore; deprecated;
 function FormatMagickStringList(para1: pchar; para2: Tsize_t; para3: pchar; para4: Tva_list): Tssize_t; cdecl; external libmagickcore; deprecated;
 function GetImageListIndex(para1: PImage): Tssize_t; cdecl; external libmagickcore; deprecated;
 function SetMagickRegistry(para1: TRegistryType; para2: pointer; para3: Tsize_t; para4: PExceptionInfo): Tssize_t; cdecl; external libmagickcore; deprecated;
@@ -1828,8 +1823,7 @@ procedure GetTokenToken(para1: pchar; para2: PPchar; para3: pchar); cdecl; exter
 procedure IdentityAffine(para1: PAffineMatrix); cdecl; external libmagickcore; deprecated;
 procedure LiberateMemory(para1: Ppointer); cdecl; external libmagickcore; deprecated;
 procedure LiberateSemaphoreInfo(para1: PPSemaphoreInfo); cdecl; external libmagickcore; deprecated;
-procedure FormatString(para1: pchar; para2: pchar; args: array of const); cdecl; external libmagickcore; deprecated;
-procedure FormatString(para1: pchar; para2: pchar); cdecl; external libmagickcore; deprecated;
+procedure FormatString(para1: pchar; para2: pchar); cdecl; varargs; external libmagickcore; deprecated;
 procedure FormatStringList(para1: pchar; para2: pchar; para3: Tva_list); cdecl; external libmagickcore; deprecated;
 procedure HSLTransform(para1: double; para2: double; para3: double; para4: PQuantum; para5: PQuantum; para6: PQuantum); cdecl; external libmagickcore; deprecated;
 procedure InitializeMagick(para1: pchar); cdecl; external libmagickcore; deprecated;

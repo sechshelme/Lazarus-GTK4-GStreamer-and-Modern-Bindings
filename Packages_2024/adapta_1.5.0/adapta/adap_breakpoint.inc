@@ -46,8 +46,7 @@ function adap_breakpoint_new(condition: PAdapBreakpointCondition): PAdapBreakpoi
 function adap_breakpoint_get_condition(self: PAdapBreakpoint): PAdapBreakpointCondition; cdecl; external libadapta;
 procedure adap_breakpoint_set_condition(self: PAdapBreakpoint; condition: PAdapBreakpointCondition); cdecl; external libadapta;
 procedure adap_breakpoint_add_setter(self: PAdapBreakpoint; obj: PGObject; _property: pchar; value: PGValue); cdecl; external libadapta;
-procedure adap_breakpoint_add_setters(self: PAdapBreakpoint; first_object: PGObject; first_property: pchar; args: array of const); cdecl; external libadapta;
-procedure adap_breakpoint_add_setters(self: PAdapBreakpoint; first_object: PGObject; first_property: pchar); cdecl; external libadapta;
+procedure adap_breakpoint_add_setters(self: PAdapBreakpoint; first_object: PGObject; first_property: pchar); cdecl; varargs; external libadapta;
 procedure adap_breakpoint_add_settersv(self: PAdapBreakpoint; n_setters: longint; objects: PPGObject; names: PPchar; values: PPGValue); cdecl; external libadapta;
 procedure adap_breakpoint_add_setters_valist(self: PAdapBreakpoint; first_object: PGObject; first_property: pchar; args: Tva_list); cdecl; external libadapta;
 

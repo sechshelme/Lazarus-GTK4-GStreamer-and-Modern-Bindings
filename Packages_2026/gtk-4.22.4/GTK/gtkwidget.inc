@@ -222,8 +222,7 @@ procedure gtk_widget_class_bind_template_callback_full(widget_class: PGtkWidgetC
 procedure gtk_widget_class_set_template_scope(widget_class: PGtkWidgetClass; scope: PGtkBuilderScope); cdecl; external libgtk4;
 procedure gtk_widget_class_bind_template_child_full(widget_class: PGtkWidgetClass; name: pchar; internal_child: Tgboolean; struct_offset: Tgssize); cdecl; external libgtk4;
 procedure gtk_widget_insert_action_group(widget: PGtkWidget; name: pchar; group: PGActionGroup); cdecl; external libgtk4;
-function gtk_widget_activate_action(widget: PGtkWidget; name: pchar; format_string: pchar; args: array of const): Tgboolean; cdecl; external libgtk4;
-function gtk_widget_activate_action(widget: PGtkWidget; name: pchar; format_string: pchar): Tgboolean; cdecl; external libgtk4;
+function gtk_widget_activate_action(widget: PGtkWidget; name: pchar; format_string: pchar): Tgboolean; cdecl; varargs; external libgtk4;
 function gtk_widget_activate_action_variant(widget: PGtkWidget; name: pchar; args: PGVariant): Tgboolean; cdecl; external libgtk4;
 procedure gtk_widget_activate_default(widget: PGtkWidget); cdecl; external libgtk4;
 procedure gtk_widget_set_font_map(widget: PGtkWidget; font_map: PPangoFontMap); cdecl; external libgtk4;

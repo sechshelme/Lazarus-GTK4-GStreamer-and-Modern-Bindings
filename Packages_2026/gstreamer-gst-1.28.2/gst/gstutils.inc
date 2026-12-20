@@ -54,12 +54,10 @@ function gst_state_get_name(state: TGstState): Pgchar; cdecl; external libgstrea
 function gst_state_change_return_get_name(state_ret: TGstStateChangeReturn): Pgchar; cdecl; external libgstreamer;
 function gst_state_change_get_name(transition: TGstStateChange): Pgchar; cdecl; external libgstreamer;
 function gst_element_link(src: PGstElement; dest: PGstElement): Tgboolean; cdecl; external libgstreamer;
-function gst_element_link_many(element_1: PGstElement; element_2: PGstElement; args: array of const): Tgboolean; cdecl; external libgstreamer;
-function gst_element_link_many(element_1: PGstElement; element_2: PGstElement): Tgboolean; cdecl; external libgstreamer;
+function gst_element_link_many(element_1: PGstElement; element_2: PGstElement): Tgboolean; cdecl; varargs; external libgstreamer;
 function gst_element_link_filtered(src: PGstElement; dest: PGstElement; filter: PGstCaps): Tgboolean; cdecl; external libgstreamer;
 procedure gst_element_unlink(src: PGstElement; dest: PGstElement); cdecl; external libgstreamer;
-procedure gst_element_unlink_many(element_1: PGstElement; element_2: PGstElement; args: array of const); cdecl; external libgstreamer;
-procedure gst_element_unlink_many(element_1: PGstElement; element_2: PGstElement); cdecl; external libgstreamer;
+procedure gst_element_unlink_many(element_1: PGstElement; element_2: PGstElement); cdecl; varargs; external libgstreamer;
 function gst_element_link_pads(src: PGstElement; srcpadname: Pgchar; dest: PGstElement; destpadname: Pgchar): Tgboolean; cdecl; external libgstreamer;
 function gst_element_link_pads_full(src: PGstElement; srcpadname: Pgchar; dest: PGstElement; destpadname: Pgchar; flags: TGstPadLinkCheck): Tgboolean; cdecl; external libgstreamer;
 procedure gst_element_unlink_pads(src: PGstElement; srcpadname: Pgchar; dest: PGstElement; destpadname: Pgchar); cdecl; external libgstreamer;

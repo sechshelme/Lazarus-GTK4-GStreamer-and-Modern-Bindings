@@ -11,8 +11,7 @@ function VSIFRead(para1: pointer; para2: Tsize_t; para3: Tsize_t; para4: PFILE):
 function VSIFWrite(para1: pointer; para2: Tsize_t; para3: Tsize_t; para4: PFILE): Tsize_t; cdecl; external libgdal;
 function VSIFGets(para1: pchar; para2: longint; para3: PFILE): pchar; cdecl; external libgdal;
 function VSIFPuts(para1: pchar; para2: PFILE): longint; cdecl; external libgdal;
-function VSIFPrintf(para1: PFILE; para2: pchar; args: array of const): longint; cdecl; external libgdal;
-function VSIFPrintf(para1: PFILE; para2: pchar): longint; cdecl; external libgdal;
+function VSIFPrintf(para1: PFILE; para2: pchar): longint; cdecl; varargs; external libgdal;
 function VSIFGetc(para1: PFILE): longint; cdecl; external libgdal;
 function VSIFPutc(para1: longint; para2: PFILE): longint; cdecl; external libgdal;
 function VSIUngetc(para1: longint; para2: PFILE): longint; cdecl; external libgdal;
@@ -43,8 +42,7 @@ function VSIFWriteL(para1: pointer; para2: Tsize_t; para3: Tsize_t; para4: PVSIL
 function VSIFEofL(para1: PVSILFILE): longint; cdecl; external libgdal;
 function VSIFTruncateL(para1: PVSILFILE; para2: Tvsi_l_offset): longint; cdecl; external libgdal;
 function VSIFFlushL(para1: PVSILFILE): longint; cdecl; external libgdal;
-function VSIFPrintfL(para1: PVSILFILE; para2: pchar; args: array of const): longint; cdecl; external libgdal;
-function VSIFPrintfL(para1: PVSILFILE; para2: pchar): longint; cdecl; external libgdal;
+function VSIFPrintfL(para1: PVSILFILE; para2: pchar): longint; cdecl; varargs; external libgdal;
 function VSIFPutcL(para1: longint; para2: PVSILFILE): longint; cdecl; external libgdal;
 
 type

@@ -71,13 +71,11 @@ function gst_element_factory_get_uri_type(factory: PGstElementFactory): TGstURIT
 function gst_element_factory_get_uri_protocols(factory: PGstElementFactory): PPgchar; cdecl; external libgstreamer;
 function gst_element_factory_has_interface(factory: PGstElementFactory; interfacename: Pgchar): Tgboolean; cdecl; external libgstreamer;
 function gst_element_factory_create(factory: PGstElementFactory; name: Pgchar): PGstElement; cdecl; external libgstreamer;
-function gst_element_factory_create_full(factory: PGstElementFactory; first: Pgchar; args: array of const): PGstElement; cdecl; external libgstreamer;
-function gst_element_factory_create_full(factory: PGstElementFactory; first: Pgchar): PGstElement; cdecl; external libgstreamer;
+function gst_element_factory_create_full(factory: PGstElementFactory; first: Pgchar): PGstElement; cdecl; varargs; external libgstreamer;
 function gst_element_factory_create_valist(factory: PGstElementFactory; first: Pgchar; properties: Tva_list): PGstElement; cdecl; external libgstreamer;
 function gst_element_factory_create_with_properties(factory: PGstElementFactory; n: Tguint; names: PPgchar; values: PGValue): PGstElement; cdecl; external libgstreamer;
 function gst_element_factory_make(factoryname: Pgchar; name: Pgchar): PGstElement; cdecl; external libgstreamer;
-function gst_element_factory_make_full(factoryname: Pgchar; first: Pgchar; args: array of const): PGstElement; cdecl; external libgstreamer;
-function gst_element_factory_make_full(factoryname: Pgchar; first: Pgchar): PGstElement; cdecl; external libgstreamer;
+function gst_element_factory_make_full(factoryname: Pgchar; first: Pgchar): PGstElement; cdecl; varargs; external libgstreamer;
 function gst_element_factory_make_valist(factoryname: Pgchar; first: Pgchar; properties: Tva_list): PGstElement; cdecl; external libgstreamer;
 function gst_element_factory_make_with_properties(factoryname: Pgchar; n: Tguint; names: PPgchar; values: PGValue): PGstElement; cdecl; external libgstreamer;
 function gst_element_register(plugin: PGstPlugin; name: Pgchar; rank: Tguint; _type: TGType): Tgboolean; cdecl; external libgstreamer;

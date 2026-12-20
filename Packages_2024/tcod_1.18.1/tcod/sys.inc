@@ -43,8 +43,7 @@ function TCOD_sys_delete_file(path: pchar): Tbool; cdecl; external libtcod; depr
 function TCOD_sys_delete_directory(path: pchar): Tbool; cdecl; external libtcod; deprecated;
 function TCOD_sys_is_directory(path: pchar): Tbool; cdecl; external libtcod; deprecated;
 function TCOD_sys_get_directory_content(path: pchar; pattern: pchar): TTCOD_list_t; cdecl; external libtcod; deprecated;
-function TCOD_sys_file_exists(filename: pchar; args: array of const): Tbool; cdecl; external libtcod; deprecated;
-function TCOD_sys_file_exists(filename: pchar): Tbool; cdecl; external libtcod; deprecated;
+function TCOD_sys_file_exists(filename: pchar): Tbool; cdecl; varargs; external libtcod; deprecated;
 function TCOD_sys_read_file(filename: pchar; buf: PPbyte; size: Psize_t): Tbool; cdecl; external libtcod; deprecated;
 function TCOD_sys_write_file(filename: pchar; buf: pbyte; size: Tuint32_t): Tbool; cdecl; external libtcod; deprecated;
 

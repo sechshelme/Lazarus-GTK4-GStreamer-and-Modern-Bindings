@@ -32,8 +32,7 @@ procedure gst_rtsp_media_factory_set_launch(factory: PGstRTSPMediaFactory; launc
 function gst_rtsp_media_factory_get_launch(factory: PGstRTSPMediaFactory): Pgchar; cdecl; external libgstrtspserver;
 procedure gst_rtsp_media_factory_set_permissions(factory: PGstRTSPMediaFactory; permissions: PGstRTSPPermissions); cdecl; external libgstrtspserver;
 function gst_rtsp_media_factory_get_permissions(factory: PGstRTSPMediaFactory): PGstRTSPPermissions; cdecl; external libgstrtspserver;
-procedure gst_rtsp_media_factory_add_role(factory: PGstRTSPMediaFactory; role: Pgchar; fieldname: Pgchar; args: array of const); cdecl; external libgstrtspserver;
-procedure gst_rtsp_media_factory_add_role(factory: PGstRTSPMediaFactory; role: Pgchar; fieldname: Pgchar); cdecl; external libgstrtspserver;
+procedure gst_rtsp_media_factory_add_role(factory: PGstRTSPMediaFactory; role: Pgchar; fieldname: Pgchar); cdecl; varargs; external libgstrtspserver;
 procedure gst_rtsp_media_factory_add_role_from_structure(factory: PGstRTSPMediaFactory; structure: PGstStructure); cdecl; external libgstrtspserver;
 procedure gst_rtsp_media_factory_set_shared(factory: PGstRTSPMediaFactory; shared: Tgboolean); cdecl; external libgstrtspserver;
 function gst_rtsp_media_factory_is_shared(factory: PGstRTSPMediaFactory): Tgboolean; cdecl; external libgstrtspserver;

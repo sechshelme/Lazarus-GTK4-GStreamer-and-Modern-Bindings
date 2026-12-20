@@ -36,10 +36,8 @@ function gst_structure_new_empty(name: Pgchar): PGstStructure; cdecl; external l
 function gst_structure_new_static_str_empty(name: Pgchar): PGstStructure; cdecl; external libgstreamer;
 function gst_structure_new_id_empty(quark: TGQuark): PGstStructure; cdecl; external libgstreamer; deprecated;
 function gst_structure_new_id_str_empty(name: PGstIdStr): PGstStructure; cdecl; external libgstreamer;
-function gst_structure_new(name: Pgchar; firstfield: Pgchar; args: array of const): PGstStructure; cdecl; external libgstreamer;
-function gst_structure_new(name: Pgchar; firstfield: Pgchar): PGstStructure; cdecl; external libgstreamer;
-function gst_structure_new_static_str(name: Pgchar; firstfield: Pgchar; args: array of const): PGstStructure; cdecl; external libgstreamer;
-function gst_structure_new_static_str(name: Pgchar; firstfield: Pgchar): PGstStructure; cdecl; external libgstreamer;
+function gst_structure_new(name: Pgchar; firstfield: Pgchar): PGstStructure; cdecl; varargs; external libgstreamer;
+function gst_structure_new_static_str(name: Pgchar; firstfield: Pgchar): PGstStructure; cdecl; varargs; external libgstreamer;
 function gst_structure_new_id_str_valist(name: PGstIdStr; firstfield: PGstIdStr; varargs: Tva_list): PGstStructure; cdecl; external libgstreamer;
 function gst_structure_new_valist(name: Pgchar; firstfield: Pgchar; varargs: Tva_list): PGstStructure; cdecl; external libgstreamer;
 function gst_structure_new_static_str_valist(name: Pgchar; firstfield: Pgchar; varargs: Tva_list): PGstStructure; cdecl; external libgstreamer;

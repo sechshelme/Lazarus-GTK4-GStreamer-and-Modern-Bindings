@@ -177,8 +177,7 @@ function vips_target_steal(target: PVipsTarget; length: Psize_t): pbyte; cdecl; 
 function vips_target_steal_text(target: PVipsTarget): pchar; cdecl; external libvips;
 function vips_target_putc(target: PVipsTarget; ch: longint): longint; cdecl; external libvips;
 function vips_target_writes(target: PVipsTarget; str: pchar): longint; cdecl; external libvips;
-function vips_target_writef(target: PVipsTarget; fmt: pchar; args: array of const): longint; cdecl; external libvips;
-function vips_target_writef(target: PVipsTarget; fmt: pchar): longint; cdecl; external libvips;
+function vips_target_writef(target: PVipsTarget; fmt: pchar): longint; cdecl; varargs; external libvips;
 function vips_target_write_amp(target: PVipsTarget; str: pchar): longint; cdecl; external libvips;
 {$ENDIF read_function}
 

@@ -27,8 +27,7 @@ const
 
 procedure dbus_error_init(error: PDBusError); cdecl; external libdbus_1;
 procedure dbus_error_free(error: PDBusError); cdecl; external libdbus_1;
-procedure dbus_set_error(error: PDBusError; name: pchar; message: pchar; args: array of const); cdecl; external libdbus_1;
-procedure dbus_set_error(error: PDBusError; name: pchar; message: pchar); cdecl; external libdbus_1;
+procedure dbus_set_error(error: PDBusError; name: pchar; message: pchar); cdecl; varargs; external libdbus_1;
 procedure dbus_set_error_const(error: PDBusError; name: pchar; message: pchar); cdecl; external libdbus_1;
 procedure dbus_move_error(src: PDBusError; dest: PDBusError); cdecl; external libdbus_1;
 function dbus_error_has_name(error: PDBusError; name: pchar): Tdbus_bool_t; cdecl; external libdbus_1;

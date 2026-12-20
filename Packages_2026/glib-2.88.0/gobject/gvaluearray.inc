@@ -3,6 +3,7 @@
 function G_TYPE_VALUE_ARRAY: TGType;
 
 type
+  PPGValueArray = ^PGValueArray;
   PGValueArray = ^TGValueArray;
   TGValueArray = record
     n_values: Tguint;

@@ -94,8 +94,7 @@ function vsnprintf(__s: pchar; __maxlen: Tsize_t; __format: pchar; __arg: Tgnuc_
 function vasprintf(__ptr: PPchar; __f: pchar; __arg: Tgnuc_va_list): longint; cdecl; external libc;
 function asprintf(__ptr: PPchar; __fmt: pchar): longint; cdecl; varargs; external libc;
 function vdprintf(__fd: longint; __fmt: pchar; __arg: Tgnuc_va_list): longint; cdecl; external libc;
-function dprintf(__fd: longint; __fmt: pchar; args: array of const): longint; cdecl; external libc;
-function dprintf(__fd: longint; __fmt: pchar): longint; cdecl; external libc;
+function dprintf(__fd: longint; __fmt: pchar): longint; cdecl; varargs; external libc;
 function fscanf(__stream: PFILE; __format: pchar): longint; cdecl; varargs; external libc;
 function scanf(__format: pchar): longint; cdecl; varargs; external libc;
 function sscanf(__s: pchar; __format: pchar): longint; cdecl; varargs; external libc;

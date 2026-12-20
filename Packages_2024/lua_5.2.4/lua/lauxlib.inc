@@ -33,8 +33,7 @@ procedure luaL_setmetatable(L: Plua_State; tname: pchar); cdecl; external liblua
 function luaL_testudata(L: Plua_State; ud: longint; tname: pchar): pointer; cdecl; external liblua;
 function luaL_checkudata(L: Plua_State; ud: longint; tname: pchar): pointer; cdecl; external liblua;
 procedure luaL_where(L: Plua_State; lvl: longint); cdecl; external liblua;
-function luaL_error(L: Plua_State; fmt: pchar; args: array of const): longint; cdecl; external liblua;
-function luaL_error(L: Plua_State; fmt: pchar): longint; cdecl; external liblua;
+function luaL_error(L: Plua_State; fmt: pchar): longint; cdecl; varargs; external liblua;
 function luaL_checkoption(L: Plua_State; narg: longint; def: pchar; lst: PPchar): longint; cdecl; external liblua;
 function luaL_fileresult(L: Plua_State; stat: longint; fname: pchar): longint; cdecl; external liblua;
 function luaL_execresult(L: Plua_State; stat: longint): longint; cdecl; external liblua;

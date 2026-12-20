@@ -209,10 +209,8 @@ type
 procedure Mat_GetLibraryVersion(major: Plongint; minor: Plongint; release: Plongint); cdecl; external libmatio;
 function Mat_SetVerbose(verb: longint; s: longint): longint; cdecl; external libmatio;
 function Mat_SetDebug(d: longint): longint; cdecl; external libmatio;
-procedure Mat_Critical(format: pchar; args: array of const); cdecl; external libmatio;
-procedure Mat_Critical(format: pchar); cdecl; external libmatio;
-procedure Mat_Error(format: pchar; args: array of const); cdecl; external libmatio;
-procedure Mat_Error(format: pchar); cdecl; external libmatio;
+procedure Mat_Critical(format: pchar); cdecl; varargs; external libmatio;
+procedure Mat_Error(format: pchar); cdecl; varargs; external libmatio;
 procedure Mat_Help(helpstr: PPchar); cdecl; external libmatio;
 function Mat_LogInit(prog_name: pchar): longint; cdecl; external libmatio;
 function Mat_LogClose: longint; cdecl; external libmatio;
@@ -221,14 +219,10 @@ type
   TLogInitFunc = procedure(log_level: longint; message: pchar); cdecl;
 
 function Mat_LogInitFunc(prog_name: pchar; log_func: TLogInitFunc): longint; cdecl; external libmatio;
-function Mat_Message(format: pchar; args: array of const): longint; cdecl; external libmatio;
-function Mat_Message(format: pchar): longint; cdecl; external libmatio;
-function Mat_DebugMessage(level: longint; format: pchar; args: array of const): longint; cdecl; external libmatio;
-function Mat_DebugMessage(level: longint; format: pchar): longint; cdecl; external libmatio;
-function Mat_VerbMessage(level: longint; format: pchar; args: array of const): longint; cdecl; external libmatio;
-function Mat_VerbMessage(level: longint; format: pchar): longint; cdecl; external libmatio;
-procedure Mat_Warning(format: pchar; args: array of const); cdecl; external libmatio;
-procedure Mat_Warning(format: pchar); cdecl; external libmatio;
+function Mat_Message(format: pchar): longint; cdecl; varargs; external libmatio;
+function Mat_DebugMessage(level: longint; format: pchar): longint; cdecl; varargs; external libmatio;
+function Mat_VerbMessage(level: longint; format: pchar): longint; cdecl; varargs; external libmatio;
+procedure Mat_Warning(format: pchar); cdecl; varargs; external libmatio;
 function Mat_SizeOf(data_type: Tmatio_types): Tsize_t; cdecl; external libmatio;
 function Mat_SizeOfClass(class_type: longint): Tsize_t; cdecl; external libmatio;
 
