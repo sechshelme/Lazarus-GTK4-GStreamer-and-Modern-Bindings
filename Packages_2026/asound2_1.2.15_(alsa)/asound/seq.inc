@@ -178,6 +178,7 @@ function snd_seq_port_info_sizeof: Tsize_t; cdecl; external libasound;
 function snd_seq_port_info_malloc(ptr: PPsnd_seq_port_info_t): longint; cdecl; external libasound;
 procedure snd_seq_port_info_free(ptr: Psnd_seq_port_info_t); cdecl; external libasound;
 procedure snd_seq_port_info_copy(dst: Psnd_seq_port_info_t; src: Psnd_seq_port_info_t); cdecl; external libasound;
+
 function snd_seq_port_info_get_client(info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
 function snd_seq_port_info_get_port(info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
 function snd_seq_port_info_get_addr(info: Psnd_seq_port_info_t): Psnd_seq_addr_t; cdecl; external libasound;
@@ -195,6 +196,8 @@ function snd_seq_port_info_get_timestamp_real(info: Psnd_seq_port_info_t): longi
 function snd_seq_port_info_get_timestamp_queue(info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
 function snd_seq_port_info_get_direction(info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
 function snd_seq_port_info_get_ump_group(info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
+function snd_seq_port_info_get_ump_is_midi1(info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
+
 procedure snd_seq_port_info_set_client(info: Psnd_seq_port_info_t; client: longint); cdecl; external libasound;
 procedure snd_seq_port_info_set_port(info: Psnd_seq_port_info_t; port: longint); cdecl; external libasound;
 procedure snd_seq_port_info_set_addr(info: Psnd_seq_port_info_t; addr: Psnd_seq_addr_t); cdecl; external libasound;
@@ -210,6 +213,8 @@ procedure snd_seq_port_info_set_timestamp_real(info: Psnd_seq_port_info_t; realt
 procedure snd_seq_port_info_set_timestamp_queue(info: Psnd_seq_port_info_t; queue: longint); cdecl; external libasound;
 procedure snd_seq_port_info_set_direction(info: Psnd_seq_port_info_t; direction: longint); cdecl; external libasound;
 procedure snd_seq_port_info_set_ump_group(info: Psnd_seq_port_info_t; ump_group: longint); cdecl; external libasound;
+procedure snd_seq_port_info_set_ump_is_midi1(info: Psnd_seq_port_info_t; is_midi1: longint); cdecl; external libasound;
+
 function snd_seq_create_port(handle: Psnd_seq_t; info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
 function snd_seq_delete_port(handle: Psnd_seq_t; port: longint): longint; cdecl; external libasound;
 function snd_seq_get_port_info(handle: Psnd_seq_t; port: longint; info: Psnd_seq_port_info_t): longint; cdecl; external libasound;
@@ -330,17 +335,22 @@ function snd_seq_queue_tempo_sizeof: Tsize_t; cdecl; external libasound;
 function snd_seq_queue_tempo_malloc(ptr: PPsnd_seq_queue_tempo_t): longint; cdecl; external libasound;
 procedure snd_seq_queue_tempo_free(ptr: Psnd_seq_queue_tempo_t); cdecl; external libasound;
 procedure snd_seq_queue_tempo_copy(dst: Psnd_seq_queue_tempo_t; src: Psnd_seq_queue_tempo_t); cdecl; external libasound;
+
 function snd_seq_queue_tempo_get_queue(info: Psnd_seq_queue_tempo_t): longint; cdecl; external libasound;
 function snd_seq_queue_tempo_get_tempo(info: Psnd_seq_queue_tempo_t): dword; cdecl; external libasound;
 function snd_seq_queue_tempo_get_ppq(info: Psnd_seq_queue_tempo_t): longint; cdecl; external libasound;
 function snd_seq_queue_tempo_get_skew(info: Psnd_seq_queue_tempo_t): dword; cdecl; external libasound;
 function snd_seq_queue_tempo_get_skew_base(info: Psnd_seq_queue_tempo_t): dword; cdecl; external libasound;
+function snd_seq_queue_tempo_get_tempo_base(info: Psnd_seq_queue_tempo_t): dword; cdecl; external libasound;
 procedure snd_seq_queue_tempo_set_tempo(info: Psnd_seq_queue_tempo_t; tempo: dword); cdecl; external libasound;
 procedure snd_seq_queue_tempo_set_ppq(info: Psnd_seq_queue_tempo_t; ppq: longint); cdecl; external libasound;
 procedure snd_seq_queue_tempo_set_skew(info: Psnd_seq_queue_tempo_t; skew: dword); cdecl; external libasound;
+procedure snd_seq_queue_tempo_set_tempo_base(info: Psnd_seq_queue_tempo_t; tempo_base: dword); cdecl; external libasound;
 procedure snd_seq_queue_tempo_set_skew_base(info: Psnd_seq_queue_tempo_t; base: dword); cdecl; external libasound;
+
 function snd_seq_get_queue_tempo(handle: Psnd_seq_t; q: longint; tempo: Psnd_seq_queue_tempo_t): longint; cdecl; external libasound;
 function snd_seq_set_queue_tempo(handle: Psnd_seq_t; q: longint; tempo: Psnd_seq_queue_tempo_t): longint; cdecl; external libasound;
+function snd_seq_has_queue_tempo_base(handle: Psnd_seq_t): longint; cdecl; external libasound;
 
 type
   Psnd_seq_queue_timer_type_t = ^Tsnd_seq_queue_timer_type_t;

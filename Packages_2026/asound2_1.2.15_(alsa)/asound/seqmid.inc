@@ -12,6 +12,7 @@ procedure snd_seq_ev_set_broadcast(ev: Psnd_seq_event_t); inline;
 
 procedure snd_seq_ev_set_source(ev: Psnd_seq_event_t; p: byte);
 procedure snd_seq_ev_set_direct(ev: Psnd_seq_event_t);
+procedure snd_seq_ev_schedule_tick(ev: Psnd_seq_event_t; q: integer; relative: boolean; ttick: Tsnd_seq_tick_time_t); inline;
 
 procedure snd_seq_ev_schedule_real(ev: Psnd_seq_event_t; q: integer; relative: boolean; rtime: Psnd_seq_real_time_t); inline;
 procedure snd_seq_ev_set_priority(ev: Psnd_seq_event_t; high_prior: boolean); inline;
@@ -58,6 +59,9 @@ function snd_seq_sync_output_queue(seq: Psnd_seq_t): longint; cdecl; external li
 function snd_seq_parse_address(seq: Psnd_seq_t; addr: Psnd_seq_addr_t; str: pchar): longint; cdecl; external libasound;
 function snd_seq_reset_pool_output(seq: Psnd_seq_t): longint; cdecl; external libasound;
 function snd_seq_reset_pool_input(seq: Psnd_seq_t): longint; cdecl; external libasound;
+
+function snd_seq_create_ump_endpoint(seq: Psnd_seq_t; info: Psnd_ump_endpoint_info_t; num_groups: dword): longint; cdecl; external libasound;
+function snd_seq_create_ump_block(seq: Psnd_seq_t; blkid: longint; info: Psnd_ump_block_info_t): longint; cdecl; external libasound;
 
 procedure snd_seq_ev_set_note(ev: Psnd_seq_event_t; ch, key, vel, dur: integer); inline;
 procedure snd_seq_ev_set_noteon(ev: Psnd_seq_event_t; ch, key, vel: integer); inline;
@@ -151,6 +155,19 @@ begin
   ev^.queue := SND_SEQ_QUEUE_DIRECT;
 end;
 
+procedure snd_seq_ev_schedule_tick(ev: Psnd_seq_event_t; q: integer; relative: boolean; ttick: Tsnd_seq_tick_time_t);
+begin
+  ev^.flags := ev^.flags and not (SND_SEQ_TIME_STAMP_MASK or SND_SEQ_TIME_MODE_MASK);
+  ev^.flags := ev^.flags or SND_SEQ_TIME_STAMP_TICK;
+  if relative then begin
+    ev^.flags := ev^.flags or SND_SEQ_TIME_MODE_REL;
+  end else begin
+    ev^.flags := ev^.flags or SND_SEQ_TIME_MODE_ABS;
+  end;
+  ev^.time.tick := ttick;
+  ev^.queue := q;
+end;
+
 procedure snd_seq_ev_set_variable(ev: Psnd_seq_event_t; datalen: cardinal; dataptr: Pointer); inline;
 begin
   ev^.flags := ev^.flags and not SND_SEQ_EVENT_LENGTH_MASK;
@@ -231,26 +248,22 @@ begin
 end;
 
 
-function snd_seq_start_queue(seq: Psnd_seq_t; q: integer; ev: Psnd_seq_event_t
-  ): longint;
+function snd_seq_start_queue(seq: Psnd_seq_t; q: integer; ev: Psnd_seq_event_t): longint;
 begin
   snd_seq_start_queue := snd_seq_control_queue(seq, q, SND_SEQ_EVENT_START, 0, ev);
 end;
 
-function snd_seq_stop_queue(seq: Psnd_seq_t; q: integer; ev: Psnd_seq_event_t
-  ): longint;
+function snd_seq_stop_queue(seq: Psnd_seq_t; q: integer; ev: Psnd_seq_event_t): longint;
 begin
   snd_seq_stop_queue := snd_seq_control_queue(seq, q, SND_SEQ_EVENT_STOP, 0, ev);
 end;
 
-function snd_seq_continue_queue(seq: Psnd_seq_t; q: integer;
-  ev: Psnd_seq_event_t): longint;
+function snd_seq_continue_queue(seq: Psnd_seq_t; q: integer; ev: Psnd_seq_event_t): longint;
 begin
   snd_seq_continue_queue := snd_seq_control_queue(seq, q, SND_SEQ_EVENT_CONTINUE, 0, ev);
 end;
 
-function snd_seq_change_queue_tempo(seq: Psnd_seq_t; q, tempo: integer;
-  ev: Psnd_seq_event_t): longint;
+function snd_seq_change_queue_tempo(seq: Psnd_seq_t; q, tempo: integer; ev: Psnd_seq_event_t): longint;
 begin
   snd_seq_change_queue_tempo := snd_seq_control_queue(seq, q, SND_SEQ_EVENT_TEMPO, tempo, ev);
 end;

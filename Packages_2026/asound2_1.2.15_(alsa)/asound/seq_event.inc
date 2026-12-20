@@ -47,6 +47,8 @@ const
   SND_SEQ_EVENT_PORT_CHANGE = 65;
   SND_SEQ_EVENT_PORT_SUBSCRIBED = 66;
   SND_SEQ_EVENT_PORT_UNSUBSCRIBED = 67;
+  SND_SEQ_EVENT_UMP_EP_CHANGE = 68;
+  SND_SEQ_EVENT_UMP_BLOCK_CHANGE = 69;
   SND_SEQ_EVENT_USR0 = 90;
   SND_SEQ_EVENT_USR1 = 91;
   SND_SEQ_EVENT_USR2 = 92;
@@ -172,7 +174,12 @@ type
   end;
   Psnd_seq_ev_queue_control_t = ^Tsnd_seq_ev_queue_control_t;
 
-  Psnd_seq_event_data_t = ^Tsnd_seq_event_data_t;
+  Tsnd_seq_ev_ump_notify_t = record
+    client: byte;
+    block: byte;
+  end;
+  Psnd_seq_ev_ump_notify_t = ^Tsnd_seq_ev_ump_notify_t;
+
   Tsnd_seq_event_data_t = record
     case longint of
       0: (note: Tsnd_seq_ev_note_t);
@@ -186,6 +193,7 @@ type
       8: (connect: Tsnd_seq_connect_t);
       9: (result: Tsnd_seq_result_t);
   end;
+  Psnd_seq_event_data_t = ^Tsnd_seq_event_data_t;
 
   Tsnd_seq_event_t = record
     _type: Tsnd_seq_event_type_t;

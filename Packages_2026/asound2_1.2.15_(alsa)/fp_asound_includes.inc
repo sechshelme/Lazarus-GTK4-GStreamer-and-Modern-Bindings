@@ -6,18 +6,18 @@
 {$include asound/input.inc}
 {$include asound/output.inc}
 {$include asound/error.inc}
-{$include asound/conf.inc}                    // input, output
-{$include asound/pcm.inc}                     // conf, global, output
-{$include asound/rawmidi.inc}                 // conf, global
-{$include asound/ump.inc}                     // global, rawmidi
-{$include asound/timer.inc}                   // global, conf
+{$include asound/conf.inc}
+{$include asound/pcm.inc}
+{$include asound/rawmidi.inc}
+{$include asound/ump.inc}
+{$include asound/timer.inc}
 {$include asound/hwdep.inc}
-{$include asound/control.inc}                 // conf, global, hwdep, pcm, rawmidi, ump
-{$include asound/mixer.inc}                   // control, pcm
+{$include asound/control.inc}
+{$include asound/mixer.inc}
 {$include asound/seq_event.inc}
-{$include asound/seq.inc}                     // conf, timer, seq_event
-{$include asound/seqmid.inc}                  // seq, seq_event
-{$include asound/seq_midi_event.inc}          // seq_event
+{$include asound/seq.inc}
+{$include asound/seqmid.inc}
+{$include asound/seq_midi_event.inc}
 {$include asound/control_external.inc}
 {$include asound/control_plugin.inc}
 {$include asound/mixer_abst.inc}

@@ -300,6 +300,7 @@ type
   Psnd_pcm_sync_id_t = ^Tsnd_pcm_sync_id_t;
 
 const
+  SND_PCM_HW_PARAMS_SYNC_SIZE = 16;
   SND_PCM_WAIT_INFINITE = -(1);
   SND_PCM_WAIT_IO = -(10001);
   SND_PCM_WAIT_DRAIN = -(10002);
@@ -487,6 +488,8 @@ function snd_pcm_hw_params_supports_audio_ts_type(params: Psnd_pcm_hw_params_t; 
 function snd_pcm_hw_params_get_rate_numden(params: Psnd_pcm_hw_params_t; rate_num: Pdword; rate_den: Pdword): longint; cdecl; external libasound;
 function snd_pcm_hw_params_get_sbits(params: Psnd_pcm_hw_params_t): longint; cdecl; external libasound;
 function snd_pcm_hw_params_get_fifo_size(params: Psnd_pcm_hw_params_t): longint; cdecl; external libasound;
+function snd_pcm_hw_params_get_sync(params: Psnd_pcm_hw_params_t): pbyte; cdecl; external libasound;
+
 
 function snd_pcm_hw_params_sizeof: Tsize_t; cdecl; external libasound;
 

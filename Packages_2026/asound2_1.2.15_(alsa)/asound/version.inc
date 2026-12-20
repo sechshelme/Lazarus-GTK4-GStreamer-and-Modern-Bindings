@@ -11,7 +11,7 @@ function SND_LIB_VER(maj, min, sub: longint): longint;
 function SND_LIB_VERSION: longint;
 
 const
-  SND_LIB_VERSION_STR = '1.2.11';
+  SND_LIB_VERSION_STR = '1.2.15.3';
 
   // === Konventiert am: 19-11-25 16:11:22 ===
 

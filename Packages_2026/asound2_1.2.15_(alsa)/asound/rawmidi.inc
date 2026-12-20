@@ -56,6 +56,7 @@ const
 
 const
   SND_RAWMIDI_INFO_UMP = $00000008;
+  SND_RAWMIDI_INFO_STREAM_INACTIVE = $00000010;
 
 function snd_rawmidi_open(in_rmidi: PPsnd_rawmidi_t; out_rmidi: PPsnd_rawmidi_t; name: pchar; mode: longint): longint; cdecl; external libasound;
 function snd_rawmidi_open_lconf(in_rmidi: PPsnd_rawmidi_t; out_rmidi: PPsnd_rawmidi_t; name: pchar; mode: longint; lconf: Psnd_config_t): longint; cdecl; external libasound;
@@ -79,6 +80,7 @@ function snd_rawmidi_info_get_name(obj: Psnd_rawmidi_info_t): pchar; cdecl; exte
 function snd_rawmidi_info_get_subdevice_name(obj: Psnd_rawmidi_info_t): pchar; cdecl; external libasound;
 function snd_rawmidi_info_get_subdevices_count(obj: Psnd_rawmidi_info_t): dword; cdecl; external libasound;
 function snd_rawmidi_info_get_subdevices_avail(obj: Psnd_rawmidi_info_t): dword; cdecl; external libasound;
+function snd_rawmidi_info_get_tied_device(obj: Psnd_rawmidi_info_t): longint; cdecl; external libasound;
 procedure snd_rawmidi_info_set_device(obj: Psnd_rawmidi_info_t; val: dword); cdecl; external libasound;
 procedure snd_rawmidi_info_set_subdevice(obj: Psnd_rawmidi_info_t; val: dword); cdecl; external libasound;
 procedure snd_rawmidi_info_set_stream(obj: Psnd_rawmidi_info_t; val: Tsnd_rawmidi_stream_t); cdecl; external libasound;

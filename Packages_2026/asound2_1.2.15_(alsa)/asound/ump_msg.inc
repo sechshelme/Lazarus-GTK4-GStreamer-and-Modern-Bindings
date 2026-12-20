@@ -1,6 +1,5 @@
 {$IFDEF read_interface}
 
-
 type
   Tsnd_ump_msg_hdr_t = bitpacked record
     byte2: Tuint8_t;
@@ -80,8 +79,8 @@ type
 
 type
   Tsnd_ump_msg_system_t = bitpacked record
-    parm1: Tuint8_t;
     parm2: Tuint8_t;
+    parm1: Tuint8_t;
     status: Tuint8_t;
     group: 0..15;
     type_: 0..15;
@@ -155,7 +154,10 @@ type
   Tsnd_ump_msg_midi2_per_note_mgmt_t = bitpacked record
     flags: Tuint8_t;
     note: Tuint8_t;
-    flag0: word;
+    channel: 0..15;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
     reserved: Tuint32_t;
   end;
   Psnd_ump_msg_midi2_per_note_mgmt_t = ^Tsnd_ump_msg_midi2_per_note_mgmt_t;
@@ -225,7 +227,10 @@ type
   Tsnd_ump_msg_midi2_per_note_pitchbend_t = bitpacked record
     reserved: Tuint8_t;
     note: Tuint8_t;
-    flag0: word;
+    channel: 0..15;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
     data: Tuint32_t;
   end;
   Psnd_ump_msg_midi2_per_note_pitchbend_t = ^Tsnd_ump_msg_midi2_per_note_pitchbend_t;
@@ -252,6 +257,214 @@ type
       16: (raw: array[0..1] of Tuint32_t);
   end;
   Psnd_ump_msg_midi2_t = ^Tsnd_ump_msg_midi2_t;
+
+type
+  Tsnd_ump_msg_stream_gen_t = bitpacked record
+    data1: Tuint16_t;
+    status: 0..1023;
+    format: 0..3;
+    type_: 0..15;
+    data2: Tuint32_t;
+    data3: Tuint32_t;
+    data4: Tuint32_t;
+  end;
+  Psnd_ump_msg_stream_gen_t = ^Tsnd_ump_msg_stream_gen_t;
+
+  Tsnd_ump_msg_stream_t = record
+    case longint of
+      0: (gen: Tsnd_ump_msg_stream_gen_t);
+      1: (hdr: Tsnd_ump_msg_hdr_t);
+      2: (raw: array[0..3] of Tuint32_t);
+  end;
+  Psnd_ump_msg_stream_t = ^Tsnd_ump_msg_stream_t;
+
+  Tsnd_ump_msg_flex_data_meta_t = bitpacked record
+    status: Tuint8_t;
+    status_bank: Tuint8_t;
+    channel: 0..15;
+    addrs: 0..3;
+    format: 0..3;
+    group: 0..15;
+    type_: 0..15;
+    data: array[0..2] of Tuint32_t;
+  end;
+  Psnd_ump_msg_flex_data_meta_t = ^Tsnd_ump_msg_flex_data_meta_t;
+
+  Tsnd_ump_msg_set_tempo_t = bitpacked record
+    status: Tuint8_t;
+    status_bank: Tuint8_t;
+    channel: 0..15;
+    addrs: 0..3;
+    format: 0..3;
+    group: 0..15;
+    type_: 0..15;
+    tempo: Tuint32_t;
+    reserved: array[0..1] of Tuint32_t;
+  end;
+  Psnd_ump_msg_set_tempo_t = ^Tsnd_ump_msg_set_tempo_t;
+
+  Tsnd_ump_msg_set_time_sig_t = bitpacked record
+    status: Tuint8_t;
+    status_bank: Tuint8_t;
+    channel: 0..15;
+    addrs: 0..3;
+    format: 0..3;
+    group: 0..15;
+    type_: 0..15;
+    reserved1: Tuint8_t;
+    num_notes: Tuint8_t;
+    denominator: Tuint8_t;
+    numerator: Tuint8_t;
+    reserved: array[0..1] of Tuint32_t;
+  end;
+  Psnd_ump_msg_set_time_sig_t = ^Tsnd_ump_msg_set_time_sig_t;
+
+  Tsnd_ump_msg_set_metronome_t = bitpacked record
+    status: Tuint8_t;
+    status_bank: Tuint8_t;
+    channel: 0..15;
+    addrs: 0..3;
+    format: 0..3;
+    group: 0..15;
+    type_: 0..15;
+    bar_accent_3: Tuint8_t;
+    bar_accent_2: Tuint8_t;
+    bar_accent_1: Tuint8_t;
+    clocks_primary: Tuint8_t;
+    reserved1: Tuint16_t;
+    subdivision_2: Tuint8_t;
+    subdivision_1: Tuint8_t;
+    reserved2: Tuint32_t;
+  end;
+  Psnd_ump_msg_set_metronome_t = ^Tsnd_ump_msg_set_metronome_t;
+
+  Tsnd_ump_msg_set_key_sig_t = bitpacked record
+    status: Tuint8_t;
+    status_bank: Tuint8_t;
+    channel: 0..15;
+    addrs: 0..3;
+    format: 0..3;
+    group: 0..15;
+    type_: 0..15;
+    reserved1: array[0..2] of Tuint8_t;
+    tonic_note: 0..15;
+    sharps_flats: 0..15;
+    reserved2: array[0..1] of Tuint32_t;
+  end;
+  Psnd_ump_msg_set_key_sig_t = ^Tsnd_ump_msg_set_key_sig_t;
+
+  Tsnd_ump_msg_set_chord_name_t = bitpacked record
+    status: Tuint8_t;
+    status_bank: Tuint8_t;
+    channel: 0..15;
+    addrs: 0..3;
+    format: 0..3;
+    group: 0..15;
+    type_: 0..15;
+    alter2_degree: 0..15;
+    alter2_type: 0..15;
+    alter1_degree: 0..15;
+    alter1_type: 0..15;
+    chord_type: Tuint8_t;
+    chord_tonic: 0..15;
+    tonic_sharp: 0..15;
+    reserved: Tuint16_t;
+    alter4_degree: 0..15;
+    alter4_type: 0..15;
+    alter3_degree: 0..15;
+    alter3_type: 0..15;
+    bass_alter2_degree: 0..15;
+    bass_alter2_type: 0..15;
+    bass_alter1_degree: 0..15;
+    bass_alter1_type: 0..15;
+    bass_type: Tuint8_t;
+    bass_note: 0..15;
+    bass_sharp: 0..15;
+  end;
+  Psnd_ump_msg_set_chord_name_t = ^Tsnd_ump_msg_set_chord_name_t;
+
+  Tsnd_ump_msg_flex_data_t = record
+    case longint of
+      0: (meta: Tsnd_ump_msg_flex_data_meta_t);
+      1: (text: Tsnd_ump_msg_flex_data_meta_t);
+      2: (set_tempo: Tsnd_ump_msg_set_tempo_t);
+      3: (set_time_sig: Tsnd_ump_msg_set_time_sig_t);
+      4: (set_metronome: Tsnd_ump_msg_set_metronome_t);
+      5: (set_key_sig: Tsnd_ump_msg_set_key_sig_t);
+      6: (set_chord_name: Tsnd_ump_msg_set_chord_name_t);
+      7: (hdr: Tsnd_ump_msg_hdr_t);
+      8: (raw: array[0..3] of Tuint32_t);
+  end;
+  Psnd_ump_msg_flex_data_t = ^Tsnd_ump_msg_flex_data_t;
+
+  Tsnd_ump_msg_mixed_data_header_t = bitpacked record
+    bytes: Tuint16_t;
+    mds_id: 0..15;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
+    chunk: Tuint16_t;
+    chunks: Tuint16_t;
+    device: Tuint16_t;
+    manufacturer: Tuint16_t;
+    sub_id_2: Tuint16_t;
+    sub_id_1: Tuint16_t;
+  end;
+  Psnd_ump_msg_mixed_data_header_t = ^Tsnd_ump_msg_mixed_data_header_t;
+
+  Tsnd_ump_msg_mixed_data_payload_t = bitpacked record
+    payload1: Tuint16_t;
+    mds_id: 0..15;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
+    payloads: array[0..2] of Tuint32_t;
+  end;
+  Psnd_ump_msg_mixed_data_payload_t = ^Tsnd_ump_msg_mixed_data_payload_t;
+
+  Tsnd_ump_msg_mixed_data_t = record
+    case longint of
+      0: (header: Tsnd_ump_msg_mixed_data_header_t);
+      1: (payload: Tsnd_ump_msg_mixed_data_payload_t);
+      2: (raw: array[0..3] of Tuint32_t);
+  end;
+  Psnd_ump_msg_mixed_data_t = ^Tsnd_ump_msg_mixed_data_t;
+
+  Tsnd_ump_msg_jr_clock_t = bitpacked record
+    time: Tuint16_t;
+    reserved: 0..15;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
+  end;
+  Psnd_ump_msg_jr_clock_t = ^Tsnd_ump_msg_jr_clock_t;
+
+  Tsnd_ump_msg_dctpq_t = bitpacked record
+    ticks: Tuint16_t;
+    reserved: 0..15;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
+  end;
+  Psnd_ump_msg_dctpq_t = ^Tsnd_ump_msg_dctpq_t;
+
+  Tsnd_ump_msg_dc_t = bitpacked record
+    ticks: 0..1048575;
+    status: 0..15;
+    group: 0..15;
+    type_: 0..15;
+  end;
+  Psnd_ump_msg_dc_t = ^Tsnd_ump_msg_dc_t;
+
+  Tsnd_ump_msg_utility_t = record
+    case longint of
+      0: (jr_clock: Tsnd_ump_msg_jr_clock_t);
+      1: (dctpq: Tsnd_ump_msg_dctpq_t);
+      2: (dc: Tsnd_ump_msg_dc_t);
+      3: (hdr: Tsnd_ump_msg_hdr_t);
+      4: (raw: Tuint32_t);
+  end;
+  Psnd_ump_msg_utility_t = ^Tsnd_ump_msg_utility_t;
 
 const
   SND_UMP_MSG_TYPE_UTILITY = $00;
@@ -302,6 +515,10 @@ const
   SND_UMP_SYSEX_STATUS_END = 3;
 
 const
+  SND_UMP_MIXED_DATA_SET_STATUS_HEADER = 8;
+  SND_UMP_MIXED_DATA_SET_STATUS_PAYLOAD = 9;
+
+const
   SND_UMP_UTILITY_MSG_STATUS_NOOP = $00;
   SND_UMP_UTILITY_MSG_STATUS_JR_CLOCK = $01;
   SND_UMP_UTILITY_MSG_STATUS_JR_TSTAMP = $02;
@@ -345,6 +562,48 @@ const
   SND_UMP_STREAM_MSG_FORMAT_CONTINUE = 2;
   SND_UMP_STREAM_MSG_FORMAT_END = 3;
 
+const
+  SND_UMP_FLEX_DATA_MSG_FORMAT_SINGLE = 0;
+  SND_UMP_FLEX_DATA_MSG_FORMAT_START = 1;
+  SND_UMP_FLEX_DATA_MSG_FORMAT_CONTINUE = 2;
+  SND_UMP_FLEX_DATA_MSG_FORMAT_END = 3;
+
+const
+  SND_UMP_FLEX_DATA_MSG_ADDR_CHANNEL = 0;
+  SND_UMP_FLEX_DATA_MSG_ADDR_GROUP = 1;
+
+const
+  SND_UMP_FLEX_DATA_MSG_BANK_SETUP = 0;
+  SND_UMP_FLEX_DATA_MSG_BANK_METADATA = 1;
+  SND_UMP_FLEX_DATA_MSG_BANK_PERF_TEXT = 2;
+
+const
+  SND_UMP_FLEX_DATA_MSG_STATUS_SET_TEMPO = $00;
+  SND_UMP_FLEX_DATA_MSG_STATUS_SET_TIME_SIGNATURE = $01;
+  SND_UMP_FLEX_DATA_MSG_STATUS_SET_METRONOME = $02;
+  SND_UMP_FLEX_DATA_MSG_STATUS_SET_KEY_SIGNATURE = $05;
+  SND_UMP_FLEX_DATA_MSG_STATUS_SET_CHORD_NAME = $06;
+
+const
+  SND_UMP_FLEX_DATA_MSG_STATUS_PROJECT_NAME = $01;
+  SND_UMP_FLEX_DATA_MSG_STATUS_SONG_NAME = $02;
+  SND_UMP_FLEX_DATA_MSG_STATUS_MIDI_CLIP_NAME = $03;
+  SND_UMP_FLEX_DATA_MSG_STATUS_COPYRIGHT_NOTICE = $04;
+  SND_UMP_FLEX_DATA_MSG_STATUS_COMPOSER_NAME = $05;
+  SND_UMP_FLEX_DATA_MSG_STATUS_LYRICIST_NAME = $06;
+  SND_UMP_FLEX_DATA_MSG_STATUS_ARRANGER_NAME = $07;
+  SND_UMP_FLEX_DATA_MSG_STATUS_PUBLISHER_NAME = $08;
+  SND_UMP_FLEX_DATA_MSG_STATUS_PRIMARY_PERFORMER = $09;
+  SND_UMP_FLEX_DATA_MSG_STATUS_ACCOMPANY_PERFORMAER = $0a;
+  SND_UMP_FLEX_DATA_MSG_STATUS_RECORDING_DATE = $0b;
+  SND_UMP_FLEX_DATA_MSG_STATUS_RECORDING_LOCATION = $0c;
+
+const
+  SND_UMP_FLEX_DATA_MSG_STATUS_LYRICS = $01;
+  SND_UMP_FLEX_DATA_MSG_STATUS_LYRICS_LANGUAGE = $02;
+  SND_UMP_FLEX_DATA_MSG_STATUS_RUBY = $03;
+  SND_UMP_FLEX_DATA_MSG_STATUS_RUBY_LANGUAGE = $04;
+
 function snd_ump_msg_hdr_status(ump: cardinal): byte; inline;
 function snd_ump_msg_hdr_channel(ump: cardinal): byte; inline;
 function snd_ump_msg_hdr_type(ump: cardinal): byte; inline;
@@ -356,8 +615,10 @@ function snd_ump_msg_type(ump: PCardinal): byte; inline;
 function snd_ump_msg_group(ump: PCardinal): byte; inline;
 function snd_ump_sysex_msg_status(ump: PCardinal): byte; inline;
 function snd_ump_sysex_msg_length(ump: PCardinal): byte; inline;
+function snd_ump_get_byte(ump: Puint32_t; offset: dword): Tuint8_t; inline;
 
 function snd_ump_msg_sysex_expand(ump: Puint32_t; buf: Puint8_t; maxlen: Tsize_t; filled: Psize_t): longint; cdecl; external libasound;
+function snd_ump_packet_length(_type: dword): longint; cdecl; external libasound;
 
 // === Konventiert am: 19-11-25 16:11:29 ===
 
@@ -392,37 +653,39 @@ begin
   Result := (ump shr 24) and $0F;
 end;
 
-function snd_ump_msg_status(ump: PCardinal): byte;
+function snd_ump_msg_status(ump: PCardinal): byte; inline;
 begin
   Result := snd_ump_msg_hdr_status(ump^);
 end;
 
-function snd_ump_msg_channel(ump: PCardinal): byte;
+function snd_ump_msg_channel(ump: PCardinal): byte; inline;
 begin
   Result := snd_ump_msg_hdr_channel(ump^);
 end;
 
-function snd_ump_msg_type(ump: PCardinal): byte;
+function snd_ump_msg_type(ump: PCardinal): byte; inline;
 begin
   Result := snd_ump_msg_hdr_type(ump^);
 end;
 
-function snd_ump_msg_group(ump: PCardinal): byte;
+function snd_ump_msg_group(ump: PCardinal): byte; inline;
 begin
   Result := snd_ump_msg_hdr_group(ump^);
 end;
 
-function snd_ump_sysex_msg_status(ump: PCardinal): byte;
+function snd_ump_sysex_msg_status(ump: PCardinal): byte; inline;
 begin
   Result := (ump^ shr 20) and $0F;
 end;
 
-function snd_ump_sysex_msg_length(ump: PCardinal): byte;
+function snd_ump_sysex_msg_length(ump: PCardinal): byte; inline;
 begin
   Result := (ump^ shr 16) and $0F;
 end;
 
-
-
+function snd_ump_get_byte(ump: Puint32_t; offset: dword): Tuint8_t; inline;
+begin
+  Result := Puint8_t(ump)[(offset and not dword(3)) or (3 - (offset and 3))];
+end;
 
 {$ENDIF read_implementation}
