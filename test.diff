@@ -1,510 +1,2684 @@
-
-
-
-diff -r Packages_2024/asound2_1.2.11_(alsa)/C-include/ump_msg.h Packages_2026/asound2_1.2.15_(alsa)/C-include/alsa/ump_msg.h
-433,449c440,456
-< 	snd_ump_msg_midi2_note_t	note_on;
-< 	snd_ump_msg_midi2_note_t	note_off;
-< 	snd_ump_msg_midi2_paf_t		poly_pressure;
-< 	snd_ump_msg_midi2_per_note_cc_t	per_note_acc;
-< 	snd_ump_msg_midi2_per_note_cc_t	per_note_rcc;
-< 	snd_ump_msg_midi2_per_note_mgmt_t per_note_mgmt;
-< 	snd_ump_msg_midi2_cc_t		control_change;
-< 	snd_ump_msg_midi2_rpn_t		rpn;
-< 	snd_ump_msg_midi2_rpn_t		nrpn;
-< 	snd_ump_msg_midi2_rpn_t		relative_rpn;
-< 	snd_ump_msg_midi2_rpn_t		relative_nrpn;
-< 	snd_ump_msg_midi2_program_t	program_change;
-< 	snd_ump_msg_midi2_caf_t		channel_pressure;
-< 	snd_ump_msg_midi2_pitchbend_t	pitchbend;
-< 	snd_ump_msg_midi2_per_note_pitchbend_t per_note_pitchbend;
-< 	snd_ump_msg_hdr_t		hdr;
-< 	uint32_t			raw[2];
+diff -r Packages_2024/assimp_5.3.1/C-include/aabb.h /usr/include/assimp/aabb.h
+6c6
+< Copyright (c) 2006-2022, assimp team
 ---
-> 	snd_ump_msg_midi2_note_t	note_on;	/**< MIDI2 note-on message */
-> 	snd_ump_msg_midi2_note_t	note_off;	/**< MIDI2 note-off message */
-> 	snd_ump_msg_midi2_paf_t		poly_pressure;	/**< MIDI2 poly-pressure message */
-> 	snd_ump_msg_midi2_per_note_cc_t	per_note_acc;	/**< MIDI2 per-note ACC message */
-> 	snd_ump_msg_midi2_per_note_cc_t	per_note_rcc;	/**< MIDI2 per-note RCC message */
-> 	snd_ump_msg_midi2_per_note_mgmt_t per_note_mgmt; /**< MIDI2 per-note management message */
-> 	snd_ump_msg_midi2_cc_t		control_change;	/**< MIDI2 control-change message */
-> 	snd_ump_msg_midi2_rpn_t		rpn;		/**< MIDI2 RPN message */
-> 	snd_ump_msg_midi2_rpn_t		nrpn;		/**< MIDI2 NRPN message */
-> 	snd_ump_msg_midi2_rpn_t		relative_rpn;	/**< MIDI2 relative-RPN message */
-> 	snd_ump_msg_midi2_rpn_t		relative_nrpn;	/**< MIDI2 relative-NRPN message */
-> 	snd_ump_msg_midi2_program_t	program_change;	/**< MIDI2 program-change message */
-> 	snd_ump_msg_midi2_caf_t		channel_pressure; /**< MIDI2 channel-pressure message */
-> 	snd_ump_msg_midi2_pitchbend_t	pitchbend;	/**< MIDI2 pitch-bend message */
-> 	snd_ump_msg_midi2_per_note_pitchbend_t per_note_pitchbend; /**< MIDI2 per-note pitch-bend message */
-> 	snd_ump_msg_hdr_t		hdr;		/**< UMP header */
-> 	uint32_t			raw[2];		/**< raw UMP packet */
-451a459,848
-> /** Stream Message (generic) (128bit) */
-> typedef struct _snd_ump_msg_stream_gen {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint16_t type:4;	/**< UMP packet type */
-> 	uint16_t format:2;	/**< Format */
-> 	uint16_t status:10;	/**< Status */
-> 	uint16_t data1;		/**< Data */
-> 	uint32_t data2;		/**< Data */
-> 	uint32_t data3;		/**< Data */
-> 	uint32_t data4;		/**< Data */
-> #else
-> 	uint16_t data1;		/**< Data */
-> 	uint16_t status:10;	/**< Status */
-> 	uint16_t format:2;	/**< Format */
-> 	uint16_t type:4;	/**< UMP packet type */
-> 	uint32_t data2;		/**< Data */
-> 	uint32_t data3;		/**< Data */
-> 	uint32_t data4;		/**< Data */
-> #endif
-> } __attribute((packed)) snd_ump_msg_stream_gen_t;
-> 
-> /** Stream Message (128bit) */
-> typedef union _snd_ump_msg_stream {
-> 	snd_ump_msg_stream_gen_t	gen;	/**< Generic Stream message */
-> 	snd_ump_msg_hdr_t		hdr;		/**< UMP header */
-> 	uint32_t			raw[4];		/**< raw UMP packet */
-> } snd_ump_msg_stream_t;
-> 
-> /** Metadata / Text Message (128bit) */
-> typedef struct _snd_ump_msg_flex_data_meta {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t status;		/**< Status */
-> 	uint32_t data[3];	/**< Data (96 bits) */
-> #else
-> 	uint8_t status;		/**< Status */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint32_t data[3];	/**< Data (96 bits) */
-> #endif
-> } __attribute((packed)) snd_ump_msg_flex_data_meta_t;
-> 
-> /** Set Tempo Message (128bit) */
-> typedef struct _snd_ump_msg_set_tempo {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t status;		/**< Status */
-> 
-> 	uint32_t tempo;		/**< Number of 10nsec units per quarter note */
-> 
-> 	uint32_t reserved[2];	/**< Unused */
-> #else
-> 	uint8_t status;		/**< Status */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint32_t tempo;		/**< Number of 10nsec units per quarter note */
-> 
-> 	uint32_t reserved[2];	/**< Unused */
-> #endif
-> } __attribute((packed)) snd_ump_msg_set_tempo_t;
-> 
-> /** Set Time Signature Message (128bit) */
-> typedef struct _snd_ump_msg_set_time_sig {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t status;		/**< Status */
-> 
-> 	uint8_t numerator;	/**< Numerator */
-> 	uint8_t denominator;	/**< Denominator */
-> 	uint8_t num_notes;	/**< Number of 1/32 notes */
-> 	uint8_t reserved1;	/**< Unused */
-> 
-> 	uint32_t reserved[2];	/**< Unused */
-> #else
-> 	uint8_t status;		/**< Status */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint8_t reserved1;	/**< Unused */
-> 	uint8_t num_notes;	/**< Number of 1/32 notes */
-> 	uint8_t denominator;	/**< Denominator */
-> 	uint8_t numerator;	/**< Numerator */
-> 
-> 	uint32_t reserved[2];	/**< Unused */
-> #endif
-> } __attribute((packed)) snd_ump_msg_set_time_sig_t;
-> 
-> /** Set Metronome Message (128bit) */
-> typedef struct _snd_ump_msg_set_metronome {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t status;		/**< Status */
-> 
-> 	uint8_t clocks_primary;	/**< Num clocks per primary clock */
-> 	uint8_t bar_accent_1;	/**< Bar accent part 1 */
-> 	uint8_t bar_accent_2;	/**< Bar accent part 2 */
-> 	uint8_t bar_accent_3;	/**< Bar accent part 3 */
-> 
-> 	uint8_t subdivision_1;	/**< Num subdivision clicks 1 */
-> 	uint8_t subdivision_2;	/**< Num subdivision clicks 1 */
-> 	uint16_t reserved1;	/**< Unused */
-> 
-> 	uint32_t reserved2;	/**< Unused */
-> #else
-> 	uint8_t status;		/**< Status */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint8_t bar_accent_3;	/**< Bar accent part 3 */
-> 	uint8_t bar_accent_2;	/**< Bar accent part 2 */
-> 	uint8_t bar_accent_1;	/**< Bar accent part 1 */
-> 	uint8_t clocks_primary;	/**< Num clocks per primary clock */
-> 
-> 	uint16_t reserved1;	/**< Unused */
-> 	uint8_t subdivision_2;	/**< Num subdivision clicks 1 */
-> 	uint8_t subdivision_1;	/**< Num subdivision clicks 1 */
-> 
-> 	uint32_t reserved2;	/**< Unused */
-> #endif
-> } __attribute((packed)) snd_ump_msg_set_metronome_t;
-> 
-> /** Set Key Signature Message (128bit) */
-> typedef struct _snd_ump_msg_set_key_sig {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t status;		/**< Status */
-> 
-> 	uint8_t sharps_flats:4;	/**< Sharps/Flats */
-> 	uint8_t tonic_note:4;	/**< Tonic Note 1 */
-> 	uint8_t reserved1[3];	/**< Unused */
-> 
-> 	uint32_t reserved2[2];	/**< Unused */
-> #else
-> 	uint8_t status;		/**< Status */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint8_t reserved1[3];	/**< Unused */
-> 	uint8_t tonic_note:4;	/**< Tonic Note */
-> 	uint8_t sharps_flats:4;	/**< Sharps/Flats */
-> 
-> 	uint32_t reserved2[2];	/**< Unused */
-> #endif
-> } __attribute((packed)) snd_ump_msg_set_key_sig_t;
-> 
-> /** Set Chord Name Message (128bit) */
-> typedef struct _snd_ump_msg_set_chord_name {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t status;		/**< Status */
-> 
-> 	uint8_t tonic_sharp:4;	/**< Tonic Sharps/Flats */
-> 	uint8_t chord_tonic:4;	/**< Chord Tonic Note */
-> 	uint8_t chord_type;	/**< Chord Type */
-> 	uint8_t alter1_type:4;	/**< Alteration 1 Type */
-> 	uint8_t alter1_degree:4; /**< Alteration 1 Degree */
-> 	uint8_t alter2_type:4;	/**< Alteration 2 Type */
-> 	uint8_t alter2_degree:4; /**< Alteration 2 Degree */
-> 
-> 	uint8_t alter3_type:4;	/**< Alteration 3 Type */
-> 	uint8_t alter3_degree:4; /**< Alteration 3 Degree */
-> 	uint8_t alter4_type:4;	/**< Alteration 4 Type */
-> 	uint8_t alter4_degree:4; /**< Alteration 4 Degree */
-> 	uint16_t reserved;	/**< Unused */
-> 
-> 	uint8_t bass_sharp:4;	/**< Bass Sharps/Flats */
-> 	uint8_t bass_note:4;	/**< Bass Note */
-> 	uint8_t bass_type;	/**< Bass Chord Type */
-> 	uint8_t bass_alter1_type:4; /**< Bass Alteration 1 Type */
-> 	uint8_t bass_alter1_degree:4; /**< Bass Alteration 1 Degree */
-> 	uint8_t bass_alter2_type:4; /**< Bass Alteration 2 Type */
-> 	uint8_t bass_alter2_degree:4; /**< Bass Alteration 2 Degree */
-> #else
-> 	uint8_t status;		/**< Status */
-> 	uint8_t status_bank;	/**< Status Bank */
-> 	uint8_t channel:4;	/**< Channel */
-> 	uint8_t addrs:2;	/**< Address */
-> 	uint8_t format:2;	/**< Format */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint8_t alter2_degree:4; /**< Alteration 2 Degree */
-> 	uint8_t alter2_type:4;	/**< Alteration 2 Type */
-> 	uint8_t alter1_degree:4; /**< Alteration 1 Degree */
-> 	uint8_t alter1_type:4;	/**< Alteration 1 Type */
-> 	uint8_t chord_type;	/**< Chord Type */
-> 	uint8_t chord_tonic:4;	/**< Chord Tonic Note */
-> 	uint8_t tonic_sharp:4;	/**< Tonic Sharps/Flats */
-> 
-> 	uint16_t reserved;	/**< Unused */
-> 	uint8_t alter4_degree:4; /**< Alteration 4 Degree */
-> 	uint8_t alter4_type:4;	/**< Alteration 4 Type */
-> 	uint8_t alter3_degree:4; /**< Alteration 3 Degree */
-> 	uint8_t alter3_type:4;	/**< Alteration 3 Type */
-> 
-> 	uint8_t bass_alter2_degree:4; /**< Bass Alteration 2 Degree */
-> 	uint8_t bass_alter2_type:4; /**< Bass Alteration 2 Type */
-> 	uint8_t bass_alter1_degree:4; /**< Bass Alteration 1 Degree */
-> 	uint8_t bass_alter1_type:4; /**< Bass Alteration 1 Type */
-> 	uint8_t bass_type;	/**< Bass Chord Type */
-> 	uint8_t bass_note:4;	/**< Bass Note */
-> 	uint8_t bass_sharp:4;	/**< Bass Sharps/Flats */
-> #endif
-> } __attribute((packed)) snd_ump_msg_set_chord_name_t;
-> 
-> /** Flex Data Message (128bit) */
-> typedef union _snd_ump_msg_flex_data {
-> 	snd_ump_msg_flex_data_meta_t	meta;		/**< Metadata */
-> 	snd_ump_msg_flex_data_meta_t	text;		/**< Text data */
-> 	snd_ump_msg_set_tempo_t		set_tempo;	/**< Set Tempo */
-> 	snd_ump_msg_set_time_sig_t	set_time_sig;	/**< Set Time Signature */
-> 	snd_ump_msg_set_metronome_t	set_metronome;	/**< Set Metronome */
-> 	snd_ump_msg_set_key_sig_t	set_key_sig;	/**< Set Key Signature */
-> 	snd_ump_msg_set_chord_name_t	set_chord_name;	/**< Set Chord Name */
-> 	snd_ump_msg_hdr_t		hdr;		/**< UMP header */
-> 	uint32_t			raw[4];		/**< raw UMP packet */
-> } snd_ump_msg_flex_data_t;
-> 
-> /** Mixed Data Set Chunk Header Message (128bit) */
-> typedef struct _snd_ump_msg_mixed_data_header {
-> #ifdef __BIG_ENDIAN_BITFIELD
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t mds_id:4;	/**< Mixed Data Set ID */
-> 	uint16_t bytes;		/**< Number of valid bytes in this chunk */
-> 
-> 	uint16_t chunks;	/**< Number of chunks in mixed data set */
-> 	uint16_t chunk;		/**< Number of this chunk */
-> 
-> 	uint16_t manufacturer;	/**< Manufacturer ID */
-> 	uint16_t device;	/**< Device ID */
-> 
-> 	uint16_t sub_id_1;	/**< Sub ID \# 1 */
-> 	uint16_t sub_id_2;	/**< Sub ID \# 2 */
-> #else
-> 	uint16_t bytes;		/**< Number of valid bytes in this chunk */
-> 	uint8_t mds_id:4;	/**< Mixed Data Set ID */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint16_t chunk;		/**< Number of this chunk */
-> 	uint16_t chunks;	/**< Number of chunks in mixed data set */
-> 
-> 	uint16_t device;	/**< Device ID */
-> 	uint16_t manufacturer;	/**< Manufacturer ID */
-> 
-> 	uint16_t sub_id_2;	/**< Sub ID \# 2 */
-> 	uint16_t sub_id_1;	/**< Sub ID \# 1 */
-> #endif
-> } snd_ump_msg_mixed_data_header_t;
-> 
-> /** Mixed Data Set Chunk Payload Message (128bit) */
-> typedef struct _snd_ump_msg_mixed_data_payload {
-> #ifdef __BIG_ENDIAN_BITFIELD
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t mds_id:4;	/**< Mixed Data Set ID */
-> 	uint16_t payload1;	/**< Payload */
-> 
-> 	uint32_t payloads[3];	/**< Payload */
-> #else
-> 	uint16_t payload1;	/**< Payload */
-> 	uint8_t mds_id:4;	/**< Mixed Data Set ID */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> 
-> 	uint32_t payloads[3];	/**< Payload */
-> #endif
-> } snd_ump_msg_mixed_data_payload_t;
-> 
-> /** Mixed Data Set Chunk Message (128bit) */
-> typedef union _snd_ump_msg_mixed_data {
-> 	snd_ump_msg_mixed_data_header_t	header;		/**< Header */
-> 	snd_ump_msg_mixed_data_payload_t payload;	/**< Payload */
-> 	uint32_t			raw[4];		/**< raw UMP packet */
-> } snd_ump_msg_mixed_data_t;
-> 
-> /** Jitter Reduction Clock / Timestamp Message (32bit) */
-> typedef struct _snd_ump_msg_jr_clock {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t reserved:4;	/**< Unused */
-> 	uint16_t time;		/**< clock time / timestamp */
-> #else
-> 	uint16_t time;		/**< clock time / timestamp */
-> 	uint8_t reserved:4;	/**< Unused */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> #endif
-> } __attribute((packed)) snd_ump_msg_jr_clock_t;
-> 
-> /** Delta Clockstamp Ticks Per Quarter Note (DCTPQ) (32bit) */
-> typedef struct _snd_ump_msg_dctpq {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint8_t type:4;		/**< UMP packet type */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t reserved:4;	/**< Unused */
-> 	uint16_t ticks;		/**< number of ticks per quarter note */
-> #else
-> 	uint16_t ticks;		/**< number of ticks per quarter note */
-> 	uint8_t reserved:4;	/**< Unused */
-> 	uint8_t status:4;	/**< Status */
-> 	uint8_t group:4;	/**< UMP Group */
-> 	uint8_t type:4;		/**< UMP packet type */
-> #endif
-> } __attribute((packed)) snd_ump_msg_dctpq_t;
-> 
-> /** Delta Clockstamp (DC) (32bit) */
-> typedef struct _snd_ump_msg_dc {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	uint32_t type:4;		/**< UMP packet type */
-> 	uint32_t group:4;		/**< UMP Group */
-> 	uint32_t status:4;		/**< Status */
-> 	uint32_t ticks:20;		/**< number of ticks since last event */
-> #else
-> 	uint32_t ticks:20;		/**< number of ticks since last event */
-> 	uint32_t status:4;		/**< Status */
-> 	uint32_t group:4;		/**< UMP Group */
-> 	uint32_t type:4;		/**< UMP packet type */
-> #endif
-> } __attribute((packed)) snd_ump_msg_dc_t;
-> 
-> /** Utility Message (32bit) */
-> typedef union _snd_ump_msg_utility {
-> 	snd_ump_msg_jr_clock_t	jr_clock;	/**< JR Clock messages */
-> 	snd_ump_msg_dctpq_t	dctpq;		/**< DCTPQ message */
-> 	snd_ump_msg_dc_t	dc;		/**< DC message */
-> 	snd_ump_msg_hdr_t	hdr;		/**< UMP header */
-> 	uint32_t		raw;		/**< raw UMP packet */
-> } snd_ump_msg_utility_t;
-> 
-513a911,916
-> /** MIDI 2.0 Mixed Data Set Status */
-> enum {
-> 	SND_UMP_MIXED_DATA_SET_STATUS_HEADER	= 8,
-> 	SND_UMP_MIXED_DATA_SET_STATUS_PAYLOAD	= 9,
-> };
-> 
-569a973,1026
-> /** UMP Flex Data Format bits */
-> enum {
-> 	SND_UMP_FLEX_DATA_MSG_FORMAT_SINGLE	= 0,
-> 	SND_UMP_FLEX_DATA_MSG_FORMAT_START	= 1,
-> 	SND_UMP_FLEX_DATA_MSG_FORMAT_CONTINUE	= 2,
-> 	SND_UMP_FLEX_DATA_MSG_FORMAT_END	= 3,
-> };
-> 
-> /** UMP Flex Data Address bits */
-> enum {
-> 	SND_UMP_FLEX_DATA_MSG_ADDR_CHANNEL	= 0,
-> 	SND_UMP_FLEX_DATA_MSG_ADDR_GROUP	= 1,
-> };
-> 
-> /** UMP Flex Data Status Bank bits */
-> enum {
-> 	SND_UMP_FLEX_DATA_MSG_BANK_SETUP	= 0,
-> 	SND_UMP_FLEX_DATA_MSG_BANK_METADATA	= 1,
-> 	SND_UMP_FLEX_DATA_MSG_BANK_PERF_TEXT	= 2,
-> };
-> 
-> /** UMP Flex Data Status bits for Setup (Status Bank = 0) */
-> enum {
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_SET_TEMPO		= 0x00,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_SET_TIME_SIGNATURE	= 0x01,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_SET_METRONOME	= 0x02,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_SET_KEY_SIGNATURE	= 0x05,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_SET_CHORD_NAME	= 0x06,
-> };
-> 
-> /** UMP Flex Data Status bits for Metadata (Status Bank = 1) */
-> enum {
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_PROJECT_NAME	= 0x01,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_SONG_NAME		= 0x02,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_MIDI_CLIP_NAME	= 0x03,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_COPYRIGHT_NOTICE	= 0x04,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_COMPOSER_NAME	= 0x05,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_LYRICIST_NAME	= 0x06,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_ARRANGER_NAME	= 0x07,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_PUBLISHER_NAME	= 0x08,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_PRIMARY_PERFORMER	= 0x09,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_ACCOMPANY_PERFORMAER = 0x0a,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_RECORDING_DATE	= 0x0b,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_RECORDING_LOCATION	= 0x0c,
-> };
-> 
-> /** UMP Flex Data Status bits for Performance Text Events (Status Bank = 2) */
-> enum {
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_LYRICS		= 0x01,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_LYRICS_LANGUAGE	= 0x02,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_RUBY		= 0x03,
-> 	SND_UMP_FLEX_DATA_MSG_STATUS_RUBY_LANGUAGE	= 0x04,
-> };
-> 
-657a1115,1126
+> Copyright (c) 2006-2026, assimp team
+62,65c62
+<     aiAABB() :
+<             mMin(), mMax() {
+<         // empty
+<     }
+---
+>     aiAABB() = default;
+70,73c67
+<     aiAABB(const aiVector3D &min, const aiVector3D &max) :
+<             mMin(min), mMax(max) {
+<         // empty
+<     }
+---
+>     aiAABB(const aiVector3D &min, const aiVector3D &max) : mMin(min), mMax(max) {}
+diff -r Packages_2024/assimp_5.3.1/C-include/ai_assert.h /usr/include/assimp/ai_assert.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/anim.h /usr/include/assimp/anim.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+62a63,84
 > /**
->  * \brief extract one byte from a UMP packet
 >  */
-> static inline uint8_t snd_ump_get_byte(const uint32_t *ump, unsigned int offset)
-> {
-> #if __BYTE_ORDER == __BIG_ENDIAN
-> 	return ((const uint8_t *)ump)[offset];
-> #else
-> 	return ((const uint8_t *)ump)[(offset & ~3) | (3 - (offset & 3))];
+> enum aiAnimInterpolation {
+>     /** */
+>     aiAnimInterpolation_Step,
+> 
+>     /** */
+>     aiAnimInterpolation_Linear,
+> 
+>     /** */
+>     aiAnimInterpolation_Spherical_Linear,
+> 
+>     /** */
+>     aiAnimInterpolation_Cubic_Spline,
+> 
+> /** */
+> #ifndef SWIG
+>     _aiAnimInterpolation_Force32Bit = INT_MAX
 > #endif
+> };
+> 
+> // ---------------------------------------------------------------------------
+70a93,95
+>      /** The interpolation setting of this key */
+>     C_ENUM aiAnimInterpolation mInterpolation;
+> 
+75,78c100
+<             : mTime(0.0),
+<               mValue() {
+<         // empty
+<     }
+---
+>             : mTime(0.0), mValue(), mInterpolation(aiAnimInterpolation_Linear) {}
+81d102
+< 
+83,85c104
+<             mTime(time), mValue(value) {
+<         // empty
+<     }
+---
+>             mTime(time), mValue(value), mInterpolation(aiAnimInterpolation_Linear){}
+92a112
+> 
+117a138,140
+>     /** The interpolation setting of this key */
+>     C_ENUM aiAnimInterpolation mInterpolation;
+> 
+120,123c143
+<             : mTime(0.0),
+<               mValue() {
+<         // empty
+<     }
+---
+>             : mTime(0.0), mValue(), mInterpolation(aiAnimInterpolation_Linear) {}
+127c147
+<             mTime(time), mValue(value) {}
+---
+>             mTime(time), mValue(value), mInterpolation(aiAnimInterpolation_Linear) {}
+diff -r Packages_2024/assimp_5.3.1/C-include/AssertHandler.h /usr/include/assimp/AssertHandler.h
+5c5
+< Copyright (c) 2006-2020, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+60a61
+>  *  @param  handler  The assertion handler to use.
+67a69,71
+>  *  @param failedExpression   The failed expression as a string.
+>  *  @param file               The name of the source file.
+>  *  @param line               The line in the source file.
+73c77,80
+<  *  @brief  Dispatches an assert violation to the assert handler.
+---
+>  *  @brief Dispatches an assert violation to the assert handler.
+>  *  @param failedExpression   The failed expression as a string.
+>  *  @param file               The name of the source file.
+>  *  @param line               The line in the source file.
+diff -r Packages_2024/assimp_5.3.1/C-include/Base64.hpp /usr/include/assimp/Base64.hpp
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/BaseImporter.h /usr/include/assimp/BaseImporter.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+65a66
+> // Forward declarations
+72c73,74
+< // utility to do char4 to uint32 in a portable manner
+---
+> /// @def   AI_MAKE_MAGIC
+> /// @brief Utility to do char4 to uint32 in a portable manner
+75a78,80
+> using UByteBuffer = std::vector<uint8_t>;
+> using ByteBuffer = std::vector<int8_t>;
+> 
+94c99
+<     virtual ~BaseImporter();
+---
+>     virtual ~BaseImporter() = default;
+187,240c192
+< protected:
+<     double importerScale = 1.0;
+<     double fileScale = 1.0;
+< 
+<     // -------------------------------------------------------------------
+<     /** Imports the given file into the given scene structure. The
+<      * function is expected to throw an ImportErrorException if there is
+<      * an error. If it terminates normally, the data in aiScene is
+<      * expected to be correct. Override this function to implement the
+<      * actual importing.
+<      * <br>
+<      *  The output scene must meet the following requirements:<br>
+<      * <ul>
+<      * <li>At least a root node must be there, even if its only purpose
+<      *     is to reference one mesh.</li>
+<      * <li>aiMesh::mPrimitiveTypes may be 0. The types of primitives
+<      *   in the mesh are determined automatically in this case.</li>
+<      * <li>the vertex data is stored in a pseudo-indexed "verbose" format.
+<      *   In fact this means that every vertex that is referenced by
+<      *   a face is unique. Or the other way round: a vertex index may
+<      *   not occur twice in a single aiMesh.</li>
+<      * <li>aiAnimation::mDuration may be -1. Assimp determines the length
+<      *   of the animation automatically in this case as the length of
+<      *   the longest animation channel.</li>
+<      * <li>aiMesh::mBitangents may be nullptr if tangents and normals are
+<      *   given. In this case bitangents are computed as the cross product
+<      *   between normal and tangent.</li>
+<      * <li>There needn't be a material. If none is there a default material
+<      *   is generated. However, it is recommended practice for loaders
+<      *   to generate a default material for yourself that matches the
+<      *   default material setting for the file format better than Assimp's
+<      *   generic default material. Note that default materials *should*
+<      *   be named AI_DEFAULT_MATERIAL_NAME if they're just color-shaded
+<      *   or AI_DEFAULT_TEXTURED_MATERIAL_NAME if they define a (dummy)
+<      *   texture. </li>
+<      * </ul>
+<      * If the AI_SCENE_FLAGS_INCOMPLETE-Flag is <b>not</b> set:<ul>
+<      * <li> at least one mesh must be there</li>
+<      * <li> there may be no meshes with 0 vertices or faces</li>
+<      * </ul>
+<      * This won't be checked (except by the validation step): Assimp will
+<      * crash if one of the conditions is not met!
+<      *
+<      * @param pFile Path of the file to be imported.
+<      * @param pScene The scene object to hold the imported data.
+<      * nullptr is not a valid parameter.
+<      * @param pIOHandler The IO handler to use for any file access.
+<      * nullptr is not a valid parameter. */
+<     virtual void InternReadFile(
+<             const std::string &pFile,
+<             aiScene *pScene,
+<             IOSystem *pIOHandler) = 0;
+< 
+< public: // static utilities
+---
+>     // static utilities
+276c228,229
+<             const char *ext2 = nullptr);
+---
+>             const char *ext2 = nullptr,
+>             const char *ext3 = nullptr);
+390a344,396
+> 
+> protected:
+>     double importerScale = 1.0;
+>     double fileScale = 1.0;
+> 
+>     // -------------------------------------------------------------------
+>     /** Imports the given file into the given scene structure. The
+>      * function is expected to throw an ImportErrorException if there is
+>      * an error. If it terminates normally, the data in aiScene is
+>      * expected to be correct. Override this function to implement the
+>      * actual importing.
+>      * <br>
+>      *  The output scene must meet the following requirements:<br>
+>      * <ul>
+>      * <li>At least a root node must be there, even if its only purpose
+>      *     is to reference one mesh.</li>
+>      * <li>aiMesh::mPrimitiveTypes may be 0. The types of primitives
+>      *   in the mesh are determined automatically in this case.</li>
+>      * <li>the vertex data is stored in a pseudo-indexed "verbose" format.
+>      *   In fact this means that every vertex that is referenced by
+>      *   a face is unique. Or the other way round: a vertex index may
+>      *   not occur twice in a single aiMesh.</li>
+>      * <li>aiAnimation::mDuration may be -1. Assimp determines the length
+>      *   of the animation automatically in this case as the length of
+>      *   the longest animation channel.</li>
+>      * <li>aiMesh::mBitangents may be nullptr if tangents and normals are
+>      *   given. In this case bitangents are computed as the cross product
+>      *   between normal and tangent.</li>
+>      * <li>There needn't be a material. If none is there a default material
+>      *   is generated. However, it is recommended practice for loaders
+>      *   to generate a default material for yourself that matches the
+>      *   default material setting for the file format better than Assimp's
+>      *   generic default material. Note that default materials *should*
+>      *   be named AI_DEFAULT_MATERIAL_NAME if they're just color-shaded
+>      *   or AI_DEFAULT_TEXTURED_MATERIAL_NAME if they define a (dummy)
+>      *   texture. </li>
+>      * </ul>
+>      * If the AI_SCENE_FLAGS_INCOMPLETE-Flag is <b>not</b> set:<ul>
+>      * <li> at least one mesh must be there</li>
+>      * <li> there may be no meshes with 0 vertices or faces</li>
+>      * </ul>
+>      * This won't be checked (except by the validation step): Assimp will
+>      * crash if one of the conditions is not met!
+>      *
+>      * @param pFile Path of the file to be imported.
+>      * @param pScene The scene object to hold the imported data.
+>      * nullptr is not a valid parameter.
+>      * @param pIOHandler The IO handler to use for any file access.
+>      * nullptr is not a valid parameter. */
+>     virtual void InternReadFile(
+>             const std::string &pFile,
+>             aiScene *pScene,
+>             IOSystem *pIOHandler) = 0;
+diff -r Packages_2024/assimp_5.3.1/C-include/Bitmap.h /usr/include/assimp/Bitmap.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/BlobIOSystem.h /usr/include/assimp/BlobIOSystem.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+67c67
+< class BlobIOStream : public IOStream {
+---
+> class BlobIOStream final : public IOStream {
+87d86
+< public:
+196c195
+< class BlobIOSystem : public IOSystem {
+---
+> class BlobIOSystem final : public IOSystem {
+199,200c198
+<     typedef std::pair<std::string, aiExportDataBlob *> BlobEntry;
+< 
+---
+>     using BlobEntry = std::pair<std::string, aiExportDataBlob *>;
+233c231
+<         aiExportDataBlob *master = nullptr, *cur;
+---
+>         aiExportDataBlob *master = nullptr;
+248c246
+<         cur = master;
+---
+>         aiExportDataBlob *cur = master;
+diff -r Packages_2024/assimp_5.3.1/C-include/ByteSwapper.h /usr/include/assimp/ByteSwapper.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+61c60
+< namespace Assimp    {
+---
+> namespace Assimp {
+69c68,69
+<     ByteSwap() AI_NO_EXCEPT {}
+---
+>     ByteSwap() AI_NO_EXCEPT = default;
+>     ~ByteSwap() = default;
+72d71
+< 
+92,93c91
+<     static inline void Swap4(void* _szOut)
+<     {
+---
+>     static inline void Swap4(void* _szOut) {
+266c264
+< template <bool SwapEndianess, typename T, bool RuntimeSwitch>
+---
+> template <bool SwapEndianness, typename T, bool RuntimeSwitch>
+281,282c279,280
+< template <bool SwapEndianess, typename T>
+< struct Getter<SwapEndianess,T,false> {
+---
+> template <bool SwapEndianness, typename T>
+> struct Getter<SwapEndianness,T,false> {
+286c284
+<         ByteSwapper<T,(SwapEndianess && sizeof(T)>1)> () (inout);
+---
+>         ByteSwapper<T,(SwapEndianness && sizeof(T)>1)> () (inout);
+diff -r Packages_2024/assimp_5.3.1/C-include/camera.h /usr/include/assimp/camera.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/cexport.h /usr/include/assimp/cexport.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/cfileio.h /usr/include/assimp/cfileio.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/cimport.h /usr/include/assimp/cimport.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+60a61
+> struct aiTexture;
+172,175c173,177
+<  * If the call succeeds, the contents of the file are returned as a pointer to an
+<  * aiScene object. The returned data is intended to be read-only, the importer keeps
+<  * ownership of the data and will destroy it upon destruction. If the import fails,
+<  * NULL is returned.
+---
+>  * If the call succeeds, the imported data is returned in an aiScene structure.
+>  * The data is intended to be read-only, it stays property of the ASSIMP
+>  * library and will be stable until aiReleaseImport() is called. After you're
+>  * done with it, call aiReleaseImport() to free the resources associated with
+>  * this file. If the import fails, NULL is returned.
+376a379,385
+> /** Returns an embedded texture, or nullptr.
+>  * @param pIn Input asset.
+>  * @param filename Texture path extracted from aiGetMaterialString.
+>  */
+> ASSIMP_API const C_STRUCT aiTexture *aiGetEmbeddedTexture(const C_STRUCT aiScene *pIn, const char *filename);
+> 
+> // --------------------------------------------------------------------------------
+647c656
+< ASSIMP_API float aiVector2Length(
+---
+> ASSIMP_API ai_real aiVector2Length(
+654c663
+< ASSIMP_API float aiVector2SquareLength(
+---
+> ASSIMP_API ai_real aiVector2SquareLength(
+670c679
+< ASSIMP_API float aiVector2DotProduct(
+---
+> ASSIMP_API ai_real aiVector2DotProduct(
+777c786
+< ASSIMP_API float aiVector3Length(
+---
+> ASSIMP_API ai_real aiVector3Length(
+784c793
+< ASSIMP_API float aiVector3SquareLength(
+---
+> ASSIMP_API ai_real aiVector3SquareLength(
+800c809
+< ASSIMP_API float aiVector3DotProduct(
+---
+> ASSIMP_API ai_real aiVector3DotProduct(
+892c901
+< ASSIMP_API float aiMatrix3Determinant(
+---
+> ASSIMP_API ai_real aiMatrix3Determinant(
+1002c1011
+< ASSIMP_API float aiMatrix4Determinant(
+---
+> ASSIMP_API ai_real aiMatrix4Determinant(
+diff -r Packages_2024/assimp_5.3.1/C-include/ColladaMetaData.h /usr/include/assimp/ColladaMetaData.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/color4.h /usr/include/assimp/color4.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+91c91
+< typedef aiColor4t<ai_real> aiColor4D;
+---
+> typedef aiColor4t<float> aiColor4D;
+96c96
+<     ai_real r, g, b, a;
+---
+>     float r, g, b, a;
+diff -r Packages_2024/assimp_5.3.1/C-include/color4.inl /usr/include/assimp/color4.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/commonMetaData.h /usr/include/assimp/commonMetaData.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+Nur in /usr/include/assimp/: config.h.
+Nur in Packages_2024/assimp_5.3.1/C-include/: config.h.in.
+diff -r Packages_2024/assimp_5.3.1/C-include/CreateAnimMesh.h /usr/include/assimp/CreateAnimMesh.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/DefaultIOStream.h /usr/include/assimp/DefaultIOStream.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/DefaultIOSystem.h /usr/include/assimp/DefaultIOSystem.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+55c55
+< namespace Assimp    {
+---
+> namespace Assimp {
+59c59
+< class ASSIMP_API DefaultIOSystem : public IOSystem {
+---
+> class ASSIMP_API DefaultIOSystem final : public IOSystem {
+diff -r Packages_2024/assimp_5.3.1/C-include/DefaultLogger.hpp /usr/include/assimp/DefaultLogger.hpp
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+58a59,63
+> #ifndef ASSIMP_BUILD_SINGLETHREADED
+> #include <mutex>
+> #include <thread>
+> #endif
+> 
+80c85
+< class ASSIMP_API DefaultLogger : public Logger {
+---
+> class ASSIMP_API DefaultLogger final : public Logger {
+105a111,113
+>      *  Since set is intended to be used for custom loggers, the user is
+>      *  responsible for instantiation and destruction (new / delete).
+>      *  Before deletion of the custom logger, set(nullptr); must be called.
+123,124c131,132
+<     /** @brief  Kills the current singleton logger and replaces it with a
+<      *  #NullLogger instance. */
+---
+>     /** @brief  Kills and deletes the current singleton logger and replaces
+>      *  it with a #NullLogger instance. */
+142c150
+<     /** @briefDestructor    */
+---
+>     /** @brief  Destructor    */
+182a191,194
+> 
+> #ifndef ASSIMP_BUILD_SINGLETHREADED
+>     std::mutex m_arrayMutex;
+> #endif
+diff -r Packages_2024/assimp_5.3.1/C-include/defs.h /usr/include/assimp/defs.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+52c52
+< #pragma GCC system_header
+---
+> #  pragma GCC system_header
+58,59c58,61
+< /* Define ASSIMP_BUILD_NO_XX_IMPORTER to disable a specific
+<  * file format loader. The loader is be excluded from the
+---
+> /**
+>  * @brief Define ASSIMP_BUILD_NO_XX_IMPORTER to disable a specific file format loader.
+>  *
+>  * The loader is be excluded from the
+79c81
+< #define ASSIMP_BUILD_NEED_Z_INFLATE
+---
+> #  define ASSIMP_BUILD_NEED_Z_INFLATE
+83c85
+< #define ASSIMP_BUILD_NEED_Z_INFLATE
+---
+> #  define ASSIMP_BUILD_NEED_Z_INFLATE
+87,88c89,90
+< #define ASSIMP_BUILD_NEED_Z_INFLATE
+< #define ASSIMP_BUILD_NEED_UNZIP
+---
+> #  define ASSIMP_BUILD_NEED_Z_INFLATE
+> #  define ASSIMP_BUILD_NEED_UNZIP
+92,93c94,95
+< #define ASSIMP_BUILD_NEED_Z_INFLATE
+< #define ASSIMP_BUILD_NEED_UNZIP
+---
+> #  define ASSIMP_BUILD_NEED_Z_INFLATE
+> #  define ASSIMP_BUILD_NEED_UNZIP
+96c98,100
+< // We need those constants, workaround for any platforms where nobody defined them yet
+---
+> /**
+>  * @brief We need those constants, workaround for any platforms where nobody defined them yet.
+>  */
+98c102
+< #define SIZE_MAX (~((size_t)0))
+---
+> #  define SIZE_MAX (~((size_t)0))
+101,104d104
+< /*#if (!defined UINT_MAX)
+< #define UINT_MAX (~((unsigned int)0))
+< #endif*/
+< 
+106c106,107
+< /* Define ASSIMP_BUILD_NO_XX_PROCESS to disable a specific
+---
+> /** @brief Define ASSIMP_BUILD_NO_XX_PROCESS to disable a specific
+>  *
+137,147c138,139
+<  * GENBOUNDINGBOXES */
+< //////////////////////////////////////////////////////////////////////////
+< 
+< #ifdef _WIN32
+< #undef ASSIMP_API
+< //////////////////////////////////////////////////////////////////////////
+< /* Define 'ASSIMP_BUILD_DLL_EXPORT' to build a DLL of the library */
+< //////////////////////////////////////////////////////////////////////////
+< #ifdef ASSIMP_BUILD_DLL_EXPORT
+< #define ASSIMP_API __declspec(dllexport)
+< #define ASSIMP_API_WINONLY __declspec(dllexport)
+---
+>  * GENBOUNDINGBOXES
+>  */
+150,151c142,146
+< /* Define 'ASSIMP_DLL' before including Assimp to link to ASSIMP in
+<      * an external DLL under Windows. Default is static linkage. */
+---
+> /** @brief Define 'ASSIMP_BUILD_DLL_EXPORT' to build a DLL of the library
+>  *
+>  * Define 'ASSIMP_DLL' before including Assimp to link to ASSIMP in
+>  * an external DLL under Windows. Default is static linkage.
+>  */
+153,161c148,159
+< #elif (defined ASSIMP_DLL)
+< #define ASSIMP_API __declspec(dllimport)
+< #define ASSIMP_API_WINONLY __declspec(dllimport)
+< #else
+< #define ASSIMP_API
+< #define ASSIMP_API_WINONLY
+< #endif
+< #elif defined(SWIG)
+< /* Do nothing, the relevant defines are all in AssimpSwigPort.i */
+---
+> #ifdef _WIN32
+> #  undef ASSIMP_API
+> #  ifdef ASSIMP_BUILD_DLL_EXPORT
+> #    define ASSIMP_API __declspec(dllexport)
+> #    define ASSIMP_API_WINONLY __declspec(dllexport)
+> #  elif (defined ASSIMP_DLL)
+> #    define ASSIMP_API __declspec(dllimport)
+> #    define ASSIMP_API_WINONLY __declspec(dllimport)
+> #  else
+> #    define ASSIMP_API
+> #    define ASSIMP_API_WINONLY
+> #  endif
+163,164c161,162
+< #define ASSIMP_API __attribute__((visibility("default")))
+< #define ASSIMP_API_WINONLY
+---
+> #  define ASSIMP_API __attribute__((visibility("default")))
+> #  define ASSIMP_API_WINONLY
+166a165,175
+> /**
+>  * @brief Helper macros
+>  *
+>  * @def   AI_FORCE_INLINE
+>  * @brief Force the compiler to inline a function, if possible
+>  *
+>  * @def   AI_WONT_RETURN
+>  * @brief Tells the compiler that a function never returns.
+>  *
+>  * Used in code analysis to skip dead paths (e.g. after an assertion evaluated to false).
+>  */
+168c177,180
+<     #pragma warning(disable : 4521 4512 4714 4127 4351 4510)
+---
+>     #pragma warning(disable : 4521 4512 4714 4127 4510)
+>     #if _MSC_VER < 1900
+>         #pragma warning(disable : 4351)
+>     #endif
+172d183
+<     /* Force the compiler to inline a function, if possible */
+174,176d184
+< 
+<     /* Tells the compiler that a function never returns. Used in code analysis
+<     * to skip dead paths (e.g. after an assertion evaluated to false). */
+199,200c207
+<  * in doxydocs.
+<  */
+---
+>  * in doxydocs. */
+206,207c213,214
+<      * is defined by Doxygen's preprocessor. The corresponding
+<      * entries in the DOXYFILE are: */
+---
+>  * is defined by Doxygen's preprocessor. The corresponding
+>  * entries in the DOXYFILE are: */
+227,228c234,235
+< #define C_STRUCT
+< #define C_ENUM
+---
+> #  define C_STRUCT
+> #  define C_ENUM
+230,231c237,238
+< #define C_STRUCT struct
+< #define C_ENUM enum
+---
+> #  define C_STRUCT struct
+> #  define C_ENUM enum
+236c243
+< #error Currently, Borland is unsupported. Feel free to port Assimp.
+---
+> #  error Currently, Borland is unsupported. Feel free to port Assimp.
+240,242c247,251
+< /* Define ASSIMP_BUILD_SINGLETHREADED to compile assimp
+<      * without threading support. The library doesn't utilize
+<      * threads then and is itself not threadsafe. */
+---
+> /**
+>  * Define ASSIMP_BUILD_SINGLETHREADED to compile assimp
+>  * without threading support. The library doesn't utilize
+>  * threads then and is itself not threadsafe.
+>  */
+245c254
+< #define ASSIMP_BUILD_SINGLETHREADED
+---
+> #  define ASSIMP_BUILD_SINGLETHREADED
+249c258
+< #define ASSIMP_BUILD_DEBUG
+---
+> #  define ASSIMP_BUILD_DEBUG
+254c263
+<      * with double precision support (64-bit). */
+---
+>  * with double precision support (64-bit). */
+295c304
+< #define ai_epsilon ((ai_real)1e-6)
+---
+> #  define ai_epsilon ((ai_real)1e-6)
+298c307,311
+< /* Support for big-endian builds */
+---
+> /**
+>  * @brief Support for big-endian builds
+>  *
+>  * This will check which byte ordering is used on the target architecture.
+>  */
+300,308c313,321
+< #if (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+< #if !defined(__BIG_ENDIAN__)
+< #define __BIG_ENDIAN__
+< #endif
+< #else /* little endian */
+< #if defined(__BIG_ENDIAN__)
+< #undef __BIG_ENDIAN__
+< #endif
+< #endif
+---
+> #  if (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)
+> #    if !defined(__BIG_ENDIAN__)
+> #      define __BIG_ENDIAN__
+> #    endif
+> #  else /* little endian */
+> #    if defined(__BIG_ENDIAN__)
+> #      undef __BIG_ENDIAN__
+> #    endif
+> #  endif
+311c324
+< #define AI_BUILD_BIG_ENDIAN
+---
+> #  define AI_BUILD_BIG_ENDIAN
+315c328,329
+<  *  To avoid running out of memory
+---
+>  *  @brief To avoid running out of memory
+>  *
+322,332c336,346
+< #if __cplusplus >= 201103L // C++11
+< #define AI_NO_EXCEPT noexcept
+< #else
+< #define AI_NO_EXCEPT
+< #endif
+< #else
+< #if (_MSC_VER >= 1915)
+< #define AI_NO_EXCEPT noexcept
+< #else
+< #define AI_NO_EXCEPT
+< #endif
+---
+> #  if __cplusplus >= 201103L // C++11
+> #    define AI_NO_EXCEPT noexcept
+> #  else
+> #    define AI_NO_EXCEPT
+> #  endif
+> #else
+> #  if (_MSC_VER >= 1915)
+> #    define AI_NO_EXCEPT noexcept
+> #  else
+> #    define AI_NO_EXCEPT
+> #  endif
+336c350
+<  *  Helper macro to set a pointer to NULL in debug builds
+---
+>  *  @brief Helper macro to set a pointer to NULL in debug builds
+339c353
+< #define AI_DEBUG_INVALIDATE_PTR(x) x = NULL;
+---
+> #  define AI_DEBUG_INVALIDATE_PTR(x) x = NULL;
+341c355
+< #define AI_DEBUG_INVALIDATE_PTR(x)
+---
+> #  define AI_DEBUG_INVALIDATE_PTR(x)
+346c360,374
+< #endif // !! AI_DEFINES_H_INC
+\ Kein Zeilenumbruch am Dateiende.
+---
+> /**
+>  * @brief Will mark functions or classes as deprecated.
+>  *
+>  * Deprecation means that we will remove this function, class or methods in the next m
+>  */
+> #if defined(__GNUC__) || defined(__clang__)
+> #  define AI_DEPRECATED __attribute__((deprecated))
+> #elif defined(_MSC_VER)
+> #  define AI_DEPRECATED __declspec(deprecated)
+> #else
+> #  pragma message("WARNING: You need to implement DEPRECATED for this compiler")
+> #  define AI_DEPRECATED
+> #endif
+> 
+> #endif // !! AI_DEFINES_H_INC
+Nur in Packages_2024/assimp_5.3.1/C-include/: .editorconfig.
+diff -r Packages_2024/assimp_5.3.1/C-include/Exceptional.h /usr/include/assimp/Exceptional.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+107c107
+< class ASSIMP_API DeadlyExportError : public DeadlyErrorBase {
+---
+> class ASSIMP_API DeadlyExportError final : public DeadlyErrorBase {
+diff -r Packages_2024/assimp_5.3.1/C-include/Exporter.hpp /usr/include/assimp/Exporter.hpp
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/fast_atof.h /usr/include/assimp/fast_atof.h
+153c153
+< inline int strtol10( const char* in, const char** out=0) {
+---
+> inline int strtol10( const char* in, const char** out = 0) {
+161c161
+<         if (value < INT_MAX) {
+---
+>         if (value < INT_MAX && value > INT_MIN) {
+diff -r Packages_2024/assimp_5.3.1/C-include/GenericProperty.h /usr/include/assimp/GenericProperty.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/GltfMaterial.h /usr/include/assimp/GltfMaterial.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+56c56
+< #define AI_MATKEY_GLTF_PBRMETALLICROUGHNESS_METALLICROUGHNESS_TEXTURE aiTextureType_UNKNOWN, 0
+---
+> #define AI_MATKEY_GLTF_PBRMETALLICROUGHNESS_METALLICROUGHNESS_TEXTURE aiTextureType_GLTF_METALLIC_ROUGHNESS, 0
+diff -r Packages_2024/assimp_5.3.1/C-include/Hash.h /usr/include/assimp/Hash.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+55,63c55,63
+< // Hashing function taken from
+< // http://www.azillionmonkeys.com/qed/hash.html
+< // (incremental version)
+< //
+< // This code is Copyright 2004-2008 by Paul Hsieh. It is used here in the belief that
+< // Assimp's license is considered compatible with Pauls's derivative license as specified
+< // on his web page.
+< //
+< // (stdint.h should have been been included here)
+---
+> /// @brief Hashing function taken from
+> /// http://www.azillionmonkeys.com/qed/hash.html
+> /// (incremental version)
+> ///
+> /// This code is Copyright 2004-2008 by Paul Hsieh. It is used here in the belief that
+> /// Assimp's license is considered compatible with Pauls's derivative license as specified
+> /// on his web page.
+> ///
+> /// (stdint.h should have been been included here)
+diff -r Packages_2024/assimp_5.3.1/C-include/importerdesc.h /usr/include/assimp/importerdesc.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/Importer.hpp /usr/include/assimp/Importer.hpp
+6,8c6
+< Copyright (c) 2006-2022, assimp team
+< 
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+111a110,113
+> *
+> * If you want to let assimp deal with OutOfMemory-exception make sure that
+> * ASSIMP_CATCH_GLOBAL_EXCEPTIONS is set.
+> * If this is not the case you need to catch the exception by yourself.
+diff -r Packages_2024/assimp_5.3.1/C-include/IOStreamBuffer.h /usr/include/assimp/IOStreamBuffer.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+69c69
+<     ~IOStreamBuffer();
+---
+>     ~IOStreamBuffer() = default;
+144,146d143
+< AI_FORCE_INLINE IOStreamBuffer<T>::~IOStreamBuffer() = default;
+< 
+< template <class T>
+290c287
+<     if (isEndOfCache(m_cachePos, m_cacheSize) || 0 == m_filePos) {
+---
+>     if (m_cachePos >= m_cacheSize || 0 == m_filePos) {
+298c295
+<         while (m_cache[m_cachePos] != '\n') {
+---
+>         do {
+300,303c297
+<         }
+<         ++m_cachePos;
+<         if (isEndOfCache(m_cachePos, m_cacheSize)) {
+<             if (!readNextBlock()) {
+---
+>             if (isEndOfCache(m_cachePos, m_cacheSize) && !readNextBlock()) {
+306a301
+>         while (m_cache[m_cachePos] != '\n');
+326c321,324
+<     while (m_cachePos < m_cacheSize && (m_cache[m_cachePos] == '\r' || m_cache[m_cachePos] == '\n')) {
+---
+>     if (m_cachePos < m_cacheSize && (m_cache[m_cachePos] == '\r')) {
+>         ++m_cachePos;
+>     }
+>     if (m_cachePos < m_cacheSize && (m_cache[m_cachePos] == '\n')) {
+diff -r Packages_2024/assimp_5.3.1/C-include/IOStream.hpp /usr/include/assimp/IOStream.hpp
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+76c76
+<     IOStream() AI_NO_EXCEPT;
+---
+>     IOStream() AI_NO_EXCEPT = default;
+83c83
+<     virtual ~IOStream();
+---
+>     virtual ~IOStream() = default;
+128,136d127
+< 
+< // ----------------------------------------------------------------------------------
+< AI_FORCE_INLINE
+< IOStream::IOStream() AI_NO_EXCEPT = default;
+< 
+< // ----------------------------------------------------------------------------------
+< AI_FORCE_INLINE
+< IOStream::~IOStream() = default;
+< // ----------------------------------------------------------------------------------
+diff -r Packages_2024/assimp_5.3.1/C-include/IOSystem.hpp /usr/include/assimp/IOSystem.hpp
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+74c74
+< namespace Assimp    {
+---
+> namespace Assimp {
+100c100
+<     IOSystem() AI_NO_EXCEPT;
+---
+>     IOSystem() AI_NO_EXCEPT = default;
+108c108
+<     virtual ~IOSystem();
+---
+>     virtual ~IOSystem() = default;
+238,243d237
+< 
+< // ----------------------------------------------------------------------------
+< AI_FORCE_INLINE IOSystem::IOSystem() AI_NO_EXCEPT = default;
+< 
+< // ----------------------------------------------------------------------------
+< AI_FORCE_INLINE IOSystem::~IOSystem() = default;
+diff -r Packages_2024/assimp_5.3.1/C-include/light.h /usr/include/assimp/light.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/LineSplitter.h /usr/include/assimp/LineSplitter.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+81c81,82
+<     typedef size_t line_idx;
+---
+>     /// The current line index in the data block.
+>     using line_idx = size_t;
+84,86c85,86
+<     /** construct from existing stream reader
+<     note: trim is *always* assumed true if skyp_empty_lines==true
+<     */
+---
+>     /// @brief The class constructor.
+>     /// @note  trim is *always* assumed true if skyp_empty_lines==true
+89c89,91
+<     ~LineSplitter();
+---
+>     // -----------------------------------------    
+>     /// @brief The class destructor.
+>     ~LineSplitter() = default;
+92c94
+<     /** pseudo-iterator increment */
+---
+>     /// @brief pseudo-iterator increment
+95a98
+>     /// @brief pseudo-iterator increment
+99c102,104
+<     /** get a pointer to the beginning of a particular token */
+---
+>     /// @brief  Get a pointer to the beginning of a particular token.
+>     /// @param  idx     The index into the token.
+>     /// @return The token.
+108c113
+<     /** member access */
+---
+>     /// member access via -> operator.
+110a116,117
+>     // -----------------------------------------
+>     /// member access via * operator.
+111a119,122
+>     
+>     /// @brief  Will return the end marker, end of the buffer plus one.
+>     /// @return The end pointer marker.
+>     const char *getEnd() const;
+114c125
+<     /** boolean context */
+---
+>     /// boolean context.
+118c129
+<     /** line indices are zero-based, empty lines are included */
+---
+>     /// line indices are zero-based, empty lines are included
+120a132,133
+>     /// @brief  Will return the current index.
+>     /// @return The current index.
+124c137,138
+<     /** access the underlying stream object */
+---
+>     /// @brief Access the underlying stream object.
+>     /// @return Reference to the stream reader.
+128c142,143
+<     /** !strcmp((*this)->substr(0,strlen(check)),check) */
+---
+>     /// !strcmp((*this)->substr(0,strlen(check)),check)
+>     /// @return true if token matches.
+132c147
+<     /** swallow the next call to ++, return the previous value. */
+---
+>     /// @brief Swallow the next call to ++, return the previous value.
+140,143c155,161
+<     line_idx mIdx;
+<     std::string mCur;
+<     StreamReaderLE& mStream;
+<     bool mSwallow, mSkip_empty_lines, mTrim;
+---
+>     line_idx mIdx{0};
+>     std::string mCur{};
+>     const char *mEnd{nullptr};
+>     StreamReaderLE &mStream;
+>     bool mSwallow{false};
+>     bool mSkip_empty_lines{ false };
+>     bool mTrim{ false };
+147d164
+<         mIdx(0),
+149d165
+<         mSwallow(),
+152a169
+>     mEnd = mCur.c_str() + 1024;
+157,158d173
+< AI_FORCE_INLINE LineSplitter::~LineSplitter() = default;
+< 
+206c221
+<     SkipSpaces(&s);
+---
+>     SkipSpaces(&s, mEnd);
+213c228
+<         SkipSpaces(&s);
+---
+>         SkipSpaces(&s, mEnd);
+222c237
+<     SkipSpaces(&s);
+---
+>     SkipSpaces(&s, mEnd);
+230c245
+<         SkipSpaces(&s);
+---
+>         SkipSpaces(&s, mEnd);
+239a255,258
 > }
 > 
-659a1129
-> int snd_ump_packet_length(unsigned int type);
-
-
+> AI_FORCE_INLINE const char* LineSplitter::getEnd() const {
+>     return mEnd;
+diff -r Packages_2024/assimp_5.3.1/C-include/LogAux.h /usr/include/assimp/LogAux.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/Logger.hpp /usr/include/assimp/Logger.hpp
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+97c97
+<     virtual ~Logger();
+---
+>     virtual ~Logger() = default;
+187c187
+<      *  Default constructor
+---
+>      *  @brief Default constructor
+189c189
+<     Logger() AI_NO_EXCEPT;
+---
+>     Logger() AI_NO_EXCEPT = default;
+192c192
+<      *  Construction with a given log severity
+---
+>      *  @brief Construction with a given log severity
+256c256
+<     LogSeverity m_Severity;
+---
+>     LogSeverity m_Severity{NORMAL};
+258,266d257
+< 
+< // ----------------------------------------------------------------------------------
+< inline Logger::Logger() AI_NO_EXCEPT :
+<         m_Severity(NORMAL) {
+<     // empty
+< }
+< 
+< // ----------------------------------------------------------------------------------
+< inline Logger::~Logger() = default;
+diff -r Packages_2024/assimp_5.3.1/C-include/LogStream.hpp /usr/include/assimp/LogStream.hpp
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+72c72
+<     LogStream() AI_NO_EXCEPT;
+---
+>     LogStream() AI_NO_EXCEPT = default;
+76c76
+<     virtual ~LogStream();
+---
+>     virtual ~LogStream() = default;
+101,104d100
+< 
+< inline LogStream::LogStream() AI_NO_EXCEPT = default;
+< 
+< inline LogStream::~LogStream() = default;
+diff -r Packages_2024/assimp_5.3.1/C-include/material.h /usr/include/assimp/material.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+294a295,302
+>     /** Unknown texture
+>      *
+>      *  A texture reference that does not match any of the definitions
+>      *  above is considered to be 'unknown'. It is still imported,
+>      *  but is excluded from any further post-processing.
+>     */
+>     aiTextureType_UNKNOWN = 18,
+> 
+321,327c329,352
+<     /** Unknown texture
+<      *
+<      *  A texture reference that does not match any of the definitions
+<      *  above is considered to be 'unknown'. It is still imported,
+<      *  but is excluded from any further post-processing.
+<     */
+<     aiTextureType_UNKNOWN = 18,
+---
+>     /**
+>      * Maya material declarations
+>      */
+>     aiTextureType_MAYA_BASE = 22,
+>     aiTextureType_MAYA_SPECULAR = 23,
+>     aiTextureType_MAYA_SPECULAR_COLOR = 24,
+>     aiTextureType_MAYA_SPECULAR_ROUGHNESS = 25,
+> 
+>     /** Anisotropy
+>     * Simulates a surface with directional properties
+>      */
+>     aiTextureType_ANISOTROPY = 26,
+> 
+>     /**
+>      * gltf material declarations
+>      * Refs: https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material
+>      *           "textures for metalness and roughness properties are packed together in a single
+>      *           texture called metallicRoughnessTexture. Its green channel contains roughness
+>      *           values and its blue channel contains metalness values..."
+>      *       https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#_material_pbrmetallicroughness_metallicroughnesstexture
+>      *           "The metalness values are sampled from the B channel. The roughness values are
+>      *           sampled from the G channel..."
+>      */
+>     aiTextureType_GLTF_METALLIC_ROUGHNESS = 27,
+334c359
+< #define AI_TEXTURE_TYPE_MAX aiTextureType_TRANSMISSION
+---
+> #define AI_TEXTURE_TYPE_MAX aiTextureType_GLTF_METALLIC_ROUGHNESS
+337c362,367
+< // Get a string for a given aiTextureType
+---
+> /**
+>  * @brief  Get a string for a given aiTextureType
+>  *
+>  * @param  in  The texture type
+>  * @return The description string for the texture type.
+>  */
+428c458,459
+< /** @brief Defines some mixed flags for a particular texture.
+---
+> /**
+>  *  @brief Defines some mixed flags for a particular texture.
+467c498,499
+< /** @brief Defines alpha-blend flags.
+---
+> /**
+>  *  @brief Defines alpha-blend flags.
+511c543,544
+< /** @brief Defines how an UV channel is transformed.
+---
+> /**
+>  *  @brief Defines how an UV channel is transformed.
+555,556c588,589
+< /** @brief A very primitive RTTI system for the contents of material
+<  *  properties.
+---
+> /**
+>  *  @brief A very primitive RTTI system for the contents of material properties.
+688c721
+< *  have to stick with the aiMaterialGetXXX family of unbound functions.
+---
+> *  have to stick with the aiGetMaterialXXX family of unbound functions.
+700a734,736
+>     /**
+>      * @brief  The class constructor.
+>      */
+701a738,741
+> 
+>     /**
+>      * @brief The class destructor.
+>      */
+1019c1059
+< #define AI_MATKEY_CLEARCOAT_FACTOR "$mat.clearcoat.factor", 0, 0
+---
+> #define AI_MATKEY_CLEARCOAT_FACTOR           "$mat.clearcoat.factor", 0, 0
+1049c1089
+< #define AI_MATKEY_USE_EMISSIVE_MAP "$mat.useEmissiveMap", 0, 0
+---
+> #define AI_MATKEY_USE_EMISSIVE_MAP   "$mat.useEmissiveMap", 0, 0
+1051c1091,1096
+< #define AI_MATKEY_USE_AO_MAP "$mat.useAOMap", 0, 0
+---
+> #define AI_MATKEY_USE_AO_MAP         "$mat.useAOMap", 0, 0
+> 
+> // Anisotropy
+> // ----------
+> #define AI_MATKEY_ANISOTROPY_ROTATION "$mat.anisotropyRotation", 0, 0
+> #define AI_MATKEY_ANISOTROPY_TEXTURE aiTextureType_ANISOTROPY, 0
+1056,1060c1101,1105
+< #define _AI_MATKEY_TEXTURE_BASE "$tex.file"
+< #define _AI_MATKEY_UVWSRC_BASE "$tex.uvwsrc"
+< #define _AI_MATKEY_TEXOP_BASE "$tex.op"
+< #define _AI_MATKEY_MAPPING_BASE "$tex.mapping"
+< #define _AI_MATKEY_TEXBLEND_BASE "$tex.blend"
+---
+> #define _AI_MATKEY_TEXTURE_BASE       "$tex.file"
+> #define _AI_MATKEY_UVWSRC_BASE        "$tex.uvwsrc"
+> #define _AI_MATKEY_TEXOP_BASE         "$tex.op"
+> #define _AI_MATKEY_MAPPING_BASE       "$tex.mapping"
+> #define _AI_MATKEY_TEXBLEND_BASE      "$tex.blend"
+1063,1065c1108,1110
+< #define _AI_MATKEY_TEXMAP_AXIS_BASE "$tex.mapaxis"
+< #define _AI_MATKEY_UVTRANSFORM_BASE "$tex.uvtrafo"
+< #define _AI_MATKEY_TEXFLAGS_BASE "$tex.flags"
+---
+> #define _AI_MATKEY_TEXMAP_AXIS_BASE   "$tex.mapaxis"
+> #define _AI_MATKEY_UVTRANSFORM_BASE   "$tex.uvtrafo"
+> #define _AI_MATKEY_TEXFLAGS_BASE      "$tex.flags"
+1537c1582
+< inline aiReturn aiGetMaterialFloat(const C_STRUCT aiMaterial *pMat,
+---
+> static inline aiReturn aiGetMaterialFloat(const C_STRUCT aiMaterial *pMat,
+1542c1587
+<     return aiGetMaterialFloatArray(pMat, pKey, type, index, pOut, (unsigned int *)0x0);
+---
+>     return aiGetMaterialFloatArray(pMat, pKey, type, index, pOut, NULL);
+1562c1607
+< inline aiReturn aiGetMaterialInteger(const C_STRUCT aiMaterial *pMat,
+---
+> static inline aiReturn aiGetMaterialInteger(const C_STRUCT aiMaterial *pMat,
+1567c1612
+<     return aiGetMaterialIntegerArray(pMat, pKey, type, index, pOut, (unsigned int *)0x0);
+---
+>     return aiGetMaterialIntegerArray(pMat, pKey, type, index, pOut, NULL);
+diff -r Packages_2024/assimp_5.3.1/C-include/material.inl /usr/include/assimp/material.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+139,141c139
+< AI_FORCE_INLINE
+<         aiReturn
+<         aiMaterial::Get(const char *pKey, unsigned int type,
+---
+> AI_FORCE_INLINE aiReturn aiMaterial::Get(const char *pKey, unsigned int type,
+196c194
+<         unsigned int idx,ai_real& pOut) const {
+---
+>         unsigned int idx, ai_real& pOut) const {
+314d311
+< 
+diff -r Packages_2024/assimp_5.3.1/C-include/MathFunctions.h /usr/include/assimp/MathFunctions.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/matrix3x3.h /usr/include/assimp/matrix3x3.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/matrix3x3.inl /usr/include/assimp/matrix3x3.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/matrix4x4.h /usr/include/assimp/matrix4x4.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+55a56
+> #include <assimp/config.h>
+75,76c76,78
+< 
+<     /** set to identity */
+---
+>     /**
+>      * @brief Set to identity
+>      * */
+79c81,83
+<     /** construction from single values */
+---
+>     /**
+>      * @brief Construction from single values
+>      * */
+95c99
+<         const aiVector3t<TReal>& position);
+---
+>           const aiVector3t<TReal>& position);
+98,106c102,110
+< 	/** @fn TReal* operator[] (unsigned int p_iIndex)
+< 	 *  @param [in] p_iIndex - index of the row.
+< 	 *  @return pointer to pointed row.
+< 	 */
+<     TReal* operator[]       (unsigned int p_iIndex);
+< 
+< 	/** @fn const TReal* operator[] (unsigned int p_iIndex) const
+< 	 *  @overload TReal* operator[] (unsigned int p_iIndex)
+< 	 */
+---
+>     /** @fn TReal* operator[] (unsigned int p_iIndex)
+>      *  @param [in] p_iIndex - index of the row.
+>      *  @return pointer to pointed row.
+>      */
+>       TReal* operator[] (unsigned int p_iIndex);
+> 
+>     /** @fn const TReal* operator[] (unsigned int p_iIndex) const
+>      *  @overload TReal* operator[] (unsigned int p_iIndex)
+>      */
+134d137
+<     TReal Determinant() const;
+135a139,143
+>     // -------------------------------------------------------------------
+>     /**
+>      * @brief Inverts the matrix if it is invertible.
+>      */
+>     TReal Determinant() const;
+138a147,149
+>      *  @param epsilon Value of epsilon. Default value is 10e-3 for backward
+>      *  compatibility with legacy code.
+>      *  @return Returns true of the matrix is the identity matrix.
+141c152,153
+<     inline bool IsIdentity() const;
+---
+>     inline bool IsIdentity(const TReal
+>             epsilon = AI_CONFIG_CHECK_IDENTITY_MATRIX_EPSILON_DEFAULT) const;
+145,147c157,158
+<      *  @param scaling Receives the output scaling for the x,y,z axes
+<      *  @param rotation Receives the output rotation as a hamilton
+<      *   quaternion
+---
+>      *  @param scaling  Receives the output scaling for the x,y,z axes
+>      *  @param rotation Receives the output rotation as a hamilton quaternion
+153,154c164,165
+< 	// -------------------------------------------------------------------
+< 	/** @fn void Decompose(aiVector3t<TReal>& pScaling, aiVector3t<TReal>& pRotation, aiVector3t<TReal>& pPosition) const
+---
+>     // -------------------------------------------------------------------
+>     /**
+156,157c167,168
+<      * Thx to good FAQ at http://www.gamedev.ru/code/articles/faq_matrix_quat
+<      *  @param [out] pScaling - Receives the output scaling for the x,y,z axes.
+---
+>      *  Thx to good FAQ at http://www.gamedev.ru/code/articles/faq_matrix_quat
+>      *  @param [out] pScaling  - Receives the output scaling for the x,y,z axes.
+163,164c174,175
+< 	// -------------------------------------------------------------------
+< 	/** @fn void Decompose(aiVector3t<TReal>& pScaling, aiVector3t<TReal>& pRotationAxis, TReal& pRotationAngle, aiVector3t<TReal>& pPosition) const
+---
+>     // -------------------------------------------------------------------
+>     /**
+166,170c177,181
+< 	 * Thx to good FAQ at http://www.gamedev.ru/code/articles/faq_matrix_quat
+<      *  @param [out] pScaling - Receives the output scaling for the x,y,z axes.
+<      *  @param [out] pRotationAxis - Receives the output rotation axis.
+< 	 *  @param [out] pRotationAngle - Receives the output rotation angle for @ref pRotationAxis.
+<      *  @param [out] pPosition - Receives the output position for the x,y,z axes.
+---
+>      * Thx to good FAQ at http://www.gamedev.ru/code/articles/faq_matrix_quat
+>      *  @param [out] pScaling       - Receives the output scaling for the x,y,z axes.
+>      *  @param [out] pRotationAxis  - Receives the output rotation axis.
+>      *  @param [out] pRotationAngle - Receives the output rotation angle for @ref pRotationAxis.
+>      *  @param [out] pPosition      - Receives the output position for the x,y,z axes.
+177,178c188
+<      *  @param rotation Receives the output rotation as a hamilton
+<      *    quaternion
+---
+>      *  @param rotation Receives the output rotation as a hamilton quaternion
+195c205
+<      *  @param a Rotation angle, in radians
+---
+>      *  @param a   Rotation angle, in radians
+203c213
+<      *  @param a Rotation angle, in radians
+---
+>      *  @param a   Rotation angle, in radians
+diff -r Packages_2024/assimp_5.3.1/C-include/matrix4x4.inl /usr/include/assimp/matrix4x4.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+245c245
+<         // Matrix not invertible. Setting all elements to nan is not really
+---
+>         // Matrix is not invertible. Setting all elements to nan is not really
+548,551c548
+< bool aiMatrix4x4t<TReal>::IsIdentity() const {
+<     // Use a small epsilon to solve floating-point inaccuracies
+<     const static TReal epsilon = 10e-3f;
+< 
+---
+> bool aiMatrix4x4t<TReal>::IsIdentity(const TReal epsilon) const {
+660c657
+<  * Output: mtx[3][3] -- a 3x3 matrix in colum-major form
+---
+>  * Output: mtx[3][3] -- a 3x3 matrix in column-major form
+diff -r Packages_2024/assimp_5.3.1/C-include/MemoryIOWrapper.h /usr/include/assimp/MemoryIOWrapper.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+58c58
+< namespace Assimp    {
+---
+> namespace Assimp {
+diff -r Packages_2024/assimp_5.3.1/C-include/mesh.h /usr/include/assimp/mesh.h
+6c6
+< Copyright (c) 2006-2023, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+54c54
+< #ifdef _MSC_VER
+---
+> #if defined(_MSC_VER) && _MSC_VER < 1900
+61a62,63
+> #include <unordered_set>
+> 
+661c663
+<      * 
+---
+>      *
+669c671
+<      * 
+---
+>      *
+693c695
+<      * 
+---
+>      *
+709c711
+<      * 
+---
+>      *
+720c722
+<      * 
+---
+>      *
+729,731c731,734
+<      * 
+<      * A mesh may contain 0 to AI_MAX_NUMBER_OF_TEXTURECOORDS per
+<      * vertex. nullptr if not present. The array is mNumVertices in size.
+---
+>      *
+>      * A mesh may contain 0 to AI_MAX_NUMBER_OF_TEXTURECOORDS channels per
+>      * vertex. Used and unused (nullptr) channels may go in any order.
+>      * The array is mNumVertices in size.
+737c740
+<      * 
+---
+>      *
+748c751
+<      * 
+---
+>      *
+763c766
+<      * 
+---
+>      *
+771c774
+<      * 
+---
+>      *
+874a878
+>             std::unordered_set<const aiBone *> bones;
+877c881
+<                     delete mBones[a];
+---
+>                     bones.insert(mBones[a]);
+879a884,886
+>             for (const aiBone *bone: bones) {
+>                 delete bone;
+>             }
+914c921
+<     //! 
+---
+>     //!
+930c937
+<         return mColors[index] != nullptr && mNumVertices > 0;        
+---
+>         return mColors[index] != nullptr && mNumVertices > 0;
+947,948c954,957
+<         while (n < AI_MAX_NUMBER_OF_TEXTURECOORDS && mTextureCoords[n]) {
+<             ++n;
+---
+>         for (unsigned i = 0; i < AI_MAX_NUMBER_OF_TEXTURECOORDS; i++) {
+>             if (mTextureCoords[i]) {
+>                 ++n;
+>             }
+diff -r Packages_2024/assimp_5.3.1/C-include/metadata.h /usr/include/assimp/metadata.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+116c116
+< inline aiMetadataType GetAiType(bool) {
+---
+> inline aiMetadataType GetAiType(const bool &) {
+122c122
+< inline aiMetadataType GetAiType(uint64_t) {
+---
+> inline aiMetadataType GetAiType(const uint64_t &) {
+125c125
+< inline aiMetadataType GetAiType(float) {
+---
+> inline aiMetadataType GetAiType(const float &) {
+128c128
+< inline aiMetadataType GetAiType(double) {
+---
+> inline aiMetadataType GetAiType(const double &) {
+140c140
+< inline aiMetadataType GetAiType(int64_t) {
+---
+> inline aiMetadataType GetAiType(const int64_t &) {
+143c143
+< inline aiMetadataType GetAiType(uint32_t) {
+---
+> inline aiMetadataType GetAiType(const uint32_t &) {
+diff -r Packages_2024/assimp_5.3.1/C-include/NullLogger.hpp /usr/include/assimp/NullLogger.hpp
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/ObjMaterial.h /usr/include/assimp/ObjMaterial.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+58c58
+< // the original illum property
+---
+> /// @brief The original illum property
+64c64
+< // Pure key names for all obj texture-related properties
+---
+> /// @brief Pure key names for all obj texture-related properties
+67c67
+< // support for bump -bm
+---
+> /// @brief Support for bump -bm
+83,84c83
+< 
+< #endif
+---
+> #endif // AI_OBJMATERIAL_H_INC
+diff -r Packages_2024/assimp_5.3.1/C-include/ParsingUtils.h /usr/include/assimp/ParsingUtils.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+62,74c62,77
+< // NOTE: the functions below are mostly intended as replacement for
+< // std::upper, std::lower, std::isupper, std::islower, std::isspace.
+< // we don't bother of locales. We don't want them. We want reliable
+< // (i.e. identical) results across all locales.
+< 
+< // The functions below accept any character type, but know only
+< // about ASCII. However, UTF-32 is the only safe ASCII superset to
+< // use since it doesn't have multi-byte sequences.
+< 
+< static const unsigned int BufferSize = 4096;
+< 
+< 
+< // ---------------------------------------------------------------------------------
+---
+> /// NOTE: the functions below are mostly intended as replacement for
+> /// std::upper, std::lower, std::isupper, std::islower, std::isspace.
+> /// we don't bother of locales. We don't want them. We want reliable
+> /// (i.e. identical) results across all locales, because we had a lot 
+> /// of issues in the past .
+> 
+> /// The functions below accept any character type, but know only
+> /// about ASCII. However, UTF-32 is the only safe ASCII superset to
+> /// use since it doesn't have multi-byte sequences.
+> 
+> static constexpr unsigned int BufferSize = 4096;
+> 
+> // ---------------------------------------------------------------------------------
+> /// @brief  Returns true, if the character is upper-case.
+> /// @param  in  The character to test.
+> /// @return true if upper-case, false if not.
+80a84,86
+> /// @brief  Returns true, if the character is lower-case.
+> /// @param  in  The character to test.
+> /// @return true if lower-case, false if not.
+86a93,95
+> /// @brief  Returns true, if the character is a space.
+> /// @param  in  The character to test.
+> /// @return true if a space, false if not.
+92a102,104
+> /// @brief  Returns true, if the character is a line end.
+> /// @param  in  The character to test.
+> /// @return true if a line end, false if not.
+98a111,113
+> /// @brief  Returns true, if the character is a space or a line end.
+> /// @param  in  The character to test.
+> /// @return true if a space or a line end, false if not.
+104a120,124
+> /// @brief Will skip all spaces in a buffer.
+> /// @param in     The incoming buffer.
+> /// @param out    The  buffer with skipped data.
+> /// @param end    The end of the buffer.
+> /// @return true if valid.
+106,107c126,127
+< AI_FORCE_INLINE bool SkipSpaces(const char_t *in, const char_t **out) {
+<     while (*in == (char_t)' ' || *in == (char_t)'\t') {
+---
+> AI_FORCE_INLINE bool SkipSpaces(const char_t *in, const char_t **out, const char_t *end) {
+>     while ((*in == (char_t)' ' || *in == (char_t)'\t') && in != end) {
+114a135,138
+> /// @brief Will skip all spaces in a buffer in-situ.
+> /// @param inout     The in/out buffer.
+> /// @param end    The end of the buffer.
+> /// @return true if valid.
+116,117c140,141
+< AI_FORCE_INLINE bool SkipSpaces(const char_t **inout) {
+<     return SkipSpaces<char_t>(*inout, inout);
+---
+> AI_FORCE_INLINE bool SkipSpaces(const char_t **inout, const char_t *end) {
+>     return SkipSpaces<char_t>(*inout, inout, end);
+120a145,149
+> /// @brief Will skip a line.
+> /// @param in     The incoming buffer.
+> /// @param out    The  buffer with skipped data.
+> /// @param end    The end of the buffer.
+> /// @return true if valid.
+122,123c151,152
+< AI_FORCE_INLINE bool SkipLine(const char_t *in, const char_t **out) {
+<     while (*in != (char_t)'\r' && *in != (char_t)'\n' && *in != (char_t)'\0') {
+---
+> AI_FORCE_INLINE bool SkipLine(const char_t *in, const char_t **out, const char_t *end) {
+>     while ((*in != (char_t)'\r' && *in != (char_t)'\n' && *in != (char_t)'\0') && *in != (char_t)'#' && in != end) {
+128c157
+<     while (*in == (char_t)'\r' || *in == (char_t)'\n') {
+---
+>     while ((*in == (char_t)'\r' || *in == (char_t)'\n') && in != end) {
+135a165,168
+> /// @brief Will skip a line in-situ.
+> /// @param in     The in/out buffer.
+> /// @param end    The end of the buffer.
+> /// @return true if valid.
+137,138c170,171
+< AI_FORCE_INLINE bool SkipLine(const char_t **inout) {
+<     return SkipLine<char_t>(*inout, inout);
+---
+> AI_FORCE_INLINE bool SkipLine(const char_t **inout, const char_t *end) {
+>     return SkipLine<char_t>(*inout, inout, end);
+141a175,178
+> /// @brief  Returns true, if the character is a space or a line end.
+> /// @param  in  The character to test.
+> /// @param  out The buffer with the skipped data.
+> /// @return true if valid.
+143,144c180,181
+< AI_FORCE_INLINE bool SkipSpacesAndLineEnd(const char_t *in, const char_t **out) {
+<     while (*in == (char_t)' ' || *in == (char_t)'\t' || *in == (char_t)'\r' || *in == (char_t)'\n') {
+---
+> AI_FORCE_INLINE bool SkipSpacesAndLineEnd(const char_t *in, const char_t **out, const char_t  *end) {
+>     while ((*in == (char_t)' ' || *in == (char_t)'\t' || *in == (char_t)'\r' || *in == (char_t)'\n') && in != end) {
+151a189,192
+> /// @brief  Returns true, if the character is a space or a line end.
+> /// @param  in  The character to test.
+> /// @param  out The buffer with the skipped data.
+> /// @return true if valid.
+153,154c194,195
+< AI_FORCE_INLINE bool SkipSpacesAndLineEnd(const char_t **inout) {
+<     return SkipSpacesAndLineEnd<char_t>(*inout, inout);
+---
+> AI_FORCE_INLINE bool SkipSpacesAndLineEnd(const char_t **inout, const char_t *end) {
+>     return SkipSpacesAndLineEnd<char_t>(*inout, inout, end);
+157a199,202
+> /// @brief Will return point showing to the next line.
+> /// @param buffer    The in buffer.
+> /// @param out       The next line.
+> /// @return true if a new lne was found, else false.
+165c210
+<     char *const end = _out + BufferSize;
+---
+>     char *const end = _out + BufferSize - 1;
+171c216
+<     while (IsLineEnd(*buffer) && '\0' != *buffer) {
+---
+>     while (IsLineEnd(*buffer) && '\0' != *buffer && buffer != end) {
+178a224,226
+> /// @brief  Returns true, if the character is a number.
+> /// @param  in  The character to test.
+> /// @return true if a number, false if not.
+184a233,237
+> /// @brief Will check an incoming buffer for a given token.
+> /// @param in        The incoming buffer.
+> /// @param token     The token to check for.
+> /// @param len       the buffer length.
+> /// @return true if token was found, false if not.
+200,204c253,257
+< /** @brief Case-ignoring version of TokenMatch
+<  *  @param in Input
+<  *  @param token Token to check for
+<  *  @param len Number of characters to check
+<  */
+---
+> /// @brief Case-ignoring version of TokenMatch
+> /// @param in    Input
+> /// @param token Token to check for
+> /// @param len   Number of characters to check
+> /// @return true if token was found, false if not.
+214,215c267,271
+< AI_FORCE_INLINE void SkipToken(const char *&in) {
+<     SkipSpaces(&in);
+---
+> /// @brief Will skip the next token.
+> /// @param in   The incoming buffer.
+> /// @param end  The end marker of the buffer.
+> AI_FORCE_INLINE void SkipToken(const char *&in, const char *end) {
+>     SkipSpaces(&in, end);
+222,223c278,283
+< AI_FORCE_INLINE std::string GetNextToken(const char *&in) {
+<     SkipSpacesAndLineEnd(&in);
+---
+> /// @brief Will return the next token as a string.
+> /// @param in    The incoming buffer.
+> /// @param end  The end marker of the buffer.
+> /// @return The next token.
+> AI_FORCE_INLINE std::string GetNextToken(const char *&in, const char *end) {
+>     SkipSpacesAndLineEnd(&in, end);
+232,237c292,296
+< /** @brief  Will perform a simple tokenize.
+<  *  @param  str         String to tokenize.
+<  *  @param  tokens      Array with tokens, will be empty if no token was found.
+<  *  @param  delimiters  Delimiter for tokenize.
+<  *  @return Number of found token.
+<  */
+---
+> /// @brief  Will perform a simple tokenize.
+> /// @param  str         String to tokenize.
+> /// @param  tokens      Array with tokens, will be empty if no token was found.
+> /// @param  delimiters  Delimiter for tokenize.
+> /// @return Number of found token.
+261a321,324
+> // ---------------------------------------------------------------------------------
+> /// @brief  Will convert the given string to lowercase with stl-strings.
+> /// @param  str    The stl-string to convert.
+> /// @return The lowercase string as a stl-string.
+diff -r Packages_2024/assimp_5.3.1/C-include/pbrmaterial.h /usr/include/assimp/pbrmaterial.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+Nur in Packages_2024/assimp_5.3.1/C-include/: port.
+diff -r Packages_2024/assimp_5.3.1/C-include/postprocess.h /usr/include/assimp/postprocess.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+382c381
+<      *       @code aiPrimitiveType_POINTS | aiPrimitiveType_LINES
+---
+>      *       @code aiPrimitiveType_POINT | aiPrimitiveType_LINE
+509c508
+<      * 0y|0y ---------- 1x|0y
+---
+>      * 0x|0y ---------- 1x|0y
+diff -r Packages_2024/assimp_5.3.1/C-include/Profiler.h /usr/include/assimp/Profiler.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+60,61c59
+< namespace Assimp {
+< namespace Profiling {
+---
+> namespace Assimp::Profiling {
+66,68c64,66
+< /** Simple wrapper around boost::timer to simplify reporting. Timings are automatically
+<  *  dumped to the log file.
+<  */
+---
+> /// @brief Simple wrapper around boost::timer to simplify reporting. 
+> ///
+> /// Timings are automatically dumped to the log file.
+70a69
+>     /// @brief The class constructor.
+72a72,73
+>     /// @brief The class destructor.
+>     ~Profiler() = default;
+74c75,76
+<     /** Start a named timer */
+---
+>     /// @brief Starts a named timer.
+>     /// @param region    The profiling region name.
+76c78
+<         regions[region] = std::chrono::system_clock::now();
+---
+>         mRegions[region] = std::chrono::system_clock::now();
+80,81c82,83
+< 
+<     /** End a specific named timer and write its end time to the log */
+---
+>     /// @brief End a specific named timer and write its end time to the log.
+>     /// @param region    The profiling region name.
+83,84c85
+<         RegionMap::const_iterator it = regions.find(region);
+<         if (it == regions.end()) {
+---
+>         if (auto it = mRegions.find(region); it == mRegions.end()) {
+88c89
+<         std::chrono::duration<double> elapsedSeconds = std::chrono::system_clock::now() - regions[region];
+---
+>         auto elapsedSeconds = std::chrono::system_clock::now() - mRegions[region];
+93,94c94,95
+<     typedef std::map<std::string,std::chrono::time_point<std::chrono::system_clock>> RegionMap;
+<     RegionMap regions;
+---
+>     using RegionMap = std::map<std::string,std::chrono::time_point<std::chrono::system_clock>>;
+>     RegionMap mRegions{};
+97,98c98
+< }
+< }
+---
+> } // namespace Assimp::Profiling
+diff -r Packages_2024/assimp_5.3.1/C-include/ProgressHandler.hpp /usr/include/assimp/ProgressHandler.hpp
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/qnan.h /usr/include/assimp/qnan.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+72a73,77
+> #if (defined AI_BUILD_BIG_ENDIAN)
+>         uint32_t Sign : 1;
+>         uint32_t Exp  : 8;
+>         uint32_t Frac : 23;
+> #else
+75a81
+> #endif
+85a92,96
+> #if (defined AI_BUILD_BIG_ENDIAN)
+>         uint64_t Sign : 1;
+>         uint64_t Exp  : 11;
+>         uint64_t Frac : 52;
+> #else
+88a100
+> #endif
+diff -r Packages_2024/assimp_5.3.1/C-include/quaternion.h /usr/include/assimp/quaternion.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+47a48,49
+> #include <assimp/defs.h>
+> 
+53,54d54
+< 
+< #include <assimp/defs.h>
+diff -r Packages_2024/assimp_5.3.1/C-include/quaternion.inl /usr/include/assimp/quaternion.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/RemoveComments.h /usr/include/assimp/RemoveComments.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+55c55
+< namespace Assimp    {
+---
+> namespace Assimp {
+65,67d64
+<     // class cannot be instanced
+<     CommentRemover() {}
+< 
+68a66,68
+>     // class cannot be instanced
+>     CommentRemover() = delete;
+>     ~CommentRemover() = delete;
+70,75c70,75
+<     //! Remove single-line comments. The end of a line is
+<     //! expected to be either NL or CR or NLCR.
+<     //! \param szComment The start sequence of the comment, e.g. "//"
+<     //! \param szBuffer Buffer to work with
+<     //! \param chReplacement Character to be used as replacement
+<     //! for commented lines. By default this is ' '
+---
+>     /// @brief    Remove single-line comments. 
+>     /// The end of a line is expected to be either NL or CR or NLCR.
+>     /// @param szComment The start sequence of the comment, e.g. "//"
+>     /// @param szBuffer Buffer to work with
+>     /// @param chReplacement Character to be used as replacement
+>     /// for commented lines. By default this is ' '
+79,86c79,86
+<     //! Remove multi-line comments. The end of a line is
+<     //! expected to be either NL or CR or NLCR. Multi-line comments
+<     //! may not be nested (as in C).
+<     //! \param szCommentStart The start sequence of the comment, e.g. "/*"
+<     //! \param szCommentEnd The end sequence of the comment, e.g. "*/"
+<     //! \param szBuffer Buffer to work with
+<     //! \param chReplacement Character to be used as replacement
+<     //! for commented lines. By default this is ' '
+---
+>     /// @brief Remove multi-line comments. 
+>     /// The end of a line is expected to be either NL or CR or NLCR. Multi-line comments
+>     /// may not be nested (as in C).
+>     /// @param szCommentStart The start sequence of the comment, e.g. "/*"
+>     /// @param szCommentEnd The end sequence of the comment, e.g. "*/"
+>     /// @param szBuffer Buffer to work with
+>     /// @param chReplacement Character to be used as replacement
+>     /// for commented lines. By default this is ' '
+90a91
+> 
+diff -r Packages_2024/assimp_5.3.1/C-include/SceneCombiner.h /usr/include/assimp/SceneCombiner.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+85,90c84,88
+<     AttachmentInfo() :
+<             scene(nullptr),
+<             attachToNode(nullptr) {}
+< 
+<     AttachmentInfo(aiScene *_scene, aiNode *_attachToNode) :
+<             scene(_scene), attachToNode(_attachToNode) {}
+---
+>     AttachmentInfo() = default;
+>     AttachmentInfo(aiScene *_scene, aiNode *_attachToNode) : scene(_scene), attachToNode(_attachToNode) {
+>         // empty
+>     }
+>     ~AttachmentInfo() = default;
+92,93c90,91
+<     aiScene *scene;
+<     aiNode *attachToNode;
+---
+>     aiScene *scene{nullptr};
+>     aiNode *attachToNode{nullptr};
+96a95
+> /// @brief Helper data structure for SceneCombiner.
+98,103c97,98
+<     NodeAttachmentInfo() :
+<             node(nullptr),
+<             attachToNode(nullptr),
+<             resolved(false),
+<             src_idx(SIZE_MAX) {}
+< 
+---
+>     NodeAttachmentInfo() = default;
+>     ~NodeAttachmentInfo() = default;
+105c100,102
+<             node(_scene), attachToNode(_attachToNode), resolved(false), src_idx(idx) {}
+---
+>             node(_scene), attachToNode(_attachToNode), src_idx(idx) {
+>         // empty
+>     }
+107,110c104,107
+<     aiNode *node;
+<     aiNode *attachToNode;
+<     bool resolved;
+<     size_t src_idx;
+---
+>     aiNode *node{nullptr};
+>     aiNode *attachToNode{nullptr};
+>     bool resolved{false};
+>     size_t src_idx{SIZE_MAX};
+143c140
+< typedef std::pair<aiBone *, unsigned int> BoneSrcIndex;
+---
+> using BoneSrcIndex = std::pair<aiBone *, unsigned int> ;
+192a190
+> public:
+195d192
+< 
+198d194
+< public:
+278,279c274,275
+<      *  @param it First mesh to be processed
+<      *  @param end Last mesh to be processed
+---
+>      *  @param it      First mesh to be processed
+>      *  @param end     Last mesh to be processed
+288c284
+<      *  @param Current node. This function is called recursively.
+---
+>      *  @param node   Current node. This function is called recursively.
+290c286
+<      *  @param len STring length
+---
+>      *  @param len    String length
+298c294
+<      *  @param Current node. This function is called recursively.
+---
+>      *  @param node   Current node. This function is called recursively.
+313c309
+<      *    a duplicate. Otherwise elem[n] links scene n to its first occurrence.
+---
+>      *    a duplicate. Otherwise, elem[n] links scene n to its first occurrence.
+324,325c320,322
+<      *  @param dest Receives a pointer to the destination scene
+<      *  @param src Source scene - remains unmodified.
+---
+>      *  @param dest     Receives a pointer to the destination scene
+>      *  @param source   Source scene - remains unmodified.
+>      *  @param allocate true for allocation a new scene
+diff -r Packages_2024/assimp_5.3.1/C-include/scene.h /usr/include/assimp/scene.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+144c144,145
+<     /** Searches for a node with a specific name, beginning at this
+---
+>     /**
+>      *  @brief Searches for a node with a specific name, beginning at this
+151,152c152
+<     inline
+<     const aiNode* FindNode(const aiString& name) const {
+---
+>     inline const aiNode* FindNode(const aiString& name) const {
+156,157c156
+<     inline
+<     aiNode* FindNode(const aiString& name) {
+---
+>     inline aiNode* FindNode(const aiString& name) {
+160a160,164
+>     /**
+>      * @brief Will search for a node described by its name.
+>      * @param[in] name  The name for the node to look for.
+>      * @return Pointer showing to the node or nullptr if not found.
+>      */
+162d165
+< 
+164a168,194
+>     // ------------------------------------------------------------------------------------------------
+>     // Helper to find the node associated with a bone in the scene
+>     const aiNode *findBoneNode(const aiBone *bone) const {
+>         if (bone == nullptr) {
+>             return nullptr;
+>         }
+> 
+>         if (mName == bone->mName) {
+>             return this;
+>         }
+> 
+>         for (unsigned int i = 0; i < mNumChildren; ++i) {
+>             aiNode *aChild = mChildren[i];
+>             if (aChild == nullptr) {
+>                 continue;
+>             }
+> 
+>             const aiNode *foundFromChild = nullptr;
+>             foundFromChild = aChild->findBoneNode(bone);
+>             if (foundFromChild) {
+>                 return foundFromChild;
+>             }
+>         }
+> 
+>         return nullptr;
+>     }
+> 
+243,244c273
+< struct aiScene
+< {
+---
+> struct ASSIMP_API aiScene {
+358c387
+<     ASSIMP_API aiScene();
+---
+>     aiScene();
+361c390
+<     ASSIMP_API ~aiScene();
+---
+>     ~aiScene();
+395c424,425
+<     bool hasSkeletons() const {
+---
+>     //! Check whether the scene contains skeletons
+>     inline bool HasSkeletons() const {
+402,403c432,434
+<         if (lastSlash == nullptr) {
+<             lastSlash = strrchr(filename, '\\');
+---
+>         const char* lastBackSlash = strrchr(filename, '\\');
+>         if (lastSlash < lastBackSlash) {
+>             lastSlash = lastBackSlash;
+440a472,498
+> 
+>     /**
+>      * @brief Will try to locate a bone described by its name.
+>      *
+>      * @param name  The name to look for.
+>      * @return The bone as a pointer.
+>      */
+>     inline aiBone *findBone(const aiString &name) const {
+>         for (size_t m = 0; m < mNumMeshes; m++) {
+>             aiMesh *mesh = mMeshes[m];
+>             if (mesh == nullptr) {
+>                 continue;
+>             }
+> 
+>             for (size_t b = 0; b < mesh->mNumBones; b++) {
+>                 aiBone *bone = mesh->mBones[b];
+>                 if (bone == nullptr) {
+>                     continue;
+>                 }
+>                 if (name == bone->mName) {
+>                     return bone;
+>                 }
+>             }
+>         }
+>         return nullptr;
+>     }
+> 
+diff -r Packages_2024/assimp_5.3.1/C-include/SGSpatialSort.h /usr/include/assimp/SGSpatialSort.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+57c56
+< namespace Assimp    {
+---
+> namespace Assimp {
+66,67c65
+< class ASSIMP_API SGSpatialSort
+< {
+---
+> class ASSIMP_API SGSpatialSort {
+69d66
+< 
+93c90
+<     ~SGSpatialSort();
+---
+>     ~SGSpatialSort() = default;
+diff -r Packages_2024/assimp_5.3.1/C-include/SkeletonMeshBuilder.h /usr/include/assimp/SkeletonMeshBuilder.h
+7c7
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/SmallVector.h /usr/include/assimp/SmallVector.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/SmoothingGroups.h /usr/include/assimp/SmoothingGroups.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/SmoothingGroups.inl /usr/include/assimp/SmoothingGroups.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/SpatialSort.h /usr/include/assimp/SpatialSort.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+82c81
+<     ~SpatialSort();
+---
+>     ~SpatialSort() = default;
+diff -r Packages_2024/assimp_5.3.1/C-include/StandardShapes.h /usr/include/assimp/StandardShapes.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+60c59
+< namespace Assimp    {
+---
+> namespace Assimp {
+diff -r Packages_2024/assimp_5.3.1/C-include/StreamReader.h /usr/include/assimp/StreamReader.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+62,67c62,64
+< /** Wrapper class around IOStream to allow for consistent reading of binary data in both
+<  *  little and big endian format. Don't attempt to instance the template directly. Use
+<  *  StreamReaderLE to read from a little-endian stream and StreamReaderBE to read from a
+<  *  BE stream. The class expects that the endianness of any input data is known at
+<  *  compile-time, which should usually be true (#BaseImporter::ConvertToUTF8 implements
+<  *  runtime endianness conversions for text files).
+---
+> /**
+>  * @brief  Wrapper class around IOStream to allow for consistent reading of binary data in both
+>  *         little and big endian format.
+69c66,72
+<  *  XXX switch from unsigned int for size types to size_t? or ptrdiff_t?*/
+---
+>  * Don't attempt to instance the template directly. Use StreamReaderLE to read from a
+>  * little-endian stream and StreamReaderBE to read from a BE stream. The class expects that
+>  * the endianness of any input data is known at compile-time, which should usually be true
+>  * (#BaseImporter::ConvertToUTF8 implements runtime endianness conversions for text files).
+>  *
+>  *  XXX switch from unsigned int for size types to size_t? or ptrdiff_t?
+>  */
+71c74
+< template <bool SwapEndianess = false, bool RuntimeSwitch = false>
+---
+> template <bool SwapEndianness = false, bool RuntimeSwitch = false>
+87c90
+<      *    endianness information is contained in the @c SwapEndianess
+---
+>      *    endianness information is contained in the @c SwapEndianness
+294c297
+<         Intern::Getter<SwapEndianess, T, RuntimeSwitch>()(&f, mLe);
+---
+>         Intern::Getter<SwapEndianness, T, RuntimeSwitch>()(&f, mLe);
+diff -r Packages_2024/assimp_5.3.1/C-include/StreamWriter.h /usr/include/assimp/StreamWriter.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+68c68
+< template <bool SwapEndianess = false, bool RuntimeSwitch = false>
+---
+> template <bool SwapEndianness = false, bool RuntimeSwitch = false>
+85c85
+<      *    endianness information is defined by the @c SwapEndianess
+---
+>      *    endianness information is defined by the @c SwapEndianness
+263c263
+<         Intern :: Getter<SwapEndianess,T,RuntimeSwitch>() (&f, le);
+---
+>         Intern :: Getter<SwapEndianness,T,RuntimeSwitch>() (&f, le);
+diff -r Packages_2024/assimp_5.3.1/C-include/StringComparison.h /usr/include/assimp/StringComparison.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+60d58
+< #include <assimp/StringComparison.h>
+diff -r Packages_2024/assimp_5.3.1/C-include/StringUtils.h /usr/include/assimp/StringUtils.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+60c60
+< #define AI_SIZEFMT "%Iu"
+---
+> #  define AI_SIZEFMT "%Iu"
+62c62
+< #define AI_SIZEFMT "%zu"
+---
+> #  define AI_SIZEFMT "%zu"
+102c102
+< #define ai_snprintf __mingw_snprintf
+---
+> #  define ai_snprintf __mingw_snprintf
+104c104
+< #define ai_snprintf snprintf
+---
+> #  define ai_snprintf snprintf
+187a188
+> // ---------------------------------------------------------------------------------
+198d198
+< // ---------------------------------------------------------------------------------
+217a218,221
+> /// @brief Performs a to lower operation onto on single character.
+> /// @param in  The character
+> /// @return the character as lower-case.
+> // ---------------------------------------------------------------------------------
+236a241,244
+> /// @brief Performs a to upper operation onto on single character.
+> /// @param in  The character
+> /// @return the character as upper-case.
+> // ---------------------------------------------------------------------------------
+245a254
+> // ---------------------------------------------------------------------------------
+257a267
+> // ---------------------------------------------------------------------------------
+273a284
+> // ---------------------------------------------------------------------------------
+277d287
+< 
+diff -r Packages_2024/assimp_5.3.1/C-include/Subdivision.h /usr/include/assimp/Subdivision.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+56c55
+< namespace Assimp    {
+---
+> namespace Assimp {
+diff -r Packages_2024/assimp_5.3.1/C-include/texture.h /usr/include/assimp/texture.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+172c172,173
+<      * The format of the texture data is always ARGB8888 to
+---
+>      * The format of the texture data shall always be ARGB8888 if the texture-hint of the type is empty.
+>      * If the hint is not empty you can interpret the format by looking into this hint.
+diff -r Packages_2024/assimp_5.3.1/C-include/TinyFormatter.h /usr/include/assimp/TinyFormatter.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/types.h /usr/include/assimp/types.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+121c121
+< static const size_t MAXLEN = 1024;
+---
+> static constexpr size_t AI_MAXLEN = 1024;
+123c123
+< #define MAXLEN 1024
+---
+> #define AI_MAXLEN 1024
+168c168
+<     aiColor3D(ai_real _r, ai_real _g, ai_real _b) :
+---
+>     aiColor3D(float _r, float _g, float _b) :
+170c170
+<     explicit aiColor3D(ai_real _r) :
+---
+>     explicit aiColor3D(float _r) :
+217c217
+<     ai_real operator[](unsigned int i) const {
+---
+>     float operator[](unsigned int i) const {
+222c222
+<     ai_real &operator[](unsigned int i) {
+---
+>     float &operator[](unsigned int i) {
+235c235
+<         static const ai_real epsilon = ai_real(10e-3);
+---
+>         static const float epsilon = float(10e-3);
+242c242
+<     ai_real r, g, b;
+---
+>     float r, g, b;
+246c246,247
+< /** Represents an UTF-8 string, zero byte terminated.
+---
+> /**
+>  * @brief Represents an UTF-8 string, zero byte terminated.
+263c264
+<  *  (binary) length of such a string is limited to MAXLEN characters (including the
+---
+>  *  (binary) length of such a string is limited to AI_MAXLEN characters (including the
+265c266
+< */
+---
+>  */
+269,272c270,271
+<     aiString() AI_NO_EXCEPT
+<             : length(0) {
+<         data[0] = '\0';
+< 
+---
+>     aiString() AI_NO_EXCEPT :
+>             length(0), data{'\0'} {
+275c274
+<         memset(data + 1, 27, MAXLEN - 1);
+---
+>         memset(data + 1, 27, AI_MAXLEN - 1);
+281c280
+<             length(rOther.length) {
+---
+>             length(rOther.length), data{'\0'} {
+283c282
+<         length = length >= MAXLEN ? MAXLEN - 1 : length;
+---
+>         length = length >= AI_MAXLEN ? AI_MAXLEN - 1 : length;
+290,291c289,290
+<             length((ai_uint32)pString.length()) {
+<         length = length >= MAXLEN ? MAXLEN - 1 : length;
+---
+>             length((ai_uint32)pString.length()), data{'\0'} {
+>         length = length >= AI_MAXLEN ? AI_MAXLEN - 1 : length;
+298c297
+<         if (pString.length() > MAXLEN - 1) {
+---
+>         if (pString.length() > AI_MAXLEN - 1) {
+307,310c306,315
+<     void Set(const char *sz) {
+<         ai_int32 len = (ai_uint32)::strlen(sz);
+<         if (len > (ai_int32)MAXLEN - 1) {
+<             len = (ai_int32) MAXLEN - 1;
+---
+>     void Set(const char *sz, size_t maxlen) {
+>         if (sz == nullptr) {
+>             return;
+>         }
+>         size_t len = 0;
+>         for (size_t i=0; i<maxlen; ++i) {
+>             if (sz[i] == '\0') {
+>                 break;
+>             }
+>             ++len;
+312c317,320
+<         length = len;
+---
+>         if (len > AI_MAXLEN - 1) {
+>             len = AI_MAXLEN - 1;
+>         }
+>         length = static_cast<uint32_t>(len);
+324,325c332,333
+<         if (length >(MAXLEN - 1)) {
+<             length = (ai_int32) MAXLEN - 1;
+---
+>         if (length > (AI_MAXLEN - 1)) {
+>             length = static_cast<ai_int32>(AI_MAXLEN - 1);
+347c355,358
+<         return (length == other.length && 0 == memcmp(data, other.data, length));
+---
+>         if (length == other.length) {
+>             return memcmp(data, other.data, length) == 0;
+>         }
+>         return false;
+352c363
+<         return (length != other.length || 0 != memcmp(data, other.data, length));
+---
+>         return !(*this == other);
+357c368
+<         const ai_uint32 len = (ai_uint32)::strlen(app);
+---
+>         const ai_uint32 len = static_cast<ai_uint32>(::strlen(app));
+361c372
+<         if (length + len >= MAXLEN) {
+---
+>         if (length + len >= AI_MAXLEN) {
+376c387
+<         memset(data + 1, 27, MAXLEN - 1);
+---
+>         memset(data + 1, 27, AI_MAXLEN - 1);
+384a396,403
+>     /**
+>      * @brief  Will return true, if the string is empty.
+>      * @return true if the string is empty, false if not
+>      */
+>     bool Empty() const {
+>         return length == 0;
+>     }
+> 
+392,393c411,412
+<     /** String buffer. Size limit is MAXLEN */
+<     char data[MAXLEN];
+---
+>     /** String buffer. Size limit is AI_MAXLEN */
+>     char data[AI_MAXLEN];
+524a544,560
+> 
+> /**
+>  *  @brief  Type to store a in-memory data buffer.
+>  */
+> struct aiBuffer {
+>     const char *data; ///< Begin poiner
+>     const char *end;  ///< End pointer
+> 
+> #ifdef __cplusplus
+>     /// @brief  The class constructor.
+>     aiBuffer() :
+>             data(nullptr), end(nullptr) {}
+> 
+>     /// @brief  The class destructor.
+>     ~aiBuffer() = default;
+> #endif //!  __cplusplus
+> };
+diff -r Packages_2024/assimp_5.3.1/C-include/vector2.h /usr/include/assimp/vector2.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/vector2.inl /usr/include/assimp/vector2.inl
+6,8c6
+< Copyright (c) 2006-2022, assimp team
+< 
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/vector3.h /usr/include/assimp/vector3.h
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+87a88,91
+>     /// @brief  The copy assignment operator.
+>     /// @param  o The instance to copy.
+>     aiVector3t& operator=(const aiVector3t& o) = default;
+> 
+153a158,159
+> typedef aiVector3t<float> aiVector3f;
+> typedef aiVector3t<double> aiVector3d;
+diff -r Packages_2024/assimp_5.3.1/C-include/vector3.inl /usr/include/assimp/vector3.inl
+6c6
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/version.h /usr/include/assimp/version.h
+6c6
+< Copyright (c) 2006-2023, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/Vertex.h /usr/include/assimp/Vertex.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+64c63
+< namespace Assimp    {
+---
+> namespace Assimp {
+114a114
+>     ~Vertex() = default;
+234c234,235
+<     template <template <typename, typename, typename> class op> static Vertex BinaryOp(const Vertex& v0, ai_real f) {
+---
+>     template <template <typename, typename, typename> class op>
+>     static Vertex BinaryOp(const Vertex& v0, ai_real f) {
+247c248
+<             res.colors[i] = op<aiColor4D,ai_real,aiColor4D>()(v0.colors[i],f);
+---
+>             res.colors[i] = op<aiColor4D,float, aiColor4D>()(v0.colors[i],f);
+254c255,256
+<     template <template <typename, typename, typename> class op> static Vertex BinaryOp(ai_real f, const Vertex& v0) {
+---
+>     template <template <typename, typename, typename> class op>
+>     static Vertex BinaryOp(ai_real f, const Vertex& v0) {
+267c269
+<             res.colors[i] = op<ai_real,aiColor4D,aiColor4D>()(f,v0.colors[i]);
+---
+>             res.colors[i] = op<float, aiColor4D,aiColor4D>()(f,v0.colors[i]);
+diff -r Packages_2024/assimp_5.3.1/C-include/XmlParser.h /usr/include/assimp/XmlParser.h
+5c5
+< Copyright (c) 2006-2022, assimp team
+---
+> Copyright (c) 2006-2026, assimp team
+45a46
+> #include <assimp/StringUtils.h>
+51a53
+> #include <istream>
+62,65c64,66
+< 
+<     std::string mName; ///< The name to find.
+<     find_node_by_name_predicate(const std::string &name) :
+<             mName(name) {
+---
+>     /// @brief Constructor with the predicate name
+>     /// @param name    The name.
+>     explicit find_node_by_name_predicate(const std::string &name) : mName(name) {
+68a70,71
+>     std::string mName; ///< The name to find.
+> 
+78a82,84
+>     /// @brief Will convert the attribute from the node to an int.
+>     /// @param node            The XML-node.
+>     /// @param attribName      The name of the attribute.
+129a136,140
+>     /// @brief  Will parse an xml-file from a stringstream.
+>     /// @param[in] str      The input istream (note: not "const" to match pugixml param)
+>     /// @return true, if the parsing was successful, false if not.
+>     bool parse(std::istream &inStream);
+> 
+212a224,229
+>     /// @brief Will try to get the value of the node as a real.
+>     /// @param[in]  node   The node to search in.
+>     /// @param[out] v      The value as a ai_real.
+>     /// @return true, if the value can be read out.
+>     static inline bool getValueAsReal(XmlNode &node, ai_real &v);
+> 
+215c232
+<     /// @param[out] text    The value as a float.
+---
+>     /// @param[out]v        The value as a float.
+217c234
+<     static inline bool getValueAsFloat(XmlNode &node, ai_real &v);
+---
+>     static inline bool getValueAsFloat(XmlNode &node, float &v);
+220,221c237,238
+<     /// @param[in] node     The node to search in.
+<     /// @param[out] text    The value as a int.
+---
+>     /// @param[in]  node    The node to search in.
+>     /// @param[out] i       The value as a int.
+226,227c243,244
+<     /// @param[in] node     The node to search in.
+<     /// @param[out] text    The value as a bool.
+---
+>     /// @param[in]  node    The node to search in.
+>     /// @param[out] v       The value as a bool.
+307c324,340
+<      pugi::xml_parse_result parse_result = mDoc->load_buffer(&mData[0], mData.size(), pugi::parse_full);
+---
+>     pugi::xml_parse_result parse_result = mDoc->load_buffer(&mData[0], mData.size(), pugi::parse_full);
+>     if (parse_result.status == pugi::status_ok) {
+>         return true;
+>     }
+> 
+>     ASSIMP_LOG_DEBUG("Error while parse xml.", std::string(parse_result.description()), " @ ", parse_result.offset);
+> 
+>     return false;
+> }
+> 
+> template <class TNodeType>
+> bool TXmlParser<TNodeType>::parse(std::istream &inStream) {
+>     if (hasRoot()) {
+>         clear();
+>     }
+>     mDoc = new pugi::xml_document();
+>     pugi::xml_parse_result parse_result = mDoc->load(inStream);
+449a483
+>     text = ai_trim(text);
+455c489,501
+< inline bool TXmlParser<TNodeType>::getValueAsFloat(XmlNode &node, ai_real &v) {
+---
+> inline bool TXmlParser<TNodeType>::getValueAsReal(XmlNode& node, ai_real& v) {
+>     if (node.empty()) {
+>         return false;
+>     }
+> 
+>     v = node.text().as_float();
+> 
+>     return true;
+> }
+> 
+> 
+> template <class TNodeType>
+> inline bool TXmlParser<TNodeType>::getValueAsFloat(XmlNode &node, float &v) {
+diff -r Packages_2024/assimp_5.3.1/C-include/XMLTools.h /usr/include/assimp/XMLTools.h
+5,6c5
+< Copyright (c) 2006-2022, assimp team
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+diff -r Packages_2024/assimp_5.3.1/C-include/ZipArchiveIOSystem.h /usr/include/assimp/ZipArchiveIOSystem.h
+6,8c6
+< Copyright (c) 2006-2022, assimp team
+< 
+< 
+---
+> Copyright (c) 2006-2026, assimp team
+57a56
+> #include <zlib.h>
+60a60
+> /// @brief This class implements a ZIP archive base file system.
+63c63,66
+<     //! Open a Zip using the proffered IOSystem
+---
+>     /// @brief The class constructor with the zip-archive name.
+>     /// @param pIOHandler    The io handler
+>     /// @param pFilename     The archive name
+>     /// @param pMode         The access state
+64a68,72
+> 
+>     /// @brief The class constructor with the zip-archive name.
+>     /// @param pIOHandler    The io handler
+>     /// @param pFilename     The archive name
+>     /// @param pMode         The access state
+66c74,77
+<     virtual ~ZipArchiveIOSystem() override;
+---
+> 
+>     /// @brief The class destructor.
+>     ~ZipArchiveIOSystem() override;
+>     
