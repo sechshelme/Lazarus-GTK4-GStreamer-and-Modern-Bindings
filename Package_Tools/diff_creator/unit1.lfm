@@ -74,6 +74,7 @@ object Form1: TForm1
     Anchors = [akTop, akLeft, akRight, akBottom]
     TabOrder = 6
     Highlighter = SynDiffSyn1
+    KeyStrokes.ForceSaveToLfm = True
     KeyStrokes = <    
       item
         Command = ecUp

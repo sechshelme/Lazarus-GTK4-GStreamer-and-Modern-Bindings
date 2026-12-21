@@ -87,8 +87,8 @@ procedure TForm1.FormCreate(Sender: TObject);
 begin
   ClientWidth:=1600;
   ClientHeight:=900;
-  Edit1.Text:='/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/assimp_5.3.1.xxx/C-include';
-  Edit2.Text:='/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/assimp_6.0.4/C-include';
+//  Edit1.Text:='/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/assimp_5.3.1.xxx/C-include';
+//  Edit2.Text:='/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/assimp_6.0.4/C-include';
 end;
 
 procedure TForm1.Button1Click(Sender: TObject);
