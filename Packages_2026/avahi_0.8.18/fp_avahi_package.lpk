@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CONFIG>
-  <Package Version="5">
+  <Package Version="6">
     <Name Value="fp_avahi_package"/>
     <Type Value="RunAndDesignTime"/>
     <CompilerOptions>
@@ -29,6 +29,10 @@
       <Item>
         <Filename Value="fp_avahi_core.pas"/>
         <UnitName Value="fp_avahi_core"/>
+      </Item>
+      <Item>
+        <Filename Value="fp_avahi_compat_libdns_sd.pas"/>
+        <UnitName Value="fp_avahi_compat_libdns_sd"/>
       </Item>
     </Files>
     <RequiredPkgs>

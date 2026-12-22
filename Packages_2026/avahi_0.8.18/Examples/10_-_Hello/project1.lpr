@@ -1,6 +1,7 @@
 program project1;
 
 uses
+  fp_avahi_compat_libdns_sd,
   fp_avahi_common,
   fp_avahi_client;
 

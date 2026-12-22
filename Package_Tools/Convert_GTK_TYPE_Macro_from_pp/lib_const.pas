@@ -396,6 +396,9 @@ const
 
     (libs: 'liblouisutdml'; units: 'fp_louis'),
     (libs: 'libwebgpu_dawn'; units: 'fp_louis'),
+
+    (libs: 'libavahi_libdns_sd'; units: 'fp_avahi_common'),
+
   (libs: ' '; units: ''));
 
 implementation

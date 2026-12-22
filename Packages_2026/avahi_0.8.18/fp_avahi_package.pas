@@ -9,7 +9,7 @@ interface
 
 uses
   fp_avahi_common, fp_avahi_client, fp_avahi_glib, fp_avahi_gobject, 
-  fp_avahi_core, LazarusPackageIntf;
+  fp_avahi_core, fp_avahi_compat_libdns_sd, LazarusPackageIntf;
 
 implementation
 

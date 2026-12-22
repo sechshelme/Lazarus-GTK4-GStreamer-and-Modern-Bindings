@@ -5,10 +5,11 @@ interface
 const
   {$IFDEF Linux}
   libavahi_common = 'avahi-common';
-  libavahi_client='avahi-client';
-  libavahi_glib='avahi-glib';
-  libavahi_gobject='avahi-gobject';
-  libavahi_core='libavahi-core';
+  libavahi_client = 'avahi-client';
+  libavahi_glib = 'avahi-glib';
+  libavahi_gobject = 'avahi-gobject';
+  libavahi_core = 'avahi-core';
+  libavahi_libdns_sd = 'dns_sd';
   {$ENDIF}
 
   {$IFDEF Windows}
@@ -46,10 +47,10 @@ type
   Pint64_t = ^Tint64_t;
   PPint64_t = ^Pint64_t;
 
-  Tsize_t=SizeUInt;
-  Psize_t=^Tsize_t;
+  Tsize_t = SizeUInt;
+  Psize_t = ^Tsize_t;
 
-  Tva_list=Pointer; // ????
+  Tva_list = Pointer; // ????
 
 
 type // sys/time.h>
@@ -59,29 +60,28 @@ type // sys/time.h>
   end;
   PTimeVal = ^TTimeVal;
 
-  type // /usr/include/x86_64-linux-gnu/sys/poll.h
-    Ppollfd=type Pointer;
+type // /usr/include/x86_64-linux-gnu/sys/poll.h
+  Ppollfd = type Pointer;
 
 
 
 const // /usr/include/asm-generic/poll.h
-   POLLIN=		$0001;
-   POLLPRI=		$0002;
-   POLLOUT=		$0004;
-   POLLERR=		$0008;
-   POLLHUP=		$0010;
-   POLLNVAL=	        $0020;
+  POLLIN = $0001;
+  POLLPRI = $0002;
+  POLLOUT = $0004;
+  POLLERR = $0008;
+  POLLHUP = $0010;
+  POLLNVAL = $0020;
 
 
-   {$DEFINE read_interface}
-   {$include fp_avahi_common_includes.inc}
-   {$UNDEF read_interface}
+  {$DEFINE read_interface}
+  {$include fp_avahi_common_includes.inc}
+  {$UNDEF read_interface}
 
- implementation
+implementation
 
- {$DEFINE read_implementation}
- {$include fp_avahi_common_includes.inc}
- {$UNDEF read_implementation}
+{$DEFINE read_implementation}
+{$include fp_avahi_common_includes.inc}
+{$UNDEF read_implementation}
 
 end.
-
