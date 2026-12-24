@@ -4,8 +4,8 @@
 procedure glmc_mat4x3_copy(mat: Tmat4x3; dest: Tmat4x3); cdecl; external libcglm;
 procedure glmc_mat4x3_zero(mat: Tmat4x3); cdecl; external libcglm;
 procedure glmc_mat4x3_make(src: Psingle; dest: Tmat4x3); cdecl; external libcglm;
-procedure glmc_mat4x3_mul(m1: Tmat4x3; m2: Tmat3x4; dest: Tmat4); cdecl; external libcglm;
-procedure glmc_mat4x3_mulv(m: Tmat4x3; v: Tvec3; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_mat4x3_mul(m1: Tmat4x3; m2: Tmat3x4; dest: Tmat3); cdecl; external libcglm;
+procedure glmc_mat4x3_mulv(m: Tmat4x3; v: Tvec4; dest: Tvec3); cdecl; external libcglm;
 procedure glmc_mat4x3_transpose(m: Tmat4x3; dest: Tmat3x4); cdecl; external libcglm;
 procedure glmc_mat4x3_scale(m: Tmat4x3; s: single); cdecl; external libcglm;
 

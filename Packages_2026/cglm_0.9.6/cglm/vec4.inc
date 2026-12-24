@@ -1,5 +1,12 @@
 {$IFDEF read_interface}
 
+procedure glmc_vec4_dup3(v: Tvec4; dest: Tvec3); inline; deprecated 'use glmc_vec4_copy3';
+procedure glmc_vec4_dup(v: Tvec4; dest: Tvec4); inline; deprecated 'use glmc_vec4_copy';
+procedure glmc_vec4_flipsign(v: Tvec4); inline; deprecated 'use glmc_vec4_negate';
+procedure glmc_vec4_flipsign_to(v: Tvec4; dest: Tvec4); inline; deprecated 'use glmc_vec4_negate_to';
+procedure glmc_vec4_inv(v: Tvec4); inline; deprecated 'use glmc_vec4_negate';
+procedure glmc_vec4_inv_to(v: Tvec4; dest: Tvec4); inline; deprecated 'use glmc_vec4_negate_to';
+procedure glmc_vec4_step_uni(edge: single; x: Tvec4; dest: Tvec4); inline; deprecated 'use glmc_vec4_steps';
 
 procedure glmc_vec4(v3: Tvec3; last: single; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_zero(v: Tvec4); cdecl; external libcglm;
@@ -45,17 +52,19 @@ procedure glmc_vec4_clamp(v: Tvec4; minVal: single; maxVal: single); cdecl; exte
 procedure glmc_vec4_lerp(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_lerpc(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); cdecl; external libcglm;
 
-procedure glmc_vec4_mix(var from: Tvec4; var to_: Tvec4; t: single; dest: Tvec4);
-procedure glmc_vec4_mixc(var from: Tvec4; var to_: Tvec4; t: single; dest: Tvec4);
+procedure glmc_vec4_mix(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); inline;
+procedure glmc_vec4_mixc(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); inline;
 
-procedure glmc_vec4_step_uni(edge: single; x: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_step(edge: Tvec4; x: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_smoothstep_uni(edge0: single; edge1: single; x: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_smoothstep(edge0: Tvec4; edge1: Tvec4; x: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_smoothinterp(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_smoothinterpc(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); cdecl; external libcglm;
-
 procedure glmc_vec4_cubic(s: single; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_vec4_swizzle(v: Tvec4; mask: Integer; dest: Tvec4); cdecl; external libcglm;
+
+{ ext }
+
 procedure glmc_vec4_mulv(a: Tvec4; b: Tvec4; d: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_broadcast(val: single; d: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_fill(v: Tvec4; val: single); cdecl; external libcglm;
@@ -72,27 +81,66 @@ function glmc_vec4_isvalid(v: Tvec4): boolean; cdecl; external libcglm;
 procedure glmc_vec4_sign(v: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_abs(v: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_fract(v: Tvec4; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_vec4_floor(v: Tvec4; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_vec4_mods(v: Tvec4; s: single; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_vec4_steps(edge: single; x: Tvec4; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_vec4_stepr(edge: Tvec4; x: single; dest: Tvec4); cdecl; external libcglm;
 function glmc_vec4_hadd(v: Tvec4): single; cdecl; external libcglm;
 procedure glmc_vec4_sqrt(v: Tvec4; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_make(src: Psingle; dest: Tvec4); cdecl; external libcglm;
+procedure glmc_vec4_reflect(v: Tvec4; n: Tvec4; dest: Tvec4); cdecl; external libcglm;
+function glmc_vec4_refract(v: Tvec4; n: Tvec4; eta: single; dest: Tvec4): boolean; cdecl; external libcglm;
 
 // === Konventiert am: 16-2-26 19:43:41 ===
 
-
 {$ENDIF read_interface}
-
 
 {$IFDEF read_implementation}
 
-procedure glmc_vec4_mix(var from: Tvec4; var to_: Tvec4; t: single; dest: Tvec4);
+procedure glmc_vec4_mix(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); inline;
 begin
   glmc_vec4_lerp(from, to_, t, dest);
 end;
 
-procedure glmc_vec4_mixc(var from: Tvec4; var to_: Tvec4; t: single; dest: Tvec4);
+procedure glmc_vec4_mixc(from: Tvec4; to_: Tvec4; t: single; dest: Tvec4); inline;
 begin
   glmc_vec4_lerpc(from, to_, t, dest);
 end;
 
+procedure glmc_vec4_dup3(v: Tvec4; dest: Tvec3); inline;
+begin
+  glmc_vec4_copy3(v, dest);
+end;
+
+procedure glmc_vec4_dup(v: Tvec4; dest: Tvec4); inline;
+begin
+  glmc_vec4_copy(v, dest);
+end;
+
+procedure glmc_vec4_flipsign(v: Tvec4); inline;
+begin
+  glmc_vec4_negate(v);
+end;
+
+procedure glmc_vec4_flipsign_to(v: Tvec4; dest: Tvec4); inline;
+begin
+  glmc_vec4_negate_to(v, dest);
+end;
+
+procedure glmc_vec4_inv(v: Tvec4); inline;
+begin
+  glmc_vec4_negate(v);
+end;
+
+procedure glmc_vec4_inv_to(v: Tvec4; dest: Tvec4); inline;
+begin
+  glmc_vec4_negate_to(v, dest);
+end;
+
+procedure glmc_vec4_step_uni(edge: single; x: Tvec4; dest: Tvec4); inline;
+begin
+  glmc_vec4_steps(edge, x, dest);
+end;
 
 {$ENDIF read_implementation}
+

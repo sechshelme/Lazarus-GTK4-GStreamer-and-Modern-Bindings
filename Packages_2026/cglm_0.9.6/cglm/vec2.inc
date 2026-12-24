@@ -2,6 +2,9 @@
 
 
 procedure glmc_vec2(v: Psingle; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_fill(v: Tvec2; val: single); cdecl; external libcglm;
+function glmc_vec2_eq(v: Tvec2; val: single): Boolean; cdecl; external libcglm;
+function glmc_vec2_eqv(a: Tvec2; b: Tvec2): Boolean; cdecl; external libcglm;
 procedure glmc_vec2_copy(a: Tvec2; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_zero(v: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_one(v: Tvec2); cdecl; external libcglm;
@@ -42,11 +45,21 @@ procedure glmc_vec2_maxv(a: Tvec2; b: Tvec2; dest: Tvec2); cdecl; external libcg
 procedure glmc_vec2_minv(a: Tvec2; b: Tvec2; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_clamp(v: Tvec2; minval: single; maxval: single); cdecl; external libcglm;
 procedure glmc_vec2_abs(v: Tvec2; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_fract(v: Tvec2; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_floor(v: Tvec2; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_mods(v: Tvec2; s: single; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_swizzle(v: Tvec2; mask: Integer; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_lerp(from: Tvec2; to_: Tvec2; t: single; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_step(edge: Tvec2; x: Tvec2; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_steps(edge: single; x: Tvec2; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_stepr(edge: Tvec2; x: single; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_complex_mul(a: Tvec2; b: Tvec2; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_complex_div(a: Tvec2; b: Tvec2; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_complex_conjugate(a: Tvec2; dest: Tvec2); cdecl; external libcglm;
 procedure glmc_vec2_make(src: Psingle; dest: Tvec2); cdecl; external libcglm;
+procedure glmc_vec2_reflect(v: Tvec2; n: Tvec2; dest: Tvec2); cdecl; external libcglm;
+function glmc_vec2_refract(v: Tvec2; n: Tvec2; eta: single; dest: Tvec2): Boolean; cdecl; external libcglm;
+
 
 // === Konventiert am: 16-2-26 19:43:46 ===
 

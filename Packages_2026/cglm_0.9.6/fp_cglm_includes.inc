@@ -31,19 +31,20 @@
 {$include cglm/vec2.inc}
 {$include cglm/vec3.inc}
 {$include cglm/vec4.inc}
+{$include cglm/noise.inc}
 
-{$include cglm//clipspace/ortho_lh_no.inc}
-{$include cglm//clipspace/ortho_lh_zo.inc}
-{$include cglm//clipspace/ortho_rh_no.inc}
-{$include cglm//clipspace/ortho_rh_zo.inc}
-{$include cglm//clipspace/persp_lh_no.inc}
-{$include cglm//clipspace/persp_lh_zo.inc}
-{$include cglm//clipspace/persp_rh_no.inc}
-{$include cglm//clipspace/persp_rh_zo.inc}
-{$include cglm//clipspace/project_no.inc}
-{$include cglm//clipspace/project_zo.inc}
-{$include cglm//clipspace/view_lh_no.inc}
-{$include cglm//clipspace/view_lh_zo.inc}
-{$include cglm//clipspace/view_rh_no.inc}
-{$include cglm//clipspace/view_rh_zo.inc}
+{$include cglm/clipspace/ortho_lh_no.inc}
+{$include cglm/clipspace/ortho_lh_zo.inc}
+{$include cglm/clipspace/ortho_rh_no.inc}
+{$include cglm/clipspace/ortho_rh_zo.inc}
+{$include cglm/clipspace/persp_lh_no.inc}
+{$include cglm/clipspace/persp_lh_zo.inc}
+{$include cglm/clipspace/persp_rh_no.inc}
+{$include cglm/clipspace/persp_rh_zo.inc}
+{$include cglm/clipspace/project_no.inc}
+{$include cglm/clipspace/project_zo.inc}
+{$include cglm/clipspace/view_lh_no.inc}
+{$include cglm/clipspace/view_lh_zo.inc}
+{$include cglm/clipspace/view_rh_no.inc}
+{$include cglm/clipspace/view_rh_zo.inc}
 

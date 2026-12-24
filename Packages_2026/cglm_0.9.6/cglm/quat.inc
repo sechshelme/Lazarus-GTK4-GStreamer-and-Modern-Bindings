@@ -31,6 +31,7 @@ procedure glmc_quat_lerp(from: Tversor; to_: Tversor; t: single; dest: Tversor);
 procedure glmc_quat_lerpc(from: Tversor; to_: Tversor; t: single; dest: Tversor); cdecl; external libcglm;
 procedure glmc_quat_nlerp(q: Tversor; r: Tversor; t: single; dest: Tversor); cdecl; external libcglm;
 procedure glmc_quat_slerp(q: Tversor; r: Tversor; t: single; dest: Tversor); cdecl; external libcglm;
+procedure glmc_quat_slerp_longest(q: Tversor; r: Tversor; t: single; dest: Tversor); cdecl; external libcglm;
 procedure glmc_quat_look(eye: Tvec3; ori: Tversor; dest: Tmat4); cdecl; external libcglm;
 procedure glmc_quat_for(dir: Tvec3; up: Tvec3; dest: Tversor); cdecl; external libcglm;
 procedure glmc_quat_forp(from: Tvec3; to_: Tvec3; up: Tvec3; dest: Tversor); cdecl; external libcglm;
