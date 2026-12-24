@@ -175,7 +175,6 @@ libbgfx
 libfl
 libfdt                // Geräte Tabelle
 libwacom-dev          // grafiktablett
-libcimgui             //    ImGui 
 libblkid
 libnl-genl-3
 liblodepng
@@ -232,6 +231,12 @@ libfilezilla
 libwebsockets 
 libeot
 librygel
+
+
+libcimgui             //    ImGui     libimgui-dev     
+https://github.com/cimgui/cimgui
+https://github.com/cimgui/cimplot
+https://github.com/cimgui/cimplot3d
 
 
 
@@ -533,14 +538,6 @@ apt search '\-dev' | grep '^[a-zA-Z0-9].*-dev/' | cut -d'/' -f1 | while read pkg
   apt show "$pkg"
 done
 
-# Pakete mit Abhängigkeit
-
-apt-cache rdepends libgtk-4-1 | grep lib
-apt-cache rdepends libgmp10 | grep lib
-apt-cache rdepends libgmp-dev | grep lib
-apt-cache rdepends libvirt-dev | grep lib
-apt-cache rdepends libvirt-glib-1.0-0
-
 
 
 pkcon required-by libgmp-dev
@@ -681,6 +678,9 @@ Ogre3D (mit C-Bindings):
 Horde3D
 
 
+
+
+ wget http://archive.ubuntu.com/ubuntu/pool/universe/m/mongo-c-driver/libbson-dev_1.26.0-1.1ubuntu2_amd64.deb
 
 
 
