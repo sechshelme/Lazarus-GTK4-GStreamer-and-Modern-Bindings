@@ -1,5 +1,6 @@
 {$IFDEF read_interface}
 
+procedure glmc_mat3_dup(mat: Tmat3; dest: Tmat3); inline; deprecated 'use glmc_mat3_copy';
 
 procedure glmc_mat3_copy(mat: Tmat3; dest: Tmat3); cdecl; external libcglm;
 procedure glmc_mat3_identity(mat: Tmat3); cdecl; external libcglm;
@@ -27,6 +28,9 @@ procedure glmc_mat3_make(src: Psingle; dest: Tmat3); cdecl; external libcglm;
 
 {$IFDEF read_implementation}
 
-
+procedure glmc_mat3_dup(mat: Tmat3; dest: Tmat3); inline;
+begin
+  glmc_mat3_copy(mat, dest);
+end;
 
 {$ENDIF read_implementation}

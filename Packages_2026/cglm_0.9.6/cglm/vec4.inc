@@ -63,8 +63,6 @@ procedure glmc_vec4_smoothinterpc(from: Tvec4; to_: Tvec4; t: single; dest: Tvec
 procedure glmc_vec4_cubic(s: single; dest: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_swizzle(v: Tvec4; mask: Integer; dest: Tvec4); cdecl; external libcglm;
 
-{ ext }
-
 procedure glmc_vec4_mulv(a: Tvec4; b: Tvec4; d: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_broadcast(val: single; d: Tvec4); cdecl; external libcglm;
 procedure glmc_vec4_fill(v: Tvec4; val: single); cdecl; external libcglm;

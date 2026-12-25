@@ -1,5 +1,7 @@
 {$IFDEF read_interface}
 
+procedure glmc_mat4_udup(mat: Tmat4; dest: Tmat4); inline; deprecated 'use glmc_mat4_ucopy';
+procedure glmc_mat4_dup(mat: Tmat4; dest: Tmat4); inline; deprecated 'use glmc_mat4_copy';
 
 procedure glmc_mat4_ucopy(mat: Tmat4; dest: Tmat4); cdecl; external libcglm;
 procedure glmc_mat4_copy(mat: Tmat4; dest: Tmat4); cdecl; external libcglm;
@@ -37,5 +39,14 @@ procedure glmc_mat4_make(src: Psingle; dest: Tmat4); cdecl; external libcglm;
 
 {$IFDEF read_implementation}
 
+procedure glmc_mat4_udup(mat: Tmat4; dest: Tmat4); inline;
+begin
+  glmc_mat4_ucopy(mat, dest);
+end;
+
+procedure glmc_mat4_dup(mat: Tmat4; dest: Tmat4); inline;
+begin
+  glmc_mat4_copy(mat, dest);
+end;
 
 {$ENDIF read_implementation}

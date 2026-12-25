@@ -39,6 +39,10 @@ const
 
   // ==== /usr/include/cglm/types.h
 
+  {$CODEALIGN VARMIN=16}
+  {$CODEALIGN CONSTMIN=16}
+  {$CODEALIGN RECORDMIN=16}
+
 type
   Pivec2 = ^Tivec2;
   Tivec2 = array[0..1] of longint;
