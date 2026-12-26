@@ -33,36 +33,6 @@
         <PackageName Value="LCL"/>
       </Item>
     </RequiredPackages>
-    <Units>
-      <Unit>
-        <Filename Value="project1.lpr"/>
-      </Unit>
-      <Unit>
-        <Filename Value="unit1.lfm"/>
-      </Unit>
-      <Unit>
-        <Filename Value="unit1.pas"/>
-        <ComponentName Value="Form1"/>
-        <HasResources Value="True"/>
-        <ResourceBaseClass Value="Form"/>
-        <UnitName Value="Unit1"/>
-      </Unit>
-      <Unit>
-        <Filename Value="g_declare_tools.pas"/>
-        <UnitName Value="G_DECLARE_Tools"/>
-      </Unit>
-      <Unit>
-        <Filename Value="native_tools.pas"/>
-        <UnitName Value="Native_Tools"/>
-      </Unit>
-      <Unit>
-        <Filename Value="type_native_tools.pas"/>
-        <UnitName Value="TYPE_Native_Tools"/>
-      </Unit>
-      <Unit>
-        <Filename Value="lib_const.pas"/>
-      </Unit>
-    </Units>
   </ProjectOptions>
   <CompilerOptions>
     <Version Value="11"/>

@@ -398,6 +398,7 @@ const
     (libs: 'libwebgpu_dawn'; units: 'fp_louis'),
 
     (libs: 'libavahi_libdns_sd'; units: 'fp_avahi_common'),
+    (libs: 'libcimgui'; units: 'fp_cimgui'),
 
   (libs: ' '; units: ''));
 

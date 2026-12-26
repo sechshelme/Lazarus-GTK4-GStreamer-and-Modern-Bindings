@@ -1,1517 +1,1270 @@
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/aabb2d.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/aabb2d.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/aabb2d.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/aabb2d.h	2025-02-13 20:35:16.000000000 +0100
-@@ -1,80 +1,89 @@
- /*
-  * Copyright (c), Recep Aslantas.
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-canvas-config.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-canvas-config.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-canvas-config.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-canvas-config.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,141 +1,50 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
   *
-  * MIT License (MIT), http://opensource.org/licenses/MIT
-  * Full license can be found in the LICENSE file
-  */
- 
- #ifndef cglmc_aabb2d_h
- #define cglmc_aabb2d_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
-+/* DEPRECATED! use _diag */
-+#define glmc_aabb2d_size(aabb) glmc_aabb2d_diag(aabb)
-+
-+CGLM_EXPORT
-+void
-+glmc_aabb2d_zero(vec2 aabb[2]);
-+
- CGLM_EXPORT
- void
- glmc_aabb2d_copy(vec2 aabb[2], vec2 dest[2]);
- 
- CGLM_EXPORT
- void
- glmc_aabb2d_transform(vec2 aabb[2], mat3 m, vec2 dest[2]);
- 
- CGLM_EXPORT
- void
- glmc_aabb2d_merge(vec2 aabb1[2], vec2 aabb2[2], vec2 dest[2]);
- 
- CGLM_EXPORT
- void
- glmc_aabb2d_crop(vec2 aabb[2], vec2 cropAabb[2], vec2 dest[2]);
- 
- CGLM_EXPORT
- void
- glmc_aabb2d_crop_until(vec2 aabb[2],
-                      vec2 cropAabb[2],
-                      vec2 clampAabb[2],
-                      vec2 dest[2]);
- 
- CGLM_EXPORT
- void
- glmc_aabb2d_invalidate(vec2 aabb[2]);
- 
- CGLM_EXPORT
- bool
- glmc_aabb2d_isvalid(vec2 aabb[2]);
- 
- CGLM_EXPORT
- float
--glmc_aabb2d_size(vec2 aabb[2]);
-+glmc_aabb2d_diag(vec2 aabb[2]);
-+
-+CGLM_EXPORT
-+void
-+glmc_aabb2d_sizev(vec2 aabb[2], vec2 dest);
- 
- CGLM_EXPORT
- float
- glmc_aabb2d_radius(vec2 aabb[2]);
- 
- CGLM_EXPORT
- void
- glmc_aabb2d_center(vec2 aabb[2], vec2 dest);
- 
- CGLM_EXPORT
- bool
- glmc_aabb2d_aabb(vec2 aabb[2], vec2 other[2]);
- 
- CGLM_EXPORT
- bool
- glmc_aabb2d_point(vec2 aabb[2], vec2 point);
- 
- CGLM_EXPORT
- bool
- glmc_aabb2d_contains(vec2 aabb[2], vec2 other[2]);
- 
- CGLM_EXPORT
- bool
- glmc_aabb2d_circle(vec2 aabb[2], vec3 s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_aabb2d_h */
--
--
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/box.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/box.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/box.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/box.h	2025-02-13 20:35:16.000000000 +0100
-@@ -59,21 +59,20 @@
- CGLM_EXPORT
- bool
- glmc_aabb_aabb(vec3 box[2], vec3 other[2]);
- 
- CGLM_EXPORT
- bool
- glmc_aabb_point(vec3 box[2], vec3 point);
- 
- CGLM_EXPORT
- bool
- glmc_aabb_contains(vec3 box[2], vec3 other[2]);
- 
- CGLM_EXPORT
- bool
- glmc_aabb_sphere(vec3 box[2], vec4 s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_box_h */
--
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/ivec2.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/ivec2.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/ivec2.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/ivec2.h	2025-02-13 20:35:16.000000000 +0100
-@@ -13,63 +13,83 @@
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_ivec2(int * __restrict v, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_copy(ivec2 a, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_zero(ivec2 v);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_one(ivec2 v);
- 
- CGLM_EXPORT
-+int
-+glmc_ivec2_dot(ivec2 a, ivec2 b);
-+
-+CGLM_EXPORT
-+int
-+glmc_ivec2_cross(ivec2 a, ivec2 b);
-+
-+CGLM_EXPORT
- void
- glmc_ivec2_add(ivec2 a, ivec2 b, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_adds(ivec2 v, int s, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_sub(ivec2 a, ivec2 b, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_subs(ivec2 v, int s, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_mul(ivec2 a, ivec2 b, ivec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec2_scale(ivec2 v, int s, ivec2 dest);
- 
-+CGLM_EXPORT
-+void
-+glmc_ivec2_div(ivec2 a, ivec2 b, ivec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_ivec2_divs(ivec2 v, int s, ivec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_ivec2_mod(ivec2 a, ivec2 b, ivec2 dest);
-+
- CGLM_EXPORT 
- void 
- glmc_ivec2_addadd(ivec2 a, ivec2 b, ivec2 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec2_addadds(ivec2 a, int s, ivec2 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec2_subadd(ivec2 a, ivec2 b, ivec2 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec2_subadds(ivec2 a, int s, ivec2 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec2_muladd(ivec2 a, ivec2 b, ivec2 dest);
- 
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/ivec3.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/ivec3.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/ivec3.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/ivec3.h	2025-02-13 20:35:16.000000000 +0100
-@@ -13,63 +13,87 @@
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_ivec3(ivec4 v4, ivec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_copy(ivec3 a, ivec3 dest);
- 
- CGLM_EXPORT
- void 
- glmc_ivec3_zero(ivec3 v);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_one(ivec3 v);
- 
- CGLM_EXPORT
-+int
-+glmc_ivec3_dot(ivec3 a, ivec3 b);
-+
-+CGLM_EXPORT
-+int
-+glmc_ivec3_norm2(ivec3 v);
-+
-+CGLM_EXPORT
-+int
-+glmc_ivec3_norm(ivec3 v);
-+
-+CGLM_EXPORT
- void
- glmc_ivec3_add(ivec3 a, ivec3 b, ivec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_adds(ivec3 v, int s, ivec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_sub(ivec3 a, ivec3 b, ivec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_subs(ivec3 v, int s, ivec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_mul(ivec3 a, ivec3 b, ivec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_ivec3_scale(ivec3 v, int s, ivec3 dest);
- 
-+CGLM_EXPORT
-+void
-+glmc_ivec3_div(ivec3 a, ivec3 b, ivec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_ivec3_divs(ivec3 v, int s, ivec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_ivec3_mod(ivec3 a, ivec3 b, ivec3 dest);
-+
- CGLM_EXPORT 
- void 
- glmc_ivec3_addadd(ivec3 a, ivec3 b, ivec3 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec3_addadds(ivec3 a, int s, ivec3 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec3_subadd(ivec3 a, ivec3 b, ivec3 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec3_subadds(ivec3 a, int s, ivec3 dest);
- 
- CGLM_EXPORT 
- void 
- glmc_ivec3_muladd(ivec3 a, ivec3 b, ivec3 dest);
- 
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat2.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat2.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat2.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat2.h	2025-02-13 20:35:16.000000000 +0100
-@@ -58,26 +58,26 @@
- glmc_mat2_det(mat2 mat);
- 
- CGLM_EXPORT
- void
- glmc_mat2_inv(mat2 mat, mat2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2_swap_col(mat2 mat, int col1, int col2);
- 
- CGLM_EXPORT
- void
- glmc_mat2_swap_row(mat2 mat, int row1, int row2);
- 
- CGLM_EXPORT
- float
- glmc_mat2_rmc(vec2 r, mat2 m, vec2 c);
- 
- CGLM_EXPORT
- void
--glmc_mat2_make(float * __restrict src, mat2 dest);
-+glmc_mat2_make(const float * __restrict src, mat2 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat2_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat2x3.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat2x3.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat2x3.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat2x3.h	2025-02-13 20:35:16.000000000 +0100
-@@ -6,42 +6,42 @@
-  */
- 
- #ifndef cglmc_mat2x3_h
- #define cglmc_mat2x3_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_mat2x3_copy(mat2x3 mat, mat2x3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2x3_zero(mat2x3 mat);
- 
- CGLM_EXPORT
- void
--glmc_mat2x3_make(float * __restrict src, mat2x3 dest);
-+glmc_mat2x3_make(const float * __restrict src, mat2x3 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat2x3_mul(mat2x3 m1, mat3x2 m2, mat2 dest);
-+glmc_mat2x3_mul(mat2x3 m1, mat3x2 m2, mat3 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat2x3_mulv(mat2x3 m, vec3 v, vec2 dest);
-+glmc_mat2x3_mulv(mat2x3 m, vec2 v, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2x3_transpose(mat2x3 m, mat3x2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2x3_scale(mat2x3 m, float s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat2x3_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat2x4.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat2x4.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat2x4.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat2x4.h	2025-02-13 20:35:16.000000000 +0100
-@@ -6,42 +6,42 @@
-  */
- 
- #ifndef cglmc_mat2x4_h
- #define cglmc_mat2x4_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_mat2x4_copy(mat2x4 mat, mat2x4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2x4_zero(mat2x4 mat);
- 
- CGLM_EXPORT
- void
--glmc_mat2x4_make(float * __restrict src, mat2x4 dest);
-+glmc_mat2x4_make(const float * __restrict src, mat2x4 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat2x4_mul(mat2x4 m1, mat4x2 m2, mat2 dest);
-+glmc_mat2x4_mul(mat2x4 m1, mat4x2 m2, mat4 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat2x4_mulv(mat2x4 m, vec4 v, vec2 dest);
-+glmc_mat2x4_mulv(mat2x4 m, vec2 v, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2x4_transpose(mat2x4 m, mat4x2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat2x4_scale(mat2x4 m, float s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat2x4_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat3.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat3.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat3.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat3.h	2025-02-13 20:35:16.000000000 +0100
-@@ -65,26 +65,26 @@
- glmc_mat3_det(mat3 mat);
- 
- CGLM_EXPORT
- void
- glmc_mat3_inv(mat3 mat, mat3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3_swap_col(mat3 mat, int col1, int col2);
- 
- CGLM_EXPORT
- void
- glmc_mat3_swap_row(mat3 mat, int row1, int row2);
- 
- CGLM_EXPORT
- float
- glmc_mat3_rmc(vec3 r, mat3 m, vec3 c);
- 
- CGLM_EXPORT
- void
--glmc_mat3_make(float * __restrict src, mat3 dest);
-+glmc_mat3_make(const float * __restrict src, mat3 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat3_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat3x2.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat3x2.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat3x2.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat3x2.h	2025-02-13 20:35:16.000000000 +0100
-@@ -6,42 +6,42 @@
-  */
- 
- #ifndef cglmc_mat3x2_h
- #define cglmc_mat3x2_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_mat3x2_copy(mat3x2 mat, mat3x2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3x2_zero(mat3x2 mat);
- 
- CGLM_EXPORT
- void
--glmc_mat3x2_make(float * __restrict src, mat3x2 dest);
-+glmc_mat3x2_make(const float * __restrict src, mat3x2 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat3x2_mul(mat3x2 m1, mat2x3 m2, mat3 dest);
-+glmc_mat3x2_mul(mat3x2 m1, mat2x3 m2, mat2 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat3x2_mulv(mat3x2 m, vec2 v, vec3 dest);
-+glmc_mat3x2_mulv(mat3x2 m, vec3 v, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3x2_transpose(mat3x2 m, mat2x3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3x2_scale(mat3x2 m, float s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat3x2_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat3x4.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat3x4.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat3x4.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat3x4.h	2025-02-13 20:35:16.000000000 +0100
-@@ -6,42 +6,42 @@
-  */
- 
- #ifndef cglmc_mat3x4_h
- #define cglmc_mat3x4_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_mat3x4_copy(mat3x4 mat, mat3x4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3x4_zero(mat3x4 mat);
- 
- CGLM_EXPORT
- void
--glmc_mat3x4_make(float * __restrict src, mat3x4 dest);
-+glmc_mat3x4_make(const float * __restrict src, mat3x4 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat3x4_mul(mat3x4 m1, mat4x3 m2, mat3 dest);
-+glmc_mat3x4_mul(mat3x4 m1, mat4x3 m2, mat4 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat3x4_mulv(mat3x4 m, vec4 v, vec3 dest);
-+glmc_mat3x4_mulv(mat3x4 m, vec3 v, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3x4_transpose(mat3x4 m, mat4x3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat3x4_scale(mat3x4 m, float s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat3x4_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat4.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat4.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat4.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat4.h	2025-02-13 20:35:16.000000000 +0100
-@@ -106,26 +106,26 @@
- glmc_mat4_inv_precise(mat4 mat, mat4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4_inv_fast(mat4 mat, mat4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4_swap_col(mat4 mat, int col1, int col2);
- 
- CGLM_EXPORT
- void
- glmc_mat4_swap_row(mat4 mat, int row1, int row2);
- 
- CGLM_EXPORT
- float
- glmc_mat4_rmc(vec4 r, mat4 m, vec4 c);
- 
- CGLM_EXPORT
- void
--glmc_mat4_make(float * __restrict src, mat4 dest);
-+glmc_mat4_make(const float * __restrict src, mat4 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat4x2.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat4x2.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat4x2.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat4x2.h	2025-02-13 20:35:16.000000000 +0100
-@@ -6,42 +6,42 @@
-  */
- 
- #ifndef cglmc_mat4x2_h
- #define cglmc_mat4x2_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_mat4x2_copy(mat4x2 mat, mat4x2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4x2_zero(mat4x2 mat);
- 
- CGLM_EXPORT
- void
--glmc_mat4x2_make(float * __restrict src, mat4x2 dest);
-+glmc_mat4x2_make(const float * __restrict src, mat4x2 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat4x2_mul(mat4x2 m1, mat2x4 m2, mat4 dest);
-+glmc_mat4x2_mul(mat4x2 m1, mat2x4 m2, mat2 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat4x2_mulv(mat4x2 m, vec2 v, vec4 dest);
-+glmc_mat4x2_mulv(mat4x2 m, vec4 v, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4x2_transpose(mat4x2 m, mat2x4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4x2_scale(mat4x2 m, float s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat4x2_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat4x3.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat4x3.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/mat4x3.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/mat4x3.h	2025-02-13 20:35:16.000000000 +0100
-@@ -6,42 +6,42 @@
-  */
- 
- #ifndef cglmc_mat4x3_h
- #define cglmc_mat4x3_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_mat4x3_copy(mat4x3 mat, mat4x3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4x3_zero(mat4x3 mat);
- 
- CGLM_EXPORT
- void
--glmc_mat4x3_make(float * __restrict src, mat4x3 dest);
-+glmc_mat4x3_make(const float * __restrict src, mat4x3 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat4x3_mul(mat4x3 m1, mat3x4 m2, mat4 dest);
-+glmc_mat4x3_mul(mat4x3 m1, mat3x4 m2, mat3 dest);
- 
- CGLM_EXPORT
- void
--glmc_mat4x3_mulv(mat4x3 m, vec3 v, vec4 dest);
-+glmc_mat4x3_mulv(mat4x3 m, vec4 v, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4x3_transpose(mat4x3 m, mat3x4 dest);
- 
- CGLM_EXPORT
- void
- glmc_mat4x3_scale(mat4x3 m, float s);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_mat4x3_h */
-Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call: noise.h.
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/project.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/project.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/project.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/project.h	2025-02-13 20:35:16.000000000 +0100
-@@ -20,22 +20,20 @@
- CGLM_EXPORT
- void
- glmc_unproject(vec3 pos, mat4 m, vec4 vp, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_project(vec3 pos, mat4 m, vec4 vp, vec3 dest);
- 
- CGLM_EXPORT
- float
- glmc_project_z(vec3 pos, mat4 m);
- 
- CGLM_EXPORT
- void
- glmc_pickmatrix(vec2 center, vec2 size, vec4 vp, mat4 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_project_h */
--
--
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/quat.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/quat.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/quat.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/quat.h	2025-02-13 20:35:16.000000000 +0100
-@@ -118,54 +118,58 @@
- glmc_quat_mat3t(versor q, mat3 dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_lerp(versor from, versor to, float t, versor dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_lerpc(versor from, versor to, float t, versor dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_nlerp(versor q, versor r, float t, versor dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_slerp(versor q, versor r, float t, versor dest);
- 
- CGLM_EXPORT
- void
-+glmc_quat_slerp_longest(versor q, versor r, float t, versor dest);
-+
-+CGLM_EXPORT
-+void
- glmc_quat_look(vec3 eye, versor ori, mat4 dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_for(vec3 dir, vec3 up, versor dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_forp(vec3 from, vec3 to, vec3 up, versor dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_rotatev(versor from, vec3 to, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_rotate(mat4 m, versor q, mat4 dest);
- 
- CGLM_EXPORT
- void
- glmc_quat_rotate_at(mat4 model, versor q, vec3 pivot);
- 
- CGLM_EXPORT
- void
- glmc_quat_rotate_atm(mat4 m, versor q, vec3 pivot);
- 
- CGLM_EXPORT
- void
--glmc_quat_make(float * __restrict src, versor dest);
-+glmc_quat_make(const float * __restrict src, versor dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_quat_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/ray.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/ray.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/ray.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/ray.h	2025-02-13 20:35:16.000000000 +0100
-@@ -3,25 +3,37 @@
+  * This file is part of Chafa, a program that shows pictures on text terminals.
   *
-  * MIT License (MIT), http://opensource.org/licenses/MIT
-  * Full license can be found in the LICENSE file
-  */
- 
- #ifndef cglmc_ray_h
- #define cglmc_ray_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- #include "../cglm.h"
- 
- CGLM_EXPORT
- bool
- glmc_ray_triangle(vec3   origin,
-                   vec3   direction,
-                   vec3   v0,
-                   vec3   v1,
-                   vec3   v2,
-                   float *d);
--    
-+
-+CGLM_EXPORT
-+bool
-+glmc_ray_sphere(vec3 origin,
-+                vec3 dir,
-+                vec4 s,
-+                float * __restrict t1,
-+                float * __restrict t2);
-+
-+CGLM_EXPORT
-+void
-+glmc_ray_at(vec3 orig, vec3 dir, float t, vec3 point);
-+
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_ray_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/vec2.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/vec2.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/vec2.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/vec2.h	2025-02-13 20:35:16.000000000 +0100
-@@ -2,40 +2,52 @@
-  * Copyright (c), Recep Aslantas.
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
   *
-  * MIT License (MIT), http://opensource.org/licenses/MIT
-  * Full license can be found in the LICENSE file
-  */
- 
- #ifndef cglmc_vec2_h
- #define cglmc_vec2_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- CGLM_EXPORT
- void
- glmc_vec2(float * __restrict v, vec2 dest);
- 
- CGLM_EXPORT
- void
-+glmc_vec2_fill(vec2 v, float val);
-+
-+CGLM_EXPORT
-+bool
-+glmc_vec2_eq(vec2 v, float val);
-+
-+CGLM_EXPORT
-+bool
-+glmc_vec2_eqv(vec2 a, vec2 b);
-+
-+CGLM_EXPORT
-+void
- glmc_vec2_copy(vec2 a, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec2_zero(vec2 v);
- 
- CGLM_EXPORT
- void
- glmc_vec2_one(vec2 v);
- 
- CGLM_EXPORT
- float
- glmc_vec2_dot(vec2 a, vec2 b);
- 
- CGLM_EXPORT
- float
- glmc_vec2_cross(vec2 a, vec2 b);
- 
- CGLM_EXPORT
- float
-@@ -162,42 +174,78 @@
- glmc_vec2_distance(vec2 a, vec2 b);
- 
- CGLM_EXPORT
- void
- glmc_vec2_maxv(vec2 a, vec2 b, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec2_minv(vec2 a, vec2 b, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec2_clamp(vec2 v, float minval, float maxval);
- 
- CGLM_EXPORT
- void
- glmc_vec2_abs(vec2 v, vec2 dest);
- 
- CGLM_EXPORT
- void
-+glmc_vec2_fract(vec2 v, vec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec2_floor(vec2 v, vec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec2_mods(vec2 v, float s, vec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec2_swizzle(vec2 v, int mask, vec2 dest);
-+
-+CGLM_EXPORT
-+void
- glmc_vec2_lerp(vec2 from, vec2 to, float t, vec2 dest);
- 
- CGLM_EXPORT
- void
-+glmc_vec2_step(vec2 edge, vec2 x, vec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec2_steps(float edge, vec2 x, vec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec2_stepr(vec2 edge, float x, vec2 dest);
-+
-+CGLM_EXPORT
-+void
- glmc_vec2_complex_mul(vec2 a, vec2 b, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec2_complex_div(vec2 a, vec2 b, vec2 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec2_complex_conjugate(vec2 a, vec2 dest);
- 
- CGLM_EXPORT
- void
--glmc_vec2_make(float * __restrict src, vec2 dest);
-+glmc_vec2_make(const float * __restrict src, vec2 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec2_reflect(vec2 v, vec2 n, vec2 dest);
-+
-+CGLM_EXPORT
-+bool
-+glmc_vec2_refract(vec2 v, vec2 n, float eta, vec2 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_vec2_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/vec3.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/vec3.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/vec3.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/vec3.h	2025-02-13 20:35:16.000000000 +0100
-@@ -2,77 +2,78 @@
-  * Copyright (c), Recep Aslantas.
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
   *
-  * MIT License (MIT), http://opensource.org/licenses/MIT
-  * Full license can be found in the LICENSE file
-  */
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
  
- #ifndef cglmc_vec3_h
- #define cglmc_vec3_h
- #ifdef __cplusplus
- extern "C" {
+ #ifndef __CHAFA_CANVAS_CONFIG_H__
+ #define __CHAFA_CANVAS_CONFIG_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+ # error "Only <chafa.h> can be included directly."
  #endif
  
- #include "../cglm.h"
+ #include <chafa-symbol-map.h>
  
- /* DEPRECATED! use _copy, _ucopy versions */
- #define glmc_vec_dup(v, dest)          glmc_vec3_copy(v, dest)
- #define glmc_vec3_flipsign(v)          glmc_vec3_negate(v)
- #define glmc_vec3_flipsign_to(v, dest) glmc_vec3_negate_to(v, dest)
- #define glmc_vec3_inv(v)               glmc_vec3_negate(v)
- #define glmc_vec3_inv_to(v, dest)      glmc_vec3_negate_to(v, dest)
-+#define glmc_vec3_step_uni(edge, x, dest) glmc_vec3_steps(edge, x, dest);
+ G_BEGIN_DECLS
  
- CGLM_EXPORT
- void
- glmc_vec3(vec4 v4, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec3_copy(vec3 a, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec3_zero(vec3 v);
- 
- CGLM_EXPORT
- void
- glmc_vec3_one(vec3 v);
- 
- CGLM_EXPORT
- float
- glmc_vec3_dot(vec3 a, vec3 b);
- 
- CGLM_EXPORT
- void
- glmc_vec3_cross(vec3 a, vec3 b, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec3_crossn(vec3 a, vec3 b, vec3 dest);
- 
- CGLM_EXPORT
- float
- glmc_vec3_norm(vec3 v);
- 
- CGLM_EXPORT
- float
- glmc_vec3_norm2(vec3 v);
--    
-+
- CGLM_EXPORT
- float
- glmc_vec3_norm_one(vec3 v);
- 
- CGLM_EXPORT
- float
- glmc_vec3_norm_inf(vec3 v);
- 
- CGLM_EXPORT
- void
- glmc_vec3_normalize_to(vec3 v, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec3_normalize(vec3 v);
- 
- CGLM_EXPORT
- void
- glmc_vec3_add(vec3 a, vec3 b, vec3 dest);
- 
-@@ -194,95 +195,95 @@
- 
- CGLM_EXPORT
- float
- glmc_vec3_distance(vec3 a, vec3 b);
- 
- CGLM_EXPORT
- void
- glmc_vec3_maxv(vec3 a, vec3 b, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec3_minv(vec3 a, vec3 b, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec3_clamp(vec3 v, float minVal, float maxVal);
- 
- CGLM_EXPORT
- void
- glmc_vec3_ortho(vec3 v, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_lerp(vec3 from, vec3 to, float t, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_lerpc(vec3 from, vec3 to, float t, vec3 dest);
--    
-+
- CGLM_INLINE
- void
- glmc_vec3_mix(vec3 from, vec3 to, float t, vec3 dest) {
-   glmc_vec3_lerp(from, to, t, dest);
- }
- 
- CGLM_INLINE
- void
- glmc_vec3_mixc(vec3 from, vec3 to, float t, vec3 dest) {
-   glmc_vec3_lerpc(from, to, t, dest);
- }
--    
--CGLM_EXPORT
--void
--glmc_vec3_step_uni(float edge, vec3 x, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_step(vec3 edge, vec3 x, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_smoothstep_uni(float edge0, float edge1, vec3 x, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_smoothstep(vec3 edge0, vec3 edge1, vec3 x, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_smoothinterp(vec3 from, vec3 to, float t, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_smoothinterpc(vec3 from, vec3 to, float t, vec3 dest);
- 
-+CGLM_EXPORT
-+void
-+glmc_vec3_swizzle(vec3 v, int mask, vec3 dest);
-+
- /* ext */
- 
- CGLM_EXPORT
- void
- glmc_vec3_mulv(vec3 a, vec3 b, vec3 d);
- 
- CGLM_EXPORT
- void
- glmc_vec3_broadcast(float val, vec3 d);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_fill(vec3 v, float val);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_eq(vec3 v, float val);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_eq_eps(vec3 v, float val);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_eq_all(vec3 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_eqv(vec3 a, vec3 b);
- 
-@@ -296,45 +297,73 @@
- 
- CGLM_EXPORT
- float
- glmc_vec3_min(vec3 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_isnan(vec3 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_isinf(vec3 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec3_isvalid(vec3 v);
- 
- CGLM_EXPORT
- void
- glmc_vec3_sign(vec3 v, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_abs(vec3 v, vec3 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec3_fract(vec3 v, vec3 dest);
--    
-+
-+CGLM_EXPORT
-+void
-+glmc_vec3_floor(vec3 v, vec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec3_mods(vec3 v, float s, vec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec3_steps(float edge, vec3 x, vec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec3_stepr(vec3 edge, float x, vec3 dest);
-+
- CGLM_EXPORT
- float
- glmc_vec3_hadd(vec3 v);
- 
- CGLM_EXPORT
- void
- glmc_vec3_sqrt(vec3 v, vec3 dest);
- 
- CGLM_EXPORT
- void
--glmc_vec3_make(float * __restrict src, vec3 dest);
-+glmc_vec3_make(const float * __restrict src, vec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec3_faceforward(vec3 n, vec3 v, vec3 nref, vec3 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec3_reflect(vec3 v, vec3 n, vec3 dest);
-+
-+CGLM_EXPORT
-+bool
-+glmc_vec3_refract(vec3 v, vec3 n, float eta, vec3 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_vec3_h */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/vec4.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/vec4.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/cglm_0.9.2/C-include/cglm/call/vec4.h	2023-12-31 11:49:06.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/cglm_0.9.6/C-include/cglm/call/vec4.h	2025-02-13 20:35:16.000000000 +0100
-@@ -3,77 +3,78 @@
-  *
-  * MIT License (MIT), http://opensource.org/licenses/MIT
-  * Full license can be found in the LICENSE file
-  */
- 
- #ifndef cglmc_vec4_h
- #define cglmc_vec4_h
- #ifdef __cplusplus
- extern "C" {
- #endif
- 
- #include "../cglm.h"
- 
- /* DEPRECATED! use _copy, _ucopy versions */
- #define glmc_vec4_dup3(v, dest)         glmc_vec4_copy3(v, dest)
- #define glmc_vec4_dup(v, dest)          glmc_vec4_copy(v, dest)
- #define glmc_vec4_flipsign(v)           glmc_vec4_negate(v)
- #define glmc_vec4_flipsign_to(v, dest)  glmc_vec4_negate_to(v, dest)
- #define glmc_vec4_inv(v)                glmc_vec4_negate(v)
- #define glmc_vec4_inv_to(v, dest)       glmc_vec4_negate_to(v, dest)
-+#define glmc_vec4_step_uni(edge, x, dest) glmc_vec4_steps(edge, x, dest)
- 
- CGLM_EXPORT
- void
- glmc_vec4(vec3 v3, float last, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_zero(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_one(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_copy3(vec4 v, vec3 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_copy(vec4 v, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_ucopy(vec4 v, vec4 dest);
- 
- CGLM_EXPORT
- float
- glmc_vec4_dot(vec4 a, vec4 b);
- 
- CGLM_EXPORT
- float
- glmc_vec4_norm(vec4 v);
- 
- CGLM_EXPORT
- float
- glmc_vec4_norm2(vec4 v);
--    
-+
- CGLM_EXPORT
- float
- glmc_vec4_norm_one(vec4 v);
- 
- CGLM_EXPORT
- float
- glmc_vec4_norm_inf(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_normalize_to(vec4 v, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_normalize(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_add(vec4 a, vec4 b, vec4 dest);
- 
-@@ -147,119 +148,119 @@
- 
- CGLM_EXPORT
- void
- glmc_vec4_mulsubs(vec4 a, float s, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_maxsub(vec4 a, vec4 b, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_minsub(vec4 a, vec4 b, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_negate(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_negate_to(vec4 v, vec4 dest);
--    
-+
- CGLM_EXPORT
- float
- glmc_vec4_distance(vec4 a, vec4 b);
--    
-+
- CGLM_EXPORT
- float
- glmc_vec4_distance2(vec4 a, vec4 b);
- 
- CGLM_EXPORT
- void
- glmc_vec4_maxv(vec4 a, vec4 b, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_minv(vec4 a, vec4 b, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_clamp(vec4 v, float minVal, float maxVal);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_lerp(vec4 from, vec4 to, float t, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_lerpc(vec4 from, vec4 to, float t, vec4 dest);
--    
-+
- CGLM_INLINE
- void
- glmc_vec4_mix(vec4 from, vec4 to, float t, vec4 dest) {
-   glmc_vec4_lerp(from, to, t, dest);
- }
- 
- CGLM_INLINE
- void
- glmc_vec4_mixc(vec4 from, vec4 to, float t, vec4 dest) {
-   glmc_vec4_lerpc(from, to, t, dest);
- }
--    
--CGLM_EXPORT
--void
--glmc_vec4_step_uni(float edge, vec4 x, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_step(vec4 edge, vec4 x, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_smoothstep_uni(float edge0, float edge1, vec4 x, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_smoothstep(vec4 edge0, vec4 edge1, vec4 x, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_smoothinterp(vec4 from, vec4 to, float t, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_smoothinterpc(vec4 from, vec4 to, float t, vec4 dest);
- 
- CGLM_EXPORT
- void
- glmc_vec4_cubic(float s, vec4 dest);
- 
-+CGLM_EXPORT
-+void
-+glmc_vec4_swizzle(vec4 v, int mask, vec4 dest);
-+
- /* ext */
- 
- CGLM_EXPORT
- void
- glmc_vec4_mulv(vec4 a, vec4 b, vec4 d);
- 
- CGLM_EXPORT
- void
- glmc_vec4_broadcast(float val, vec4 d);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_fill(vec4 v, float val);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_eq(vec4 v, float val);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_eq_eps(vec4 v, float val);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_eq_all(vec4 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_eqv(vec4 a, vec4 b);
- 
-@@ -273,46 +274,69 @@
- 
- CGLM_EXPORT
- float
- glmc_vec4_min(vec4 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_isnan(vec4 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_isinf(vec4 v);
- 
- CGLM_EXPORT
- bool
- glmc_vec4_isvalid(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_sign(vec4 v, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_abs(vec4 v, vec4 dest);
--    
-+
- CGLM_EXPORT
- void
- glmc_vec4_fract(vec4 v, vec4 dest);
--    
-+
-+CGLM_EXPORT
-+void
-+glmc_vec4_floor(vec4 v, vec4 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec4_mods(vec4 v, float s, vec4 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec4_steps(float edge, vec4 x, vec4 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec4_stepr(vec4 edge, float x, vec4 dest);
-+
- CGLM_EXPORT
- float
- glmc_vec4_hadd(vec4 v);
- 
- CGLM_EXPORT
- void
- glmc_vec4_sqrt(vec4 v, vec4 dest);
- 
- CGLM_EXPORT
- void
--glmc_vec4_make(float * __restrict src, vec4 dest);
-+glmc_vec4_make(const float * __restrict src, vec4 dest);
-+
-+CGLM_EXPORT
-+void
-+glmc_vec4_reflect(vec4 v, vec4 n, vec4 dest);
-+
-+CGLM_EXPORT
-+bool
-+glmc_vec4_refract(vec4 v, vec4 n, float eta, vec4 dest);
- 
- #ifdef __cplusplus
- }
- #endif
- #endif /* cglmc_vec4_h */
+-/* Color extractor */
 -
+-typedef enum
+-{
+-    CHAFA_COLOR_EXTRACTOR_AVERAGE,
+-    CHAFA_COLOR_EXTRACTOR_MEDIAN,
+-
+-    CHAFA_COLOR_EXTRACTOR_MAX
+-}
+-ChafaColorExtractor;
+-
+-/* Color spaces */
+-
+-typedef enum
+-{
+-    CHAFA_COLOR_SPACE_RGB,
+-    CHAFA_COLOR_SPACE_DIN99D,
+-
+-    CHAFA_COLOR_SPACE_MAX
+-}
+-ChafaColorSpace;
+-
+-/* Canvas modes */
+-
+-typedef enum
+-{
+-    CHAFA_CANVAS_MODE_TRUECOLOR,
+-    CHAFA_CANVAS_MODE_INDEXED_256,
+-    CHAFA_CANVAS_MODE_INDEXED_240,
+-    CHAFA_CANVAS_MODE_INDEXED_16,
+-    CHAFA_CANVAS_MODE_FGBG_BGFG,
+-    CHAFA_CANVAS_MODE_FGBG,
+-    CHAFA_CANVAS_MODE_INDEXED_8,
+-    CHAFA_CANVAS_MODE_INDEXED_16_8,
+-
+-    CHAFA_CANVAS_MODE_MAX
+-}
+-ChafaCanvasMode;
+-
+-/* Dither modes */
+-
+-typedef enum
+-{
+-    CHAFA_DITHER_MODE_NONE,
+-    CHAFA_DITHER_MODE_ORDERED,
+-    CHAFA_DITHER_MODE_DIFFUSION,
+-
+-    CHAFA_DITHER_MODE_MAX
+-}
+-ChafaDitherMode;
+-
+-/* Pixel modes */
+-
+-typedef enum
+-{
+-    CHAFA_PIXEL_MODE_SYMBOLS,
+-    CHAFA_PIXEL_MODE_SIXELS,
+-    CHAFA_PIXEL_MODE_KITTY,
+-    CHAFA_PIXEL_MODE_ITERM2,
+-
+-    CHAFA_PIXEL_MODE_MAX
+-}
+-ChafaPixelMode;
+-
+-/* Sequence optimization flags. When enabled, these may produce more compact
+- * output at the cost of reduced compatibility and increased CPU use. Output
+- * quality is unaffected. */
+-
+-typedef enum
+-{
+-    CHAFA_OPTIMIZATION_REUSE_ATTRIBUTES = (1 << 0),
+-    CHAFA_OPTIMIZATION_SKIP_CELLS = (1 << 1),
+-    CHAFA_OPTIMIZATION_REPEAT_CELLS = (1 << 2),
+-
+-    CHAFA_OPTIMIZATION_NONE = 0,
+-    CHAFA_OPTIMIZATION_ALL = 0x7fffffff
+-}
+-ChafaOptimizations;
+-
+-/* Passthrough modes */
+-
+-typedef enum
+-{
+-    CHAFA_PASSTHROUGH_NONE,
+-    CHAFA_PASSTHROUGH_SCREEN,
+-    CHAFA_PASSTHROUGH_TMUX,
+-
+-    CHAFA_PASSTHROUGH_MAX
+-}
+-ChafaPassthrough;
+-
+ /* Canvas config */
+ 
+ typedef struct ChafaCanvasConfig ChafaCanvasConfig;
+ 
+ CHAFA_AVAILABLE_IN_ALL
+ ChafaCanvasConfig *chafa_canvas_config_new (void);
+ CHAFA_AVAILABLE_IN_ALL
+ ChafaCanvasConfig *chafa_canvas_config_copy (const ChafaCanvasConfig *config);
+ CHAFA_AVAILABLE_IN_ALL
+ void chafa_canvas_config_ref (ChafaCanvasConfig *config);
+ CHAFA_AVAILABLE_IN_ALL
+ void chafa_canvas_config_unref (ChafaCanvasConfig *config);
+ 
+ CHAFA_AVAILABLE_IN_ALL
+ void chafa_canvas_config_get_geometry (const ChafaCanvasConfig *config, gint *width_out, gint *height_out);
+ CHAFA_AVAILABLE_IN_ALL
+ void chafa_canvas_config_set_geometry (ChafaCanvasConfig *config, gint width, gint height);
+ 
+ CHAFA_AVAILABLE_IN_1_4
+ void chafa_canvas_config_get_cell_geometry (const ChafaCanvasConfig *config, gint *cell_width_out, gint *cell_height_out);
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-canvas.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-canvas.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-canvas.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-canvas.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_CANVAS_H__
+ #define __CHAFA_CANVAS_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-common.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-common.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-common.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-common.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_COMMON_H__
+ #define __CHAFA_COMMON_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+@@ -96,23 +96,177 @@
+  * @CHAFA_TUCK_FIT: Resize element to fit the area, preserving its aspect ratio by adding padding.
+  * @CHAFA_TUCK_SHRINK_TO_FIT: Like @CHAFA_TUCK_FIT, but prohibit enlargement.
+  * @CHAFA_TUCK_MAX: Last supported tucking policy, plus one.
+  *
+  * Resizing options when placing an element within an area. Usually used in conjunction
+  * with #ChafaAlign to control the padding.
+  *
+  * Since: 1.14
+  **/
+ 
+ typedef enum
+ {
+     CHAFA_TUCK_STRETCH,
+     CHAFA_TUCK_FIT,
+     CHAFA_TUCK_SHRINK_TO_FIT,
+ 
+     CHAFA_TUCK_MAX
+ }
+ ChafaTuck;
+ 
++/* Color extractor */
++
++/**
++ * ChafaColorExtractor:
++ * @CHAFA_COLOR_EXTRACTOR_AVERAGE: Use the average colors of each symbol's coverage area.
++ * @CHAFA_COLOR_EXTRACTOR_MEDIAN: Use the median colors of each symbol's coverage area.
++ * @CHAFA_COLOR_EXTRACTOR_MAX: Last supported color extractor plus one.
++ **/
++
++typedef enum
++{
++    CHAFA_COLOR_EXTRACTOR_AVERAGE,
++    CHAFA_COLOR_EXTRACTOR_MEDIAN,
++
++    CHAFA_COLOR_EXTRACTOR_MAX
++}
++ChafaColorExtractor;
++
++/* Color spaces */
++
++/**
++ * ChafaColorSpace:
++ * @CHAFA_COLOR_SPACE_RGB: RGB color space. Fast but imprecise.
++ * @CHAFA_COLOR_SPACE_DIN99D: DIN99d color space. Slower, but good perceptual color precision.
++ * @CHAFA_COLOR_SPACE_MAX: Last supported color space plus one.
++ **/
++
++typedef enum
++{
++    CHAFA_COLOR_SPACE_RGB,
++    CHAFA_COLOR_SPACE_DIN99D,
++
++    CHAFA_COLOR_SPACE_MAX
++}
++ChafaColorSpace;
++
++/* Dither modes */
++
++/**
++ * ChafaDitherMode:
++ * @CHAFA_DITHER_MODE_NONE: No dithering.
++ * @CHAFA_DITHER_MODE_ORDERED: Ordered dithering (Bayer or similar).
++ * @CHAFA_DITHER_MODE_DIFFUSION: Error diffusion dithering (Floyd-Steinberg or similar).
++ * @CHAFA_DITHER_MODE_NOISE: Noise pattern dithering (blue noise or similar).
++ * @CHAFA_DITHER_MODE_MAX: Last supported dither mode plus one.
++ **/
++
++typedef enum
++{
++    CHAFA_DITHER_MODE_NONE,
++    CHAFA_DITHER_MODE_ORDERED,
++    CHAFA_DITHER_MODE_DIFFUSION,
++    CHAFA_DITHER_MODE_NOISE,
++
++    CHAFA_DITHER_MODE_MAX
++}
++ChafaDitherMode;
++
++/* Sequence optimization flags. When enabled, these may produce more compact
++ * output at the cost of reduced compatibility and increased CPU use. Output
++ * quality is unaffected. */
++
++/**
++ * ChafaOptimizations:
++ * @CHAFA_OPTIMIZATION_REUSE_ATTRIBUTES: Suppress redundant SGR control sequences.
++ * @CHAFA_OPTIMIZATION_SKIP_CELLS: Reserved for future use.
++ * @CHAFA_OPTIMIZATION_REPEAT_CELLS: Use REP sequence to compress repeated runs of similar cells.
++ * @CHAFA_OPTIMIZATION_NONE: All optimizations disabled.
++ * @CHAFA_OPTIMIZATION_ALL: All optimizations enabled.
++ **/
++
++typedef enum
++{
++    CHAFA_OPTIMIZATION_REUSE_ATTRIBUTES = (1 << 0),
++    CHAFA_OPTIMIZATION_SKIP_CELLS = (1 << 1),
++    CHAFA_OPTIMIZATION_REPEAT_CELLS = (1 << 2),
++
++    CHAFA_OPTIMIZATION_NONE = 0,
++    CHAFA_OPTIMIZATION_ALL = 0x7fffffff
++}
++ChafaOptimizations;
++
++/* Canvas modes */
++
++/**
++ * ChafaCanvasMode:
++ * @CHAFA_CANVAS_MODE_TRUECOLOR: Truecolor.
++ * @CHAFA_CANVAS_MODE_INDEXED_256: 256 colors.
++ * @CHAFA_CANVAS_MODE_INDEXED_240: 256 colors, but avoid using the lower 16 whose values vary between terminal environments.
++ * @CHAFA_CANVAS_MODE_INDEXED_16: 16 colors using the aixterm ANSI extension.
++ * @CHAFA_CANVAS_MODE_INDEXED_16_8: 16 FG colors (8 of which enabled with bold/bright) and 8 BG colors.
++ * @CHAFA_CANVAS_MODE_INDEXED_8: 8 colors, compatible with original ANSI X3.64.
++ * @CHAFA_CANVAS_MODE_FGBG_BGFG: Default foreground and background colors, plus inversion.
++ * @CHAFA_CANVAS_MODE_FGBG: Default foreground and background colors. No ANSI codes will be used.
++ * @CHAFA_CANVAS_MODE_MAX: Last supported canvas mode plus one.
++ **/
++
++typedef enum
++{
++    CHAFA_CANVAS_MODE_TRUECOLOR,
++    CHAFA_CANVAS_MODE_INDEXED_256,
++    CHAFA_CANVAS_MODE_INDEXED_240,
++    CHAFA_CANVAS_MODE_INDEXED_16,
++    CHAFA_CANVAS_MODE_FGBG_BGFG,
++    CHAFA_CANVAS_MODE_FGBG,
++    CHAFA_CANVAS_MODE_INDEXED_8,
++    CHAFA_CANVAS_MODE_INDEXED_16_8,
++
++    CHAFA_CANVAS_MODE_MAX
++}
++ChafaCanvasMode;
++
++/* Pixel modes */
++
++/**
++ * ChafaPixelMode:
++ * @CHAFA_PIXEL_MODE_SYMBOLS: Pixel data is approximated using character symbols ("ANSI art").
++ * @CHAFA_PIXEL_MODE_SIXELS: Pixel data is encoded as sixels.
++ * @CHAFA_PIXEL_MODE_KITTY: Pixel data is encoded using the Kitty terminal protocol.
++ * @CHAFA_PIXEL_MODE_ITERM2: Pixel data is encoded using the iTerm2 terminal protocol.
++ * @CHAFA_PIXEL_MODE_MAX: Last supported pixel mode plus one.
++ **/
++
++typedef enum
++{
++    CHAFA_PIXEL_MODE_SYMBOLS,
++    CHAFA_PIXEL_MODE_SIXELS,
++    CHAFA_PIXEL_MODE_KITTY,
++    CHAFA_PIXEL_MODE_ITERM2,
++
++    CHAFA_PIXEL_MODE_MAX
++}
++ChafaPixelMode;
++
++/* Passthrough modes */
++
++/**
++ * ChafaPassthrough:
++ * @CHAFA_PASSTHROUGH_NONE: No passthrough guards will be used.
++ * @CHAFA_PASSTHROUGH_SCREEN: Passthrough guards for GNU Screen will be used.
++ * @CHAFA_PASSTHROUGH_TMUX: Passthrough guards for tmux will be used.
++ * @CHAFA_PASSTHROUGH_MAX: Last supported passthrough mode plus one.
++ **/
++
++typedef enum
++{
++    CHAFA_PASSTHROUGH_NONE,
++    CHAFA_PASSTHROUGH_SCREEN,
++    CHAFA_PASSTHROUGH_TMUX,
++
++    CHAFA_PASSTHROUGH_MAX
++}
++ChafaPassthrough;
++
+ G_END_DECLS
+ 
+ #endif /* __CHAFA_COMMON_H__ */
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-features.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-features.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-features.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-features.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_FEATURES_H__
+ #define __CHAFA_FEATURES_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-frame.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-frame.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-frame.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-frame.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,51 +1,51 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_FRAME_H__
+ #define __CHAFA_FRAME_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+ # error "Only <chafa.h> can be included directly."
+ #endif
+ 
+ G_BEGIN_DECLS
+ 
+ typedef struct ChafaFrame ChafaFrame;
+ 
+ CHAFA_AVAILABLE_IN_1_14
+ ChafaFrame *chafa_frame_new (gconstpointer data,
+                              ChafaPixelType pixel_type,
+                              gint width, gint height, gint rowstride);
+ CHAFA_AVAILABLE_IN_1_14
+ ChafaFrame *chafa_frame_new_steal (gpointer data,
+                                    ChafaPixelType pixel_type,
+                                    gint width, gint height, gint rowstride);
+ CHAFA_AVAILABLE_IN_1_14
+-ChafaFrame *chafa_frame_new_borrow (gpointer data,
++ChafaFrame *chafa_frame_new_borrow (gconstpointer data,
+                                     ChafaPixelType pixel_type,
+                                     gint width, gint height, gint rowstride);
+ 
+ CHAFA_AVAILABLE_IN_1_14
+ void chafa_frame_ref (ChafaFrame *frame);
+ CHAFA_AVAILABLE_IN_1_14
+ void chafa_frame_unref (ChafaFrame *frame);
+ 
+ G_END_DECLS
+ 
+ #endif /* __CHAFA_FRAME_H__ */
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_H__
+ #define __CHAFA_H__
+ #define __CHAFA_H_INSIDE__
+ 
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-image.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-image.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-image.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-image.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_IMAGE_H__
+ #define __CHAFA_IMAGE_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-placement.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-placement.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-placement.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-placement.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_PLACEMENT_H__
+ #define __CHAFA_PLACEMENT_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-symbol-map.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-symbol-map.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-symbol-map.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-symbol-map.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_SYMBOL_MAP_H__
+ #define __CHAFA_SYMBOL_MAP_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+@@ -44,40 +44,41 @@
+     CHAFA_SYMBOL_TAG_HHALF       = (1 <<  8),
+     CHAFA_SYMBOL_TAG_VHALF       = (1 <<  9),
+     CHAFA_SYMBOL_TAG_HALF        = ((CHAFA_SYMBOL_TAG_HHALF) | (CHAFA_SYMBOL_TAG_VHALF)),
+     CHAFA_SYMBOL_TAG_INVERTED    = (1 << 10),
+     CHAFA_SYMBOL_TAG_BRAILLE     = (1 << 11),
+     CHAFA_SYMBOL_TAG_TECHNICAL   = (1 << 12),
+     CHAFA_SYMBOL_TAG_GEOMETRIC   = (1 << 13),
+     CHAFA_SYMBOL_TAG_ASCII       = (1 << 14),
+     CHAFA_SYMBOL_TAG_ALPHA       = (1 << 15),
+     CHAFA_SYMBOL_TAG_DIGIT       = (1 << 16),
+     CHAFA_SYMBOL_TAG_ALNUM       = CHAFA_SYMBOL_TAG_ALPHA | CHAFA_SYMBOL_TAG_DIGIT,
+     CHAFA_SYMBOL_TAG_NARROW      = (1 << 17),
+     CHAFA_SYMBOL_TAG_WIDE        = (1 << 18),
+     CHAFA_SYMBOL_TAG_AMBIGUOUS   = (1 << 19),
+     CHAFA_SYMBOL_TAG_UGLY        = (1 << 20),
+     CHAFA_SYMBOL_TAG_LEGACY      = (1 << 21),
+     CHAFA_SYMBOL_TAG_SEXTANT     = (1 << 22),
+     CHAFA_SYMBOL_TAG_WEDGE       = (1 << 23),
+     CHAFA_SYMBOL_TAG_LATIN       = (1 << 24),
+     CHAFA_SYMBOL_TAG_IMPORTED    = (1 << 25),
++    CHAFA_SYMBOL_TAG_OCTANT      = (1 << 26),
+     CHAFA_SYMBOL_TAG_EXTRA       = (1 << 30),
+     CHAFA_SYMBOL_TAG_BAD         = CHAFA_SYMBOL_TAG_AMBIGUOUS | CHAFA_SYMBOL_TAG_UGLY,
+     CHAFA_SYMBOL_TAG_ALL         = ~(CHAFA_SYMBOL_TAG_EXTRA | CHAFA_SYMBOL_TAG_BAD)
+ }
+ ChafaSymbolTags;
+ 
+ typedef struct ChafaSymbolMap ChafaSymbolMap;
+ 
+ CHAFA_AVAILABLE_IN_ALL
+ ChafaSymbolMap *chafa_symbol_map_new (void);
+ CHAFA_AVAILABLE_IN_ALL
+ ChafaSymbolMap *chafa_symbol_map_copy (const ChafaSymbolMap *symbol_map);
+ CHAFA_AVAILABLE_IN_ALL
+ void chafa_symbol_map_ref (ChafaSymbolMap *symbol_map);
+ CHAFA_AVAILABLE_IN_ALL
+ void chafa_symbol_map_unref (ChafaSymbolMap *symbol_map);
+ 
+ /* --- Selectors --- */
+ 
+ CHAFA_AVAILABLE_IN_ALL
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-term-db.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-term-db.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-term-db.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-term-db.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2020-2023 Hans Petter Jansson
++/* Copyright (C) 2020-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_TERM_DB_H__
+ #define __CHAFA_TERM_DB_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-term-info.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-term-info.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-term-info.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-term-info.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,68 +1,83 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2020-2023 Hans Petter Jansson
++/* Copyright (C) 2020-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_TERM_INFO_H__
+ #define __CHAFA_TERM_INFO_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+ # error "Only <chafa.h> can be included directly."
+ #endif
+ 
+ G_BEGIN_DECLS
+ 
+ #define CHAFA_TERM_SEQ_LENGTH_MAX 96
+ 
+ /* Maximum number of arguments + 1 for sentinel */
+-#define CHAFA_TERM_SEQ_ARGS_MAX 8
++#define CHAFA_TERM_SEQ_ARGS_MAX 24
+ 
+ #ifndef __GTK_DOC_IGNORE__
+ /* This declares the enum for CHAFA_TERM_SEQ_*. See chafa-term-seq-def.h
+  * for more information, or look up the canonical documentation at
+  * https://hpjansson.org/chafa/ref/ for verbose definitions. */
+ typedef enum
+ {
+ #define CHAFA_TERM_SEQ_DEF(name, NAME, n_args, arg_proc, arg_type, ...) CHAFA_TERM_SEQ_##NAME,
++#define CHAFA_TERM_SEQ_DEF_VARARGS(name, NAME, arg_type) CHAFA_TERM_SEQ_##NAME,
+ #include <chafa-term-seq-def.h>
+ #undef CHAFA_TERM_SEQ_DEF
++#undef CHAFA_TERM_SEQ_DEF_VARARGS
+ 
+     CHAFA_TERM_SEQ_MAX
+ }
+ ChafaTermSeq;
+ #endif /* __GTK_DOC_IGNORE__ */
+ 
++/**
++ * ChafaTermQuirks:
++ * @CHAFA_TERM_QUIRK_SIXEL_OVERSHOOT: After printing a sixel image in advance-down
++ *  mode, terminal leaves the cursor below the final row instead of on top of it.
++ *
++ * Flags denoting various terminal quirks.
++ **/
++typedef enum
++{
++    CHAFA_TERM_QUIRK_SIXEL_OVERSHOOT = (1 << 0)
++}
++ChafaTermQuirks;
++
+ typedef struct ChafaTermInfo ChafaTermInfo;
+ 
+ /**
+  * CHAFA_TERM_INFO_ERROR:
+  * 
+  * Error domain for #ChafaTermInfo. Errors in this domain will
+  * be from the #ChafaTermInfoError enumeration. See #GError for information on 
+  * error domains.
+  **/
+ #define CHAFA_TERM_INFO_ERROR (chafa_term_info_error_quark ())
+ 
+ /**
+  * ChafaTermInfoError:
+  * @CHAFA_TERM_INFO_ERROR_SEQ_TOO_LONG: A control sequence could exceed
+  *  #CHAFA_TERM_SEQ_LENGTH_MAX bytes if formatted with maximum argument lengths.
+  * @CHAFA_TERM_INFO_ERROR_BAD_ESCAPE: An illegal escape sequence was used.
+  * @CHAFA_TERM_INFO_ERROR_BAD_ARGUMENTS: A control sequence specified
+  *  more than the maximum number of arguments, or an argument index was out
+  *  of range.
+  * 
+@@ -87,49 +102,103 @@
+ typedef enum
+ {
+     CHAFA_PARSE_SUCCESS,
+     CHAFA_PARSE_FAILURE,
+     CHAFA_PARSE_AGAIN
+ }
+ ChafaParseResult;
+ 
+ CHAFA_AVAILABLE_IN_1_6
+ GQuark chafa_term_info_error_quark (void);
+ 
+ CHAFA_AVAILABLE_IN_1_6
+ ChafaTermInfo *chafa_term_info_new (void);
+ CHAFA_AVAILABLE_IN_1_6
+ ChafaTermInfo *chafa_term_info_copy (const ChafaTermInfo *term_info);
+ CHAFA_AVAILABLE_IN_1_6
+ void chafa_term_info_ref (ChafaTermInfo *term_info);
+ CHAFA_AVAILABLE_IN_1_6
+ void chafa_term_info_unref (ChafaTermInfo *term_info);
+ 
++CHAFA_AVAILABLE_IN_1_16
++const gchar *chafa_term_info_get_name (ChafaTermInfo *term_info);
++CHAFA_AVAILABLE_IN_1_16
++void chafa_term_info_set_name (ChafaTermInfo *term_info, const gchar *name);
++
++CHAFA_AVAILABLE_IN_1_16
++gboolean chafa_term_info_is_canvas_mode_supported (ChafaTermInfo *term_info,
++                                                   ChafaCanvasMode canvas_mode);
++CHAFA_AVAILABLE_IN_1_16
++ChafaCanvasMode chafa_term_info_get_best_canvas_mode (ChafaTermInfo *term_info);
++
++CHAFA_AVAILABLE_IN_1_16
++gboolean chafa_term_info_is_pixel_mode_supported (ChafaTermInfo *term_info,
++                                                  ChafaPixelMode pixel_mode);
++CHAFA_AVAILABLE_IN_1_16
++ChafaPixelMode chafa_term_info_get_best_pixel_mode (ChafaTermInfo *term_info);
++
++CHAFA_AVAILABLE_IN_1_16
++ChafaPassthrough chafa_term_info_get_passthrough_type (ChafaTermInfo *term_info);
++
++CHAFA_AVAILABLE_IN_1_16
++gboolean chafa_term_info_get_is_pixel_passthrough_needed (ChafaTermInfo *term_info,
++                                                          ChafaPixelMode pixel_mode);
++CHAFA_AVAILABLE_IN_1_16
++void chafa_term_info_set_is_pixel_passthrough_needed (ChafaTermInfo *term_info,
++                                                      ChafaPixelMode pixel_mode,
++                                                      gboolean pixel_passthrough_needed);
++CHAFA_AVAILABLE_IN_1_16
++ChafaTermQuirks chafa_term_info_get_quirks (ChafaTermInfo *term_info);
++CHAFA_AVAILABLE_IN_1_16
++void chafa_term_info_set_quirks (ChafaTermInfo *term_info, ChafaTermQuirks quirks);
++
++CHAFA_AVAILABLE_IN_1_16
++ChafaSymbolTags chafa_term_info_get_safe_symbol_tags (ChafaTermInfo *term_info);
++CHAFA_AVAILABLE_IN_1_16
++void chafa_term_info_set_safe_symbol_tags (ChafaTermInfo *term_info, ChafaSymbolTags tags);
++
+ CHAFA_AVAILABLE_IN_1_6
+ const gchar *chafa_term_info_get_seq (ChafaTermInfo *term_info, ChafaTermSeq seq);
+ CHAFA_AVAILABLE_IN_1_6
+ gint chafa_term_info_set_seq (ChafaTermInfo *term_info, ChafaTermSeq seq, const gchar *str,
+                               GError **error);
+ CHAFA_AVAILABLE_IN_1_6
+ gboolean chafa_term_info_have_seq (const ChafaTermInfo *term_info, ChafaTermSeq seq);
+ CHAFA_AVAILABLE_IN_1_14
+ gchar *chafa_term_info_emit_seq (ChafaTermInfo *term_info, ChafaTermSeq seq, ...);
+-CHAFA_AVAILABLE_IN_1_14
++CHAFA_AVAILABLE_IN_1_16
++gchar *chafa_term_info_emit_seq_valist (ChafaTermInfo *term_info, ChafaTermSeq seq, va_list *args);
++CHAFA_DEPRECATED_IN_1_16
+ ChafaParseResult chafa_term_info_parse_seq (ChafaTermInfo *term_info, ChafaTermSeq seq,
+                                             gchar **input, gint *input_len,
+                                             guint *args_out);
++CHAFA_AVAILABLE_IN_1_16
++ChafaParseResult chafa_term_info_parse_seq_varargs (ChafaTermInfo *term_info, ChafaTermSeq seq,
++                                                    gchar **input, gint *input_len,
++                                                    guint *args_out, gint *n_args_out);
++
++CHAFA_AVAILABLE_IN_1_16
++gboolean chafa_term_info_get_inherit_seq (ChafaTermInfo *term_info, ChafaTermSeq seq);
++CHAFA_AVAILABLE_IN_1_16
++void chafa_term_info_set_inherit_seq (ChafaTermInfo *term_info, ChafaTermSeq seq,
++                                      gboolean inherit);
+ 
+ CHAFA_AVAILABLE_IN_1_6
+ void chafa_term_info_supplement (ChafaTermInfo *term_info, ChafaTermInfo *source);
++CHAFA_AVAILABLE_IN_1_16
++ChafaTermInfo *chafa_term_info_chain (ChafaTermInfo *outer, ChafaTermInfo *inner);
+ 
+ /* This declares the prototypes for chafa_term_info_emit_*(). See
+  * chafa-term-seq-def.h for more information, or look up the canonical
+  * documentation at https://hpjansson.org/chafa/ref/ for verbose
+  * function prototypes. */
+ #define CHAFA_TERM_SEQ_DEF(name, NAME, n_args, arg_proc, arg_type, ...)  \
+     CHAFA_TERM_SEQ_AVAILABILITY gchar * chafa_term_info_emit_##name(const ChafaTermInfo *term_info, gchar *dest __VA_ARGS__);
++#define CHAFA_TERM_SEQ_DEF_VARARGS(name, NAME, arg_type)  \
++    CHAFA_TERM_SEQ_AVAILABILITY gchar * chafa_term_info_emit_##name(const ChafaTermInfo *term_info, gchar *dest, arg_type *args, gint n_args);
+ #include <chafa-term-seq-def.h>
+ #undef CHAFA_TERM_SEQ_DEF
++#undef CHAFA_TERM_SEQ_DEF_VARARGS
+ 
+ G_END_DECLS
+ 
+ #endif /* __CHAFA_TERM_INFO_H__ */
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-term-seq-def.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-term-seq-def.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-term-seq-def.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-term-seq-def.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2020-2023 Hans Petter Jansson
++/* Copyright (C) 2020-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ /* Terminal sequence definitions
+  * -----------------------------
+  *
+  * This file is #included in various contexts with CHAFA_TERM_SEQ_DEF()
+@@ -2641,45 +2641,250 @@
+  * Any control sequences between the beginning and end passthrough seqs
+  * must be escaped by turning \033 into \033\033.
+  *
+  * Returns: Pointer to first byte after emitted string
+  *
+  * Since: 1.14
+  **/
+ CHAFA_TERM_SEQ_DEF(end_tmux_passthrough, END_TMUX_PASSTHROUGH, 0, none, char)
+ 
+ /**
+  * chafa_term_info_emit_begin_kitty_immediate_virt_image_v1:
+  * @term_info: A #ChafaTermInfo
+  * @dest: String destination
+  * @bpp: Bits per pixel
+  * @width_pixels: Image width in pixels
+  * @height_pixels: Image height in pixels
+  * @width_cells: Target width in cells
+  * @height_cells: Target height in cells
+  * @id: Image ID
+  *
+- * Prints the control sequence for #CHAFA_TERM_SEQ_BEGIN_KITTY_IMMEDIATE_IMAGE_V1.
++ * Prints the control sequence for #CHAFA_TERM_SEQ_BEGIN_KITTY_IMMEDIATE_VIRT_IMAGE_V1.
+  *
+  * @dest must have enough space to hold
+  * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
+  * shorter. The output will not be zero-terminated.
+  *
+  * @bpp must be set to either 24 for RGB data, 32 for RGBA, or 100 to embed a
+  * PNG file.
+  *
+  * This sequence must be followed by zero or more paired sequences of
+  * type #CHAFA_TERM_SEQ_BEGIN_KITTY_IMAGE_CHUNK and #CHAFA_TERM_SEQ_END_KITTY_IMAGE_CHUNK
+  * with base-64 encoded image data between them.
+  *
+  * When the image data has been transferred, #CHAFA_TERM_SEQ_END_KITTY_IMAGE must
+  * be emitted.
+  *
+  * Returns: Pointer to first byte after emitted string
+  *
+  * Since: 1.14
+  **/
+ CHAFA_TERM_SEQ_DEF(begin_kitty_immediate_virt_image_v1, BEGIN_KITTY_IMMEDIATE_VIRT_IMAGE_V1, 6, none, guint, CHAFA_TERM_SEQ_ARGS guint bpp, guint width_pixels, guint height_pixels, guint width_cells, guint height_cells, guint id)
+ 
++/* --- Available in 1.16+ --- */
++
++#undef CHAFA_TERM_SEQ_AVAILABILITY
++#define CHAFA_TERM_SEQ_AVAILABILITY CHAFA_AVAILABLE_IN_1_16
++
++/**
++ * chafa_term_info_emit_query_primary_device_attributes:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_QUERY_PRIMARY_DEVICE_ATTRIBUTES.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(query_primary_device_attributes, QUERY_PRIMARY_DEVICE_ATTRIBUTES, 0, none, char)
++
++/**
++ * chafa_term_info_emit_primary_device_attributes:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ * @args: Pointer to array of attributes
++ * @n_args: Number of attributes in array
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_PRIMARY_DEVICE_ATTRIBUTES.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF_VARARGS(primary_device_attributes, PRIMARY_DEVICE_ATTRIBUTES, guint)
++
++/**
++ * chafa_term_info_emit_query_text_area_size_cells:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_QUERY_TEXT_AREA_SIZE_CELLS.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(query_text_area_size_cells, QUERY_TEXT_AREA_SIZE_CELLS, 0, none, char)
++
++/**
++ * chafa_term_info_emit_text_area_size_cells:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ * @height_cells: Text area height in cells
++ * @width_cells: Text area width in cells
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_TEXT_AREA_SIZE_CELLS.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(text_area_size_cells, TEXT_AREA_SIZE_CELLS, 2, none, guint, CHAFA_TERM_SEQ_ARGS guint height_cells, guint width_cells)
++
++/**
++ * chafa_term_info_emit_query_text_area_size_px:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_QUERY_TEXT_AREA_SIZE_PX.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(query_text_area_size_px, QUERY_TEXT_AREA_SIZE_PX, 0, none, char)
++
++/**
++ * chafa_term_info_emit_text_area_size_px:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ * @height_px: Text area height in pixels
++ * @width_px: Text area width in pixels
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_TEXT_AREA_SIZE_PX.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(text_area_size_px, TEXT_AREA_SIZE_PX, 2, none, guint, CHAFA_TERM_SEQ_ARGS guint height_px, guint width_px)
++
++/**
++ * chafa_term_info_emit_query_cell_size_px:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_QUERY_CELL_SIZE_PX.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(query_cell_size_px, QUERY_CELL_SIZE_PX, 0, none, char)
++
++/**
++ * chafa_term_info_emit_cell_size_px:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ * @height_px: Cell height in pixels
++ * @width_px: Cell width in pixels
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_CELL_SIZE_PX.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.16
++ **/
++CHAFA_TERM_SEQ_DEF(cell_size_px, CELL_SIZE_PX, 2, none, guint, CHAFA_TERM_SEQ_ARGS guint height_px, guint width_px)
++
++/* --- Available in 1.18+ --- */
++
++#undef CHAFA_TERM_SEQ_AVAILABILITY
++#define CHAFA_TERM_SEQ_AVAILABILITY CHAFA_AVAILABLE_IN_1_18
++
++/**
++ * chafa_term_info_emit_begin_hyperlink:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_BEGIN_HYPERLINK.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.18
++ **/
++CHAFA_TERM_SEQ_DEF(begin_hyperlink, BEGIN_HYPERLINK, 0, none, char)
++
++/**
++ * chafa_term_info_emit_begin_hyperlink_anchor:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_BEGIN_HYPERLINK_ANCHOR.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.18
++ **/
++CHAFA_TERM_SEQ_DEF(begin_hyperlink_anchor, BEGIN_HYPERLINK_ANCHOR, 0, none, char)
++
++/**
++ * chafa_term_info_emit_end_hyperlink:
++ * @term_info: A #ChafaTermInfo
++ * @dest: String destination
++ *
++ * Prints the control sequence for #CHAFA_TERM_SEQ_END_HYPERLINK.
++ *
++ * @dest must have enough space to hold
++ * #CHAFA_TERM_SEQ_LENGTH_MAX bytes, even if the emitted sequence is
++ * shorter. The output will not be zero-terminated.
++ *
++ * Returns: Pointer to first byte after emitted string
++ *
++ * Since: 1.18
++ **/
++CHAFA_TERM_SEQ_DEF(end_hyperlink, END_HYPERLINK, 0, none, char)
++
+ #undef CHAFA_TERM_SEQ_AVAILABILITY
+ 
+ #undef CHAFA_TERM_SEQ_ARGS
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-util.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-util.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-util.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-util.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,23 +1,23 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2018-2023 Hans Petter Jansson
++/* Copyright (C) 2018-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_UTIL_H__
+ #define __CHAFA_UTIL_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-version-macros.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-version-macros.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/chafa_1.14.0-1.xxxxx/C-include/chafa-version-macros.h	2024-03-31 09:29:34.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/chafa_1.14.0-1/C-include/chafa/chafa-version-macros.h	2026-02-14 22:49:15.000000000 +0100
+@@ -1,62 +1,64 @@
+ /* -*- Mode: C; tab-width: 4; indent-tabs-mode: nil; c-basic-offset: 4 -*- */
+ 
+-/* Copyright (C) 2019-2023 Hans Petter Jansson
++/* Copyright (C) 2019-2025 Hans Petter Jansson
+  *
+  * This file is part of Chafa, a program that shows pictures on text terminals.
+  *
+  * Chafa is free software: you can redistribute it and/or modify
+  * it under the terms of the GNU Lesser General Public License as published
+  * by the Free Software Foundation, either version 3 of the License, or
+  * (at your option) any later version.
+  *
+  * Chafa is distributed in the hope that it will be useful,
+  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  * GNU General Public License for more details.
+  *
+  * You should have received a copy of the GNU Lesser General Public License
+  * along with Chafa.  If not, see <http://www.gnu.org/licenses/>. */
+ 
+ #ifndef __CHAFA_VERSION_MACROS_H__
+ #define __CHAFA_VERSION_MACROS_H__
+ 
+ #if !defined (__CHAFA_H_INSIDE__) && !defined (CHAFA_COMPILATION)
+ # error "Only <chafa.h> can be included directly."
+ #endif
+ 
+ /* Our current version is defined here */
+ #include <chafaconfig.h>
+ 
+ G_BEGIN_DECLS
+ 
+ /* Exported symbol versioning/visibility. Similar to the versioning macros
+  * used by GLib. */
+ 
+ #define CHAFA_VERSION_1_0 (G_ENCODE_VERSION (1, 0))
+ #define CHAFA_VERSION_1_2 (G_ENCODE_VERSION (1, 2))
+ #define CHAFA_VERSION_1_4 (G_ENCODE_VERSION (1, 4))
+ #define CHAFA_VERSION_1_6 (G_ENCODE_VERSION (1, 6))
+ #define CHAFA_VERSION_1_8 (G_ENCODE_VERSION (1, 8))
+ #define CHAFA_VERSION_1_10 (G_ENCODE_VERSION (1, 10))
+ #define CHAFA_VERSION_1_12 (G_ENCODE_VERSION (1, 12))
+ #define CHAFA_VERSION_1_14 (G_ENCODE_VERSION (1, 14))
++#define CHAFA_VERSION_1_16 (G_ENCODE_VERSION (1, 16))
++#define CHAFA_VERSION_1_18 (G_ENCODE_VERSION (1, 18))
+ 
+ /* Evaluates to the current stable version; for development cycles,
+  * this means the next stable target. */
+ #if (CHAFA_MINOR_VERSION % 2)
+ #define CHAFA_VERSION_CUR_STABLE         (G_ENCODE_VERSION (CHAFA_MAJOR_VERSION, CHAFA_MINOR_VERSION + 1))
+ #else
+ #define CHAFA_VERSION_CUR_STABLE         (G_ENCODE_VERSION (CHAFA_MAJOR_VERSION, CHAFA_MINOR_VERSION))
+ #endif
+ 
+ /* Evaluates to the previous stable version */
+ #if (CHAFA_MINOR_VERSION % 2)
+ #define CHAFA_VERSION_PREV_STABLE        (G_ENCODE_VERSION (CHAFA_MAJOR_VERSION, CHAFA_MINOR_VERSION - 1))
+ #else
+ #define CHAFA_VERSION_PREV_STABLE        (G_ENCODE_VERSION (CHAFA_MAJOR_VERSION, CHAFA_MINOR_VERSION - 2))
+ #endif
+ 
+ /**
+  * CHAFA_VERSION_MIN_REQUIRED:
+  *
+  * A macro that can be defined by the user prior to including
+@@ -214,23 +216,51 @@
+ #if CHAFA_VERSION_MAX_ALLOWED < CHAFA_VERSION_1_12
+ # define CHAFA_AVAILABLE_IN_1_12                G_UNAVAILABLE(1, 12)
+ #else
+ # define CHAFA_AVAILABLE_IN_1_12                _CHAFA_EXTERN
+ #endif
+ 
+ #if CHAFA_VERSION_MIN_REQUIRED >= CHAFA_VERSION_1_14
+ # define CHAFA_DEPRECATED_IN_1_14               G_DEPRECATED
+ # define CHAFA_DEPRECATED_IN_1_14_FOR(f)        G_DEPRECATED_FOR(f)
+ #else
+ # define CHAFA_DEPRECATED_IN_1_14               _CHAFA_EXTERN
+ # define CHAFA_DEPRECATED_IN_1_14_FOR(f)        _CHAFA_EXTERN
+ #endif
+ 
+ #if CHAFA_VERSION_MAX_ALLOWED < CHAFA_VERSION_1_14
+ # define CHAFA_AVAILABLE_IN_1_14                G_UNAVAILABLE(1, 14)
+ #else
+ # define CHAFA_AVAILABLE_IN_1_14                _CHAFA_EXTERN
+ #endif
+ 
++#if CHAFA_VERSION_MIN_REQUIRED >= CHAFA_VERSION_1_16
++# define CHAFA_DEPRECATED_IN_1_16               G_DEPRECATED
++# define CHAFA_DEPRECATED_IN_1_16_FOR(f)        G_DEPRECATED_FOR(f)
++#else
++# define CHAFA_DEPRECATED_IN_1_16               _CHAFA_EXTERN
++# define CHAFA_DEPRECATED_IN_1_16_FOR(f)        _CHAFA_EXTERN
++#endif
++
++#if CHAFA_VERSION_MAX_ALLOWED < CHAFA_VERSION_1_16
++# define CHAFA_AVAILABLE_IN_1_16                G_UNAVAILABLE(1, 16)
++#else
++# define CHAFA_AVAILABLE_IN_1_16                _CHAFA_EXTERN
++#endif
++
++#if CHAFA_VERSION_MIN_REQUIRED >= CHAFA_VERSION_1_18
++# define CHAFA_DEPRECATED_IN_1_18               G_DEPRECATED
++# define CHAFA_DEPRECATED_IN_1_18_FOR(f)        G_DEPRECATED_FOR(f)
++#else
++# define CHAFA_DEPRECATED_IN_1_18               _CHAFA_EXTERN
++# define CHAFA_DEPRECATED_IN_1_18_FOR(f)        _CHAFA_EXTERN
++#endif
++
++#if CHAFA_VERSION_MAX_ALLOWED < CHAFA_VERSION_1_18
++# define CHAFA_AVAILABLE_IN_1_18                G_UNAVAILABLE(1, 18)
++#else
++# define CHAFA_AVAILABLE_IN_1_18                _CHAFA_EXTERN
++#endif
++
+ G_END_DECLS
+ 
+ #endif /* __CHAFA_VERSION_MACROS_H__ */

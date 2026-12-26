@@ -2,6 +2,8 @@
 
 
 type
+  PPPGString = ^PPGString;
+  PPGString = ^PGString;
   PGString = ^TGString;
   TGString = record
     str: Pgchar;

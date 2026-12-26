@@ -335,17 +335,9 @@ const
   GLFW_DONT_CARE = -(1);
 
 type
-  TGLFWwindow = record
-  end;
-  PGLFWwindow = ^TGLFWwindow;
-
-  TGLFWcursor = record
-  end;
-  PGLFWcursor = ^TGLFWcursor;
-
-  TGLFWmonitor = record
-  end;
-  PGLFWmonitor = ^TGLFWmonitor;
+  PGLFWwindow = type Pointer;
+  PGLFWcursor = type Pointer;
+  PGLFWmonitor = type Pointer;
   PPGLFWmonitor = ^PGLFWmonitor;
 
   TGLFWglproc = procedure(para1: pointer); cdecl;
