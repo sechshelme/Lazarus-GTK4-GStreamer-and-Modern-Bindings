@@ -4,7 +4,6 @@
 const
   BSON_MAX_SIZE: Tsize_t = (1 shl 31) - 1;
 
-
 function bson_new: Pbson_t; cdecl; external libbson;
 function bson_new_from_json(data: Puint8_t; len: Tssize_t; error: Pbson_error_t): Pbson_t; cdecl; external libbson;
 function bson_init_from_json(bson: Pbson_t; data: pchar; len: Tssize_t; error: Pbson_error_t): Boolean; cdecl; external libbson;

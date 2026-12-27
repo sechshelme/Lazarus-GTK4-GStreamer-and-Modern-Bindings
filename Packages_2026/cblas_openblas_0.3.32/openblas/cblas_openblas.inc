@@ -1,15 +1,7 @@
 {$IFDEF read_interface}
 
 type
-//  PCBLAS_TRANSPOSE = ^TCBLAS_TRANSPOSE;
-//  Pblasint = ^Tblasint;
   PPsingle = ^Psingle;
-//  PPdouble = ^Pdouble;
-//  PPointer = ^Pointer;
-
-
-
-
 
 procedure openblas_set_num_threads(num_threads: longint); cdecl; external libopenblas;
 procedure goto_set_num_threads(num_threads: longint); cdecl; external libopenblas;

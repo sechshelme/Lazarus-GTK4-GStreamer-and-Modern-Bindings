@@ -26,7 +26,6 @@ type
   {$PACKRECORDS C}
   {$ENDIF}
 
-
 const
   GLFW_VERSION_MAJOR = 3;
   GLFW_VERSION_MINOR = 3;
@@ -393,10 +392,6 @@ type
     axes: array[0..5] of single;
   end;
   PGLFWgamepadstate = ^TGLFWgamepadstate;
-
-{************************************************************************
- * GLFW API functions
- ************************************************************************ }
 
 function glfwInit: longint; cdecl; external libglfw;
 procedure glfwTerminate; cdecl; external libglfw;
