@@ -1,0 +1,24 @@
+{$IFDEF read_enum}
+type
+  PFwupdRemoteKind = ^TFwupdRemoteKind;
+  TFwupdRemoteKind = longint;
+
+const
+  FWUPD_REMOTE_KIND_UNKNOWN = 0;
+  FWUPD_REMOTE_KIND_DOWNLOAD = 1;
+  FWUPD_REMOTE_KIND_LOCAL = 2;
+  FWUPD_REMOTE_KIND_DIRECTORY = 3;
+
+type
+  PFwupdRemoteFlags = ^TFwupdRemoteFlags;
+  TFwupdRemoteFlags = longint;
+
+const
+  FWUPD_REMOTE_FLAG_NONE = 0;
+  FWUPD_REMOTE_FLAG_ENABLED = 1 shl 0;
+  FWUPD_REMOTE_FLAG_APPROVAL_REQUIRED = 1 shl 1;
+  FWUPD_REMOTE_FLAG_AUTOMATIC_REPORTS = 1 shl 2;
+  FWUPD_REMOTE_FLAG_AUTOMATIC_SECURITY_REPORTS = 1 shl 3;
+  FWUPD_REMOTE_FLAG_ALLOW_P2P_METADATA = 1 shl 4;
+  FWUPD_REMOTE_FLAG_ALLOW_P2P_FIRMWARE = 1 shl 5;
+{$ENDIF read_enum}
