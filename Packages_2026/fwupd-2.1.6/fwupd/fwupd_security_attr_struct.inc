@@ -28,6 +28,7 @@ const
   FWUPD_SECURITY_ATTR_LEVEL_THEORETICAL = 3;
   FWUPD_SECURITY_ATTR_LEVEL_SYSTEM_PROTECTION = 4;
   FWUPD_SECURITY_ATTR_LEVEL_SYSTEM_ATTESTATION = 5;
+  FWUPD_SECURITY_ATTR_LEVEL_LAST = 6;
 
 type
   PFwupdSecurityAttrResult = ^TFwupdSecurityAttrResult;
@@ -49,4 +50,10 @@ const
   FWUPD_SECURITY_ATTR_RESULT_NOT_FOUND = 12;
   FWUPD_SECURITY_ATTR_RESULT_SUPPORTED = 13;
   FWUPD_SECURITY_ATTR_RESULT_NOT_SUPPORTED = 14;
+  FWUPD_SECURITY_ATTR_RESULT_LAST = 15;
 {$ENDIF read_enum}
+
+{$IFDEF read_function}
+function fwupd_security_attr_flag_to_string(val: TFwupdSecurityAttrFlags): Pgchar; cdecl; external libfwupd;
+function fwupd_security_attr_result_to_string(val: TFwupdSecurityAttrResult): Pgchar; cdecl; external libfwupd;
+{$ENDIF read_function}

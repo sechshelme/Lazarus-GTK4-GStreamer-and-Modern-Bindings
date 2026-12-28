@@ -28,7 +28,8 @@ const
   FWUPD_PLUGIN_FLAG_UNKNOWN = High(Tguint64);
 {$ENDIF read_enum}
 
-{$IFDEF read_interface}
+{$IFDEF read_function}
 function fwupd_plugin_flag_to_string(val: TFwupdPluginFlags): Pgchar; cdecl; external libfwupd;
 function fwupd_plugin_flag_from_string(val: Pgchar): TFwupdPluginFlags; cdecl; external libfwupd;
-{$ENDIF read_interface}
+{$ENDIF read_function}
+

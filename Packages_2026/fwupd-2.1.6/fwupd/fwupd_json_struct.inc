@@ -30,6 +30,7 @@ const
   FWUPD_JSON_LOAD_FLAG_STATIC_KEYS = 1 shl 1;
 {$ENDIF read_enum}
 
-{$IFDEF read_interface}
+{$IFDEF read_function}
 function fwupd_json_node_kind_to_string(val: TFwupdJsonNodeKind): Pgchar; cdecl; external libfwupd;
-{$ENDIF read_interface}
+{$ENDIF read_function}
+

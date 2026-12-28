@@ -37,9 +37,10 @@ const
   FWUPD_JCAT_BLOB_FLAG_IS_UTF8 = 1 shl 0;
 {$ENDIF read_enum}
 
-{$IFDEF read_interface}
+{$IFDEF read_function}
 function fwupd_jcat_blob_kind_to_string(val: TFwupdJcatBlobKind): Pgchar; cdecl; external libfwupd;
 function fwupd_jcat_blob_kind_from_string(val: Pgchar): TFwupdJcatBlobKind; cdecl; external libfwupd;
 function fwupd_jcat_blob_method_to_string(val: TFwupdJcatBlobMethod): Pgchar; cdecl; external libfwupd;
 function fwupd_jcat_blob_flags_to_string(val: TFwupdJcatBlobFlags): Pgchar; cdecl; external libfwupd;
-{$ENDIF read_interface}
+{$ENDIF read_function}
+
