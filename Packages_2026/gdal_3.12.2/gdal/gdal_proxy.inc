@@ -9,6 +9,7 @@ function GDALProxyPoolDatasetCreate(pszSourceDatasetDescription: pchar; nRasterX
   pszProjectionRef: pchar; padfGeoTransform: Pdouble): TGDALProxyPoolDatasetH; cdecl; external libgdal;
 procedure GDALProxyPoolDatasetDelete(hProxyPoolDataset: TGDALProxyPoolDatasetH); cdecl; external libgdal;
 procedure GDALProxyPoolDatasetAddSrcBandDescription(hProxyPoolDataset: TGDALProxyPoolDatasetH; eDataType: TGDALDataType; nBlockXSize: longint; nBlockYSize: longint); cdecl; external libgdal;
+function GDALGetMaxDatasetPoolSize: longint; cdecl; external libgdal;
 
 // === Konventiert am: 2-10-26 16:42:06 ===
 

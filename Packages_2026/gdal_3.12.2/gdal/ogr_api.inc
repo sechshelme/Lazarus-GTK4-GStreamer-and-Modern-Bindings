@@ -359,16 +359,6 @@ function OGR_RangeFldDomain_GetMax(para1: TOGRFieldDomainH; pbIsInclusiveOut: PB
 function OGR_GlobFldDomain_Create(pszName: pchar; pszDescription: pchar; eFieldType: TOGRFieldType; eFieldSubType: TOGRFieldSubType; pszGlob: pchar): TOGRFieldDomainH; cdecl; external libgdal;
 function OGR_GlobFldDomain_GetGlob(para1: TOGRFieldDomainH): pchar; cdecl; external libgdal;
 
-type
-  POGRLayerH = ^TOGRLayerH;
-  TOGRLayerH = pointer;
-
-  POGRDataSourceH = ^TOGRDataSourceH;
-  TOGRDataSourceH = pointer;
-
-  POGRSFDriverH = ^TOGRSFDriverH;
-  TOGRSFDriverH = pointer;
-
 function OGR_L_GetName(para1: TOGRLayerH): pchar; cdecl; external libgdal;
 function OGR_L_GetGeomType(para1: TOGRLayerH): TOGRwkbGeometryType; cdecl; external libgdal;
 
@@ -493,13 +483,6 @@ function OGRGetOpenDSCount: longint; cdecl; external libgdal;
 function OGRGetOpenDS(iDS: longint): TOGRDataSourceH; cdecl; external libgdal;
 procedure OGRRegisterAll; cdecl; external libgdal;
 procedure OGRCleanupAll; cdecl; external libgdal;
-
-type
-  POGRStyleMgrH = ^TOGRStyleMgrH;
-  TOGRStyleMgrH = pointer;
-
-  POGRStyleToolH = ^TOGRStyleToolH;
-  TOGRStyleToolH = pointer;
 
 function OGR_SM_Create(hStyleTable: TOGRStyleTableH): TOGRStyleMgrH; cdecl; external libgdal;
 procedure OGR_SM_Destroy(hSM: TOGRStyleMgrH); cdecl; external libgdal;

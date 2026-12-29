@@ -12,6 +12,8 @@ const
   {$ENDIF}
 
 type
+  Tuint8_t = uint8;
+
   Tint64_t = int64;
   Pint64_t = ^Tint64_t;
   Tuint64_t = uint64;

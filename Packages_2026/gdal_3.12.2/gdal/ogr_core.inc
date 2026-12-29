@@ -480,8 +480,6 @@ const
   OFDMP_SUM = 1;
   OFDMP_GEOMETRY_WEIGHTED = 2;
 
-function GDALVersionInfo(para1: pchar): pchar; cdecl; external libgdal;
-function GDALCheckVersion(nVersionMajor: longint; nVersionMinor: longint; pszCallingComponentName: pchar): longint; cdecl; external libgdal;
 
 
 // === Konventiert am: 2-10-26 16:54:19 ===

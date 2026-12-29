@@ -5,12 +5,6 @@ type
   TGNMGFID = TGIntBig;
   PGNMGFID = ^TGNMGFID;
 
-  PGNMNetworkH = ^TGNMNetworkH;
-  TGNMNetworkH = pointer;
-
-  PGNMGenericNetworkH = ^TGNMGenericNetworkH;
-  TGNMGenericNetworkH = pointer;
-
 function GNMGetName(hNet: TGNMNetworkH): pchar; cdecl; external libgdal;
 function GNMGetVersion(hNet: TGNMNetworkH): longint; cdecl; external libgdal;
 function GNMDisconnectAll(hNet: TGNMNetworkH): TCPLErr; cdecl; external libgdal;

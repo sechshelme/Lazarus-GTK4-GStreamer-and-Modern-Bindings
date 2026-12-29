@@ -1,8 +1,6 @@
 
 
 {$include gdal/gdal_fwd.inc}
-
-
 {$include gdal/cpl_port.inc}
 {$include gdal/cpl_minixml.inc}
 {$include gdal/cpl_atomic_ops.inc}
@@ -44,3 +42,8 @@
 {$include gdal/gnm.inc}
 {$include gdal/gnm_api.inc}
 {$include gdal/memdataset.inc}
+{$include gdal/gdal_adbc.inc}
+{$include gdal/gdalalgorithm_c.inc}
+
+
+

@@ -182,13 +182,6 @@ const
   SRS_WGS84_SEMIMAJOR = 6378137.0;
   SRS_WGS84_INVFLATTENING = 298.257223563;
 
-type
-  POGRSpatialReferenceH = ^TOGRSpatialReferenceH;
-  TOGRSpatialReferenceH = pointer;
-
-  POGRCoordinateTransformationH = ^TOGRCoordinateTransformationH;
-  TOGRCoordinateTransformationH = pointer;
-
 procedure OSRSetPROJSearchPaths(papszPaths: PPchar); cdecl; external libgdal;
 function OSRGetPROJSearchPaths: PPchar; cdecl; external libgdal;
 procedure OSRSetPROJAuxDbPaths(papszPaths: PPchar); cdecl; external libgdal;
@@ -218,6 +211,7 @@ function OSRImportFromOzi(para1: TOGRSpatialReferenceH; para2: PPchar): TOGRErr;
 function OSRImportFromMICoordSys(para1: TOGRSpatialReferenceH; para2: pchar): TOGRErr; cdecl; external libgdal;
 function OSRImportFromERM(para1: TOGRSpatialReferenceH; para2: pchar; para3: pchar; para4: pchar): TOGRErr; cdecl; external libgdal;
 function OSRImportFromUrl(para1: TOGRSpatialReferenceH; para2: pchar): TOGRErr; cdecl; external libgdal;
+function OSRImportFromCF1(para1: TOGRSpatialReferenceH; papszKeyValues: TCSLConstList; pszUnits: pchar): TOGRErr; cdecl; external libgdal;
 function OSRExportToWkt(para1: TOGRSpatialReferenceH; para2: PPchar): TOGRErr; cdecl; external libgdal;
 function OSRExportToWktEx(para1: TOGRSpatialReferenceH; ppszResult: PPchar; papszOptions: PPchar): TOGRErr; cdecl; external libgdal;
 function OSRExportToPrettyWkt(para1: TOGRSpatialReferenceH; para2: PPchar; para3: longint): TOGRErr; cdecl; external libgdal;
@@ -230,11 +224,13 @@ function OSRExportToPanorama(para1: TOGRSpatialReferenceH; para2: Pclong; para3:
   para6: Pdouble): TOGRErr; cdecl; external libgdal;
 function OSRExportToMICoordSys(para1: TOGRSpatialReferenceH; para2: PPchar): TOGRErr; cdecl; external libgdal;
 function OSRExportToERM(para1: TOGRSpatialReferenceH; para2: pchar; para3: pchar; para4: pchar): TOGRErr; cdecl; external libgdal;
+function OSRExportToCF1(para1: TOGRSpatialReferenceH; ppszGridMappingName: PPchar; ppapszKeyValues: PPPchar; ppszUnits: PPchar; papszOptions: TCSLConstList): TOGRErr; cdecl; external libgdal;
 function OSRMorphToESRI(para1: TOGRSpatialReferenceH): TOGRErr; cdecl; external libgdal;
 function OSRMorphFromESRI(para1: TOGRSpatialReferenceH): TOGRErr; cdecl; external libgdal;
 function OSRStripVertical(para1: TOGRSpatialReferenceH): TOGRErr; cdecl; external libgdal;
 function OSRConvertToOtherProjection(hSRS: TOGRSpatialReferenceH; pszTargetProjection: pchar; papszOptions: PPchar): TOGRSpatialReferenceH; cdecl; external libgdal;
 function OSRGetName(hSRS: TOGRSpatialReferenceH): pchar; cdecl; external libgdal;
+function OSRGetCelestialBodyName(hSRS: TOGRSpatialReferenceH): pchar; cdecl; external libgdal;
 function OSRSetAttrValue(hSRS: TOGRSpatialReferenceH; pszNodePath: pchar; pszNewNodeValue: pchar): TOGRErr; cdecl; external libgdal;
 function OSRGetAttrValue(hSRS: TOGRSpatialReferenceH; pszName: pchar; iChild: longint): pchar; cdecl; external libgdal;
 function OSRSetAngularUnits(para1: TOGRSpatialReferenceH; para2: pchar; para3: double): TOGRErr; cdecl; external libgdal;
@@ -249,6 +245,7 @@ function OSRIsGeographic(para1: TOGRSpatialReferenceH): longint; cdecl; external
 function OSRIsDerivedGeographic(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
 function OSRIsLocal(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
 function OSRIsProjected(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
+function OSRIsDerivedProjected(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
 function OSRIsCompound(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
 function OSRIsGeocentric(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
 function OSRIsVertical(para1: TOGRSpatialReferenceH): longint; cdecl; external libgdal;
@@ -265,6 +262,7 @@ function OSRSetProjCS(hSRS: TOGRSpatialReferenceH; pszName: pchar): TOGRErr; cde
 function OSRSetGeocCS(hSRS: TOGRSpatialReferenceH; pszName: pchar): TOGRErr; cdecl; external libgdal;
 function OSRSetWellKnownGeogCS(hSRS: TOGRSpatialReferenceH; pszName: pchar): TOGRErr; cdecl; external libgdal;
 function OSRSetFromUserInput(hSRS: TOGRSpatialReferenceH; para2: pchar): TOGRErr; cdecl; external libgdal;
+function OSRSetFromUserInputEx(hSRS: TOGRSpatialReferenceH; para2: pchar; papszOptions: TCSLConstList): TOGRErr; cdecl; external libgdal;
 function OSRCopyGeogCSFrom(hSRS: TOGRSpatialReferenceH; hSrcSRS: TOGRSpatialReferenceH): TOGRErr; cdecl; external libgdal;
 function OSRSetTOWGS84(hSRS: TOGRSpatialReferenceH; para2: double; para3: double; para4: double; para5: double;
   para6: double; para7: double; para8: double): TOGRErr; cdecl; external libgdal;
@@ -421,18 +419,16 @@ type
     dfNorthLatitudeDeg: double;
     pszAreaName: pchar;
     pszProjectionMethod: pchar;
+    pszCelestialBodyName: PChar;
   end;
 
   POSRCRSListParameters = type Pointer;
 
 function OSRGetCRSInfoListFromDatabase(pszAuthName: pchar; params: POSRCRSListParameters; pnOutResultCount: Plongint): PPOSRCRSInfo; cdecl; external libgdal;
 procedure OSRDestroyCRSInfoList(list: PPOSRCRSInfo); cdecl; external libgdal;
+function OSRGetAuthorityListFromDatabase: PPchar; cdecl; external libgdal;
 
 function OCTNewCoordinateTransformation(hSourceSRS: TOGRSpatialReferenceH; hTargetSRS: TOGRSpatialReferenceH): TOGRCoordinateTransformationH; cdecl; external libgdal;
-
-type
-  POGRCoordinateTransformationOptionsH = ^TOGRCoordinateTransformationOptionsH;
-  TOGRCoordinateTransformationOptionsH = type Pointer;
 
 function OCTNewCoordinateTransformationOptions: TOGRCoordinateTransformationOptionsH; cdecl; external libgdal;
 function OCTCoordinateTransformationOptionsSetOperation(hOptions: TOGRCoordinateTransformationOptionsH; pszCO: pchar; bReverseCO: longint): longint; cdecl; external libgdal;

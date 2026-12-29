@@ -6,6 +6,7 @@ type
   PGDALMajorObjectH = ^TGDALMajorObjectH;
   TGDALMajorObjectH = pointer;
 
+  PPGDALDatasetH = ^PGDALDatasetH;
   PGDALDatasetH = ^TGDALDatasetH;
   TGDALDatasetH = pointer;
 
@@ -109,7 +110,7 @@ type
   POGRCoordinateTransformationOptionsH = ^TOGRCoordinateTransformationOptionsH;
   TOGRCoordinateTransformationOptionsH = pointer;
 
-  PGNMnNetworkH = ^TGNMNetworkH;
+  PGNMNetworkH = ^TGNMNetworkH;
   TGNMNetworkH = pointer;
 
   PGNMGenericNetworkH = ^TGNMGenericNetworkH;

@@ -481,10 +481,6 @@ type
 
 function GDALDatasetSetQueryLoggerFunc(hDS: TGDALDatasetH; pfnQueryLoggerFunc: TGDALQueryLoggerFunc; poQueryLoggerArg: pointer): boolean; cdecl; external libgdal;
 
-type
-  PGDALSubdatasetInfoH = ^TGDALSubdatasetInfoH;
-  TGDALSubdatasetInfoH = Pointer;
-
 function GDALGetSubdatasetInfo(pszFileName: pchar): TGDALSubdatasetInfoH; cdecl; external libgdal;
 function GDALSubdatasetInfoGetPathComponent(hInfo: TGDALSubdatasetInfoH): pchar; cdecl; external libgdal;
 function GDALSubdatasetInfoGetSubdatasetComponent(hInfo: TGDALSubdatasetInfoH): pchar; cdecl; external libgdal;
