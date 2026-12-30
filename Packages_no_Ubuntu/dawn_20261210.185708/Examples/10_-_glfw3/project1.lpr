@@ -184,7 +184,6 @@ type
     if not InitWGPUContext(@app.gpu, 800, 600, 'WebGPU + cglm Phong-Beleuchtung') then begin
       Exit;
     end;
-
     glfwSetWindowUserPointer(app.gpu.window, @app);
     glfwSetFramebufferSizeCallback(app.gpu.window, @on_resize);
     glfwSetScrollCallback(app.gpu.window, @on_scroll);

@@ -4,7 +4,6 @@ interface
 
 uses
   {$IFDEF LINUX}
-  x, xlib,
   {$ENDIF}
   {$IFDEF WINDOWS}
   Windows,
@@ -12,17 +11,6 @@ uses
   fp_glfw3,
   fp_glfw3native,
   fp_webgpu;
-
-const
-  GLFW_ANY_PLATFORM     = $00060000;
-  GLFW_PLATFORM_WIN32   = $00060001;
-  GLFW_PLATFORM_COCOA   = $00060002;
-  GLFW_PLATFORM_WAYLAND = $00060003;
-  GLFW_PLATFORM_X11     = $00060004;
-  GLFW_PLATFORM_NULL    = $00060005;
-
-function glfwGetPlatform: Integer; cdecl; external libglfw;
-
 
 function glfwCreateWindowWGPUSurface(inst: TWGPUInstance; win: PGLFWwindow): TWGPUSurface;
 

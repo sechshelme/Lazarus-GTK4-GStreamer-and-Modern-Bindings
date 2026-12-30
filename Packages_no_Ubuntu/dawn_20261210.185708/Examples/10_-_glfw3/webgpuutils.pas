@@ -6,7 +6,6 @@ interface
 
 uses
   fp_glfw3,
-  fp_glfw3native,
   fp_webgpu,
   fp_glfw3webgpu;
 
@@ -177,6 +176,7 @@ begin
   FillChar(ctx^.caps, SizeOf(ctx^.caps), 0);
   wgpuSurfaceGetCapabilities(ctx^.surface, ctx^.adapter, @ctx^.caps);
 
+  glfwGetFramebufferSize(ctx^.window, @Width, @Height);
   FillChar(ctx^.config, SizeOf(ctx^.config), 0);
   ctx^.config.device := ctx^.device;
   ctx^.config.usage := WGPUTextureUsage_RenderAttachment;
