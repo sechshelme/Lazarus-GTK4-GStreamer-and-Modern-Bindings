@@ -33,6 +33,8 @@ function gegl_node_get_producer(node: PGeglNode; input_pad_name: Pgchar; output_
 function gegl_node_has_pad(node: PGeglNode; pad_name: Pgchar): Tgboolean; cdecl; external libgegl;
 function gegl_node_list_input_pads(node: PGeglNode): PPgchar; cdecl; external libgegl;
 function gegl_node_list_output_pads(node: PGeglNode): PPgchar; cdecl; external libgegl;
+function gegl_node_get_pad_label(node: PGeglNode; pad_name: Pgchar): Pgchar; cdecl; external libgegl;
+function gegl_node_get_pad_description(node: PGeglNode; pad_name: Pgchar): Pgchar; cdecl; external libgegl;
 function gegl_node_create_child(parent: PGeglNode; operation: Pgchar): PGeglNode; cdecl; external libgegl;
 procedure gegl_node_get_property(node: PGeglNode; property_name: Pgchar; value: PGValue); cdecl; external libgegl;
 procedure gegl_node_set_property(node: PGeglNode; property_name: Pgchar; value: PGValue); cdecl; external libgegl;

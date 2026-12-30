@@ -4,7 +4,7 @@
 const
   GEGL_MAJOR_VERSION = 0;
   GEGL_MINOR_VERSION = 4;
-  GEGL_MICRO_VERSION = 48;
+  GEGL_MICRO_VERSION = 70;
   {$ENDIF read_enum}
 
 {$IFDEF read_function}

@@ -26,6 +26,10 @@ procedure gegl_color_get_rgba_with_space(color: PGeglColor; red: Pgdouble; green
 procedure gegl_color_set_rgba_with_space(color: PGeglColor; red: Tgdouble; green: Tgdouble; blue: Tgdouble; alpha: Tgdouble; space: PBabl); cdecl; external libgegl;
 procedure gegl_color_get_cmyk(color: PGeglColor; cyan: Pgdouble; magenta: Pgdouble; yellow: Pgdouble; key: Pgdouble; alpha: Pgdouble; space: PBabl); cdecl; external libgegl;
 procedure gegl_color_set_cmyk(color: PGeglColor; cyan: Tgdouble; magenta: Tgdouble; yellow: Tgdouble; key: Tgdouble; alpha: Tgdouble; space: PBabl); cdecl; external libgegl;
+procedure gegl_color_get_hsva(color: PGeglColor; hue: Pgdouble; saturation: Pgdouble; value: Pgdouble; alpha: Pgdouble; space: PBabl); cdecl; external libgegl;
+procedure gegl_color_set_hsva(color: PGeglColor; hue: Tgdouble; saturation: Tgdouble; value: Tgdouble; alpha: Tgdouble; space: PBabl); cdecl; external libgegl;
+procedure gegl_color_get_hsla(color: PGeglColor; hue: Pgdouble; saturation: Pgdouble; lightness: Pgdouble; alpha: Pgdouble; space: PBabl); cdecl; external libgegl;
+procedure gegl_color_set_hsla(color: PGeglColor; hue: Tgdouble; saturation: Tgdouble; lightness: Tgdouble; alpha: Tgdouble; space: PBabl); cdecl; external libgegl;
 procedure gegl_color_set_pixel(color: PGeglColor; format: PBabl; pixel: pointer); cdecl; external libgegl;
 procedure gegl_color_get_pixel(color: PGeglColor; format: PBabl; pixel: pointer); cdecl; external libgegl;
 procedure gegl_color_set_bytes(color: PGeglColor; format: PBabl; bytes: PGBytes); cdecl; external libgegl;
