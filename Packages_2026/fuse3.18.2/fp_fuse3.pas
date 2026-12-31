@@ -3,7 +3,8 @@ unit fp_fuse3;
 interface
 
 uses
-  clib, fp_socket, fp_stat;
+  clib,
+  fp_stat;
 
 const
   {$IFDEF linux}

@@ -53,6 +53,8 @@ begin
   try
     Proc.Executable := 'diff';
     Proc.Parameters.Add('-r');
+    Proc.Parameters.Add('-w');
+    Proc.Parameters.Add('-B');
     Proc.Parameters.Add('-U20');
     Proc.Parameters.Add(Trim(Edit1.Text));
     Proc.Parameters.Add(Trim(Edit2.Text));
