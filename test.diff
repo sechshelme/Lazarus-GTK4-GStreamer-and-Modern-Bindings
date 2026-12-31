@@ -1,3366 +1,1054 @@
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/glfw3_3.3.10xxxxx/C-include/glfw3.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/glfw3_3.4.4/C-include/GLFW/glfw3.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/glfw3_3.3.10xxxxx/C-include/glfw3.h	2024-02-20 23:50:30.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/glfw3_3.4.4/C-include/GLFW/glfw3.h	2024-02-23 12:45:31.000000000 +0100
-@@ -1,22 +1,22 @@
- /*************************************************************************
-- * GLFW 3.3 - www.glfw.org
-+ * GLFW 3.4 - www.glfw.org
-  * A library for OpenGL, window and input
-  *------------------------------------------------------------------------
-  * Copyright (c) 2002-2006 Marcus Geelnard
-  * Copyright (c) 2006-2019 Camilla Löwy <elmindreda@glfw.org>
-  *
-  * This software is provided 'as-is', without any express or implied
-  * warranty. In no event will the authors be held liable for any damages
-  * arising from the use of this software.
-  *
-  * Permission is granted to anyone to use this software for any purpose,
-  * including commercial applications, and to alter it and redistribute it
-  * freely, subject to the following restrictions:
-  *
-  * 1. The origin of this software must not be misrepresented; you must not
-  *    claim that you wrote the original software. If you use this software
-  *    in a product, an acknowledgment in the product documentation would
-  *    be appreciated but is not required.
-  *
-  * 2. Altered source versions must be plainly marked as such, and must not
-  *    be misrepresented as being the original software.
-@@ -274,48 +274,48 @@
- 
- /*************************************************************************
-  * GLFW API tokens
-  *************************************************************************/
- 
- /*! @name GLFW version macros
-  *  @{ */
- /*! @brief The major version number of the GLFW header.
-  *
-  *  The major version number of the GLFW header.  This is incremented when the
-  *  API is changed in non-compatible ways.
-  *  @ingroup init
-  */
- #define GLFW_VERSION_MAJOR          3
- /*! @brief The minor version number of the GLFW header.
-  *
-  *  The minor version number of the GLFW header.  This is incremented when
-  *  features are added to the API but it remains backward-compatible.
-  *  @ingroup init
-  */
--#define GLFW_VERSION_MINOR          3
-+#define GLFW_VERSION_MINOR          4
- /*! @brief The revision number of the GLFW header.
-  *
-  *  The revision number of the GLFW header.  This is incremented when a bug fix
-  *  release is made that does not contain any API changes.
-  *  @ingroup init
-  */
--#define GLFW_VERSION_REVISION       10
-+#define GLFW_VERSION_REVISION       0
- /*! @} */
- 
- /*! @brief One.
-  *
-  *  This is only semantic sugar for the number 1.  You can instead use `1` or
-  *  `true` or `_True` or `GL_TRUE` or `VK_TRUE` or anything else that is equal
-  *  to one.
-  *
-  *  @ingroup init
-  */
- #define GLFW_TRUE                   1
- /*! @brief Zero.
-  *
-  *  This is only semantic sugar for the number 0.  You can instead use `0` or
-  *  `false` or `_False` or `GL_FALSE` or `VK_FALSE` or anything else that is
-  *  equal to zero.
-  *
-  *  @ingroup init
-  */
- #define GLFW_FALSE                  0
-@@ -362,41 +362,41 @@
- #define GLFW_HAT_LEFT_UP            (GLFW_HAT_LEFT  | GLFW_HAT_UP)
- #define GLFW_HAT_LEFT_DOWN          (GLFW_HAT_LEFT  | GLFW_HAT_DOWN)
- 
- /*! @ingroup input
-  */
- #define GLFW_KEY_UNKNOWN            -1
- 
- /*! @} */
- 
- /*! @defgroup keys Keyboard key tokens
-  *  @brief Keyboard key tokens.
-  *
-  *  See [key input](@ref input_key) for how these are used.
-  *
-  *  These key codes are inspired by the _USB HID Usage Tables v1.12_ (p. 53-60),
-  *  but re-arranged to map to 7-bit ASCII for printable keys (function keys are
-  *  put in the 256+ range).
-  *
-  *  The naming of the key codes follow these rules:
-  *   - The US keyboard layout is used
-- *   - Names of printable alpha-numeric characters are used (e.g. "A", "R",
-+ *   - Names of printable alphanumeric characters are used (e.g. "A", "R",
-  *     "3", etc.)
-  *   - For non-alphanumeric characters, Unicode:ish names are used (e.g.
-  *     "COMMA", "LEFT_SQUARE_BRACKET", etc.). Note that some names do not
-  *     correspond to the Unicode standard (usually for brevity)
-  *   - Keys that lack a clear US mapping are named "WORLD_x"
-  *   - For non-printable keys, custom names are used (e.g. "F4",
-  *     "BACKSPACE", etc.)
-  *
-  *  @ingroup input
-  *  @{
-  */
- 
- /* Printable keys */
- #define GLFW_KEY_SPACE              32
- #define GLFW_KEY_APOSTROPHE         39  /* ' */
- #define GLFW_KEY_COMMA              44  /* , */
- #define GLFW_KEY_MINUS              45  /* - */
- #define GLFW_KEY_PERIOD             46  /* . */
- #define GLFW_KEY_SLASH              47  /* / */
- #define GLFW_KEY_0                  48
-@@ -704,41 +704,41 @@
-  *
-  *  Requesting a valid but unavailable OpenGL or OpenGL ES version will instead
-  *  result in a @ref GLFW_VERSION_UNAVAILABLE error.
-  *
-  *  @analysis Application programmer error.  Fix the offending call.
-  */
- #define GLFW_INVALID_VALUE          0x00010004
- /*! @brief A memory allocation failed.
-  *
-  *  A memory allocation failed.
-  *
-  *  @analysis A bug in GLFW or the underlying operating system.  Report the bug
-  *  to our [issue tracker](https://github.com/glfw/glfw/issues).
-  */
- #define GLFW_OUT_OF_MEMORY          0x00010005
- /*! @brief GLFW could not find support for the requested API on the system.
-  *
-  *  GLFW could not find support for the requested API on the system.
-  *
-  *  @analysis The installed graphics driver does not support the requested
-- *  API, or does not support it via the chosen context creation backend.
-+ *  API, or does not support it via the chosen context creation API.
-  *  Below are a few examples.
-  *
-  *  @par
-  *  Some pre-installed Windows graphics drivers do not support OpenGL.  AMD only
-  *  supports OpenGL ES via EGL, while Nvidia and Intel only support it via
-  *  a WGL or GLX extension.  macOS does not provide OpenGL ES at all.  The Mesa
-  *  EGL, OpenGL and OpenGL ES libraries do not interface with the Nvidia binary
-  *  driver.  Older graphics drivers do not support Vulkan.
-  */
- #define GLFW_API_UNAVAILABLE        0x00010006
- /*! @brief The requested OpenGL or OpenGL ES version is not available.
-  *
-  *  The requested OpenGL or OpenGL ES version (including any requested context
-  *  or framebuffer hints) is not available on this machine.
-  *
-  *  @analysis The machine does not support your requirements.  If your
-  *  application is sufficiently flexible, downgrade your requirements and try
-  *  again.  Otherwise, inform the user that their machine does not match your
-  *  requirements.
-  *
-@@ -770,40 +770,100 @@
-  *
-  *  @analysis If emitted during window creation, one or more
-  *  [hard constraints](@ref window_hints_hard) did not match any of the
-  *  available pixel formats.  If your application is sufficiently flexible,
-  *  downgrade your requirements and try again.  Otherwise, inform the user that
-  *  their machine does not match your requirements.
-  *
-  *  @par
-  *  If emitted when querying the clipboard, ignore the error or report it to
-  *  the user, as appropriate.
-  */
- #define GLFW_FORMAT_UNAVAILABLE     0x00010009
- /*! @brief The specified window does not have an OpenGL or OpenGL ES context.
-  *
-  *  A window that does not have an OpenGL or OpenGL ES context was passed to
-  *  a function that requires it to have one.
-  *
-  *  @analysis Application programmer error.  Fix the offending call.
-  */
- #define GLFW_NO_WINDOW_CONTEXT      0x0001000A
-+/*! @brief The specified cursor shape is not available.
-+ *
-+ *  The specified standard cursor shape is not available, either because the
-+ *  current platform cursor theme does not provide it or because it is not
-+ *  available on the platform.
-+ *
-+ *  @analysis Platform or system settings limitation.  Pick another
-+ *  [standard cursor shape](@ref shapes) or create a
-+ *  [custom cursor](@ref cursor_custom).
-+ */
-+#define GLFW_CURSOR_UNAVAILABLE     0x0001000B
-+/*! @brief The requested feature is not provided by the platform.
-+ *
-+ *  The requested feature is not provided by the platform, so GLFW is unable to
-+ *  implement it.  The documentation for each function notes if it could emit
-+ *  this error.
-+ *
-+ *  @analysis Platform or platform version limitation.  The error can be ignored
-+ *  unless the feature is critical to the application.
-+ *
-+ *  @par
-+ *  A function call that emits this error has no effect other than the error and
-+ *  updating any existing out parameters.
-+ */
-+#define GLFW_FEATURE_UNAVAILABLE    0x0001000C
-+/*! @brief The requested feature is not implemented for the platform.
-+ *
-+ *  The requested feature has not yet been implemented in GLFW for this platform.
-+ *
-+ *  @analysis An incomplete implementation of GLFW for this platform, hopefully
-+ *  fixed in a future release.  The error can be ignored unless the feature is
-+ *  critical to the application.
-+ *
-+ *  @par
-+ *  A function call that emits this error has no effect other than the error and
-+ *  updating any existing out parameters.
-+ */
-+#define GLFW_FEATURE_UNIMPLEMENTED  0x0001000D
-+/*! @brief Platform unavailable or no matching platform was found.
-+ *
-+ *  If emitted during initialization, no matching platform was found.  If the @ref
-+ *  GLFW_PLATFORM init hint was set to `GLFW_ANY_PLATFORM`, GLFW could not detect any of
-+ *  the platforms supported by this library binary, except for the Null platform.  If the
-+ *  init hint was set to a specific platform, it is either not supported by this library
-+ *  binary or GLFW was not able to detect it.
-+ *
-+ *  If emitted by a native access function, GLFW was initialized for a different platform
-+ *  than the function is for.
-+ *
-+ *  @analysis Failure to detect any platform usually only happens on non-macOS Unix
-+ *  systems, either when no window system is running or the program was run from
-+ *  a terminal that does not have the necessary environment variables.  Fall back to
-+ *  a different platform if possible or notify the user that no usable platform was
-+ *  detected.
-+ *
-+ *  Failure to detect a specific platform may have the same cause as above or be because
-+ *  support for that platform was not compiled in.  Call @ref glfwPlatformSupported to
-+ *  check whether a specific platform is supported by a library binary.
-+ */
-+#define GLFW_PLATFORM_UNAVAILABLE   0x0001000E
- /*! @} */
- 
- /*! @addtogroup window
-  *  @{ */
- /*! @brief Input focus window hint and attribute
-  *
-  *  Input focus [window hint](@ref GLFW_FOCUSED_hint) or
-  *  [window attribute](@ref GLFW_FOCUSED_attrib).
-  */
- #define GLFW_FOCUSED                0x00020001
- /*! @brief Window iconification window attribute
-  *
-  *  Window iconification [window attribute](@ref GLFW_ICONIFIED_attrib).
-  */
- #define GLFW_ICONIFIED              0x00020002
- /*! @brief Window resize-ability window hint and attribute
-  *
-  *  Window resize-ability [window hint](@ref GLFW_RESIZABLE_hint) and
-  *  [window attribute](@ref GLFW_RESIZABLE_attrib).
-  */
-@@ -845,40 +905,59 @@
- #define GLFW_CENTER_CURSOR          0x00020009
- /*! @brief Window framebuffer transparency hint and attribute
-  *
-  *  Window framebuffer transparency
-  *  [window hint](@ref GLFW_TRANSPARENT_FRAMEBUFFER_hint) and
-  *  [window attribute](@ref GLFW_TRANSPARENT_FRAMEBUFFER_attrib).
-  */
- #define GLFW_TRANSPARENT_FRAMEBUFFER 0x0002000A
- /*! @brief Mouse cursor hover window attribute.
-  *
-  *  Mouse cursor hover [window attribute](@ref GLFW_HOVERED_attrib).
-  */
- #define GLFW_HOVERED                0x0002000B
- /*! @brief Input focus on calling show window hint and attribute
-  *
-  *  Input focus [window hint](@ref GLFW_FOCUS_ON_SHOW_hint) or
-  *  [window attribute](@ref GLFW_FOCUS_ON_SHOW_attrib).
-  */
- #define GLFW_FOCUS_ON_SHOW          0x0002000C
- 
-+/*! @brief Mouse input transparency window hint and attribute
-+ *
-+ *  Mouse input transparency [window hint](@ref GLFW_MOUSE_PASSTHROUGH_hint) or
-+ *  [window attribute](@ref GLFW_MOUSE_PASSTHROUGH_attrib).
-+ */
-+#define GLFW_MOUSE_PASSTHROUGH      0x0002000D
-+
-+/*! @brief Initial position x-coordinate window hint.
-+ *
-+ *  Initial position x-coordinate [window hint](@ref GLFW_POSITION_X).
-+ */
-+#define GLFW_POSITION_X             0x0002000E
-+
-+/*! @brief Initial position y-coordinate window hint.
-+ *
-+ *  Initial position y-coordinate [window hint](@ref GLFW_POSITION_Y).
-+ */
-+#define GLFW_POSITION_Y             0x0002000F
-+
- /*! @brief Framebuffer bit depth hint.
-  *
-  *  Framebuffer bit depth [hint](@ref GLFW_RED_BITS).
-  */
- #define GLFW_RED_BITS               0x00021001
- /*! @brief Framebuffer bit depth hint.
-  *
-  *  Framebuffer bit depth [hint](@ref GLFW_GREEN_BITS).
-  */
- #define GLFW_GREEN_BITS             0x00021002
- /*! @brief Framebuffer bit depth hint.
-  *
-  *  Framebuffer bit depth [hint](@ref GLFW_BLUE_BITS).
-  */
- #define GLFW_BLUE_BITS              0x00021003
- /*! @brief Framebuffer bit depth hint.
-  *
-  *  Framebuffer bit depth [hint](@ref GLFW_ALPHA_BITS).
-  */
- #define GLFW_ALPHA_BITS             0x00021004
-@@ -920,43 +999,44 @@
- /*! @brief OpenGL stereoscopic rendering hint.
-  *
-  *  OpenGL stereoscopic rendering [hint](@ref GLFW_STEREO).
-  */
- #define GLFW_STEREO                 0x0002100C
- /*! @brief Framebuffer MSAA samples hint.
-  *
-  *  Framebuffer MSAA samples [hint](@ref GLFW_SAMPLES).
-  */
- #define GLFW_SAMPLES                0x0002100D
- /*! @brief Framebuffer sRGB hint.
-  *
-  *  Framebuffer sRGB [hint](@ref GLFW_SRGB_CAPABLE).
-  */
- #define GLFW_SRGB_CAPABLE           0x0002100E
- /*! @brief Monitor refresh rate hint.
-  *
-  *  Monitor refresh rate [hint](@ref GLFW_REFRESH_RATE).
-  */
- #define GLFW_REFRESH_RATE           0x0002100F
--/*! @brief Framebuffer double buffering hint.
-+/*! @brief Framebuffer double buffering hint and attribute.
-  *
-- *  Framebuffer double buffering [hint](@ref GLFW_DOUBLEBUFFER).
-+ *  Framebuffer double buffering [hint](@ref GLFW_DOUBLEBUFFER_hint) and
-+ *  [attribute](@ref GLFW_DOUBLEBUFFER_attrib).
-  */
- #define GLFW_DOUBLEBUFFER           0x00021010
- 
- /*! @brief Context client API hint and attribute.
-  *
-  *  Context client API [hint](@ref GLFW_CLIENT_API_hint) and
-  *  [attribute](@ref GLFW_CLIENT_API_attrib).
-  */
- #define GLFW_CLIENT_API             0x00022001
- /*! @brief Context client API major version hint and attribute.
-  *
-  *  Context client API major version [hint](@ref GLFW_CONTEXT_VERSION_MAJOR_hint)
-  *  and [attribute](@ref GLFW_CONTEXT_VERSION_MAJOR_attrib).
-  */
- #define GLFW_CONTEXT_VERSION_MAJOR  0x00022002
- /*! @brief Context client API minor version hint and attribute.
-  *
-  *  Context client API minor version [hint](@ref GLFW_CONTEXT_VERSION_MINOR_hint)
-  *  and [attribute](@ref GLFW_CONTEXT_VERSION_MINOR_attrib).
-  */
-@@ -964,194 +1044,322 @@
- /*! @brief Context client API revision number attribute.
-  *
-  *  Context client API revision number
-  *  [attribute](@ref GLFW_CONTEXT_REVISION_attrib).
-  */
- #define GLFW_CONTEXT_REVISION       0x00022004
- /*! @brief Context robustness hint and attribute.
-  *
-  *  Context client API revision number [hint](@ref GLFW_CONTEXT_ROBUSTNESS_hint)
-  *  and [attribute](@ref GLFW_CONTEXT_ROBUSTNESS_attrib).
-  */
- #define GLFW_CONTEXT_ROBUSTNESS     0x00022005
- /*! @brief OpenGL forward-compatibility hint and attribute.
-  *
-  *  OpenGL forward-compatibility [hint](@ref GLFW_OPENGL_FORWARD_COMPAT_hint)
-  *  and [attribute](@ref GLFW_OPENGL_FORWARD_COMPAT_attrib).
-  */
- #define GLFW_OPENGL_FORWARD_COMPAT  0x00022006
- /*! @brief Debug mode context hint and attribute.
-  *
-- *  Debug mode context [hint](@ref GLFW_OPENGL_DEBUG_CONTEXT_hint) and
-- *  [attribute](@ref GLFW_OPENGL_DEBUG_CONTEXT_attrib).
-+ *  Debug mode context [hint](@ref GLFW_CONTEXT_DEBUG_hint) and
-+ *  [attribute](@ref GLFW_CONTEXT_DEBUG_attrib).
-+ */
-+#define GLFW_CONTEXT_DEBUG          0x00022007
-+/*! @brief Legacy name for compatibility.
-+ *
-+ *  This is an alias for compatibility with earlier versions.
-  */
--#define GLFW_OPENGL_DEBUG_CONTEXT   0x00022007
-+#define GLFW_OPENGL_DEBUG_CONTEXT   GLFW_CONTEXT_DEBUG
- /*! @brief OpenGL profile hint and attribute.
-  *
-  *  OpenGL profile [hint](@ref GLFW_OPENGL_PROFILE_hint) and
-  *  [attribute](@ref GLFW_OPENGL_PROFILE_attrib).
-  */
- #define GLFW_OPENGL_PROFILE         0x00022008
- /*! @brief Context flush-on-release hint and attribute.
-  *
-  *  Context flush-on-release [hint](@ref GLFW_CONTEXT_RELEASE_BEHAVIOR_hint) and
-  *  [attribute](@ref GLFW_CONTEXT_RELEASE_BEHAVIOR_attrib).
-  */
- #define GLFW_CONTEXT_RELEASE_BEHAVIOR 0x00022009
- /*! @brief Context error suppression hint and attribute.
-  *
-  *  Context error suppression [hint](@ref GLFW_CONTEXT_NO_ERROR_hint) and
-  *  [attribute](@ref GLFW_CONTEXT_NO_ERROR_attrib).
-  */
- #define GLFW_CONTEXT_NO_ERROR       0x0002200A
- /*! @brief Context creation API hint and attribute.
-  *
-  *  Context creation API [hint](@ref GLFW_CONTEXT_CREATION_API_hint) and
-  *  [attribute](@ref GLFW_CONTEXT_CREATION_API_attrib).
-  */
- #define GLFW_CONTEXT_CREATION_API   0x0002200B
- /*! @brief Window content area scaling window
-  *  [window hint](@ref GLFW_SCALE_TO_MONITOR).
-  */
- #define GLFW_SCALE_TO_MONITOR       0x0002200C
--/*! @brief macOS specific
-- *  [window hint](@ref GLFW_COCOA_RETINA_FRAMEBUFFER_hint).
-+/*! @brief Window framebuffer scaling
-+ *  [window hint](@ref GLFW_SCALE_FRAMEBUFFER_hint).
-+ */
-+#define GLFW_SCALE_FRAMEBUFFER      0x0002200D
-+/*! @brief Legacy name for compatibility.
-+ *
-+ *  This is an alias for the
-+ *  [GLFW_SCALE_FRAMEBUFFER](@ref GLFW_SCALE_FRAMEBUFFER_hint) window hint for
-+ *  compatibility with earlier versions.
-  */
- #define GLFW_COCOA_RETINA_FRAMEBUFFER 0x00023001
- /*! @brief macOS specific
-  *  [window hint](@ref GLFW_COCOA_FRAME_NAME_hint).
-  */
- #define GLFW_COCOA_FRAME_NAME         0x00023002
- /*! @brief macOS specific
-  *  [window hint](@ref GLFW_COCOA_GRAPHICS_SWITCHING_hint).
-  */
- #define GLFW_COCOA_GRAPHICS_SWITCHING 0x00023003
- /*! @brief X11 specific
-  *  [window hint](@ref GLFW_X11_CLASS_NAME_hint).
-  */
- #define GLFW_X11_CLASS_NAME         0x00024001
- /*! @brief X11 specific
-  *  [window hint](@ref GLFW_X11_CLASS_NAME_hint).
-  */
- #define GLFW_X11_INSTANCE_NAME      0x00024002
-+#define GLFW_WIN32_KEYBOARD_MENU    0x00025001
-+/*! @brief Win32 specific [window hint](@ref GLFW_WIN32_SHOWDEFAULT_hint).
-+ */
-+#define GLFW_WIN32_SHOWDEFAULT      0x00025002
-+/*! @brief Wayland specific
-+ *  [window hint](@ref GLFW_WAYLAND_APP_ID_hint).
-+ *  
-+ *  Allows specification of the Wayland app_id.
-+ */
-+#define GLFW_WAYLAND_APP_ID         0x00026001
- /*! @} */
- 
- #define GLFW_NO_API                          0
- #define GLFW_OPENGL_API             0x00030001
- #define GLFW_OPENGL_ES_API          0x00030002
- 
- #define GLFW_NO_ROBUSTNESS                   0
- #define GLFW_NO_RESET_NOTIFICATION  0x00031001
- #define GLFW_LOSE_CONTEXT_ON_RESET  0x00031002
- 
- #define GLFW_OPENGL_ANY_PROFILE              0
- #define GLFW_OPENGL_CORE_PROFILE    0x00032001
- #define GLFW_OPENGL_COMPAT_PROFILE  0x00032002
- 
- #define GLFW_CURSOR                 0x00033001
- #define GLFW_STICKY_KEYS            0x00033002
- #define GLFW_STICKY_MOUSE_BUTTONS   0x00033003
- #define GLFW_LOCK_KEY_MODS          0x00033004
- #define GLFW_RAW_MOUSE_MOTION       0x00033005
- 
- #define GLFW_CURSOR_NORMAL          0x00034001
- #define GLFW_CURSOR_HIDDEN          0x00034002
- #define GLFW_CURSOR_DISABLED        0x00034003
-+#define GLFW_CURSOR_CAPTURED        0x00034004
- 
- #define GLFW_ANY_RELEASE_BEHAVIOR            0
- #define GLFW_RELEASE_BEHAVIOR_FLUSH 0x00035001
- #define GLFW_RELEASE_BEHAVIOR_NONE  0x00035002
- 
- #define GLFW_NATIVE_CONTEXT_API     0x00036001
- #define GLFW_EGL_CONTEXT_API        0x00036002
- #define GLFW_OSMESA_CONTEXT_API     0x00036003
- 
-+#define GLFW_ANGLE_PLATFORM_TYPE_NONE    0x00037001
-+#define GLFW_ANGLE_PLATFORM_TYPE_OPENGL  0x00037002
-+#define GLFW_ANGLE_PLATFORM_TYPE_OPENGLES 0x00037003
-+#define GLFW_ANGLE_PLATFORM_TYPE_D3D9    0x00037004
-+#define GLFW_ANGLE_PLATFORM_TYPE_D3D11   0x00037005
-+#define GLFW_ANGLE_PLATFORM_TYPE_VULKAN  0x00037007
-+#define GLFW_ANGLE_PLATFORM_TYPE_METAL   0x00037008
-+
- #define GLFW_WAYLAND_PREFER_LIBDECOR    0x00038001
- #define GLFW_WAYLAND_DISABLE_LIBDECOR   0x00038002
- 
-+#define GLFW_ANY_POSITION           0x80000000
-+
- /*! @defgroup shapes Standard cursor shapes
-  *  @brief Standard system cursor shapes.
-  *
-- *  See [standard cursor creation](@ref cursor_standard) for how these are used.
-+ *  These are the [standard cursor shapes](@ref cursor_standard) that can be
-+ *  requested from the platform (window system).
-  *
-  *  @ingroup input
-  *  @{ */
- 
- /*! @brief The regular arrow cursor shape.
-  *
-- *  The regular arrow cursor.
-+ *  The regular arrow cursor shape.
-  */
- #define GLFW_ARROW_CURSOR           0x00036001
- /*! @brief The text input I-beam cursor shape.
-  *
-  *  The text input I-beam cursor shape.
-  */
- #define GLFW_IBEAM_CURSOR           0x00036002
--/*! @brief The crosshair shape.
-+/*! @brief The crosshair cursor shape.
-  *
-- *  The crosshair shape.
-+ *  The crosshair cursor shape.
-  */
- #define GLFW_CROSSHAIR_CURSOR       0x00036003
--/*! @brief The hand shape.
-+/*! @brief The pointing hand cursor shape.
-+ *
-+ *  The pointing hand cursor shape.
-+ */
-+#define GLFW_POINTING_HAND_CURSOR   0x00036004
-+/*! @brief The horizontal resize/move arrow shape.
-  *
-- *  The hand shape.
-+ *  The horizontal resize/move arrow shape.  This is usually a horizontal
-+ *  double-headed arrow.
-  */
--#define GLFW_HAND_CURSOR            0x00036004
--/*! @brief The horizontal resize arrow shape.
-+#define GLFW_RESIZE_EW_CURSOR       0x00036005
-+/*! @brief The vertical resize/move arrow shape.
-  *
-- *  The horizontal resize arrow shape.
-+ *  The vertical resize/move shape.  This is usually a vertical double-headed
-+ *  arrow.
-  */
--#define GLFW_HRESIZE_CURSOR         0x00036005
--/*! @brief The vertical resize arrow shape.
-+#define GLFW_RESIZE_NS_CURSOR       0x00036006
-+/*! @brief The top-left to bottom-right diagonal resize/move arrow shape.
-  *
-- *  The vertical resize arrow shape.
-+ *  The top-left to bottom-right diagonal resize/move shape.  This is usually
-+ *  a diagonal double-headed arrow.
-+ *
-+ *  @note @macos This shape is provided by a private system API and may fail
-+ *  with @ref GLFW_CURSOR_UNAVAILABLE in the future.
-+ *
-+ *  @note @wayland This shape is provided by a newer standard not supported by
-+ *  all cursor themes.
-+ *
-+ *  @note @x11 This shape is provided by a newer standard not supported by all
-+ *  cursor themes.
-+ */
-+#define GLFW_RESIZE_NWSE_CURSOR     0x00036007
-+/*! @brief The top-right to bottom-left diagonal resize/move arrow shape.
-+ *
-+ *  The top-right to bottom-left diagonal resize/move shape.  This is usually
-+ *  a diagonal double-headed arrow.
-+ *
-+ *  @note @macos This shape is provided by a private system API and may fail
-+ *  with @ref GLFW_CURSOR_UNAVAILABLE in the future.
-+ *
-+ *  @note @wayland This shape is provided by a newer standard not supported by
-+ *  all cursor themes.
-+ *
-+ *  @note @x11 This shape is provided by a newer standard not supported by all
-+ *  cursor themes.
-+ */
-+#define GLFW_RESIZE_NESW_CURSOR     0x00036008
-+/*! @brief The omni-directional resize/move cursor shape.
-+ *
-+ *  The omni-directional resize cursor/move shape.  This is usually either
-+ *  a combined horizontal and vertical double-headed arrow or a grabbing hand.
-+ */
-+#define GLFW_RESIZE_ALL_CURSOR      0x00036009
-+/*! @brief The operation-not-allowed shape.
-+ *
-+ *  The operation-not-allowed shape.  This is usually a circle with a diagonal
-+ *  line through it.
-+ *
-+ *  @note @wayland This shape is provided by a newer standard not supported by
-+ *  all cursor themes.
-+ *
-+ *  @note @x11 This shape is provided by a newer standard not supported by all
-+ *  cursor themes.
-+ */
-+#define GLFW_NOT_ALLOWED_CURSOR     0x0003600A
-+/*! @brief Legacy name for compatibility.
-+ *
-+ *  This is an alias for compatibility with earlier versions.
-+ */
-+#define GLFW_HRESIZE_CURSOR         GLFW_RESIZE_EW_CURSOR
-+/*! @brief Legacy name for compatibility.
-+ *
-+ *  This is an alias for compatibility with earlier versions.
-  */
--#define GLFW_VRESIZE_CURSOR         0x00036006
-+#define GLFW_VRESIZE_CURSOR         GLFW_RESIZE_NS_CURSOR
-+/*! @brief Legacy name for compatibility.
-+ *
-+ *  This is an alias for compatibility with earlier versions.
-+ */
-+#define GLFW_HAND_CURSOR            GLFW_POINTING_HAND_CURSOR
- /*! @} */
- 
- #define GLFW_CONNECTED              0x00040001
- #define GLFW_DISCONNECTED           0x00040002
- 
- /*! @addtogroup init
-  *  @{ */
- /*! @brief Joystick hat buttons init hint.
-  *
-  *  Joystick hat buttons [init hint](@ref GLFW_JOYSTICK_HAT_BUTTONS).
-  */
- #define GLFW_JOYSTICK_HAT_BUTTONS   0x00050001
-+/*! @brief ANGLE rendering backend init hint.
-+ *
-+ *  ANGLE rendering backend [init hint](@ref GLFW_ANGLE_PLATFORM_TYPE_hint).
-+ */
-+#define GLFW_ANGLE_PLATFORM_TYPE    0x00050002
-+/*! @brief Platform selection init hint.
-+ *
-+ *  Platform selection [init hint](@ref GLFW_PLATFORM).
-+ */
-+#define GLFW_PLATFORM               0x00050003
- /*! @brief macOS specific init hint.
-  *
-  *  macOS specific [init hint](@ref GLFW_COCOA_CHDIR_RESOURCES_hint).
-  */
- #define GLFW_COCOA_CHDIR_RESOURCES  0x00051001
- /*! @brief macOS specific init hint.
-  *
-  *  macOS specific [init hint](@ref GLFW_COCOA_MENUBAR_hint).
-  */
- #define GLFW_COCOA_MENUBAR          0x00051002
-+/*! @brief X11 specific init hint.
-+ *
-+ *  X11 specific [init hint](@ref GLFW_X11_XCB_VULKAN_SURFACE_hint).
-+ */
-+#define GLFW_X11_XCB_VULKAN_SURFACE 0x00052001
- /*! @brief Wayland specific init hint.
-  *
-  *  Wayland specific [init hint](@ref GLFW_WAYLAND_LIBDECOR_hint).
-  */
- #define GLFW_WAYLAND_LIBDECOR       0x00053001
- /*! @} */
- 
-+/*! @addtogroup init
-+ *  @{ */
-+/*! @brief Hint value that enables automatic platform selection.
-+ *
-+ *  Hint value for @ref GLFW_PLATFORM that enables automatic platform selection.
-+ */
-+#define GLFW_ANY_PLATFORM           0x00060000
-+#define GLFW_PLATFORM_WIN32         0x00060001
-+#define GLFW_PLATFORM_COCOA         0x00060002
-+#define GLFW_PLATFORM_WAYLAND       0x00060003
-+#define GLFW_PLATFORM_X11           0x00060004
-+#define GLFW_PLATFORM_NULL          0x00060005
-+/*! @} */
-+
- #define GLFW_DONT_CARE              -1
- 
- 
- /*************************************************************************
-  * GLFW API types
-  *************************************************************************/
- 
- /*! @brief Client API function pointer type.
-  *
-  *  Generic function pointer used for returning client API function pointers
-  *  without forcing a cast from a regular pointer.
-  *
-  *  @sa @ref context_glext
-  *  @sa @ref glfwGetProcAddress
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup context
-  */
- typedef void (*GLFWglproc)(void);
-@@ -1189,40 +1397,191 @@
-  *  @see @ref window_object
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup window
-  */
- typedef struct GLFWwindow GLFWwindow;
- 
- /*! @brief Opaque cursor object.
-  *
-  *  Opaque cursor object.
-  *
-  *  @see @ref cursor_object
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup input
-  */
- typedef struct GLFWcursor GLFWcursor;
- 
-+/*! @brief The function pointer type for memory allocation callbacks.
-+ *
-+ *  This is the function pointer type for memory allocation callbacks.  A memory
-+ *  allocation callback function has the following signature:
-+ *  @code
-+ *  void* function_name(size_t size, void* user)
-+ *  @endcode
-+ *
-+ *  This function must return either a memory block at least `size` bytes long,
-+ *  or `NULL` if allocation failed.  Note that not all parts of GLFW handle allocation
-+ *  failures gracefully yet.
-+ *
-+ *  This function must support being called during @ref glfwInit but before the library is
-+ *  flagged as initialized, as well as during @ref glfwTerminate after the library is no
-+ *  longer flagged as initialized.
-+ *
-+ *  Any memory allocated via this function will be deallocated via the same allocator
-+ *  during library termination or earlier.
-+ *
-+ *  Any memory allocated via this function must be suitably aligned for any object type.
-+ *  If you are using C99 or earlier, this alignment is platform-dependent but will be the
-+ *  same as what `malloc` provides.  If you are using C11 or later, this is the value of
-+ *  `alignof(max_align_t)`.
-+ *
-+ *  The size will always be greater than zero.  Allocations of size zero are filtered out
-+ *  before reaching the custom allocator.
-+ *
-+ *  If this function returns `NULL`, GLFW will emit @ref GLFW_OUT_OF_MEMORY.
-+ *
-+ *  This function must not call any GLFW function.
-+ *
-+ *  @param[in] size The minimum size, in bytes, of the memory block.
-+ *  @param[in] user The user-defined pointer from the allocator.
-+ *  @return The address of the newly allocated memory block, or `NULL` if an
-+ *  error occurred.
-+ *
-+ *  @pointer_lifetime The returned memory block must be valid at least until it
-+ *  is deallocated.
-+ *
-+ *  @reentrancy This function should not call any GLFW function.
-+ *
-+ *  @thread_safety This function must support being called from any thread that calls GLFW
-+ *  functions.
-+ *
-+ *  @sa @ref init_allocator
-+ *  @sa @ref GLFWallocator
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+typedef void* (* GLFWallocatefun)(size_t size, void* user);
-+
-+/*! @brief The function pointer type for memory reallocation callbacks.
-+ *
-+ *  This is the function pointer type for memory reallocation callbacks.
-+ *  A memory reallocation callback function has the following signature:
-+ *  @code
-+ *  void* function_name(void* block, size_t size, void* user)
-+ *  @endcode
-+ *
-+ *  This function must return a memory block at least `size` bytes long, or
-+ *  `NULL` if allocation failed.  Note that not all parts of GLFW handle allocation
-+ *  failures gracefully yet.
-+ *
-+ *  This function must support being called during @ref glfwInit but before the library is
-+ *  flagged as initialized, as well as during @ref glfwTerminate after the library is no
-+ *  longer flagged as initialized.
-+ *
-+ *  Any memory allocated via this function will be deallocated via the same allocator
-+ *  during library termination or earlier.
-+ *
-+ *  Any memory allocated via this function must be suitably aligned for any object type.
-+ *  If you are using C99 or earlier, this alignment is platform-dependent but will be the
-+ *  same as what `realloc` provides.  If you are using C11 or later, this is the value of
-+ *  `alignof(max_align_t)`.
-+ *
-+ *  The block address will never be `NULL` and the size will always be greater than zero.
-+ *  Reallocations of a block to size zero are converted into deallocations before reaching
-+ *  the custom allocator.  Reallocations of `NULL` to a non-zero size are converted into
-+ *  regular allocations before reaching the custom allocator.
-+ *
-+ *  If this function returns `NULL`, GLFW will emit @ref GLFW_OUT_OF_MEMORY.
-+ *
-+ *  This function must not call any GLFW function.
-+ *
-+ *  @param[in] block The address of the memory block to reallocate.
-+ *  @param[in] size The new minimum size, in bytes, of the memory block.
-+ *  @param[in] user The user-defined pointer from the allocator.
-+ *  @return The address of the newly allocated or resized memory block, or
-+ *  `NULL` if an error occurred.
-+ *
-+ *  @pointer_lifetime The returned memory block must be valid at least until it
-+ *  is deallocated.
-+ *
-+ *  @reentrancy This function should not call any GLFW function.
-+ *
-+ *  @thread_safety This function must support being called from any thread that calls GLFW
-+ *  functions.
-+ *
-+ *  @sa @ref init_allocator
-+ *  @sa @ref GLFWallocator
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+typedef void* (* GLFWreallocatefun)(void* block, size_t size, void* user);
-+
-+/*! @brief The function pointer type for memory deallocation callbacks.
-+ *
-+ *  This is the function pointer type for memory deallocation callbacks.
-+ *  A memory deallocation callback function has the following signature:
-+ *  @code
-+ *  void function_name(void* block, void* user)
-+ *  @endcode
-+ *
-+ *  This function may deallocate the specified memory block.  This memory block
-+ *  will have been allocated with the same allocator.
-+ *
-+ *  This function must support being called during @ref glfwInit but before the library is
-+ *  flagged as initialized, as well as during @ref glfwTerminate after the library is no
-+ *  longer flagged as initialized.
-+ *
-+ *  The block address will never be `NULL`.  Deallocations of `NULL` are filtered out
-+ *  before reaching the custom allocator.
-+ *
-+ *  If this function returns `NULL`, GLFW will emit @ref GLFW_OUT_OF_MEMORY.
-+ *
-+ *  This function must not call any GLFW function.
-+ *
-+ *  @param[in] block The address of the memory block to deallocate.
-+ *  @param[in] user The user-defined pointer from the allocator.
-+ *
-+ *  @pointer_lifetime The specified memory block will not be accessed by GLFW
-+ *  after this function is called.
-+ *
-+ *  @reentrancy This function should not call any GLFW function.
-+ *
-+ *  @thread_safety This function must support being called from any thread that calls GLFW
-+ *  functions.
-+ *
-+ *  @sa @ref init_allocator
-+ *  @sa @ref GLFWallocator
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+typedef void (* GLFWdeallocatefun)(void* block, void* user);
-+
- /*! @brief The function pointer type for error callbacks.
-  *
-  *  This is the function pointer type for error callbacks.  An error callback
-  *  function has the following signature:
-  *  @code
-  *  void callback_name(int error_code, const char* description)
-  *  @endcode
-  *
-  *  @param[in] error_code An [error code](@ref errors).  Future releases may add
-  *  more error codes.
-  *  @param[in] description A UTF-8 encoded string describing the error.
-  *
-  *  @pointer_lifetime The error description string is valid until the callback
-  *  function returns.
-  *
-  *  @sa @ref error_handling
-  *  @sa @ref glfwSetErrorCallback
-  *
-  *  @since Added in version 3.0.
-  *
-@@ -1504,41 +1863,41 @@
-  *
-  *  @sa @ref scrolling
-  *  @sa @ref glfwSetScrollCallback
-  *
-  *  @since Added in version 3.0.  Replaces `GLFWmousewheelfun`.
-  *
-  *  @ingroup input
-  */
- typedef void (* GLFWscrollfun)(GLFWwindow* window, double xoffset, double yoffset);
- 
- /*! @brief The function pointer type for keyboard key callbacks.
-  *
-  *  This is the function pointer type for keyboard key callbacks.  A keyboard
-  *  key callback function has the following signature:
-  *  @code
-  *  void function_name(GLFWwindow* window, int key, int scancode, int action, int mods)
-  *  @endcode
-  *
-  *  @param[in] window The window that received the event.
-  *  @param[in] key The [keyboard key](@ref keys) that was pressed or released.
-- *  @param[in] scancode The system-specific scancode of the key.
-+ *  @param[in] scancode The platform-specific scancode of the key.
-  *  @param[in] action `GLFW_PRESS`, `GLFW_RELEASE` or `GLFW_REPEAT`.  Future
-  *  releases may add more actions.
-  *  @param[in] mods Bit field describing which [modifier keys](@ref mods) were
-  *  held down.
-  *
-  *  @sa @ref input_key
-  *  @sa @ref glfwSetKeyCallback
-  *
-  *  @since Added in version 1.0.
-  *  @glfw3 Added window handle, scancode and modifier mask parameters.
-  *
-  *  @ingroup input
-  */
- typedef void (* GLFWkeyfun)(GLFWwindow* window, int key, int scancode, int action, int mods);
- 
- /*! @brief The function pointer type for Unicode character callbacks.
-  *
-  *  This is the function pointer type for Unicode character callbacks.
-  *  A Unicode character callback function has the following signature:
-  *  @code
-@@ -1746,75 +2105,129 @@
-  *
-  *  @sa @ref gamepad
-  *  @sa @ref glfwGetGamepadState
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup input
-  */
- typedef struct GLFWgamepadstate
- {
-     /*! The states of each [gamepad button](@ref gamepad_buttons), `GLFW_PRESS`
-      *  or `GLFW_RELEASE`.
-      */
-     unsigned char buttons[15];
-     /*! The states of each [gamepad axis](@ref gamepad_axes), in the range -1.0
-      *  to 1.0 inclusive.
-      */
-     float axes[6];
- } GLFWgamepadstate;
- 
-+/*! @brief Custom heap memory allocator.
-+ *
-+ *  This describes a custom heap memory allocator for GLFW.  To set an allocator, pass it
-+ *  to @ref glfwInitAllocator before initializing the library.
-+ *
-+ *  @sa @ref init_allocator
-+ *  @sa @ref glfwInitAllocator
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+typedef struct GLFWallocator
-+{
-+    /*! The memory allocation function.  See @ref GLFWallocatefun for details about
-+     *  allocation function.
-+     */
-+    GLFWallocatefun allocate;
-+    /*! The memory reallocation function.  See @ref GLFWreallocatefun for details about
-+     *  reallocation function.
-+     */
-+    GLFWreallocatefun reallocate;
-+    /*! The memory deallocation function.  See @ref GLFWdeallocatefun for details about
-+     *  deallocation function.
-+     */
-+    GLFWdeallocatefun deallocate;
-+    /*! The user pointer for this custom allocator.  This value will be passed to the
-+     *  allocator functions.
-+     */
-+    void* user;
-+} GLFWallocator;
-+
- 
- /*************************************************************************
-  * GLFW API functions
-  *************************************************************************/
- 
- /*! @brief Initializes the GLFW library.
-  *
-  *  This function initializes the GLFW library.  Before most GLFW functions can
-  *  be used, GLFW must be initialized, and before an application terminates GLFW
-  *  should be terminated in order to free any resources allocated during or
-  *  after initialization.
-  *
-  *  If this function fails, it calls @ref glfwTerminate before returning.  If it
-  *  succeeds, you should call @ref glfwTerminate before the application exits.
-  *
-  *  Additional calls to this function after successful initialization but before
-  *  termination will return `GLFW_TRUE` immediately.
-  *
-+ *  The @ref GLFW_PLATFORM init hint controls which platforms are considered during
-+ *  initialization.  This also depends on which platforms the library was compiled to
-+ *  support.
-+ *
-  *  @return `GLFW_TRUE` if successful, or `GLFW_FALSE` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_PLATFORM_UNAVAILABLE and @ref
-+ *  GLFW_PLATFORM_ERROR.
-  *
-  *  @remark @macos This function will change the current directory of the
-  *  application to the `Contents/Resources` subdirectory of the application's
-  *  bundle, if present.  This can be disabled with the @ref
-  *  GLFW_COCOA_CHDIR_RESOURCES init hint.
-  *
-+ *  @remark @macos This function will create the main menu and dock icon for the
-+ *  application.  If GLFW finds a `MainMenu.nib` it is loaded and assumed to
-+ *  contain a menu bar.  Otherwise a minimal menu bar is created manually with
-+ *  common commands like Hide, Quit and About.  The About entry opens a minimal
-+ *  about dialog with information from the application's bundle.  The menu bar
-+ *  and dock icon can be disabled entirely with the @ref GLFW_COCOA_MENUBAR init
-+ *  hint.
-+ *
-+ *  @remark __Wayland, X11:__ If the library was compiled with support for both
-+ *  Wayland and X11, and the @ref GLFW_PLATFORM init hint is set to
-+ *  `GLFW_ANY_PLATFORM`, the `XDG_SESSION_TYPE` environment variable affects
-+ *  which platform is picked.  If the environment variable is not set, or is set
-+ *  to something other than `wayland` or `x11`, the regular detection mechanism
-+ *  will be used instead.
-+ *
-  *  @remark @x11 This function will set the `LC_CTYPE` category of the
-  *  application locale according to the current environment if that category is
-  *  still "C".  This is because the "C" locale breaks Unicode text input.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref intro_init
-+ *  @sa @ref glfwInitHint
-+ *  @sa @ref glfwInitAllocator
-  *  @sa @ref glfwTerminate
-  *
-  *  @since Added in version 1.0.
-  *
-  *  @ingroup init
-  */
- GLFWAPI int glfwInit(void);
- 
- /*! @brief Terminates the GLFW library.
-  *
-  *  This function destroys all remaining windows and cursors, restores any
-  *  modified gamma ramps and frees any other allocated resources.  Once this
-  *  function is called, you must again call @ref glfwInit successfully before
-  *  you will be able to use most GLFW functions.
-  *
-  *  If GLFW has been successfully initialized, this function should be called
-  *  before the application exits.  If initialization fails, there is no need to
-  *  call this function, as it is called by @ref glfwInit before it returns
-  *  failure.
-  *
-@@ -1855,79 +2268,161 @@
-  *
-  *  @param[in] hint The [init hint](@ref init_hints) to set.
-  *  @param[in] value The new value of the init hint.
-  *
-  *  @errors Possible errors include @ref GLFW_INVALID_ENUM and @ref
-  *  GLFW_INVALID_VALUE.
-  *
-  *  @remarks This function may be called before @ref glfwInit.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa init_hints
-  *  @sa glfwInit
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup init
-  */
- GLFWAPI void glfwInitHint(int hint, int value);
- 
-+/*! @brief Sets the init allocator to the desired value.
-+ *
-+ *  To use the default allocator, call this function with a `NULL` argument.
-+ *
-+ *  If you specify an allocator struct, every member must be a valid function
-+ *  pointer.  If any member is `NULL`, this function will emit @ref
-+ *  GLFW_INVALID_VALUE and the init allocator will be unchanged.
-+ *
-+ *  The functions in the allocator must fulfil a number of requirements.  See the
-+ *  documentation for @ref GLFWallocatefun, @ref GLFWreallocatefun and @ref
-+ *  GLFWdeallocatefun for details.
-+ *
-+ *  @param[in] allocator The allocator to use at the next initialization, or
-+ *  `NULL` to use the default one.
-+ *
-+ *  @errors Possible errors include @ref GLFW_INVALID_VALUE.
-+ *
-+ *  @pointer_lifetime The specified allocator is copied before this function
-+ *  returns.
-+ *
-+ *  @thread_safety This function must only be called from the main thread.
-+ *
-+ *  @sa @ref init_allocator
-+ *  @sa @ref glfwInit
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+GLFWAPI void glfwInitAllocator(const GLFWallocator* allocator);
-+
-+#if defined(VK_VERSION_1_0)
-+
-+/*! @brief Sets the desired Vulkan `vkGetInstanceProcAddr` function.
-+ *
-+ *  This function sets the `vkGetInstanceProcAddr` function that GLFW will use for all
-+ *  Vulkan related entry point queries.
-+ *
-+ *  This feature is mostly useful on macOS, if your copy of the Vulkan loader is in
-+ *  a location where GLFW cannot find it through dynamic loading, or if you are still
-+ *  using the static library version of the loader.
-+ *
-+ *  If set to `NULL`, GLFW will try to load the Vulkan loader dynamically by its standard
-+ *  name and get this function from there.  This is the default behavior.
-+ *
-+ *  The standard name of the loader is `vulkan-1.dll` on Windows, `libvulkan.so.1` on
-+ *  Linux and other Unix-like systems and `libvulkan.1.dylib` on macOS.  If your code is
-+ *  also loading it via these names then you probably don't need to use this function.
-+ *
-+ *  The function address you set is never reset by GLFW, but it only takes effect during
-+ *  initialization.  Once GLFW has been initialized, any updates will be ignored until the
-+ *  library is terminated and initialized again.
-+ *
-+ *  @param[in] loader The address of the function to use, or `NULL`.
-+ *
-+ *  @par Loader function signature
-+ *  @code
-+ *  PFN_vkVoidFunction vkGetInstanceProcAddr(VkInstance instance, const char* name)
-+ *  @endcode
-+ *  For more information about this function, see the
-+ *  [Vulkan Registry](https://www.khronos.org/registry/vulkan/).
-+ *
-+ *  @errors None.
-+ *
-+ *  @remark This function may be called before @ref glfwInit.
-+ *
-+ *  @thread_safety This function must only be called from the main thread.
-+ *
-+ *  @sa @ref vulkan_loader
-+ *  @sa @ref glfwInit
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+GLFWAPI void glfwInitVulkanLoader(PFN_vkGetInstanceProcAddr loader);
-+
-+#endif /*VK_VERSION_1_0*/
-+
- /*! @brief Retrieves the version of the GLFW library.
-  *
-  *  This function retrieves the major, minor and revision numbers of the GLFW
-  *  library.  It is intended for when you are using GLFW as a shared library and
-  *  want to ensure that you are using the minimum required version.
-  *
-  *  Any or all of the version arguments may be `NULL`.
-  *
-  *  @param[out] major Where to store the major version number, or `NULL`.
-  *  @param[out] minor Where to store the minor version number, or `NULL`.
-  *  @param[out] rev Where to store the revision number, or `NULL`.
-  *
-  *  @errors None.
-  *
-  *  @remark This function may be called before @ref glfwInit.
-  *
-  *  @thread_safety This function may be called from any thread.
-  *
-  *  @sa @ref intro_version
-  *  @sa @ref glfwGetVersionString
-  *
-  *  @since Added in version 1.0.
-  *
-  *  @ingroup init
-  */
- GLFWAPI void glfwGetVersion(int* major, int* minor, int* rev);
- 
- /*! @brief Returns a string describing the compile-time configuration.
-  *
-  *  This function returns the compile-time generated
-- *  [version string](@ref intro_version_string) of the GLFW library binary.  It
-- *  describes the version, platform, compiler and any platform-specific
-- *  compile-time options.  It should not be confused with the OpenGL or OpenGL
-- *  ES version string, queried with `glGetString`.
-+ *  [version string](@ref intro_version_string) of the GLFW library binary.  It describes
-+ *  the version, platforms, compiler and any platform or operating system specific
-+ *  compile-time options.  It should not be confused with the OpenGL or OpenGL ES version
-+ *  string, queried with `glGetString`.
-  *
-  *  __Do not use the version string__ to parse the GLFW library version.  The
-  *  @ref glfwGetVersion function provides the version of the running library
-  *  binary in numerical format.
-  *
-+ *  __Do not use the version string__ to parse what platforms are supported.  The @ref
-+ *  glfwPlatformSupported function lets you query platform support.
-+ *
-  *  @return The ASCII encoded GLFW version string.
-  *
-  *  @errors None.
-  *
-  *  @remark This function may be called before @ref glfwInit.
-  *
-  *  @pointer_lifetime The returned string is static and compile-time generated.
-  *
-  *  @thread_safety This function may be called from any thread.
-  *
-  *  @sa @ref intro_version
-  *  @sa @ref glfwGetVersion
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup init
-  */
- GLFWAPI const char* glfwGetVersionString(void);
- 
- /*! @brief Returns and clears the last error for the calling thread.
-@@ -1990,40 +2485,85 @@
-  *  void callback_name(int error_code, const char* description)
-  *  @endcode
-  *  For more information about the callback parameters, see the
-  *  [callback pointer type](@ref GLFWerrorfun).
-  *
-  *  @errors None.
-  *
-  *  @remark This function may be called before @ref glfwInit.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref error_handling
-  *  @sa @ref glfwGetError
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup init
-  */
- GLFWAPI GLFWerrorfun glfwSetErrorCallback(GLFWerrorfun callback);
- 
-+/*! @brief Returns the currently selected platform.
-+ *
-+ *  This function returns the platform that was selected during initialization.  The
-+ *  returned value will be one of `GLFW_PLATFORM_WIN32`, `GLFW_PLATFORM_COCOA`,
-+ *  `GLFW_PLATFORM_WAYLAND`, `GLFW_PLATFORM_X11` or `GLFW_PLATFORM_NULL`.
-+ *
-+ *  @return The currently selected platform, or zero if an error occurred.
-+ *
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *
-+ *  @thread_safety This function may be called from any thread.
-+ *
-+ *  @sa @ref platform
-+ *  @sa @ref glfwPlatformSupported
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+GLFWAPI int glfwGetPlatform(void);
-+
-+/*! @brief Returns whether the library includes support for the specified platform.
-+ *
-+ *  This function returns whether the library was compiled with support for the specified
-+ *  platform.  The platform must be one of `GLFW_PLATFORM_WIN32`, `GLFW_PLATFORM_COCOA`,
-+ *  `GLFW_PLATFORM_WAYLAND`, `GLFW_PLATFORM_X11` or `GLFW_PLATFORM_NULL`.
-+ *
-+ *  @param[in] platform The platform to query.
-+ *  @return `GLFW_TRUE` if the platform is supported, or `GLFW_FALSE` otherwise.
-+ *
-+ *  @errors Possible errors include @ref GLFW_INVALID_ENUM.
-+ *
-+ *  @remark This function may be called before @ref glfwInit.
-+ *
-+ *  @thread_safety This function may be called from any thread.
-+ *
-+ *  @sa @ref platform
-+ *  @sa @ref glfwGetPlatform
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup init
-+ */
-+GLFWAPI int glfwPlatformSupported(int platform);
-+
- /*! @brief Returns the currently connected monitors.
-  *
-  *  This function returns an array of handles for all currently connected
-  *  monitors.  The primary monitor is always first in the returned array.  If no
-  *  monitors were found, this function returns `NULL`.
-  *
-  *  @param[out] count Where to store the number of monitors in the returned
-  *  array.  This is set to zero if an error occurred.
-  *  @return An array of monitor handles, or `NULL` if no monitors were found or
-  *  if an [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-  *  @pointer_lifetime The returned array is allocated and freed by GLFW.  You
-  *  should not free it yourself.  It is guaranteed to be valid only until the
-  *  monitor configuration changes or the library is terminated.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_monitors
-@@ -2073,75 +2613,76 @@
-  *  @param[out] ypos Where to store the monitor y-coordinate, or `NULL`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_properties
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup monitor
-  */
- GLFWAPI void glfwGetMonitorPos(GLFWmonitor* monitor, int* xpos, int* ypos);
- 
- /*! @brief Retrieves the work area of the monitor.
-  *
-  *  This function returns the position, in screen coordinates, of the upper-left
-  *  corner of the work area of the specified monitor along with the work area
-  *  size in screen coordinates. The work area is defined as the area of the
-- *  monitor not occluded by the operating system task bar where present. If no
-+ *  monitor not occluded by the window system task bar where present. If no
-  *  task bar exists then the work area is the monitor resolution in screen
-  *  coordinates.
-  *
-  *  Any or all of the position and size arguments may be `NULL`.  If an error
-  *  occurs, all non-`NULL` position and size arguments will be set to zero.
-  *
-  *  @param[in] monitor The monitor to query.
-  *  @param[out] xpos Where to store the monitor x-coordinate, or `NULL`.
-  *  @param[out] ypos Where to store the monitor y-coordinate, or `NULL`.
-  *  @param[out] width Where to store the monitor width, or `NULL`.
-  *  @param[out] height Where to store the monitor height, or `NULL`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_workarea
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup monitor
-  */
- GLFWAPI void glfwGetMonitorWorkarea(GLFWmonitor* monitor, int* xpos, int* ypos, int* width, int* height);
- 
- /*! @brief Returns the physical size of the monitor.
-  *
-  *  This function returns the size, in millimetres, of the display area of the
-  *  specified monitor.
-  *
-- *  Some systems do not provide accurate monitor size information, either
-- *  because the monitor
-- *  [EDID](https://en.wikipedia.org/wiki/Extended_display_identification_data)
-- *  data is incorrect or because the driver does not report it accurately.
-+ *  Some platforms do not provide accurate monitor size information, either
-+ *  because the monitor [EDID][] data is incorrect or because the driver does
-+ *  not report it accurately.
-+ *
-+ *  [EDID]: https://en.wikipedia.org/wiki/Extended_display_identification_data
-  *
-  *  Any or all of the size arguments may be `NULL`.  If an error occurs, all
-  *  non-`NULL` size arguments will be set to zero.
-  *
-  *  @param[in] monitor The monitor to query.
-  *  @param[out] widthMM Where to store the width, in millimetres, of the
-  *  monitor's display area, or `NULL`.
-  *  @param[out] heightMM Where to store the height, in millimetres, of the
-  *  monitor's display area, or `NULL`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-  *  @remark @win32 On Windows 8 and earlier the physical size is calculated from
-  *  the current resolution and system DPI instead of querying the monitor EDID data.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_properties
-  *
-  *  @since Added in version 3.0.
-@@ -2154,40 +2695,43 @@
-  *
-  *  This function retrieves the content scale for the specified monitor.  The
-  *  content scale is the ratio between the current DPI and the platform's
-  *  default DPI.  This is especially important for text and any UI elements.  If
-  *  the pixel dimensions of your UI scaled by this look appropriate on your
-  *  machine then it should appear at a reasonable size on other machines
-  *  regardless of their DPI and scaling settings.  This relies on the system DPI
-  *  and scaling settings being somewhat correct.
-  *
-  *  The content scale may depend on both the monitor resolution and pixel
-  *  density and on user settings.  It may be very different from the raw DPI
-  *  calculated from the physical size and current resolution.
-  *
-  *  @param[in] monitor The monitor to query.
-  *  @param[out] xscale Where to store the x-axis content scale, or `NULL`.
-  *  @param[out] yscale Where to store the y-axis content scale, or `NULL`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-+ *  @remark @wayland Fractional scaling information is not yet available for
-+ *  monitors, so this function only returns integer content scales.
-+ *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_scale
-  *  @sa @ref glfwGetWindowContentScale
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup monitor
-  */
- GLFWAPI void glfwGetMonitorContentScale(GLFWmonitor* monitor, float* xscale, float* yscale);
- 
- /*! @brief Returns the name of the specified monitor.
-  *
-  *  This function returns a human-readable name, encoded as UTF-8, of the
-  *  specified monitor.  The name typically reflects the make and model of the
-  *  monitor and is not guaranteed to be unique among the connected monitors.
-  *
-  *  @param[in] monitor The monitor to query.
-  *  @return The UTF-8 encoded name of the monitor, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-@@ -2350,113 +2894,113 @@
-  */
- GLFWAPI const GLFWvidmode* glfwGetVideoMode(GLFWmonitor* monitor);
- 
- /*! @brief Generates a gamma ramp and sets it for the specified monitor.
-  *
-  *  This function generates an appropriately sized gamma ramp from the specified
-  *  exponent and then calls @ref glfwSetGammaRamp with it.  The value must be
-  *  a finite number greater than zero.
-  *
-  *  The software controlled gamma ramp is applied _in addition_ to the hardware
-  *  gamma correction, which today is usually an approximation of sRGB gamma.
-  *  This means that setting a perfectly linear ramp, or gamma 1.0, will produce
-  *  the default (usually sRGB-like) behavior.
-  *
-  *  For gamma correct rendering with OpenGL or OpenGL ES, see the @ref
-  *  GLFW_SRGB_CAPABLE hint.
-  *
-  *  @param[in] monitor The monitor whose gamma ramp to set.
-  *  @param[in] gamma The desired exponent.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-- *  GLFW_INVALID_VALUE and @ref GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref GLFW_INVALID_VALUE,
-+ *  @ref GLFW_PLATFORM_ERROR and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark @wayland Gamma handling is a privileged protocol, this function
-- *  will thus never be implemented and emits @ref GLFW_PLATFORM_ERROR.
-+ *  will thus never be implemented and emits @ref GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_gamma
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup monitor
-  */
- GLFWAPI void glfwSetGamma(GLFWmonitor* monitor, float gamma);
- 
- /*! @brief Returns the current gamma ramp for the specified monitor.
-  *
-  *  This function returns the current gamma ramp of the specified monitor.
-  *
-  *  @param[in] monitor The monitor to query.
-  *  @return The current gamma ramp, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref GLFW_PLATFORM_ERROR
-+ *  and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark @wayland Gamma handling is a privileged protocol, this function
-- *  will thus never be implemented and emits @ref GLFW_PLATFORM_ERROR while
-+ *  will thus never be implemented and emits @ref GLFW_FEATURE_UNAVAILABLE while
-  *  returning `NULL`.
-  *
-  *  @pointer_lifetime The returned structure and its arrays are allocated and
-  *  freed by GLFW.  You should not free them yourself.  They are valid until the
-  *  specified monitor is disconnected, this function is called again for that
-  *  monitor or the library is terminated.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_gamma
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup monitor
-  */
- GLFWAPI const GLFWgammaramp* glfwGetGammaRamp(GLFWmonitor* monitor);
- 
- /*! @brief Sets the current gamma ramp for the specified monitor.
-  *
-  *  This function sets the current gamma ramp for the specified monitor.  The
-  *  original gamma ramp for that monitor is saved by GLFW the first time this
-  *  function is called and is restored by @ref glfwTerminate.
-  *
-  *  The software controlled gamma ramp is applied _in addition_ to the hardware
-  *  gamma correction, which today is usually an approximation of sRGB gamma.
-  *  This means that setting a perfectly linear ramp, or gamma 1.0, will produce
-  *  the default (usually sRGB-like) behavior.
-  *
-  *  For gamma correct rendering with OpenGL or OpenGL ES, see the @ref
-  *  GLFW_SRGB_CAPABLE hint.
-  *
-  *  @param[in] monitor The monitor whose gamma ramp to set.
-  *  @param[in] ramp The gamma ramp to use.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref GLFW_PLATFORM_ERROR
-+ *  and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark The size of the specified gamma ramp should match the size of the
-  *  current ramp for that monitor.
-  *
-  *  @remark @win32 The gamma ramp size must be 256.
-  *
-  *  @remark @wayland Gamma handling is a privileged protocol, this function
-- *  will thus never be implemented and emits @ref GLFW_PLATFORM_ERROR.
-+ *  will thus never be implemented and emits @ref GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @pointer_lifetime The specified gamma ramp is copied before this function
-  *  returns.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref monitor_gamma
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup monitor
-  */
- GLFWAPI void glfwSetGammaRamp(GLFWmonitor* monitor, const GLFWgammaramp* ramp);
- 
- /*! @brief Resets all window hints to their default values.
-  *
-  *  This function resets all window hints to their
-  *  [default values](@ref window_hints_values).
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-@@ -2565,147 +3109,137 @@
-  *  glfwGetWindowAttrib, @ref glfwGetWindowSize and @ref glfwGetFramebufferSize.
-  *
-  *  To create a full screen window, you need to specify the monitor the window
-  *  will cover.  If no monitor is specified, the window will be windowed mode.
-  *  Unless you have a way for the user to choose a specific monitor, it is
-  *  recommended that you pick the primary monitor.  For more information on how
-  *  to query connected monitors, see @ref monitor_monitors.
-  *
-  *  For full screen windows, the specified size becomes the resolution of the
-  *  window's _desired video mode_.  As long as a full screen window is not
-  *  iconified, the supported video mode most closely matching the desired video
-  *  mode is set for the specified monitor.  For more information about full
-  *  screen windows, including the creation of so called _windowed full screen_
-  *  or _borderless full screen_ windows, see @ref window_windowed_full_screen.
-  *
-  *  Once you have created the window, you can switch it between windowed and
-  *  full screen mode with @ref glfwSetWindowMonitor.  This will not affect its
-  *  OpenGL or OpenGL ES context.
-  *
-  *  By default, newly created windows use the placement recommended by the
-- *  window system.  To create the window at a specific position, make it
-- *  initially invisible using the [GLFW_VISIBLE](@ref GLFW_VISIBLE_hint) window
-- *  hint, set its [position](@ref window_pos) and then [show](@ref window_hide)
-- *  it.
-+ *  window system.  To create the window at a specific position, set the @ref
-+ *  GLFW_POSITION_X and @ref GLFW_POSITION_Y window hints before creation.  To
-+ *  restore the default behavior, set either or both hints back to
-+ *  `GLFW_ANY_POSITION`.
-  *
-  *  As long as at least one full screen window is not iconified, the screensaver
-  *  is prohibited from starting.
-  *
-  *  Window systems put limits on window sizes.  Very large or very small window
-  *  dimensions may be overridden by the window system on creation.  Check the
-  *  actual [size](@ref window_size) after creation.
-  *
-  *  The [swap interval](@ref buffer_swap) is not set during window creation and
-  *  the initial value may vary depending on driver settings and defaults.
-  *
-  *  @param[in] width The desired width, in screen coordinates, of the window.
-  *  This must be greater than zero.
-  *  @param[in] height The desired height, in screen coordinates, of the window.
-  *  This must be greater than zero.
-  *  @param[in] title The initial, UTF-8 encoded window title.
-  *  @param[in] monitor The monitor to use for full screen mode, or `NULL` for
-  *  windowed mode.
-  *  @param[in] share The window whose context to share resources with, or `NULL`
-  *  to not share resources.
-  *  @return The handle of the created window, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-  *  GLFW_INVALID_ENUM, @ref GLFW_INVALID_VALUE, @ref GLFW_API_UNAVAILABLE, @ref
-  *  GLFW_VERSION_UNAVAILABLE, @ref GLFW_FORMAT_UNAVAILABLE, @ref
-  *  GLFW_NO_WINDOW_CONTEXT and @ref GLFW_PLATFORM_ERROR.
-  *
-  *  @remark @win32 Window creation will fail if the Microsoft GDI software
-  *  OpenGL implementation is the only one available.
-  *
-  *  @remark @win32 If the executable has an icon resource named `GLFW_ICON,` it
-  *  will be set as the initial icon for the window.  If no such icon is present,
-  *  the `IDI_APPLICATION` icon will be used instead.  To set a different icon,
-  *  see @ref glfwSetWindowIcon.
-  *
-  *  @remark @win32 The context to share resources with must not be current on
-  *  any other thread.
-  *
-- *  @remark @macos The OS only supports forward-compatible core profile contexts
-- *  for OpenGL versions 3.2 and later.  Before creating an OpenGL context of
-- *  version 3.2 or later you must set the
-- *  [GLFW_OPENGL_FORWARD_COMPAT](@ref GLFW_OPENGL_FORWARD_COMPAT_hint) and
-- *  [GLFW_OPENGL_PROFILE](@ref GLFW_OPENGL_PROFILE_hint) hints accordingly.
-- *  OpenGL 3.0 and 3.1 contexts are not supported at all on macOS.
-+ *  @remark @macos The OS only supports core profile contexts for OpenGL
-+ *  versions 3.2 and later.  Before creating an OpenGL context of version 3.2 or
-+ *  later you must set the [GLFW_OPENGL_PROFILE](@ref GLFW_OPENGL_PROFILE_hint)
-+ *  hint accordingly.  OpenGL 3.0 and 3.1 contexts are not supported at all
-+ *  on macOS.
-  *
-  *  @remark @macos The GLFW window has no icon, as it is not a document
-  *  window, but the dock icon will be the same as the application bundle's icon.
-  *  For more information on bundles, see the
-- *  [Bundle Programming Guide](https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/)
-- *  in the Mac Developer Library.
-+ *  [Bundle Programming Guide][bundle-guide] in the Mac Developer Library.
-  *
-- *  @remark @macos The first time a window is created the menu bar is created.
-- *  If GLFW finds a `MainMenu.nib` it is loaded and assumed to contain a menu
-- *  bar.  Otherwise a minimal menu bar is created manually with common commands
-- *  like Hide, Quit and About.  The About entry opens a minimal about dialog
-- *  with information from the application's bundle.  Menu bar creation can be
-- *  disabled entirely with the @ref GLFW_COCOA_MENUBAR init hint.
-+ *  [bundle-guide]: https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/
-  *
-  *  @remark @macos On OS X 10.10 and later the window frame will not be rendered
-  *  at full resolution on Retina displays unless the
-- *  [GLFW_COCOA_RETINA_FRAMEBUFFER](@ref GLFW_COCOA_RETINA_FRAMEBUFFER_hint)
-+ *  [GLFW_SCALE_FRAMEBUFFER](@ref GLFW_SCALE_FRAMEBUFFER_hint)
-  *  hint is `GLFW_TRUE` and the `NSHighResolutionCapable` key is enabled in the
-  *  application bundle's `Info.plist`.  For more information, see
-- *  [High Resolution Guidelines for OS X](https://developer.apple.com/library/mac/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Explained/Explained.html)
-- *  in the Mac Developer Library.  The GLFW test and example programs use
-- *  a custom `Info.plist` template for this, which can be found as
-- *  `CMake/MacOSXBundleInfo.plist.in` in the source tree.
-+ *  [High Resolution Guidelines for OS X][hidpi-guide] in the Mac Developer
-+ *  Library.  The GLFW test and example programs use a custom `Info.plist`
-+ *  template for this, which can be found as `CMake/Info.plist.in` in the source
-+ *  tree.
-+ *
-+ *  [hidpi-guide]: https://developer.apple.com/library/mac/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Explained/Explained.html
-  *
-  *  @remark @macos When activating frame autosaving with
-  *  [GLFW_COCOA_FRAME_NAME](@ref GLFW_COCOA_FRAME_NAME_hint), the specified
-  *  window size and position may be overridden by previously saved values.
-  *
-+ *  @remark @wayland GLFW uses [libdecor][] where available to create its window
-+ *  decorations.  This in turn uses server-side XDG decorations where available
-+ *  and provides high quality client-side decorations on compositors like GNOME.
-+ *  If both XDG decorations and libdecor are unavailable, GLFW falls back to
-+ *  a very simple set of window decorations that only support moving, resizing
-+ *  and the window manager's right-click menu.
-+ *
-+ *  [libdecor]: https://gitlab.freedesktop.org/libdecor/libdecor
-+ *
-  *  @remark @x11 Some window managers will not respect the placement of
-  *  initially hidden windows.
-  *
-  *  @remark @x11 Due to the asynchronous nature of X11, it may take a moment for
-  *  a window to reach its requested state.  This means you may not be able to
-  *  query the final size, position or other attributes directly after window
-  *  creation.
-  *
-  *  @remark @x11 The class part of the `WM_CLASS` window property will by
-  *  default be set to the window title passed to this function.  The instance
-  *  part will use the contents of the `RESOURCE_NAME` environment variable, if
-  *  present and not empty, or fall back to the window title.  Set the
-  *  [GLFW_X11_CLASS_NAME](@ref GLFW_X11_CLASS_NAME_hint) and
-  *  [GLFW_X11_INSTANCE_NAME](@ref GLFW_X11_INSTANCE_NAME_hint) window hints to
-  *  override this.
-  *
-- *  @remark @wayland Compositors should implement the xdg-decoration protocol
-- *  for GLFW to decorate the window properly.  If this protocol isn't
-- *  supported, or if the compositor prefers client-side decorations, a very
-- *  simple fallback frame will be drawn using the wp_viewporter protocol.  A
-- *  compositor can still emit close, maximize or fullscreen events, using for
-- *  instance a keybind mechanism.  If neither of these protocols is supported,
-- *  the window won't be decorated.
-- *
-- *  @remark @wayland A full screen window will not attempt to change the mode,
-- *  no matter what the requested size or refresh rate.
-- *
-- *  @remark @wayland Screensaver inhibition requires the idle-inhibit protocol
-- *  to be implemented in the user's compositor.
-- *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_creation
-  *  @sa @ref glfwDestroyWindow
-  *
-  *  @since Added in version 3.0.  Replaces `glfwOpenWindow`.
-  *
-  *  @ingroup window
-  */
- GLFWAPI GLFWwindow* glfwCreateWindow(int width, int height, const char* title, GLFWmonitor* monitor, GLFWwindow* share);
- 
- /*! @brief Destroys the specified window and its context.
-  *
-  *  This function destroys the specified window and its context.  On calling
-  *  this function, no further callbacks will be called for that window.
-  *
-  *  If the context of the specified window is current on the main thread, it is
-  *  detached before being destroyed.
-  *
-  *  @param[in] window The window to destroy.
-@@ -2754,166 +3288,201 @@
-  *  This function sets the value of the close flag of the specified window.
-  *  This can be used to override the user's attempt to close the window, or
-  *  to signal that it should be closed.
-  *
-  *  @param[in] window The window whose flag to change.
-  *  @param[in] value The new value.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @sa @ref window_close
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowShouldClose(GLFWwindow* window, int value);
- 
-+/*! @brief Returns the title of the specified window.
-+ *
-+ *  This function returns the window title, encoded as UTF-8, of the specified
-+ *  window.  This is the title set previously by @ref glfwCreateWindow
-+ *  or @ref glfwSetWindowTitle.
-+ *
-+ *  @param[in] window The window to query.
-+ *  @return The UTF-8 encoded window title, or `NULL` if an
-+ *  [error](@ref error_handling) occurred.
-+ *
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *
-+ *  @remark The returned title is currently a copy of the title last set by @ref
-+ *  glfwCreateWindow or @ref glfwSetWindowTitle.  It does not include any
-+ *  additional text which may be appended by the platform or another program.
-+ *
-+ *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
-+ *  should not free it yourself.  It is valid until the next call to @ref
-+ *  glfwGetWindowTitle or @ref glfwSetWindowTitle, or until the library is
-+ *  terminated.
-+ *
-+ *  @thread_safety This function must only be called from the main thread.
-+ *
-+ *  @sa @ref window_title
-+ *  @sa @ref glfwSetWindowTitle
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup window
-+ */
-+GLFWAPI const char* glfwGetWindowTitle(GLFWwindow* window);
-+
- /*! @brief Sets the title of the specified window.
-  *
-  *  This function sets the window title, encoded as UTF-8, of the specified
-  *  window.
-  *
-  *  @param[in] window The window whose title to change.
-  *  @param[in] title The UTF-8 encoded window title.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-  *  @remark @macos The window title will not be updated until the next time you
-  *  process events.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_title
-+ *  @sa @ref glfwGetWindowTitle
-  *
-  *  @since Added in version 1.0.
-  *  @glfw3 Added window handle parameter.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowTitle(GLFWwindow* window, const char* title);
- 
- /*! @brief Sets the icon for the specified window.
-  *
-  *  This function sets the icon of the specified window.  If passed an array of
-  *  candidate images, those of or closest to the sizes desired by the system are
-  *  selected.  If no images are specified, the window reverts to its default
-  *  icon.
-  *
-  *  The pixels are 32-bit, little-endian, non-premultiplied RGBA, i.e. eight
-  *  bits per channel with the red channel first.  They are arranged canonically
-  *  as packed sequential rows, starting from the top-left corner.
-  *
-  *  The desired image sizes varies depending on platform and system settings.
-  *  The selected images will be rescaled as needed.  Good sizes include 16x16,
-  *  32x32 and 48x48.
-  *
-  *  @param[in] window The window whose icon to set.
-  *  @param[in] count The number of images in the specified array, or zero to
-  *  revert to the default window icon.
-  *  @param[in] images The images to create the icon from.  This is ignored if
-  *  count is zero.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-- *  GLFW_INVALID_VALUE and @ref GLFW_PLATFORM_ERROR.
-+ *  GLFW_INVALID_VALUE, @ref GLFW_PLATFORM_ERROR and @ref
-+ *  GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @pointer_lifetime The specified image data is copied before this function
-  *  returns.
-  *
-- *  @remark @macos The GLFW window has no icon, as it is not a document
-- *  window, so this function does nothing.  The dock icon will be the same as
-+ *  @remark @macos Regular windows do not have icons on macOS.  This function
-+ *  will emit @ref GLFW_FEATURE_UNAVAILABLE.  The dock icon will be the same as
-  *  the application bundle's icon.  For more information on bundles, see the
-- *  [Bundle Programming Guide](https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/)
-- *  in the Mac Developer Library.
-+ *  [Bundle Programming Guide][bundle-guide] in the Mac Developer Library.
-+ *
-+ *  [bundle-guide]: https://developer.apple.com/library/mac/documentation/CoreFoundation/Conceptual/CFBundles/
-  *
-  *  @remark @wayland There is no existing protocol to change an icon, the
-  *  window will thus inherit the one defined in the application's desktop file.
-- *  This function always emits @ref GLFW_PLATFORM_ERROR.
-+ *  This function will emit @ref GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_icon
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowIcon(GLFWwindow* window, int count, const GLFWimage* images);
- 
- /*! @brief Retrieves the position of the content area of the specified window.
-  *
-  *  This function retrieves the position, in screen coordinates, of the
-  *  upper-left corner of the content area of the specified window.
-  *
-  *  Any or all of the position arguments may be `NULL`.  If an error occurs, all
-  *  non-`NULL` position arguments will be set to zero.
-  *
-  *  @param[in] window The window to query.
-  *  @param[out] xpos Where to store the x-coordinate of the upper-left corner of
-  *  the content area, or `NULL`.
-  *  @param[out] ypos Where to store the y-coordinate of the upper-left corner of
-  *  the content area, or `NULL`.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_ERROR and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark @wayland There is no way for an application to retrieve the global
-- *  position of its windows, this function will always emit @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  position of its windows.  This function will emit @ref
-+ *  GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_pos
-  *  @sa @ref glfwSetWindowPos
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwGetWindowPos(GLFWwindow* window, int* xpos, int* ypos);
- 
- /*! @brief Sets the position of the content area of the specified window.
-  *
-  *  This function sets the position, in screen coordinates, of the upper-left
-  *  corner of the content area of the specified windowed mode window.  If the
-  *  window is a full screen window, this function does nothing.
-  *
-  *  __Do not use this function__ to move an already visible window unless you
-  *  have very good reasons for doing so, as it will confuse and annoy the user.
-  *
-  *  The window manager may put limits on what positions are allowed.  GLFW
-  *  cannot and should not override these limits.
-  *
-  *  @param[in] window The window to query.
-  *  @param[in] xpos The x-coordinate of the upper-left corner of the content area.
-  *  @param[in] ypos The y-coordinate of the upper-left corner of the content area.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_ERROR and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark @wayland There is no way for an application to set the global
-- *  position of its windows, this function will always emit @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  position of its windows.  This function will emit @ref
-+ *  GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_pos
-  *  @sa @ref glfwGetWindowPos
-  *
-  *  @since Added in version 1.0.
-  *  @glfw3 Added window handle parameter.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowPos(GLFWwindow* window, int xpos, int ypos);
- 
- /*! @brief Retrieves the size of the content area of the specified window.
-  *
-  *  This function retrieves the size, in screen coordinates, of the content area
-  *  of the specified window.  If you wish to retrieve the size of the
-  *  framebuffer of the window in pixels, see @ref glfwGetFramebufferSize.
-  *
-  *  Any or all of the size arguments may be `NULL`.  If an error occurs, all
-@@ -3034,43 +3603,40 @@
-  *  For full screen windows, this function updates the resolution of its desired
-  *  video mode and switches to the video mode closest to it, without affecting
-  *  the window's context.  As the context is unaffected, the bit depths of the
-  *  framebuffer remain unchanged.
-  *
-  *  If you wish to update the refresh rate of the desired video mode in addition
-  *  to its resolution, see @ref glfwSetWindowMonitor.
-  *
-  *  The window manager may put limits on what sizes are allowed.  GLFW cannot
-  *  and should not override these limits.
-  *
-  *  @param[in] window The window to resize.
-  *  @param[in] width The desired width, in screen coordinates, of the window
-  *  content area.
-  *  @param[in] height The desired height, in screen coordinates, of the window
-  *  content area.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-- *  @remark @wayland A full screen window will not attempt to change the mode,
-- *  no matter what the requested size.
-- *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_size
-  *  @sa @ref glfwGetWindowSize
-  *  @sa @ref glfwSetWindowMonitor
-  *
-  *  @since Added in version 1.0.
-  *  @glfw3 Added window handle parameter.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowSize(GLFWwindow* window, int width, int height);
- 
- /*! @brief Retrieves the size of the framebuffer of the specified window.
-  *
-  *  This function retrieves the size, in pixels, of the framebuffer of the
-  *  specified window.  If you wish to retrieve the size of the window in screen
-  *  coordinates, see @ref glfwGetWindowSize.
-  *
-  *  Any or all of the size arguments may be `NULL`.  If an error occurs, all
-@@ -3126,41 +3692,41 @@
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_size
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwGetWindowFrameSize(GLFWwindow* window, int* left, int* top, int* right, int* bottom);
- 
- /*! @brief Retrieves the content scale for the specified window.
-  *
-  *  This function retrieves the content scale for the specified window.  The
-  *  content scale is the ratio between the current DPI and the platform's
-  *  default DPI.  This is especially important for text and any UI elements.  If
-  *  the pixel dimensions of your UI scaled by this look appropriate on your
-  *  machine then it should appear at a reasonable size on other machines
-  *  regardless of their DPI and scaling settings.  This relies on the system DPI
-  *  and scaling settings being somewhat correct.
-  *
-- *  On systems where each monitors can have its own content scale, the window
-+ *  On platforms where each monitors can have its own content scale, the window
-  *  content scale will depend on which monitor the system considers the window
-  *  to be on.
-  *
-  *  @param[in] window The window to query.
-  *  @param[out] xscale Where to store the x-axis content scale, or `NULL`.
-  *  @param[out] yscale Where to store the y-axis content scale, or `NULL`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_scale
-  *  @sa @ref glfwSetWindowContentScaleCallback
-  *  @sa @ref glfwGetMonitorContentScale
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup window
-  */
-@@ -3191,69 +3757,76 @@
-  *
-  *  @ingroup window
-  */
- GLFWAPI float glfwGetWindowOpacity(GLFWwindow* window);
- 
- /*! @brief Sets the opacity of the whole window.
-  *
-  *  This function sets the opacity of the window, including any decorations.
-  *
-  *  The opacity (or alpha) value is a positive finite number between zero and
-  *  one, where zero is fully transparent and one is fully opaque.
-  *
-  *  The initial opacity value for newly created windows is one.
-  *
-  *  A window created with framebuffer transparency may not use whole window
-  *  transparency.  The results of doing this are undefined.
-  *
-  *  @param[in] window The window to set the opacity for.
-  *  @param[in] opacity The desired opacity of the specified window.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_ERROR and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-+ *
-+ *  @remark @wayland There is no way to set an opacity factor for a window.
-+ *  This function will emit @ref GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_transparency
-  *  @sa @ref glfwGetWindowOpacity
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowOpacity(GLFWwindow* window, float opacity);
- 
- /*! @brief Iconifies the specified window.
-  *
-  *  This function iconifies (minimizes) the specified window if it was
-  *  previously restored.  If the window is already iconified, this function does
-  *  nothing.
-  *
-  *  If the specified window is a full screen window, GLFW restores the original
-  *  video mode of the monitor.  The window's desired video mode is set again
-  *  when the window is restored.
-  *
-  *  @param[in] window The window to iconify.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-+ *  @remark @wayland Once a window is iconified, @ref glfwRestoreWindow won’t
-+ *  be able to restore it.  This is a design decision of the xdg-shell
-+ *  protocol.
-+ *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_iconify
-  *  @sa @ref glfwRestoreWindow
-  *  @sa @ref glfwMaximizeWindow
-  *
-  *  @since Added in version 2.1.
-  *  @glfw3 Added window handle parameter.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwIconifyWindow(GLFWwindow* window);
- 
- /*! @brief Restores the specified window.
-  *
-  *  This function restores the specified window if it was previously iconified
-  *  (minimized) or maximized.  If the window is already restored, this function
-  *  does nothing.
-  *
-  *  If the specified window is an iconified full screen window, its desired
-@@ -3364,42 +3937,42 @@
-  *  By default, both windowed and full screen mode windows are focused when
-  *  initially created.  Set the [GLFW_FOCUSED](@ref GLFW_FOCUSED_hint) to
-  *  disable this behavior.
-  *
-  *  Also by default, windowed mode windows are focused when shown
-  *  with @ref glfwShowWindow. Set the
-  *  [GLFW_FOCUS_ON_SHOW](@ref GLFW_FOCUS_ON_SHOW_hint) to disable this behavior.
-  *
-  *  __Do not use this function__ to steal focus from other applications unless
-  *  you are certain that is what the user wants.  Focus stealing can be
-  *  extremely disruptive.
-  *
-  *  For a less disruptive way of getting the user's attention, see
-  *  [attention requests](@ref window_attention).
-  *
-  *  @param[in] window The window to give input focus.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-- *  @remark @wayland It is not possible for an application to bring its windows
-- *  to front, this function will always emit @ref GLFW_PLATFORM_ERROR.
-+ *  @remark @wayland The compositor will likely ignore focus requests unless
-+ *  another window created by the same application already has input focus.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_focus
-  *  @sa @ref window_attention
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwFocusWindow(GLFWwindow* window);
- 
- /*! @brief Requests user attention to the specified window.
-  *
-  *  This function requests user attention to the specified window.  On
-  *  platforms where this is not supported, attention is requested to the
-  *  application as a whole.
-  *
-  *  Once the user has given attention, usually by focusing the window or
-  *  application, the system will end the request automatically.
-@@ -3470,43 +4043,40 @@
-  *  content area.
-  *  @param[in] ypos The desired y-coordinate of the upper-left corner of the
-  *  content area.
-  *  @param[in] width The desired with, in screen coordinates, of the content
-  *  area or video mode.
-  *  @param[in] height The desired height, in screen coordinates, of the content
-  *  area or video mode.
-  *  @param[in] refreshRate The desired refresh rate, in Hz, of the video mode,
-  *  or `GLFW_DONT_CARE`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-  *  @remark The OpenGL or OpenGL ES context will not be destroyed or otherwise
-  *  affected by any resizing or mode switching, although you may need to update
-  *  your viewport if the framebuffer size has changed.
-  *
-  *  @remark @wayland The desired window position is ignored, as there is no way
-  *  for an application to set this property.
-  *
-- *  @remark @wayland Setting the window to full screen will not attempt to
-- *  change the mode, no matter what the requested size or refresh rate.
-- *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_monitor
-  *  @sa @ref window_full_screen
-  *  @sa @ref glfwGetWindowMonitor
-  *  @sa @ref glfwSetWindowSize
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowMonitor(GLFWwindow* window, GLFWmonitor* monitor, int xpos, int ypos, int width, int height, int refreshRate);
- 
- /*! @brief Returns an attribute of the specified window.
-  *
-  *  This function returns the value of an attribute of the specified window or
-  *  its OpenGL or OpenGL ES context.
-  *
-  *  @param[in] window The window to query.
-  *  @param[in] attrib The [window attribute](@ref window_attribs) whose value to
-@@ -3532,60 +4102,61 @@
-  *
-  *  @sa @ref window_attribs
-  *  @sa @ref glfwSetWindowAttrib
-  *
-  *  @since Added in version 3.0.  Replaces `glfwGetWindowParam` and
-  *  `glfwGetGLVersion`.
-  *
-  *  @ingroup window
-  */
- GLFWAPI int glfwGetWindowAttrib(GLFWwindow* window, int attrib);
- 
- /*! @brief Sets an attribute of the specified window.
-  *
-  *  This function sets the value of an attribute of the specified window.
-  *
-  *  The supported attributes are [GLFW_DECORATED](@ref GLFW_DECORATED_attrib),
-  *  [GLFW_RESIZABLE](@ref GLFW_RESIZABLE_attrib),
-  *  [GLFW_FLOATING](@ref GLFW_FLOATING_attrib),
-  *  [GLFW_AUTO_ICONIFY](@ref GLFW_AUTO_ICONIFY_attrib) and
-  *  [GLFW_FOCUS_ON_SHOW](@ref GLFW_FOCUS_ON_SHOW_attrib).
-+ *  [GLFW_MOUSE_PASSTHROUGH](@ref GLFW_MOUSE_PASSTHROUGH_attrib)
-  *
-  *  Some of these attributes are ignored for full screen windows.  The new
-  *  value will take effect if the window is later made windowed.
-  *
-  *  Some of these attributes are ignored for windowed mode windows.  The new
-  *  value will take effect if the window is later made full screen.
-  *
-  *  @param[in] window The window to set the attribute for.
-  *  @param[in] attrib A supported window attribute.
-  *  @param[in] value `GLFW_TRUE` or `GLFW_FALSE`.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-- *  GLFW_INVALID_ENUM, @ref GLFW_INVALID_VALUE, @ref GLFW_PLATFORM_ERROR.
-+ *  GLFW_INVALID_ENUM, @ref GLFW_INVALID_VALUE, @ref GLFW_PLATFORM_ERROR and @ref
-+ *  GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark Calling @ref glfwGetWindowAttrib will always return the latest
-  *  value, even if that value is ignored by the current mode of the window.
-  *
-- *  @remark @wayland The [GLFW_FLOATING](@ref GLFW_FLOATING_attrib) window
-- *  attribute is not supported.  Setting this will emit @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @remark @wayland The [GLFW_FLOATING](@ref GLFW_FLOATING_attrib) window attribute is
-+ *  not supported.  Setting this will emit @ref GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_attribs
-  *  @sa @ref glfwGetWindowAttrib
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup window
-  */
- GLFWAPI void glfwSetWindowAttrib(GLFWwindow* window, int attrib, int value);
- 
- /*! @brief Sets the user pointer of the specified window.
-  *
-  *  This function sets the user-defined pointer of the specified window.  The
-  *  current value is retained until the window is destroyed.  The initial value
-  *  is `NULL`.
-  *
-  *  @param[in] window The window whose pointer to set.
-  *  @param[in] pointer The new value.
-@@ -3806,43 +4377,40 @@
- /*! @brief Sets the iconify callback for the specified window.
-  *
-  *  This function sets the iconification callback of the specified window, which
-  *  is called when the window is iconified or restored.
-  *
-  *  @param[in] window The window whose callback to set.
-  *  @param[in] callback The new callback, or `NULL` to remove the currently set
-  *  callback.
-  *  @return The previously set callback, or `NULL` if no callback was set or the
-  *  library had not been [initialized](@ref intro_init).
-  *
-  *  @callback_signature
-  *  @code
-  *  void function_name(GLFWwindow* window, int iconified)
-  *  @endcode
-  *  For more information about the callback parameters, see the
-  *  [function pointer type](@ref GLFWwindowiconifyfun).
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-- *  @remark @wayland The XDG-shell protocol has no event for iconification, so
-- *  this callback will never be called.
-- *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref window_iconify
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup window
-  */
- GLFWAPI GLFWwindowiconifyfun glfwSetWindowIconifyCallback(GLFWwindow* window, GLFWwindowiconifyfun callback);
- 
- /*! @brief Sets the maximize callback for the specified window.
-  *
-  *  This function sets the maximization callback of the specified window, which
-  *  is called when the window is maximized or restored.
-  *
-  *  @param[in] window The window whose callback to set.
-  *  @param[in] callback The new callback, or `NULL` to remove the currently set
-  *  callback.
-  *  @return The previously set callback, or `NULL` if no callback was set or the
-  *  library had not been [initialized](@ref intro_init).
-@@ -4102,76 +4670,79 @@
-  *
-  *  @ingroup input
-  */
- GLFWAPI int glfwGetInputMode(GLFWwindow* window, int mode);
- 
- /*! @brief Sets an input option for the specified window.
-  *
-  *  This function sets an input mode option for the specified window.  The mode
-  *  must be one of @ref GLFW_CURSOR, @ref GLFW_STICKY_KEYS,
-  *  @ref GLFW_STICKY_MOUSE_BUTTONS, @ref GLFW_LOCK_KEY_MODS or
-  *  @ref GLFW_RAW_MOUSE_MOTION.
-  *
-  *  If the mode is `GLFW_CURSOR`, the value must be one of the following cursor
-  *  modes:
-  *  - `GLFW_CURSOR_NORMAL` makes the cursor visible and behaving normally.
-  *  - `GLFW_CURSOR_HIDDEN` makes the cursor invisible when it is over the
-  *    content area of the window but does not restrict the cursor from leaving.
-  *  - `GLFW_CURSOR_DISABLED` hides and grabs the cursor, providing virtual
-  *    and unlimited cursor movement.  This is useful for implementing for
-  *    example 3D camera controls.
-+ *  - `GLFW_CURSOR_CAPTURED` makes the cursor visible and confines it to the
-+ *    content area of the window.
-  *
-  *  If the mode is `GLFW_STICKY_KEYS`, the value must be either `GLFW_TRUE` to
-  *  enable sticky keys, or `GLFW_FALSE` to disable it.  If sticky keys are
-  *  enabled, a key press will ensure that @ref glfwGetKey returns `GLFW_PRESS`
-  *  the next time it is called even if the key had been released before the
-  *  call.  This is useful when you are only interested in whether keys have been
-  *  pressed but not when or in which order.
-  *
-  *  If the mode is `GLFW_STICKY_MOUSE_BUTTONS`, the value must be either
-  *  `GLFW_TRUE` to enable sticky mouse buttons, or `GLFW_FALSE` to disable it.
-  *  If sticky mouse buttons are enabled, a mouse button press will ensure that
-  *  @ref glfwGetMouseButton returns `GLFW_PRESS` the next time it is called even
-  *  if the mouse button had been released before the call.  This is useful when
-  *  you are only interested in whether mouse buttons have been pressed but not
-  *  when or in which order.
-  *
-  *  If the mode is `GLFW_LOCK_KEY_MODS`, the value must be either `GLFW_TRUE` to
-  *  enable lock key modifier bits, or `GLFW_FALSE` to disable them.  If enabled,
-  *  callbacks that receive modifier bits will also have the @ref
-  *  GLFW_MOD_CAPS_LOCK bit set when the event was generated with Caps Lock on,
-  *  and the @ref GLFW_MOD_NUM_LOCK bit when Num Lock was on.
-  *
-  *  If the mode is `GLFW_RAW_MOUSE_MOTION`, the value must be either `GLFW_TRUE`
-  *  to enable raw (unscaled and unaccelerated) mouse motion when the cursor is
-  *  disabled, or `GLFW_FALSE` to disable it.  If raw motion is not supported,
-- *  attempting to set this will emit @ref GLFW_PLATFORM_ERROR.  Call @ref
-+ *  attempting to set this will emit @ref GLFW_FEATURE_UNAVAILABLE.  Call @ref
-  *  glfwRawMouseMotionSupported to check for support.
-  *
-  *  @param[in] window The window whose input mode to set.
-  *  @param[in] mode One of `GLFW_CURSOR`, `GLFW_STICKY_KEYS`,
-  *  `GLFW_STICKY_MOUSE_BUTTONS`, `GLFW_LOCK_KEY_MODS` or
-  *  `GLFW_RAW_MOUSE_MOTION`.
-  *  @param[in] value The new value of the specified input mode.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-- *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
-+ *  GLFW_INVALID_ENUM, @ref GLFW_PLATFORM_ERROR and @ref
-+ *  GLFW_FEATURE_UNAVAILABLE (see above).
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref glfwGetInputMode
-  *
-  *  @since Added in version 3.0.  Replaces `glfwEnable` and `glfwDisable`.
-  *
-  *  @ingroup input
-  */
- GLFWAPI void glfwSetInputMode(GLFWwindow* window, int mode, int value);
- 
- /*! @brief Returns whether raw mouse motion is supported.
-  *
-  *  This function returns whether raw mouse motion is supported on the current
-  *  system.  This status does not change after GLFW has been initialized so you
-  *  only need to check this once.  If you attempt to enable raw motion on
-  *  a system that does not support it, @ref GLFW_PLATFORM_ERROR will be emitted.
-  *
-  *  Raw mouse motion is closer to the actual motion of the mouse across
-  *  a surface.  It is not affected by the scaling and acceleration applied to
-@@ -4402,45 +4973,45 @@
-  *  This function sets the position, in screen coordinates, of the cursor
-  *  relative to the upper-left corner of the content area of the specified
-  *  window.  The window must have input focus.  If the window does not have
-  *  input focus when this function is called, it fails silently.
-  *
-  *  __Do not use this function__ to implement things like camera controls.  GLFW
-  *  already provides the `GLFW_CURSOR_DISABLED` cursor mode that hides the
-  *  cursor, transparently re-centers it and provides unconstrained cursor
-  *  motion.  See @ref glfwSetInputMode for more information.
-  *
-  *  If the cursor mode is `GLFW_CURSOR_DISABLED` then the cursor position is
-  *  unconstrained and limited only by the minimum and maximum values of
-  *  a `double`.
-  *
-  *  @param[in] window The desired window.
-  *  @param[in] xpos The desired x-coordinate, relative to the left edge of the
-  *  content area.
-  *  @param[in] ypos The desired y-coordinate, relative to the top edge of the
-  *  content area.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_ERROR and @ref GLFW_FEATURE_UNAVAILABLE (see remarks).
-  *
-  *  @remark @wayland This function will only work when the cursor mode is
-- *  `GLFW_CURSOR_DISABLED`, otherwise it will do nothing.
-+ *  `GLFW_CURSOR_DISABLED`, otherwise it will emit @ref GLFW_FEATURE_UNAVAILABLE.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref cursor_pos
-  *  @sa @ref glfwGetCursorPos
-  *
-  *  @since Added in version 3.0.  Replaces `glfwSetMousePos`.
-  *
-  *  @ingroup input
-  */
- GLFWAPI void glfwSetCursorPos(GLFWwindow* window, double xpos, double ypos);
- 
- /*! @brief Creates a custom cursor.
-  *
-  *  Creates a new custom cursor image that can be set for a window with @ref
-  *  glfwSetCursor.  The cursor can be destroyed with @ref glfwDestroyCursor.
-  *  Any remaining cursors are destroyed by @ref glfwTerminate.
-  *
-  *  The pixels are 32-bit, little-endian, non-premultiplied RGBA, i.e. eight
-  *  bits per channel with the red channel first.  They are arranged canonically
-@@ -4459,53 +5030,78 @@
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-  *  GLFW_INVALID_VALUE and @ref GLFW_PLATFORM_ERROR.
-  *
-  *  @pointer_lifetime The specified image data is copied before this function
-  *  returns.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref cursor_object
-  *  @sa @ref glfwDestroyCursor
-  *  @sa @ref glfwCreateStandardCursor
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup input
-  */
- GLFWAPI GLFWcursor* glfwCreateCursor(const GLFWimage* image, int xhot, int yhot);
- 
- /*! @brief Creates a cursor with a standard shape.
-  *
-- *  Returns a cursor with a [standard shape](@ref shapes), that can be set for
-- *  a window with @ref glfwSetCursor.
-+ *  Returns a cursor with a standard shape, that can be set for a window with
-+ *  @ref glfwSetCursor.  The images for these cursors come from the system
-+ *  cursor theme and their exact appearance will vary between platforms.
-+ *
-+ *  Most of these shapes are guaranteed to exist on every supported platform but
-+ *  a few may not be present.  See the table below for details.
-+ *
-+ *  Cursor shape                   | Windows | macOS | X11    | Wayland
-+ *  ------------------------------ | ------- | ----- | ------ | -------
-+ *  @ref GLFW_ARROW_CURSOR         | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_IBEAM_CURSOR         | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_CROSSHAIR_CURSOR     | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_POINTING_HAND_CURSOR | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_RESIZE_EW_CURSOR     | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_RESIZE_NS_CURSOR     | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_RESIZE_NWSE_CURSOR   | Yes     | Yes<sup>1</sup> | Maybe<sup>2</sup> | Maybe<sup>2</sup>
-+ *  @ref GLFW_RESIZE_NESW_CURSOR   | Yes     | Yes<sup>1</sup> | Maybe<sup>2</sup> | Maybe<sup>2</sup>
-+ *  @ref GLFW_RESIZE_ALL_CURSOR    | Yes     | Yes   | Yes    | Yes
-+ *  @ref GLFW_NOT_ALLOWED_CURSOR   | Yes     | Yes   | Maybe<sup>2</sup> | Maybe<sup>2</sup>
-+ *
-+ *  1) This uses a private system API and may fail in the future.
-+ *
-+ *  2) This uses a newer standard that not all cursor themes support.
-+ *
-+ *  If the requested shape is not available, this function emits a @ref
-+ *  GLFW_CURSOR_UNAVAILABLE error and returns `NULL`.
-  *
-  *  @param[in] shape One of the [standard shapes](@ref shapes).
-  *  @return A new cursor ready to use or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-- *  GLFW_INVALID_ENUM and @ref GLFW_PLATFORM_ERROR.
-+ *  GLFW_INVALID_ENUM, @ref GLFW_CURSOR_UNAVAILABLE and @ref
-+ *  GLFW_PLATFORM_ERROR.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-- *  @sa @ref cursor_object
-+ *  @sa @ref cursor_standard
-  *  @sa @ref glfwCreateCursor
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup input
-  */
- GLFWAPI GLFWcursor* glfwCreateStandardCursor(int shape);
- 
- /*! @brief Destroys a cursor.
-  *
-  *  This function destroys a cursor previously created with @ref
-  *  glfwCreateCursor.  Any remaining cursors will be destroyed by @ref
-  *  glfwTerminate.
-  *
-  *  If the specified cursor is current for any window, that window will be
-  *  reverted to the default cursor.  This does not affect the cursor mode.
-  *
-  *  @param[in] cursor The cursor object to destroy.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-@@ -4828,42 +5424,40 @@
-  *  Because the path array and its strings may have been generated specifically
-  *  for that event, they are not guaranteed to be valid after the callback has
-  *  returned.  If you wish to use them after the callback returns, you need to
-  *  make a deep copy.
-  *
-  *  @param[in] window The window whose callback to set.
-  *  @param[in] callback The new file drop callback, or `NULL` to remove the
-  *  currently set callback.
-  *  @return The previously set callback, or `NULL` if no callback was set or the
-  *  library had not been [initialized](@ref intro_init).
-  *
-  *  @callback_signature
-  *  @code
-  *  void function_name(GLFWwindow* window, int path_count, const char* paths[])
-  *  @endcode
-  *  For more information about the callback parameters, see the
-  *  [function pointer type](@ref GLFWdropfun).
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-- *  @remark @wayland File drop is currently unimplemented.
-- *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref path_drop
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup input
-  */
- GLFWAPI GLFWdropfun glfwSetDropCallback(GLFWwindow* window, GLFWdropfun callback);
- 
- /*! @brief Returns whether the specified joystick is present.
-  *
-  *  This function returns whether the specified joystick is present.
-  *
-  *  There is no need to call this function before other functions that accept
-  *  a joystick ID, as they all check for presence before performing any other
-  *  work.
-  *
-  *  @param[in] jid The [joystick](@ref joysticks) to query.
-  *  @return `GLFW_TRUE` if the joystick is present, or `GLFW_FALSE` otherwise.
-@@ -5296,96 +5890,106 @@
-  *  @sa @ref glfwUpdateGamepadMappings
-  *  @sa @ref glfwJoystickIsGamepad
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup input
-  */
- GLFWAPI int glfwGetGamepadState(int jid, GLFWgamepadstate* state);
- 
- /*! @brief Sets the clipboard to the specified string.
-  *
-  *  This function sets the system clipboard to the specified, UTF-8 encoded
-  *  string.
-  *
-  *  @param[in] window Deprecated.  Any valid window or `NULL`.
-  *  @param[in] string A UTF-8 encoded string.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-  *  GLFW_PLATFORM_ERROR.
-  *
-+ *  @remark @win32 The clipboard on Windows has a single global lock for reading and
-+ *  writing.  GLFW tries to acquire it a few times, which is almost always enough.  If it
-+ *  cannot acquire the lock then this function emits @ref GLFW_PLATFORM_ERROR and returns.
-+ *  It is safe to try this multiple times.
-+ *
-  *  @pointer_lifetime The specified string is copied before this function
-  *  returns.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref clipboard
-  *  @sa @ref glfwGetClipboardString
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup input
-  */
- GLFWAPI void glfwSetClipboardString(GLFWwindow* window, const char* string);
- 
- /*! @brief Returns the contents of the clipboard as a string.
-  *
-  *  This function returns the contents of the system clipboard, if it contains
-  *  or is convertible to a UTF-8 encoded string.  If the clipboard is empty or
-  *  if its contents cannot be converted, `NULL` is returned and a @ref
-  *  GLFW_FORMAT_UNAVAILABLE error is generated.
-  *
-  *  @param[in] window Deprecated.  Any valid window or `NULL`.
-  *  @return The contents of the clipboard as a UTF-8 encoded string, or `NULL`
-  *  if an [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-  *  GLFW_FORMAT_UNAVAILABLE and @ref GLFW_PLATFORM_ERROR.
-  *
-+ *  @remark @win32 The clipboard on Windows has a single global lock for reading and
-+ *  writing.  GLFW tries to acquire it a few times, which is almost always enough.  If it
-+ *  cannot acquire the lock then this function emits @ref GLFW_PLATFORM_ERROR and returns.
-+ *  It is safe to try this multiple times.
-+ *
-  *  @pointer_lifetime The returned string is allocated and freed by GLFW.  You
-  *  should not free it yourself.  It is valid until the next call to @ref
-  *  glfwGetClipboardString or @ref glfwSetClipboardString, or until the library
-  *  is terminated.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref clipboard
-  *  @sa @ref glfwSetClipboardString
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup input
-  */
- GLFWAPI const char* glfwGetClipboardString(GLFWwindow* window);
- 
- /*! @brief Returns the GLFW time.
-  *
-  *  This function returns the current GLFW time, in seconds.  Unless the time
-  *  has been set using @ref glfwSetTime it measures time elapsed since GLFW was
-  *  initialized.
-  *
-  *  This function and @ref glfwSetTime are helper functions on top of @ref
-  *  glfwGetTimerFrequency and @ref glfwGetTimerValue.
-  *
-  *  The resolution of the timer is system dependent, but is usually on the order
-  *  of a few micro- or nanoseconds.  It uses the highest-resolution monotonic
-- *  time source on each supported platform.
-+ *  time source on each operating system.
-  *
-  *  @return The current time, in seconds, or zero if an
-  *  [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-  *  @thread_safety This function may be called from any thread.  Reading and
-  *  writing of the internal base time is not atomic, so it needs to be
-  *  externally synchronized with calls to @ref glfwSetTime.
-  *
-  *  @sa @ref time
-  *
-  *  @since Added in version 1.0.
-  *
-  *  @ingroup input
-  */
- GLFWAPI double glfwGetTime(void);
- 
- /*! @brief Sets the GLFW time.
-  *
-@@ -5569,41 +6173,41 @@
-  *
-  *  A context that supports either of the `WGL_EXT_swap_control_tear` and
-  *  `GLX_EXT_swap_control_tear` extensions also accepts _negative_ swap
-  *  intervals, which allows the driver to swap immediately even if a frame
-  *  arrives a little bit late.  You can check for these extensions with @ref
-  *  glfwExtensionSupported.
-  *
-  *  A context must be current on the calling thread.  Calling this function
-  *  without a current context will cause a @ref GLFW_NO_CURRENT_CONTEXT error.
-  *
-  *  This function does not apply to Vulkan.  If you are rendering with Vulkan,
-  *  see the present mode of your swapchain instead.
-  *
-  *  @param[in] interval The minimum number of screen updates to wait for
-  *  until the buffers are swapped by @ref glfwSwapBuffers.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-  *  GLFW_NO_CURRENT_CONTEXT and @ref GLFW_PLATFORM_ERROR.
-  *
-  *  @remark This function is not called during context creation, leaving the
-- *  swap interval set to whatever is the default on that platform.  This is done
-+ *  swap interval set to whatever is the default for that API.  This is done
-  *  because some swap interval extensions used by GLFW do not allow the swap
-  *  interval to be reset to zero once it has been set to a non-zero value.
-  *
-  *  @remark Some GPU drivers do not honor the requested swap interval, either
-  *  because of a user setting that overrides the application's request or due to
-  *  bugs in the driver.
-  *
-  *  @thread_safety This function may be called from any thread.
-  *
-  *  @sa @ref buffer_swap
-  *  @sa @ref glfwSwapBuffers
-  *
-  *  @since Added in version 1.0.
-  *
-  *  @ingroup context
-  */
- GLFWAPI void glfwSwapInterval(int interval);
- 
- /*! @brief Returns whether the specified extension is available.
-  *
-@@ -5869,40 +6473,47 @@
-  *  to `VK_NULL_HANDLE` if an error occurred.
-  *  @return `VK_SUCCESS` if successful, or a Vulkan error code if an
-  *  [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-  *  GLFW_API_UNAVAILABLE, @ref GLFW_PLATFORM_ERROR and @ref GLFW_INVALID_VALUE
-  *
-  *  @remark If an error occurs before the creation call is made, GLFW returns
-  *  the Vulkan error code most appropriate for the error.  Appropriate use of
-  *  @ref glfwVulkanSupported and @ref glfwGetRequiredInstanceExtensions should
-  *  eliminate almost all occurrences of these errors.
-  *
-  *  @remark @macos GLFW prefers the `VK_EXT_metal_surface` extension, with the
-  *  `VK_MVK_macos_surface` extension as a fallback.  The name of the selected
-  *  extension, if any, is included in the array returned by @ref
-  *  glfwGetRequiredInstanceExtensions.
-  *
-  *  @remark @macos This function creates and sets a `CAMetalLayer` instance for
-  *  the window content view, which is required for MoltenVK to function.
-  *
-+ *  @remark @x11 By default GLFW prefers the `VK_KHR_xcb_surface` extension,
-+ *  with the `VK_KHR_xlib_surface` extension as a fallback.  You can make
-+ *  `VK_KHR_xlib_surface` the preferred extension by setting the
-+ *  [GLFW_X11_XCB_VULKAN_SURFACE](@ref GLFW_X11_XCB_VULKAN_SURFACE_hint) init
-+ *  hint.  The name of the selected extension, if any, is included in the array
-+ *  returned by @ref glfwGetRequiredInstanceExtensions.
-+ *
-  *  @thread_safety This function may be called from any thread.  For
-  *  synchronization details of Vulkan objects, see the Vulkan specification.
-  *
-  *  @sa @ref vulkan_surface
-  *  @sa @ref glfwGetRequiredInstanceExtensions
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup vulkan
-  */
- GLFWAPI VkResult glfwCreateWindowSurface(VkInstance instance, GLFWwindow* window, const VkAllocationCallbacks* allocator, VkSurfaceKHR* surface);
- 
- #endif /*VK_VERSION_1_0*/
- 
- 
- /*************************************************************************
-  * Global definition cleanup
-  *************************************************************************/
- 
- /* ------------------- BEGIN SYSTEM/COMPILER SPECIFIC -------------------- */
-diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/glfw3_3.3.10xxxxx/C-include/glfw3native.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/glfw3_3.4.4/C-include/GLFW/glfw3native.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/glfw3_3.3.10xxxxx/C-include/glfw3native.h	2024-02-20 23:50:30.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/glfw3_3.4.4/C-include/GLFW/glfw3native.h	2024-02-23 12:45:31.000000000 +0100
-@@ -1,22 +1,22 @@
- /*************************************************************************
-- * GLFW 3.3 - www.glfw.org
-+ * GLFW 3.4 - www.glfw.org
-  * A library for OpenGL, window and input
-  *------------------------------------------------------------------------
-  * Copyright (c) 2002-2006 Marcus Geelnard
-  * Copyright (c) 2006-2018 Camilla Löwy <elmindreda@glfw.org>
-  *
-  * This software is provided 'as-is', without any express or implied
-  * warranty. In no event will the authors be held liable for any damages
-  * arising from the use of this software.
-  *
-  * Permission is granted to anyone to use this software for any purpose,
-  * including commercial applications, and to alter it and redistribute it
-  * freely, subject to the following restrictions:
-  *
-  * 1. The origin of this software must not be misrepresented; you must not
-  *    claim that you wrote the original software. If you use this software
-  *    in a product, an acknowledgment in the product documentation would
-  *    be appreciated but is not required.
-  *
-  * 2. Altered source versions must be plainly marked as such, and must not
-  *    be misrepresented as being the original software.
-@@ -152,483 +152,512 @@
-    #undef GLAPIENTRY
-    #undef GLFW_GLAPIENTRY_DEFINED
-   #endif
-   #include <GL/osmesa.h>
-  #endif
- 
- #endif /*GLFW_NATIVE_INCLUDE_NONE*/
- 
- 
- /*************************************************************************
-  * Functions
-  *************************************************************************/
- 
- #if defined(GLFW_EXPOSE_NATIVE_WIN32)
- /*! @brief Returns the adapter device name of the specified monitor.
-  *
-  *  @return The UTF-8 encoded adapter device name (for example `\\.\DISPLAY1`)
-  *  of the specified monitor, or `NULL` if an [error](@ref error_handling)
-  *  occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup native
-  */
- GLFWAPI const char* glfwGetWin32Adapter(GLFWmonitor* monitor);
- 
- /*! @brief Returns the display device name of the specified monitor.
-  *
-  *  @return The UTF-8 encoded display device name (for example
-  *  `\\.\DISPLAY1\Monitor0`) of the specified monitor, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup native
-  */
- GLFWAPI const char* glfwGetWin32Monitor(GLFWmonitor* monitor);
- 
- /*! @brief Returns the `HWND` of the specified window.
-  *
-  *  @return The `HWND` of the specified window, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @remark The `HDC` associated with the window can be queried with the
-  *  [GetDC](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdc)
-  *  function.
-  *  @code
-  *  HDC dc = GetDC(glfwGetWin32Window(window));
-  *  @endcode
-  *  This DC is private and does not need to be released.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI HWND glfwGetWin32Window(GLFWwindow* window);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_WGL)
- /*! @brief Returns the `HGLRC` of the specified window.
-  *
-  *  @return The `HGLRC` of the specified window, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE and @ref GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @remark The `HDC` associated with the window can be queried with the
-  *  [GetDC](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getdc)
-  *  function.
-  *  @code
-  *  HDC dc = GetDC(glfwGetWin32Window(window));
-  *  @endcode
-  *  This DC is private and does not need to be released.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI HGLRC glfwGetWGLContext(GLFWwindow* window);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_COCOA)
- /*! @brief Returns the `CGDirectDisplayID` of the specified monitor.
-  *
-  *  @return The `CGDirectDisplayID` of the specified monitor, or
-  *  `kCGNullDirectDisplay` if an [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup native
-  */
- GLFWAPI CGDirectDisplayID glfwGetCocoaMonitor(GLFWmonitor* monitor);
- 
- /*! @brief Returns the `NSWindow` of the specified window.
-  *
-  *  @return The `NSWindow` of the specified window, or `nil` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI id glfwGetCocoaWindow(GLFWwindow* window);
-+
-+/*! @brief Returns the `NSView` of the specified window.
-+ *
-+ *  @return The `NSView` of the specified window, or `nil` if an
-+ *  [error](@ref error_handling) occurred.
-+ *
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-+ *
-+ *  @thread_safety This function may be called from any thread.  Access is not
-+ *  synchronized.
-+ *
-+ *  @since Added in version 3.4.
-+ *
-+ *  @ingroup native
-+ */
-+GLFWAPI id glfwGetCocoaView(GLFWwindow* window);
- #endif
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/abstract.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/abstract.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/abstract.h	2025-02-12 15:55:11.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/abstract.h	2026-05-08 16:11:31.000000000 +0200
+@@ -273,41 +273,41 @@
+ 			       gnutls_sign_algorithm_t algo, unsigned int flags,
+ 			       const gnutls_datum_t *hash,
+ 			       const gnutls_datum_t *signature);
+ 
+ int gnutls_pubkey_verify_data2(gnutls_pubkey_t pubkey,
+ 			       gnutls_sign_algorithm_t algo, unsigned int flags,
+ 			       const gnutls_datum_t *data,
+ 			       const gnutls_datum_t *signature);
+ 
+ /* Private key operations */
+ 
+ int gnutls_privkey_init(gnutls_privkey_t *key);
+ void gnutls_privkey_deinit(gnutls_privkey_t key);
+ 
+ /* macros to allow specifying a subgroup and group size in gnutls_privkey_generate()
+  * and gnutls_x509_privkey_generate() */
+ #define GNUTLS_SUBGROUP_TO_BITS(group, subgroup) \
+ 	(unsigned int)((subgroup << 16) | (group))
+ #define GNUTLS_BITS_TO_SUBGROUP(bits) ((bits >> 16) & 0xFFFF)
+ #define GNUTLS_BITS_TO_GROUP(bits) (bits & 0xFFFF)
+-#define GNUTLS_BITS_HAVE_SUBGROUP(bits) ((bits)&0xFFFF0000)
++#define GNUTLS_BITS_HAVE_SUBGROUP(bits) ((bits) & 0xFFFF0000)
+ 
+ int gnutls_privkey_generate(gnutls_privkey_t key, gnutls_pk_algorithm_t algo,
+ 			    unsigned int bits, unsigned int flags);
+ int gnutls_privkey_generate2(gnutls_privkey_t pkey, gnutls_pk_algorithm_t algo,
+ 			     unsigned int bits, unsigned int flags,
+ 			     const gnutls_keygen_data_st *data,
+ 			     unsigned data_size);
+ 
+ int gnutls_privkey_set_spki(gnutls_privkey_t key, const gnutls_x509_spki_t spki,
+ 			    unsigned int flags);
+ 
+ int gnutls_privkey_get_spki(gnutls_privkey_t key, const gnutls_x509_spki_t spki,
+ 			    unsigned int flags);
+ 
+ int gnutls_privkey_verify_seed(gnutls_privkey_t key, gnutls_digest_algorithm_t,
+ 			       const void *seed, size_t seed_size);
+ int gnutls_privkey_get_seed(gnutls_privkey_t key, gnutls_digest_algorithm_t *,
+ 			    void *seed, size_t *seed_size);
+ 
+ int gnutls_privkey_verify_params(gnutls_privkey_t key);
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/crypto.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/crypto.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/crypto.h	2025-02-12 15:55:11.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/crypto.h	2026-05-08 16:11:31.000000000 +0200
+@@ -137,40 +137,41 @@
+ void gnutls_hmac_output(gnutls_hmac_hd_t handle, void *digest);
+ void gnutls_hmac_deinit(gnutls_hmac_hd_t handle, void *digest);
+ unsigned gnutls_hmac_get_len(gnutls_mac_algorithm_t algorithm) __GNUTLS_CONST__;
+ unsigned
+ gnutls_hmac_get_key_size(gnutls_mac_algorithm_t algorithm) __GNUTLS_CONST__;
+ int gnutls_hmac_fast(gnutls_mac_algorithm_t algorithm, const void *key,
+ 		     size_t keylen, const void *text, size_t textlen,
+ 		     void *digest);
+ gnutls_hmac_hd_t gnutls_hmac_copy(gnutls_hmac_hd_t handle);
+ 
+ int gnutls_hash_init(gnutls_hash_hd_t *dig,
+ 		     gnutls_digest_algorithm_t algorithm);
+ int gnutls_hash(gnutls_hash_hd_t handle, const void *text, size_t textlen);
+ void gnutls_hash_output(gnutls_hash_hd_t handle, void *digest);
+ void gnutls_hash_deinit(gnutls_hash_hd_t handle, void *digest);
+ unsigned
+ gnutls_hash_get_len(gnutls_digest_algorithm_t algorithm) __GNUTLS_CONST__;
+ int gnutls_hash_fast(gnutls_digest_algorithm_t algorithm, const void *text,
+ 		     size_t textlen, void *digest);
+ gnutls_hash_hd_t gnutls_hash_copy(gnutls_hash_hd_t handle);
++int gnutls_hash_squeeze(gnutls_hash_hd_t handle, void *output, size_t length);
+ 
+ /* KDF API */
+ 
+ int gnutls_hkdf_extract(gnutls_mac_algorithm_t mac, const gnutls_datum_t *key,
+ 			const gnutls_datum_t *salt, void *output);
+ 
+ int gnutls_hkdf_expand(gnutls_mac_algorithm_t mac, const gnutls_datum_t *key,
+ 		       const gnutls_datum_t *info, void *output, size_t length);
+ 
+ int gnutls_pbkdf2(gnutls_mac_algorithm_t mac, const gnutls_datum_t *key,
+ 		  const gnutls_datum_t *salt, unsigned iter_count, void *output,
+ 		  size_t length);
+ 
+ /* register ciphers */
+ 
+ /**
+  * gnutls_rnd_level_t:
+  * @GNUTLS_RND_NONCE: Non-predictable random number.  Fatal in parts
+  *   of session if broken, i.e., vulnerable to statistical analysis.
+  * @GNUTLS_RND_RANDOM: Pseudo-random cryptographic random number.
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/gnutls.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/gnutls.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/gnutls.h	2025-02-12 15:55:11.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/gnutls.h	2026-05-08 16:11:31.000000000 +0200
+@@ -32,48 +32,48 @@
+  *
+  * The low level cipher functionality is in gnutls/crypto.h.
+  */
+ 
+ #ifndef GNUTLS_GNUTLS_H
+ #define GNUTLS_GNUTLS_H
  
- #if defined(GLFW_EXPOSE_NATIVE_NSGL)
- /*! @brief Returns the `NSOpenGLContext` of the specified window.
-  *
-  *  @return The `NSOpenGLContext` of the specified window, or `nil` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE and @ref GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI id glfwGetNSGLContext(GLFWwindow* window);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_X11)
- /*! @brief Returns the `Display` used by GLFW.
-  *
-  *  @return The `Display` used by GLFW, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI Display* glfwGetX11Display(void);
- 
- /*! @brief Returns the `RRCrtc` of the specified monitor.
-  *
-  *  @return The `RRCrtc` of the specified monitor, or `None` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup native
-  */
- GLFWAPI RRCrtc glfwGetX11Adapter(GLFWmonitor* monitor);
- 
- /*! @brief Returns the `RROutput` of the specified monitor.
-  *
-  *  @return The `RROutput` of the specified monitor, or `None` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.1.
-  *
-  *  @ingroup native
-  */
- GLFWAPI RROutput glfwGetX11Monitor(GLFWmonitor* monitor);
- 
- /*! @brief Returns the `Window` of the specified window.
-  *
-  *  @return The `Window` of the specified window, or `None` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI Window glfwGetX11Window(GLFWwindow* window);
- 
- /*! @brief Sets the current primary selection to the specified string.
-  *
-  *  @param[in] string A UTF-8 encoded string.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE and @ref GLFW_PLATFORM_ERROR.
-  *
-  *  @pointer_lifetime The specified string is copied before this function
-  *  returns.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref clipboard
-  *  @sa glfwGetX11SelectionString
-  *  @sa glfwSetClipboardString
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup native
-  */
- GLFWAPI void glfwSetX11SelectionString(const char* string);
- 
- /*! @brief Returns the contents of the current primary selection as a string.
-  *
-  *  If the selection is empty or if its contents cannot be converted, `NULL`
-  *  is returned and a @ref GLFW_FORMAT_UNAVAILABLE error is generated.
-  *
-  *  @return The contents of the selection as a UTF-8 encoded string, or `NULL`
-  *  if an [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-- *  GLFW_PLATFORM_ERROR.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE and @ref GLFW_PLATFORM_ERROR.
-  *
-  *  @pointer_lifetime The returned string is allocated and freed by GLFW. You
-  *  should not free it yourself. It is valid until the next call to @ref
-  *  glfwGetX11SelectionString or @ref glfwSetX11SelectionString, or until the
-  *  library is terminated.
-  *
-  *  @thread_safety This function must only be called from the main thread.
-  *
-  *  @sa @ref clipboard
-  *  @sa glfwSetX11SelectionString
-  *  @sa glfwGetClipboardString
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup native
-  */
- GLFWAPI const char* glfwGetX11SelectionString(void);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_GLX)
- /*! @brief Returns the `GLXContext` of the specified window.
-  *
-  *  @return The `GLXContext` of the specified window, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_NO_WINDOW_CONTEXT and @ref GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI GLXContext glfwGetGLXContext(GLFWwindow* window);
- 
- /*! @brief Returns the `GLXWindow` of the specified window.
-  *
-  *  @return The `GLXWindow` of the specified window, or `None` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED, @ref
-+ *  GLFW_NO_WINDOW_CONTEXT and @ref GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup native
-  */
- GLFWAPI GLXWindow glfwGetGLXWindow(GLFWwindow* window);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_WAYLAND)
- /*! @brief Returns the `struct wl_display*` used by GLFW.
-  *
-  *  @return The `struct wl_display*` used by GLFW, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup native
-  */
- GLFWAPI struct wl_display* glfwGetWaylandDisplay(void);
- 
- /*! @brief Returns the `struct wl_output*` of the specified monitor.
-  *
-  *  @return The `struct wl_output*` of the specified monitor, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup native
-  */
- GLFWAPI struct wl_output* glfwGetWaylandMonitor(GLFWmonitor* monitor);
- 
- /*! @brief Returns the main `struct wl_surface*` of the specified window.
-  *
-  *  @return The main `struct wl_surface*` of the specified window, or `NULL` if
-  *  an [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_PLATFORM_UNAVAILABLE.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.2.
-  *
-  *  @ingroup native
-  */
- GLFWAPI struct wl_surface* glfwGetWaylandWindow(GLFWwindow* window);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_EGL)
- /*! @brief Returns the `EGLDisplay` used by GLFW.
-  *
-  *  @return The `EGLDisplay` used by GLFW, or `EGL_NO_DISPLAY` if an
-  *  [error](@ref error_handling) occurred.
-  *
-  *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED.
-  *
-  *  @remark Because EGL is initialized on demand, this function will return
-  *  `EGL_NO_DISPLAY` until the first context has been created via EGL.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI EGLDisplay glfwGetEGLDisplay(void);
+ /* Get ssize_t. */
+ #include <sys/types.h>
  
- /*! @brief Returns the `EGLContext` of the specified window.
-  *
-  *  @return The `EGLContext` of the specified window, or `EGL_NO_CONTEXT` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI EGLContext glfwGetEGLContext(GLFWwindow* window);
- 
- /*! @brief Returns the `EGLSurface` of the specified window.
-  *
-  *  @return The `EGLSurface` of the specified window, or `EGL_NO_SURFACE` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.0.
-  *
-  *  @ingroup native
-  */
- GLFWAPI EGLSurface glfwGetEGLSurface(GLFWwindow* window);
- #endif
- 
- #if defined(GLFW_EXPOSE_NATIVE_OSMESA)
- /*! @brief Retrieves the color buffer associated with the specified window.
-  *
-  *  @param[in] window The window whose color buffer to retrieve.
-  *  @param[out] width Where to store the width of the color buffer, or `NULL`.
-  *  @param[out] height Where to store the height of the color buffer, or `NULL`.
-  *  @param[out] format Where to store the OSMesa pixel format of the color
-  *  buffer, or `NULL`.
-  *  @param[out] buffer Where to store the address of the color buffer, or
-  *  `NULL`.
-  *  @return `GLFW_TRUE` if successful, or `GLFW_FALSE` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup native
-  */
- GLFWAPI int glfwGetOSMesaColorBuffer(GLFWwindow* window, int* width, int* height, int* format, void** buffer);
- 
- /*! @brief Retrieves the depth buffer associated with the specified window.
-  *
-  *  @param[in] window The window whose depth buffer to retrieve.
-  *  @param[out] width Where to store the width of the depth buffer, or `NULL`.
-  *  @param[out] height Where to store the height of the depth buffer, or `NULL`.
-  *  @param[out] bytesPerValue Where to store the number of bytes per depth
-  *  buffer element, or `NULL`.
-  *  @param[out] buffer Where to store the address of the depth buffer, or
-  *  `NULL`.
-  *  @return `GLFW_TRUE` if successful, or `GLFW_FALSE` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup native
-  */
- GLFWAPI int glfwGetOSMesaDepthBuffer(GLFWwindow* window, int* width, int* height, int* bytesPerValue, void** buffer);
+ /* Get size_t. */
+ #include <stddef.h>
  
- /*! @brief Returns the `OSMesaContext` of the specified window.
-  *
-  *  @return The `OSMesaContext` of the specified window, or `NULL` if an
-  *  [error](@ref error_handling) occurred.
-  *
-- *  @errors Possible errors include @ref GLFW_NO_WINDOW_CONTEXT and @ref
-- *  GLFW_NOT_INITIALIZED.
-+ *  @errors Possible errors include @ref GLFW_NOT_INITIALIZED and @ref
-+ *  GLFW_NO_WINDOW_CONTEXT.
-  *
-  *  @thread_safety This function may be called from any thread.  Access is not
-  *  synchronized.
-  *
-  *  @since Added in version 3.3.
-  *
-  *  @ingroup native
-  */
- GLFWAPI OSMesaContext glfwGetOSMesaContext(GLFWwindow* window);
- #endif
+ /* Get time_t. */
+ #include <time.h>
  
  #ifdef __cplusplus
- }
+ extern "C" {
  #endif
  
- #endif /* _glfw3_native_h_ */
+-#define GNUTLS_VERSION "3.8.3"
++#define GNUTLS_VERSION "3.8.12"
+ 
+ /* clang-format off */
+ #define GNUTLS_VERSION_MAJOR 3
+ #define GNUTLS_VERSION_MINOR 8
+-#define GNUTLS_VERSION_PATCH 3
++#define GNUTLS_VERSION_PATCH 12
+ 
+-#define GNUTLS_VERSION_NUMBER 0x030803
++#define GNUTLS_VERSION_NUMBER 0x03080c
+ /* clang-format on */
+ 
+ #define GNUTLS_CIPHER_RIJNDAEL_128_CBC GNUTLS_CIPHER_AES_128_CBC
+ #define GNUTLS_CIPHER_RIJNDAEL_256_CBC GNUTLS_CIPHER_AES_256_CBC
+ #define GNUTLS_CIPHER_RIJNDAEL_CBC GNUTLS_CIPHER_AES_128_CBC
+ #define GNUTLS_CIPHER_ARCFOUR GNUTLS_CIPHER_ARCFOUR_128
+ 
+ #if !defined(GNUTLS_INTERNAL_BUILD) && defined(_WIN32)
+ #define _SYM_EXPORT __declspec(dllimport)
+ #else
+ #define _SYM_EXPORT
+ #endif
+ 
+ #ifdef __GNUC__
+ #define __GNUTLS_CONST__ __attribute__((const))
+ #define __GNUTLS_PURE__ __attribute__((pure))
+ #else
+ #define __GNUTLS_CONST__
+ #define __GNUTLS_PURE__
+ #endif
+@@ -133,40 +133,43 @@
+  * @GNUTLS_CIPHER_MAGMA_CTR_ACPKM: GOST R 34.12-2015 (Magma) cipher in CTR-ACPKM mode.
+  * @GNUTLS_CIPHER_KUZNYECHIK_CTR_ACPKM: GOST R 34.12-2015 (Kuznyechik) cipher in CTR-ACPKM mode.
+  * @GNUTLS_CIPHER_IDEA_PGP_CFB: IDEA in CFB mode (placeholder - unsupported).
+  * @GNUTLS_CIPHER_3DES_PGP_CFB: 3DES in CFB mode (placeholder - unsupported).
+  * @GNUTLS_CIPHER_CAST5_PGP_CFB: CAST5 in CFB mode (placeholder - unsupported).
+  * @GNUTLS_CIPHER_BLOWFISH_PGP_CFB: Blowfish in CFB mode (placeholder - unsupported).
+  * @GNUTLS_CIPHER_SAFER_SK128_PGP_CFB: Safer-SK in CFB mode with 128-bit keys (placeholder - unsupported).
+  * @GNUTLS_CIPHER_AES128_PGP_CFB: AES in CFB mode with 128-bit keys (placeholder - unsupported).
+  * @GNUTLS_CIPHER_AES192_PGP_CFB: AES in CFB mode with 192-bit keys (placeholder - unsupported).
+  * @GNUTLS_CIPHER_AES256_PGP_CFB: AES in CFB mode with 256-bit keys (placeholder - unsupported).
+  * @GNUTLS_CIPHER_TWOFISH_PGP_CFB: Twofish in CFB mode (placeholder - unsupported).
+  * @GNUTLS_CIPHER_AES_128_SIV: AES in SIV mode with 128-bit key.
+  * @GNUTLS_CIPHER_AES_256_SIV: AES in SIV mode with 256-bit key.
+  *                             Note that the SIV ciphers can only be used with
+  *                             the AEAD interface, and the IV plays a role as
+  *                             the authentication tag while it is prepended to
+  *                             the cipher text.
+  * @GNUTLS_CIPHER_AES_192_GCM: AES in GCM mode with 192-bit keys (AEAD).
+  * @GNUTLS_CIPHER_AES_128_SIV_GCM: AES in SIV-GCM mode with 128-bit key.
+  * @GNUTLS_CIPHER_AES_256_SIV_GCM: AES in SIV-GCM mode with 256-bit key.
++ * @GNUTLS_CIPHER_AES_128_CFB: AES in CFB mode with 128-bit keys.
++ * @GNUTLS_CIPHER_AES_192_CFB: AES in CFB mode with 192-bit keys.
++ * @GNUTLS_CIPHER_AES_256_CFB: AES in CFB mode with 256-bit keys.
+  *
+  * Enumeration of different symmetric encryption algorithms.
+  */
+ typedef enum gnutls_cipher_algorithm {
+ 	GNUTLS_CIPHER_UNKNOWN = 0,
+ 	GNUTLS_CIPHER_NULL = 1,
+ 	GNUTLS_CIPHER_ARCFOUR_128 = 2,
+ 	GNUTLS_CIPHER_3DES_CBC = 3,
+ 	GNUTLS_CIPHER_AES_128_CBC = 4,
+ 	GNUTLS_CIPHER_AES_256_CBC = 5,
+ 	GNUTLS_CIPHER_ARCFOUR_40 = 6,
+ 	GNUTLS_CIPHER_CAMELLIA_128_CBC = 7,
+ 	GNUTLS_CIPHER_CAMELLIA_256_CBC = 8,
+ 	GNUTLS_CIPHER_AES_192_CBC = 9,
+ 	GNUTLS_CIPHER_AES_128_GCM = 10,
+ 	GNUTLS_CIPHER_AES_256_GCM = 11,
+ 	GNUTLS_CIPHER_CAMELLIA_192_CBC = 12,
+ 	GNUTLS_CIPHER_SALSA20_256 = 13,
+ 	GNUTLS_CIPHER_ESTREAM_SALSA20_256 = 14,
+ 	GNUTLS_CIPHER_CAMELLIA_128_GCM = 15,
+@@ -181,40 +184,43 @@
+ 	GNUTLS_CIPHER_GOST28147_TC26Z_CFB = 24,
+ 	GNUTLS_CIPHER_GOST28147_CPA_CFB = 25,
+ 	GNUTLS_CIPHER_GOST28147_CPB_CFB = 26,
+ 	GNUTLS_CIPHER_GOST28147_CPC_CFB = 27,
+ 	GNUTLS_CIPHER_GOST28147_CPD_CFB = 28,
+ 	GNUTLS_CIPHER_AES_128_CFB8 = 29,
+ 	GNUTLS_CIPHER_AES_192_CFB8 = 30,
+ 	GNUTLS_CIPHER_AES_256_CFB8 = 31,
+ 	GNUTLS_CIPHER_AES_128_XTS = 32,
+ 	GNUTLS_CIPHER_AES_256_XTS = 33,
+ 	GNUTLS_CIPHER_GOST28147_TC26Z_CNT = 34,
+ 	GNUTLS_CIPHER_CHACHA20_64 = 35,
+ 	GNUTLS_CIPHER_CHACHA20_32 = 36,
+ 	GNUTLS_CIPHER_AES_128_SIV = 37,
+ 	GNUTLS_CIPHER_AES_256_SIV = 38,
+ 	GNUTLS_CIPHER_AES_192_GCM = 39,
+ 	GNUTLS_CIPHER_MAGMA_CTR_ACPKM = 40,
+ 	GNUTLS_CIPHER_KUZNYECHIK_CTR_ACPKM = 41,
+ 	GNUTLS_CIPHER_AES_128_SIV_GCM = 42,
+ 	GNUTLS_CIPHER_AES_256_SIV_GCM = 43,
++	GNUTLS_CIPHER_AES_128_CFB = 44,
++	GNUTLS_CIPHER_AES_192_CFB = 45,
++	GNUTLS_CIPHER_AES_256_CFB = 46,
+ 
+ 	/* used only for PGP internals. Ignored in TLS/SSL
+ 	 */
+ 	GNUTLS_CIPHER_IDEA_PGP_CFB = 200,
+ 	GNUTLS_CIPHER_3DES_PGP_CFB = 201,
+ 	GNUTLS_CIPHER_CAST5_PGP_CFB = 202,
+ 	GNUTLS_CIPHER_BLOWFISH_PGP_CFB = 203,
+ 	GNUTLS_CIPHER_SAFER_SK128_PGP_CFB = 204,
+ 	GNUTLS_CIPHER_AES128_PGP_CFB = 205,
+ 	GNUTLS_CIPHER_AES192_PGP_CFB = 206,
+ 	GNUTLS_CIPHER_AES256_PGP_CFB = 207,
+ 	GNUTLS_CIPHER_TWOFISH_PGP_CFB = 208
+ } gnutls_cipher_algorithm_t;
+ 
+ /**
+  * gnutls_kx_algorithm_t:
+  * @GNUTLS_KX_UNKNOWN: Unknown key-exchange algorithm.
+  * @GNUTLS_KX_RSA: RSA key-exchange algorithm.
+  * @GNUTLS_KX_DHE_DSS: DHE-DSS key-exchange algorithm.
+  * @GNUTLS_KX_DHE_RSA: DHE-RSA key-exchange algorithm.
+@@ -301,106 +307,108 @@
+  * @GNUTLS_MAC_SHA384: HMAC-SHA-384 algorithm.
+  * @GNUTLS_MAC_SHA512: HMAC-SHA-512 algorithm.
+  * @GNUTLS_MAC_SHA224: HMAC-SHA-224 algorithm.
+  * @GNUTLS_MAC_MD5_SHA1: Combined MD5+SHA1 MAC placeholder.
+  * @GNUTLS_MAC_GOSTR_94: HMAC GOST R 34.11-94 algorithm.
+  * @GNUTLS_MAC_STREEBOG_256: HMAC GOST R 34.11-2001 (Streebog) algorithm, 256 bit.
+  * @GNUTLS_MAC_STREEBOG_512: HMAC GOST R 34.11-2001 (Streebog) algorithm, 512 bit.
+  * @GNUTLS_MAC_AEAD: MAC implicit through AEAD cipher.
+  * @GNUTLS_MAC_UMAC_96: The UMAC-96 MAC algorithm (requires nonce).
+  * @GNUTLS_MAC_UMAC_128: The UMAC-128 MAC algorithm (requires nonce).
+  * @GNUTLS_MAC_AES_CMAC_128: The AES-CMAC-128 MAC algorithm.
+  * @GNUTLS_MAC_AES_CMAC_256: The AES-CMAC-256 MAC algorithm.
+  * @GNUTLS_MAC_AES_GMAC_128: The AES-GMAC-128 MAC algorithm (requires nonce).
+  * @GNUTLS_MAC_AES_GMAC_192: The AES-GMAC-192 MAC algorithm (requires nonce).
+  * @GNUTLS_MAC_AES_GMAC_256: The AES-GMAC-256 MAC algorithm (requires nonce).
+  * @GNUTLS_MAC_SHA3_224: Reserved; unimplemented.
+  * @GNUTLS_MAC_SHA3_256: Reserved; unimplemented.
+  * @GNUTLS_MAC_SHA3_384: Reserved; unimplemented.
+  * @GNUTLS_MAC_SHA3_512: Reserved; unimplemented.
+  * @GNUTLS_MAC_GOST28147_TC26Z_IMIT: The GOST 28147-89 working in IMIT mode with TC26 Z S-box.
+- * @GNUTLS_MAC_SHAKE_128: Reserved; unimplemented.
+- * @GNUTLS_MAC_SHAKE_256: Reserved; unimplemented.
++ * @GNUTLS_MAC_SHAKE_128: The SHAKE128 extendable output function.
++ * @GNUTLS_MAC_SHAKE_256: The SHAKE256 extendable output function.
+  * @GNUTLS_MAC_MAGMA_OMAC: GOST R 34.12-2015 (Magma) in OMAC (CMAC) mode.
+  * @GNUTLS_MAC_KUZNYECHIK_OMAC: GOST R 34.12-2015 (Kuznyechik) in OMAC (CMAC) mode.
+  *
+  * Enumeration of different Message Authentication Code (MAC)
+  * algorithms.
+  */
+ typedef enum {
+ 	GNUTLS_MAC_UNKNOWN = 0,
+ 	GNUTLS_MAC_NULL = 1,
+ 	GNUTLS_MAC_MD5 = 2,
+ 	GNUTLS_MAC_SHA1 = 3,
+ 	GNUTLS_MAC_RMD160 = 4,
+ 	GNUTLS_MAC_MD2 = 5,
+ 	GNUTLS_MAC_SHA256 = 6,
+ 	GNUTLS_MAC_SHA384 = 7,
+ 	GNUTLS_MAC_SHA512 = 8,
+ 	GNUTLS_MAC_SHA224 = 9,
+ 	GNUTLS_MAC_SHA3_224 = 10, /* reserved: no implementation */
+ 	GNUTLS_MAC_SHA3_256 = 11, /* reserved: no implementation */
+ 	GNUTLS_MAC_SHA3_384 = 12, /* reserved: no implementation */
+ 	GNUTLS_MAC_SHA3_512 = 13, /* reserved: no implementation */
+ 	GNUTLS_MAC_MD5_SHA1 = 14, /* reserved: no implementation */
+ 	GNUTLS_MAC_GOSTR_94 = 15,
+ 	GNUTLS_MAC_STREEBOG_256 = 16,
+ 	GNUTLS_MAC_STREEBOG_512 = 17,
+ 	/* If you add anything here, make sure you align with
+ 	   gnutls_digest_algorithm_t. */
+ 	GNUTLS_MAC_AEAD = 200, /* indicates that MAC is on the cipher */
+ 	GNUTLS_MAC_UMAC_96 = 201,
+ 	GNUTLS_MAC_UMAC_128 = 202,
+ 	GNUTLS_MAC_AES_CMAC_128 = 203,
+ 	GNUTLS_MAC_AES_CMAC_256 = 204,
+ 	GNUTLS_MAC_AES_GMAC_128 = 205,
+ 	GNUTLS_MAC_AES_GMAC_192 = 206,
+ 	GNUTLS_MAC_AES_GMAC_256 = 207,
+ 	GNUTLS_MAC_GOST28147_TC26Z_IMIT = 208,
+ 	GNUTLS_MAC_SHAKE_128 = 209,
+ 	GNUTLS_MAC_SHAKE_256 = 210,
+ 	GNUTLS_MAC_MAGMA_OMAC = 211,
+-	GNUTLS_MAC_KUZNYECHIK_OMAC = 212
++	GNUTLS_MAC_KUZNYECHIK_OMAC = 212,
++	GNUTLS_MAC_PBMAC1 =
++		213 /* indicates that PBMAC1 is embedded the PKCS#12 structure */
+ } gnutls_mac_algorithm_t;
+ 
+ /**
+  * gnutls_digest_algorithm_t:
+  * @GNUTLS_DIG_UNKNOWN: Unknown hash algorithm.
+  * @GNUTLS_DIG_NULL: NULL hash algorithm (empty output).
+  * @GNUTLS_DIG_MD5: MD5 algorithm.
+  * @GNUTLS_DIG_SHA1: SHA-1 algorithm.
+  * @GNUTLS_DIG_RMD160: RMD160 algorithm.
+  * @GNUTLS_DIG_MD2: MD2 algorithm.
+  * @GNUTLS_DIG_SHA256: SHA-256 algorithm.
+  * @GNUTLS_DIG_SHA384: SHA-384 algorithm.
+  * @GNUTLS_DIG_SHA512: SHA-512 algorithm.
+  * @GNUTLS_DIG_SHA224: SHA-224 algorithm.
+  * @GNUTLS_DIG_SHA3_224: SHA3-224 algorithm.
+  * @GNUTLS_DIG_SHA3_256: SHA3-256 algorithm.
+  * @GNUTLS_DIG_SHA3_384: SHA3-384 algorithm.
+  * @GNUTLS_DIG_SHA3_512: SHA3-512 algorithm.
+  * @GNUTLS_DIG_MD5_SHA1: Combined MD5+SHA1 algorithm.
+  * @GNUTLS_DIG_GOSTR_94: GOST R 34.11-94 algorithm.
+  * @GNUTLS_DIG_STREEBOG_256: GOST R 34.11-2001 (Streebog) algorithm, 256 bit.
+  * @GNUTLS_DIG_STREEBOG_512: GOST R 34.11-2001 (Streebog) algorithm, 512 bit.
+- * @GNUTLS_DIG_SHAKE_128: Reserved; unimplemented.
+- * @GNUTLS_DIG_SHAKE_256: Reserved; unimplemented.
++ * @GNUTLS_DIG_SHAKE_128: The SHAKE128 extendable output function.
++ * @GNUTLS_DIG_SHAKE_256: The SHAKE256 extendable output function.
+  *
+  * Enumeration of different digest (hash) algorithms.
+  */
+ typedef enum {
+ 	GNUTLS_DIG_UNKNOWN = GNUTLS_MAC_UNKNOWN,
+ 	GNUTLS_DIG_NULL = GNUTLS_MAC_NULL,
+ 	GNUTLS_DIG_MD5 = GNUTLS_MAC_MD5,
+ 	GNUTLS_DIG_SHA1 = GNUTLS_MAC_SHA1,
+ 	GNUTLS_DIG_RMD160 = GNUTLS_MAC_RMD160,
+ 	GNUTLS_DIG_MD2 = GNUTLS_MAC_MD2,
+ 	GNUTLS_DIG_SHA256 = GNUTLS_MAC_SHA256,
+ 	GNUTLS_DIG_SHA384 = GNUTLS_MAC_SHA384,
+ 	GNUTLS_DIG_SHA512 = GNUTLS_MAC_SHA512,
+ 	GNUTLS_DIG_SHA224 = GNUTLS_MAC_SHA224,
+ 	GNUTLS_DIG_SHA3_224 = GNUTLS_MAC_SHA3_224,
+ 	GNUTLS_DIG_SHA3_256 = GNUTLS_MAC_SHA3_256,
+ 	GNUTLS_DIG_SHA3_384 = GNUTLS_MAC_SHA3_384,
+ 	GNUTLS_DIG_SHA3_512 = GNUTLS_MAC_SHA3_512,
+ 	GNUTLS_DIG_MD5_SHA1 = GNUTLS_MAC_MD5_SHA1,
+ 	GNUTLS_DIG_GOSTR_94 = GNUTLS_MAC_GOSTR_94,
+@@ -855,73 +863,90 @@
+  * @GNUTLS_CRT_PRINT_FULL: Full information about certificate.
+  * @GNUTLS_CRT_PRINT_FULL_NUMBERS: Full information about certificate and include easy to parse public key parameters.
+  * @GNUTLS_CRT_PRINT_COMPACT: Information about certificate name in one line, plus identification of the public key.
+  * @GNUTLS_CRT_PRINT_ONELINE: Information about certificate in one line.
+  * @GNUTLS_CRT_PRINT_UNSIGNED_FULL: All info for an unsigned certificate.
+  *
+  * Enumeration of different certificate printing variants.
+  */
+ typedef enum gnutls_certificate_print_formats {
+ 	GNUTLS_CRT_PRINT_FULL = 0,
+ 	GNUTLS_CRT_PRINT_ONELINE = 1,
+ 	GNUTLS_CRT_PRINT_UNSIGNED_FULL = 2,
+ 	GNUTLS_CRT_PRINT_COMPACT = 3,
+ 	GNUTLS_CRT_PRINT_FULL_NUMBERS = 4
+ } gnutls_certificate_print_formats_t;
+ 
+ #define GNUTLS_PK_ECC GNUTLS_PK_ECDSA
+ #define GNUTLS_PK_EC GNUTLS_PK_ECDSA
+ 
+ #define GNUTLS_PK_ECDHX GNUTLS_PK_ECDH_X25519
++
+ /**
+  * gnutls_pk_algorithm_t:
+  * @GNUTLS_PK_UNKNOWN: Unknown public-key algorithm.
+  * @GNUTLS_PK_RSA: RSA public-key algorithm.
++ * @GNUTLS_PK_RSA_OAEP: RSA public-key algorithm, with OAEP padding.
+  * @GNUTLS_PK_RSA_PSS: RSA public-key algorithm, with PSS padding.
+  * @GNUTLS_PK_DSA: DSA public-key algorithm.
+  * @GNUTLS_PK_DH: Diffie-Hellman algorithm. Used to generate parameters.
+  * @GNUTLS_PK_ECDSA: Elliptic curve algorithm. These parameters are compatible with the ECDSA and ECDH algorithm.
+  * @GNUTLS_PK_ECDH_X25519: Elliptic curve algorithm, restricted to ECDH as per rfc7748.
+  * @GNUTLS_PK_EDDSA_ED25519: Edwards curve Digital signature algorithm. Used with SHA512 on signatures.
+  * @GNUTLS_PK_GOST_01: GOST R 34.10-2001 algorithm per rfc5832.
+  * @GNUTLS_PK_GOST_12_256: GOST R 34.10-2012 algorithm, 256-bit key per rfc7091.
+  * @GNUTLS_PK_GOST_12_512: GOST R 34.10-2012 algorithm, 512-bit key per rfc7091.
+  * @GNUTLS_PK_ECDH_X448: Elliptic curve algorithm, restricted to ECDH as per rfc7748.
+  * @GNUTLS_PK_EDDSA_ED448: Edwards curve Digital signature algorithm. Used with SHAKE256 on signatures.
++ * @GNUTLS_PK_MLKEM768: ML-KEM-768 key encapsulation algorithm as per FIPS 203.
++ * @GNUTLS_PK_MLKEM1024: ML-KEM-1024 key encapsulation algorithm as per FIPS 203.
++ * @GNUTLS_PK_MLDSA44: ML-DSA-44 digital signature algorithm as per FIPS 204.
++ * @GNUTLS_PK_MLDSA65: ML-DSA-65 digital signature algorithm as per FIPS 204.
++ * @GNUTLS_PK_MLDSA87: ML-DSA-87 digital signature algorithm as per FIPS 204.
+  *
+  * Enumeration of different public-key algorithms.
+  */
+ typedef enum {
+ 	GNUTLS_PK_UNKNOWN = 0,
+ 	GNUTLS_PK_RSA = 1,
+ 	GNUTLS_PK_DSA = 2,
+ 	GNUTLS_PK_DH = 3,
+ 	GNUTLS_PK_ECDSA = 4,
+ 	GNUTLS_PK_ECDH_X25519 = 5,
+ 	GNUTLS_PK_RSA_PSS = 6,
+ 	GNUTLS_PK_EDDSA_ED25519 = 7,
+ 	GNUTLS_PK_GOST_01 = 8,
+ 	GNUTLS_PK_GOST_12_256 = 9,
+ 	GNUTLS_PK_GOST_12_512 = 10,
+ 	GNUTLS_PK_ECDH_X448 = 11,
+ 	GNUTLS_PK_EDDSA_ED448 = 12,
+-	GNUTLS_PK_MAX = GNUTLS_PK_EDDSA_ED448
++	GNUTLS_PK_RSA_OAEP = 13,
++	GNUTLS_PK_MLKEM768 = 14,
++	GNUTLS_PK_MLDSA44 = 15,
++	GNUTLS_PK_MLDSA65 = 16,
++	GNUTLS_PK_MLDSA87 = 17,
++	GNUTLS_PK_MLKEM1024 = 18,
++	GNUTLS_PK_MAX = GNUTLS_PK_MLKEM1024,
++
++	/* Experimental algorithms */
++	GNUTLS_PK_EXP_KYBER768 = 256,
++	GNUTLS_PK_EXP_MAX = GNUTLS_PK_EXP_KYBER768
+ } gnutls_pk_algorithm_t;
+ 
+ const char *gnutls_pk_algorithm_get_name(gnutls_pk_algorithm_t algorithm);
+ 
+ /**
+  * gnutls_sign_algorithm_t:
+  * @GNUTLS_SIGN_UNKNOWN: Unknown signature algorithm.
+  * @GNUTLS_SIGN_RSA_RAW: Digital signature algorithm RSA with DigestInfo formatted data
+  * @GNUTLS_SIGN_RSA_SHA1: Digital signature algorithm RSA with SHA-1
+  * @GNUTLS_SIGN_RSA_SHA: Same as %GNUTLS_SIGN_RSA_SHA1.
+  * @GNUTLS_SIGN_DSA_SHA1: Digital signature algorithm DSA with SHA-1
+  * @GNUTLS_SIGN_DSA_SHA224: Digital signature algorithm DSA with SHA-224
+  * @GNUTLS_SIGN_DSA_SHA256: Digital signature algorithm DSA with SHA-256
+  * @GNUTLS_SIGN_DSA_SHA384: Digital signature algorithm DSA with SHA-384
+  * @GNUTLS_SIGN_DSA_SHA512: Digital signature algorithm DSA with SHA-512
+  * @GNUTLS_SIGN_DSA_SHA: Same as %GNUTLS_SIGN_DSA_SHA1.
+  * @GNUTLS_SIGN_RSA_MD5: Digital signature algorithm RSA with MD5.
+  * @GNUTLS_SIGN_RSA_MD2: Digital signature algorithm RSA with MD2.
+  * @GNUTLS_SIGN_RSA_RMD160: Digital signature algorithm RSA with RMD-160.
+  * @GNUTLS_SIGN_RSA_SHA256: Digital signature algorithm RSA with SHA-256.
+@@ -951,40 +976,43 @@
+  * @GNUTLS_SIGN_RSA_PSS_RSAE_SHA256: Digital signature algorithm RSA with SHA-256,
+  *      with PSS padding (RSA PKCS#1 1.5 certificate). This signature is identical
+  *      to #GNUTLS_SIGN_RSA_PSS_SHA256, but they are distinct as the TLS1.3 protocol
+  *      treats them differently.
+  * @GNUTLS_SIGN_RSA_PSS_RSAE_SHA384: Digital signature algorithm RSA with SHA-384,
+  *      with PSS padding (RSA PKCS#1 1.5 certificate). This signature is identical
+  *      to #GNUTLS_SIGN_RSA_PSS_SHA384, but they are distinct as the TLS1.3 protocol
+  *      treats them differently.
+  * @GNUTLS_SIGN_RSA_PSS_RSAE_SHA512: Digital signature algorithm RSA with SHA-512,
+  *      with PSS padding (RSA PKCS#1 1.5 certificate). This signature is identical
+  *      to #GNUTLS_SIGN_RSA_PSS_SHA512, but they are distinct as the TLS1.3 protocol
+  *      treats them differently.
+  * @GNUTLS_SIGN_RSA_PSS_SHA256: Digital signature algorithm RSA with SHA-256, with PSS padding (RSA-PSS certificate).
+  * @GNUTLS_SIGN_RSA_PSS_SHA384: Digital signature algorithm RSA with SHA-384, with PSS padding (RSA-PSS certificate).
+  * @GNUTLS_SIGN_RSA_PSS_SHA512: Digital signature algorithm RSA with SHA-512, with PSS padding (RSA-PSS certificate).
+  * @GNUTLS_SIGN_EDDSA_ED25519: Digital signature algorithm EdDSA with Ed25519 curve.
+  * @GNUTLS_SIGN_GOST_94: Digital signature algorithm GOST R 34.10-2001 with GOST R 34.11-94
+  * @GNUTLS_SIGN_GOST_256: Digital signature algorithm GOST R 34.10-2012 with GOST R 34.11-2012 256 bit
+  * @GNUTLS_SIGN_GOST_512: Digital signature algorithm GOST R 34.10-2012 with GOST R 34.11-2012 512 bit
+  * @GNUTLS_SIGN_EDDSA_ED448: Digital signature algorithm EdDSA with Ed448 curve.
++ * @GNUTLS_SIGN_MLDSA44: Digital signature algorithm ML-DSA-44.
++ * @GNUTLS_SIGN_MLDSA65: Digital signature algorithm ML-DSA-65.
++ * @GNUTLS_SIGN_MLDSA87: Digital signature algorithm ML-DSA-87.
+  *
+  * Enumeration of different digital signature algorithms.
+  */
+ typedef enum {
+ 	GNUTLS_SIGN_UNKNOWN = 0,
+ 	GNUTLS_SIGN_RSA_SHA1 = 1,
+ 	GNUTLS_SIGN_RSA_SHA = GNUTLS_SIGN_RSA_SHA1,
+ 	GNUTLS_SIGN_DSA_SHA1 = 2,
+ 	GNUTLS_SIGN_DSA_SHA = GNUTLS_SIGN_DSA_SHA1,
+ 	GNUTLS_SIGN_RSA_MD5 = 3,
+ 	GNUTLS_SIGN_RSA_MD2 = 4,
+ 	GNUTLS_SIGN_RSA_RMD160 = 5,
+ 	GNUTLS_SIGN_RSA_SHA256 = 6,
+ 	GNUTLS_SIGN_RSA_SHA384 = 7,
+ 	GNUTLS_SIGN_RSA_SHA512 = 8,
+ 	GNUTLS_SIGN_RSA_SHA224 = 9,
+ 	GNUTLS_SIGN_DSA_SHA224 = 10,
+ 	GNUTLS_SIGN_DSA_SHA256 = 11,
+ 	GNUTLS_SIGN_ECDSA_SHA1 = 12,
+ 	GNUTLS_SIGN_ECDSA_SHA224 = 13,
+@@ -1008,41 +1036,45 @@
+ 	GNUTLS_SIGN_RSA_SHA3_512 = 31,
+ 
+ 	GNUTLS_SIGN_RSA_PSS_SHA256 = 32,
+ 	GNUTLS_SIGN_RSA_PSS_SHA384 = 33,
+ 	GNUTLS_SIGN_RSA_PSS_SHA512 = 34,
+ 	GNUTLS_SIGN_EDDSA_ED25519 = 35,
+ 	GNUTLS_SIGN_RSA_RAW = 36,
+ 
+ 	GNUTLS_SIGN_ECDSA_SECP256R1_SHA256 = 37,
+ 	GNUTLS_SIGN_ECDSA_SECP384R1_SHA384 = 38,
+ 	GNUTLS_SIGN_ECDSA_SECP521R1_SHA512 = 39,
+ 
+ 	GNUTLS_SIGN_RSA_PSS_RSAE_SHA256 = 40,
+ 	GNUTLS_SIGN_RSA_PSS_RSAE_SHA384 = 41,
+ 	GNUTLS_SIGN_RSA_PSS_RSAE_SHA512 = 42,
+ 
+ 	GNUTLS_SIGN_GOST_94 = 43,
+ 	GNUTLS_SIGN_GOST_256 = 44,
+ 	GNUTLS_SIGN_GOST_512 = 45,
+ 	GNUTLS_SIGN_EDDSA_ED448 = 46,
+-	GNUTLS_SIGN_MAX = GNUTLS_SIGN_EDDSA_ED448
++
++	GNUTLS_SIGN_MLDSA44 = 47,
++	GNUTLS_SIGN_MLDSA65 = 48,
++	GNUTLS_SIGN_MLDSA87 = 49,
++	GNUTLS_SIGN_MAX = GNUTLS_SIGN_MLDSA87
+ } gnutls_sign_algorithm_t;
+ 
+ /**
+  * gnutls_ecc_curve_t:
+  * @GNUTLS_ECC_CURVE_INVALID: Cannot be known
+  * @GNUTLS_ECC_CURVE_SECP192R1: the SECP192R1 curve
+  * @GNUTLS_ECC_CURVE_SECP224R1: the SECP224R1 curve
+  * @GNUTLS_ECC_CURVE_SECP256R1: the SECP256R1 curve
+  * @GNUTLS_ECC_CURVE_SECP384R1: the SECP384R1 curve
+  * @GNUTLS_ECC_CURVE_SECP521R1: the SECP521R1 curve
+  * @GNUTLS_ECC_CURVE_X25519: the X25519 curve (ECDH only)
+  * @GNUTLS_ECC_CURVE_ED25519: the Ed25519 curve
+  * @GNUTLS_ECC_CURVE_GOST256CPA: GOST R 34.10 CryptoPro 256 A curve
+  * @GNUTLS_ECC_CURVE_GOST256CPB: GOST R 34.10 CryptoPro 256 B curve
+  * @GNUTLS_ECC_CURVE_GOST256CPC: GOST R 34.10 CryptoPro 256 C curve
+  * @GNUTLS_ECC_CURVE_GOST256CPXA: GOST R 34.10 CryptoPro 256 XchA curve
+  * @GNUTLS_ECC_CURVE_GOST256CPXB: GOST R 34.10 CryptoPro 256 XchB curve
+  * @GNUTLS_ECC_CURVE_GOST512A: GOST R 34.10 TC26 512 A curve
+  * @GNUTLS_ECC_CURVE_GOST512B: GOST R 34.10 TC26 512 B curve
+  * @GNUTLS_ECC_CURVE_GOST512C: GOST R 34.10 TC26 512 C curve
+@@ -1115,40 +1147,51 @@
+ 	GNUTLS_GROUP_SECP256R1 = GNUTLS_ECC_CURVE_SECP256R1,
+ 	GNUTLS_GROUP_SECP384R1 = GNUTLS_ECC_CURVE_SECP384R1,
+ 	GNUTLS_GROUP_SECP521R1 = GNUTLS_ECC_CURVE_SECP521R1,
+ 	GNUTLS_GROUP_X25519 = GNUTLS_ECC_CURVE_X25519,
+ 	GNUTLS_GROUP_X448 = GNUTLS_ECC_CURVE_X448,
+ 
+ 	GNUTLS_GROUP_GC256A = GNUTLS_ECC_CURVE_GOST256A,
+ 	GNUTLS_GROUP_GC256B = GNUTLS_ECC_CURVE_GOST256B,
+ 	GNUTLS_GROUP_GC256C = GNUTLS_ECC_CURVE_GOST256C,
+ 	GNUTLS_GROUP_GC256D = GNUTLS_ECC_CURVE_GOST256D,
+ 	GNUTLS_GROUP_GC512A = GNUTLS_ECC_CURVE_GOST512A,
+ 	GNUTLS_GROUP_GC512B = GNUTLS_ECC_CURVE_GOST512B,
+ 	GNUTLS_GROUP_GC512C = GNUTLS_ECC_CURVE_GOST512C,
+ 
+ 	GNUTLS_GROUP_FFDHE2048 = 256,
+ 	GNUTLS_GROUP_FFDHE3072,
+ 	GNUTLS_GROUP_FFDHE4096,
+ 	GNUTLS_GROUP_FFDHE8192,
+ 	GNUTLS_GROUP_FFDHE6144,
+ 	GNUTLS_GROUP_MAX = GNUTLS_GROUP_FFDHE6144,
++
++	/* Experimental algorithms */
++	GNUTLS_GROUP_EXP_X25519_KYBER768 = 512,
++	GNUTLS_GROUP_EXP_SECP256R1_MLKEM768 = 513,
++	GNUTLS_GROUP_EXP_SECP384R1_MLKEM1024 = 518,
++	GNUTLS_GROUP_EXP_X25519_MLKEM768 = 514,
++	GNUTLS_GROUP_EXP_KYBER768 = 515,
++	GNUTLS_GROUP_EXP_MLKEM768 = 516,
++	GNUTLS_GROUP_EXP_MLKEM1024 = 517,
++	GNUTLS_GROUP_EXP_MIN = GNUTLS_GROUP_EXP_X25519_KYBER768,
++	GNUTLS_GROUP_EXP_MAX = GNUTLS_GROUP_EXP_SECP384R1_MLKEM1024
+ } gnutls_group_t;
+ 
+ /* macros to allow specifying a specific curve in gnutls_privkey_generate()
+  * and gnutls_x509_privkey_generate() */
+ #define GNUTLS_CURVE_TO_BITS(curve) \
+ 	(unsigned int)(((unsigned int)1 << 31) | ((unsigned int)(curve)))
+ #define GNUTLS_BITS_TO_CURVE(bits) (((unsigned int)(bits)) & 0x7FFFFFFF)
+ #define GNUTLS_BITS_ARE_CURVE(bits) (((unsigned int)(bits)) & 0x80000000)
+ 
+ /**
+  * gnutls_sec_param_t:
+  * @GNUTLS_SEC_PARAM_UNKNOWN: Cannot be known
+  * @GNUTLS_SEC_PARAM_INSECURE: Less than 42 bits of security
+  * @GNUTLS_SEC_PARAM_EXPORT: 42 bits of security
+  * @GNUTLS_SEC_PARAM_VERY_WEAK: 64 bits of security
+  * @GNUTLS_SEC_PARAM_WEAK: 72 bits of security
+  * @GNUTLS_SEC_PARAM_LOW: 80 bits of security
+  * @GNUTLS_SEC_PARAM_LEGACY: 96 bits of security
+  * @GNUTLS_SEC_PARAM_MEDIUM: 112 bits of security (used to be %GNUTLS_SEC_PARAM_NORMAL)
+  * @GNUTLS_SEC_PARAM_HIGH: 128 bits of security
+@@ -1270,40 +1313,42 @@
+ /* internal functions */
+ 
+ int gnutls_init(gnutls_session_t *session, unsigned int flags);
+ void gnutls_deinit(gnutls_session_t session);
+ #define _gnutls_deinit(x) gnutls_deinit(x)
+ 
+ int gnutls_bye(gnutls_session_t session, gnutls_close_request_t how);
+ 
+ int gnutls_handshake(gnutls_session_t session);
+ 
+ int gnutls_reauth(gnutls_session_t session, unsigned int flags);
+ 
+ #define GNUTLS_DEFAULT_HANDSHAKE_TIMEOUT ((unsigned int)-1)
+ #define GNUTLS_INDEFINITE_TIMEOUT ((unsigned int)-2)
+ void gnutls_handshake_set_timeout(gnutls_session_t session, unsigned int ms);
+ int gnutls_rehandshake(gnutls_session_t session);
+ 
+ #define GNUTLS_KU_PEER 1
+ int gnutls_session_key_update(gnutls_session_t session, unsigned flags);
+ 
++int gnutls_handshake_update_receiving_key(gnutls_session_t session);
++
+ gnutls_alert_description_t gnutls_alert_get(gnutls_session_t session);
+ int gnutls_alert_send(gnutls_session_t session, gnutls_alert_level_t level,
+ 		      gnutls_alert_description_t desc);
+ int gnutls_alert_send_appropriate(gnutls_session_t session, int err);
+ const char *gnutls_alert_get_name(gnutls_alert_description_t alert);
+ const char *gnutls_alert_get_strname(gnutls_alert_description_t alert);
+ 
+ gnutls_sec_param_t gnutls_pk_bits_to_sec_param(gnutls_pk_algorithm_t algo,
+ 					       unsigned int bits);
+ const char *gnutls_sec_param_get_name(gnutls_sec_param_t param);
+ unsigned int gnutls_sec_param_to_pk_bits(gnutls_pk_algorithm_t algo,
+ 					 gnutls_sec_param_t param);
+ unsigned int
+ gnutls_sec_param_to_symmetric_bits(gnutls_sec_param_t param) __GNUTLS_CONST__;
+ 
+ /* Elliptic curves */
+ const char *
+ gnutls_ecc_curve_get_name(gnutls_ecc_curve_t curve) __GNUTLS_CONST__;
+ const char *gnutls_ecc_curve_get_oid(gnutls_ecc_curve_t curve) __GNUTLS_CONST__;
+ 
+@@ -1539,40 +1584,42 @@
+ 
+ unsigned gnutls_record_can_use_length_hiding(gnutls_session_t session);
+ 
+ int gnutls_record_get_direction(gnutls_session_t session);
+ 
+ size_t gnutls_record_get_max_size(gnutls_session_t session);
+ ssize_t gnutls_record_set_max_size(gnutls_session_t session, size_t size);
+ ssize_t gnutls_record_set_max_recv_size(gnutls_session_t session, size_t size);
+ 
+ size_t gnutls_record_check_pending(gnutls_session_t session);
+ size_t gnutls_record_check_corked(gnutls_session_t session);
+ 
+ size_t gnutls_record_get_max_early_data_size(gnutls_session_t session);
+ int gnutls_record_set_max_early_data_size(gnutls_session_t session,
+ 					  size_t size);
+ ssize_t gnutls_record_send_early_data(gnutls_session_t session,
+ 				      const void *data, size_t length);
+ ssize_t gnutls_record_recv_early_data(gnutls_session_t session, void *data,
+ 				      size_t data_size);
+ 
++size_t gnutls_record_get_max_send_size(gnutls_session_t session);
++
+ void gnutls_session_force_valid(gnutls_session_t session);
+ 
+ int gnutls_prf(gnutls_session_t session, size_t label_size, const char *label,
+ 	       int server_random_first, size_t extra_size, const char *extra,
+ 	       size_t outsize, char *out);
+ int gnutls_prf_rfc5705(gnutls_session_t session, size_t label_size,
+ 		       const char *label, size_t context_size,
+ 		       const char *context, size_t outsize, char *out);
+ int gnutls_prf_early(gnutls_session_t session, size_t label_size,
+ 		     const char *label, size_t context_size,
+ 		     const char *context, size_t outsize, char *out);
+ 
+ int gnutls_prf_raw(gnutls_session_t session, size_t label_size,
+ 		   const char *label, size_t seed_size, const char *seed,
+ 		   size_t outsize, char *out);
+ 
+ /**
+  * gnutls_server_name_type_t:
+  * @GNUTLS_NAME_DNS: Domain Name System name type.
+  *
+@@ -2536,51 +2583,56 @@
+ /* PSK stuff */
+ typedef struct gnutls_psk_server_credentials_st *gnutls_psk_server_credentials_t;
+ typedef struct gnutls_psk_client_credentials_st *gnutls_psk_client_credentials_t;
+ 
+ /**
+  * gnutls_psk_key_flags:
+  * @GNUTLS_PSK_KEY_RAW: PSK-key in raw format.
+  * @GNUTLS_PSK_KEY_HEX: PSK-key in hex format.
+  * @GNUTLS_PSK_KEY_EXT: PSK-key is external and to be imported.
+  *
+  * Enumeration of different PSK key flags.
+  */
+ typedef enum gnutls_psk_key_flags {
+ 	GNUTLS_PSK_KEY_RAW = 0,
+ 	GNUTLS_PSK_KEY_HEX = 1 << 0,
+ 	GNUTLS_PSK_KEY_EXT = 1 << 1
+ } gnutls_psk_key_flags;
+ 
+ void gnutls_psk_free_client_credentials(gnutls_psk_client_credentials_t sc);
+ int gnutls_psk_allocate_client_credentials(gnutls_psk_client_credentials_t *sc);
++int gnutls_psk_allocate_client_credentials2(gnutls_psk_client_credentials_t *sc,
++					    gnutls_mac_algorithm_t mac);
++
+ int gnutls_psk_set_client_credentials(gnutls_psk_client_credentials_t res,
+ 				      const char *username,
+ 				      const gnutls_datum_t *key,
+ 				      gnutls_psk_key_flags flags);
+ int gnutls_psk_set_client_credentials2(gnutls_psk_client_credentials_t res,
+ 				       const gnutls_datum_t *username,
+ 				       const gnutls_datum_t *key,
+ 				       gnutls_psk_key_flags flags);
+ 
+ void gnutls_psk_free_server_credentials(gnutls_psk_server_credentials_t sc);
+ int gnutls_psk_allocate_server_credentials(gnutls_psk_server_credentials_t *sc);
++int gnutls_psk_allocate_server_credentials2(gnutls_psk_server_credentials_t *sc,
++					    gnutls_mac_algorithm_t mac);
+ int gnutls_psk_set_server_credentials_file(gnutls_psk_server_credentials_t res,
+ 					   const char *password_file);
+ 
+ int gnutls_psk_set_server_credentials_hint(gnutls_psk_server_credentials_t res,
+ 					   const char *hint);
+ 
+ const char *gnutls_psk_server_get_username(gnutls_session_t session);
+ int gnutls_psk_server_get_username2(gnutls_session_t session,
+ 				    gnutls_datum_t *out);
+ const char *gnutls_psk_client_get_hint(gnutls_session_t session);
+ 
+ typedef int gnutls_psk_server_credentials_function(gnutls_session_t,
+ 						   const char *username,
+ 						   gnutls_datum_t *key);
+ typedef int gnutls_psk_server_credentials_function2(
+ 	gnutls_session_t, const gnutls_datum_t *username, gnutls_datum_t *key);
+ typedef int gnutls_psk_server_credentials_function3(
+ 	gnutls_session_t, const gnutls_datum_t *username, gnutls_datum_t *key,
+ 	gnutls_psk_key_flags *flags);
+ void gnutls_psk_set_server_credentials_function(
+@@ -2630,58 +2682,60 @@
+ 				     gnutls_dh_params_t dh_params);
+ 
+ int gnutls_psk_set_server_known_dh_params(gnutls_psk_server_credentials_t res,
+ 					  gnutls_sec_param_t sec_param);
+ 
+ void gnutls_psk_set_server_params_function(gnutls_psk_server_credentials_t res,
+ 					   gnutls_params_function *func);
+ 
+ /**
+  * gnutls_x509_subject_alt_name_t:
+  * @GNUTLS_SAN_DNSNAME: DNS-name SAN.
+  * @GNUTLS_SAN_RFC822NAME: E-mail address SAN.
+  * @GNUTLS_SAN_URI: URI SAN.
+  * @GNUTLS_SAN_IPADDRESS: IP address SAN.
+  * @GNUTLS_SAN_OTHERNAME: OtherName SAN.
+  * @GNUTLS_SAN_DN: DN SAN.
+  * @GNUTLS_SAN_REGISTERED_ID: RegisteredID.
+  * @GNUTLS_SAN_OTHERNAME_XMPP: Virtual SAN, used by certain functions for convenience.
+  * @GNUTLS_SAN_OTHERNAME_KRB5PRINCIPAL: Virtual SAN, used by certain functions for convenience.
+  * @GNUTLS_SAN_OTHERNAME_MSUSERPRINCIPAL: Virtual SAN, used by certain functions for convenience.
++ * @GNUTLS_SAN_OTHERNAME_SRV: Virtual SAN, used by certain functions for convenience.
+  *
+  * Enumeration of different subject alternative names types.
+  */
+ typedef enum gnutls_x509_subject_alt_name_t {
+ 	GNUTLS_SAN_DNSNAME = 1,
+ 	GNUTLS_SAN_RFC822NAME = 2,
+ 	GNUTLS_SAN_URI = 3,
+ 	GNUTLS_SAN_IPADDRESS = 4,
+ 	GNUTLS_SAN_OTHERNAME = 5,
+ 	GNUTLS_SAN_DN = 6,
+ 	GNUTLS_SAN_REGISTERED_ID = 7,
+ 	GNUTLS_SAN_MAX = GNUTLS_SAN_REGISTERED_ID,
+ 	/* The following are "virtual" subject alternative name types, in
+ 	   that they are represented by an otherName value and an OID.
+ 	   Used by gnutls_x509_crt_get_subject_alt_othername_oid.  */
+ 	GNUTLS_SAN_OTHERNAME_XMPP = 1000,
+ 	GNUTLS_SAN_OTHERNAME_KRB5PRINCIPAL,
+-	GNUTLS_SAN_OTHERNAME_MSUSERPRINCIPAL
++	GNUTLS_SAN_OTHERNAME_MSUSERPRINCIPAL,
++	GNUTLS_SAN_OTHERNAME_SRV
+ } gnutls_x509_subject_alt_name_t;
+ 
+ struct gnutls_openpgp_crt_int;
+ typedef struct gnutls_openpgp_crt_int *gnutls_openpgp_crt_t;
+ 
+ struct gnutls_openpgp_privkey_int;
+ typedef struct gnutls_openpgp_privkey_int *gnutls_openpgp_privkey_t;
+ 
+ struct gnutls_pkcs11_privkey_st;
+ typedef struct gnutls_pkcs11_privkey_st *gnutls_pkcs11_privkey_t;
+ 
+ /**
+  * gnutls_privkey_type_t:
+  * @GNUTLS_PRIVKEY_X509: X.509 private key, #gnutls_x509_privkey_t.
+  * @GNUTLS_PRIVKEY_OPENPGP: OpenPGP private key, #gnutls_openpgp_privkey_t.
+  * @GNUTLS_PRIVKEY_PKCS11: PKCS11 private key, #gnutls_pkcs11_privkey_t.
+  * @GNUTLS_PRIVKEY_EXT: External private key, operating using callbacks.
+  *
+  * Enumeration of different private key types.
+  */
+@@ -3271,40 +3325,44 @@
+  *   transition to %GNUTLS_FIPS140_OP_NOT_APPROVED
+  * - All other transitions are prohibited.
+  *
+  * Since: 3.7.3
+  */
+ typedef enum {
+ 	GNUTLS_FIPS140_OP_INITIAL,
+ 	GNUTLS_FIPS140_OP_APPROVED,
+ 	GNUTLS_FIPS140_OP_NOT_APPROVED,
+ 	GNUTLS_FIPS140_OP_ERROR
+ } gnutls_fips140_operation_state_t;
+ 
+ gnutls_fips140_operation_state_t
+ gnutls_fips140_get_operation_state(gnutls_fips140_context_t context);
+ 
+ int gnutls_fips140_push_context(gnutls_fips140_context_t context);
+ int gnutls_fips140_pop_context(void);
+ 
+ int gnutls_fips140_run_self_tests(void);
+ 
++void gnutls_audit_push_context(long context);
++void gnutls_audit_pop_context(void);
++long gnutls_audit_current_context(void);
++
+ /**
+  * gnutls_transport_ktls_enable_flags_t:
+  * @GNUTLS_KTLS_RECV: ktls enabled for recv function.
+  * @GNUTLS_KTLS_SEND: ktls enabled for send function.
+  * @GNUTLS_KTLS_DUPLEX: ktls enabled for both recv and send functions.
+  *
+  * Flag enumeration of ktls enable status for recv and send functions.
+  * This is used by gnutls_transport_is_ktls_enabled().
+  *
+  * Since: 3.7.3
+  */
+ typedef enum {
+ 	GNUTLS_KTLS_RECV = 1 << 0,
+ 	GNUTLS_KTLS_SEND = 1 << 1,
+ 	GNUTLS_KTLS_DUPLEX = GNUTLS_KTLS_RECV | GNUTLS_KTLS_SEND,
+ } gnutls_transport_ktls_enable_flags_t;
+ 
+ gnutls_transport_ktls_enable_flags_t
+ gnutls_transport_is_ktls_enabled(gnutls_session_t session);
+ 
+@@ -3361,40 +3419,41 @@
+ #define GNUTLS_E_X509_UNSUPPORTED_CRITICAL_EXTENSION -47
+ #define GNUTLS_E_KEY_USAGE_VIOLATION -48
+ #define GNUTLS_E_NO_CERTIFICATE_FOUND -49 /* GNUTLS_A_BAD_CERTIFICATE */
+ #define GNUTLS_E_INVALID_REQUEST -50
+ #define GNUTLS_E_SHORT_MEMORY_BUFFER -51
+ #define GNUTLS_E_INTERRUPTED -52
+ #define GNUTLS_E_PUSH_ERROR -53
+ #define GNUTLS_E_PULL_ERROR -54
+ #define GNUTLS_E_RECEIVED_ILLEGAL_PARAMETER -55 /* GNUTLS_A_ILLEGAL_PARAMETER */
+ #define GNUTLS_E_REQUESTED_DATA_NOT_AVAILABLE -56
+ #define GNUTLS_E_PKCS1_WRONG_PAD -57
+ #define GNUTLS_E_RECEIVED_ILLEGAL_EXTENSION -58
+ #define GNUTLS_E_INTERNAL_ERROR -59
+ #define GNUTLS_E_DH_PRIME_UNACCEPTABLE -63
+ #define GNUTLS_E_FILE_ERROR -64
+ #define GNUTLS_E_TOO_MANY_EMPTY_PACKETS -78
+ #define GNUTLS_E_UNKNOWN_PK_ALGORITHM -80
+ #define GNUTLS_E_TOO_MANY_HANDSHAKE_PACKETS -81
+ #define GNUTLS_E_RECEIVED_DISALLOWED_NAME -82 /* GNUTLS_A_ILLEGAL_PARAMETER */
+ #define GNUTLS_E_CERTIFICATE_REQUIRED -112 /* GNUTLS_A_CERTIFICATE_REQUIRED */
++#define GNUTLS_E_UNSUPPORTED_ENCRYPTION_ALGORITHM -113
+ 
+ /* returned if you need to generate temporary RSA
+    * parameters. These are needed for export cipher suites.
+    */
+ #define GNUTLS_E_NO_TEMPORARY_RSA_PARAMS -84
+ 
+ #define GNUTLS_E_NO_COMPRESSION_ALGORITHMS -86
+ #define GNUTLS_E_NO_CIPHER_SUITES -87
+ 
+ #define GNUTLS_E_OPENPGP_GETKEY_FAILED -88
+ #define GNUTLS_E_PK_SIG_VERIFY_FAILED -89
+ 
+ #define GNUTLS_E_ILLEGAL_SRP_USERNAME -90
+ #define GNUTLS_E_SRP_PWD_PARSING_ERROR GNUTLS_E_KEYFILE_PARSING_ERROR
+ #define GNUTLS_E_KEYFILE_PARSING_ERROR -91
+ #define GNUTLS_E_NO_TEMPORARY_DH_PARAMS -93
+ 
+ /* For certificate and key stuff
+    */
+ #define GNUTLS_E_ASN1_ELEMENT_NOT_FOUND -67
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/pkcs12.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/pkcs12.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/pkcs12.h	2025-02-12 15:55:11.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/pkcs12.h	2026-05-08 16:11:31.000000000 +0200
+@@ -33,43 +33,50 @@
+ 	 */
+ struct gnutls_pkcs12_int;
+ typedef struct gnutls_pkcs12_int *gnutls_pkcs12_t;
+ 
+ struct gnutls_pkcs12_bag_int;
+ typedef struct gnutls_pkcs12_bag_int *gnutls_pkcs12_bag_t;
+ 
+ int gnutls_pkcs12_init(gnutls_pkcs12_t *pkcs12);
+ void gnutls_pkcs12_deinit(gnutls_pkcs12_t pkcs12);
+ int gnutls_pkcs12_import(gnutls_pkcs12_t pkcs12, const gnutls_datum_t *data,
+ 			 gnutls_x509_crt_fmt_t format, unsigned int flags);
+ int gnutls_pkcs12_export(gnutls_pkcs12_t pkcs12, gnutls_x509_crt_fmt_t format,
+ 			 void *output_data, size_t *output_data_size);
+ int gnutls_pkcs12_export2(gnutls_pkcs12_t pkcs12, gnutls_x509_crt_fmt_t format,
+ 			  gnutls_datum_t *out);
+ 
+ int gnutls_pkcs12_get_bag(gnutls_pkcs12_t pkcs12, int indx,
+ 			  gnutls_pkcs12_bag_t bag);
+ int gnutls_pkcs12_set_bag(gnutls_pkcs12_t pkcs12, gnutls_pkcs12_bag_t bag);
+ 
++typedef enum gnutls_pkcs12_flags_t {
++	GNUTLS_PKCS12_USE_PBMAC1 = 1
++} gnutls_pkcs12_flags_t;
++
+ int gnutls_pkcs12_generate_mac(gnutls_pkcs12_t pkcs12, const char *pass);
+ int gnutls_pkcs12_generate_mac2(gnutls_pkcs12_t pkcs12,
+ 				gnutls_mac_algorithm_t mac, const char *pass);
++int gnutls_pkcs12_generate_mac3(gnutls_pkcs12_t pkcs12,
++				gnutls_mac_algorithm_t mac, const char *pass,
++				unsigned int flags);
+ int gnutls_pkcs12_verify_mac(gnutls_pkcs12_t pkcs12, const char *pass);
+ 
+ int gnutls_pkcs12_bag_decrypt(gnutls_pkcs12_bag_t bag, const char *pass);
+ int gnutls_pkcs12_bag_encrypt(gnutls_pkcs12_bag_t bag, const char *pass,
+ 			      unsigned int flags);
+ 
+ int gnutls_pkcs12_bag_enc_info(gnutls_pkcs12_bag_t bag, unsigned int *schema,
+ 			       unsigned int *cipher, void *salt,
+ 			       unsigned int *salt_size,
+ 			       unsigned int *iter_count, char **oid);
+ int gnutls_pkcs12_mac_info(gnutls_pkcs12_t pkcs12, unsigned int *mac,
+ 			   void *salt, unsigned int *salt_size,
+ 			   unsigned int *iter_count, char **oid);
+ 
+ #define GNUTLS_PKCS12_SP_INCLUDE_SELF_SIGNED 1
+ int gnutls_pkcs12_simple_parse(gnutls_pkcs12_t p12, const char *password,
+ 			       gnutls_x509_privkey_t *key,
+ 			       gnutls_x509_crt_t **chain,
+ 			       unsigned int *chain_len,
+ 			       gnutls_x509_crt_t **extra_certs,
+diff -r -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/x509.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/x509.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gnutls_3.8.3xxxxx/C-include/x509.h	2025-02-12 15:55:11.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gnutls_3.8.12/C-include/gnutls/x509.h	2026-05-08 16:11:31.000000000 +0200
+@@ -393,40 +393,48 @@
+ /* This macro is deprecated and defunc; do not use */
+ #define GNUTLS_X509_NO_WELL_DEFINED_EXPIRATION ((time_t)4294197631)
+ 
+ time_t gnutls_x509_crt_get_expiration_time(gnutls_x509_crt_t cert);
+ int gnutls_x509_crt_get_serial(gnutls_x509_crt_t cert, void *result,
+ 			       size_t *result_size);
+ 
+ typedef struct gnutls_x509_spki_st *gnutls_x509_spki_t;
+ 
+ int gnutls_x509_spki_init(gnutls_x509_spki_t *spki);
+ void gnutls_x509_spki_deinit(gnutls_x509_spki_t spki);
+ 
+ int gnutls_x509_spki_get_rsa_pss_params(gnutls_x509_spki_t spki,
+ 					gnutls_digest_algorithm_t *dig,
+ 					unsigned int *salt_size);
+ 
+ void gnutls_x509_spki_set_rsa_pss_params(gnutls_x509_spki_t spki,
+ 					 gnutls_digest_algorithm_t dig,
+ 					 unsigned int salt_size);
+ 
++int gnutls_x509_spki_set_rsa_oaep_params(gnutls_x509_spki_t spki,
++					 gnutls_digest_algorithm_t dig,
++					 const gnutls_datum_t *label);
++
++int gnutls_x509_spki_get_rsa_oaep_params(gnutls_x509_spki_t spki,
++					 gnutls_digest_algorithm_t *dig,
++					 gnutls_datum_t *label);
++
+ int gnutls_x509_crt_get_pk_algorithm(gnutls_x509_crt_t cert,
+ 				     unsigned int *bits);
+ int gnutls_x509_crt_set_spki(gnutls_x509_crt_t crt,
+ 			     const gnutls_x509_spki_t spki, unsigned int flags);
+ int gnutls_x509_crt_get_spki(gnutls_x509_crt_t cert, gnutls_x509_spki_t spki,
+ 			     unsigned int flags);
+ 
+ int gnutls_x509_crt_get_pk_rsa_raw(gnutls_x509_crt_t crt, gnutls_datum_t *m,
+ 				   gnutls_datum_t *e);
+ int gnutls_x509_crt_get_pk_dsa_raw(gnutls_x509_crt_t crt, gnutls_datum_t *p,
+ 				   gnutls_datum_t *q, gnutls_datum_t *g,
+ 				   gnutls_datum_t *y);
+ int gnutls_x509_crt_get_pk_ecc_raw(gnutls_x509_crt_t crt,
+ 				   gnutls_ecc_curve_t *curve, gnutls_datum_t *x,
+ 				   gnutls_datum_t *y);
+ int gnutls_x509_crt_get_pk_gost_raw(gnutls_x509_crt_t crt,
+ 				    gnutls_ecc_curve_t *curve,
+ 				    gnutls_digest_algorithm_t *digest,
+ 				    gnutls_gost_paramset_t *paramset,
+ 				    gnutls_datum_t *x, gnutls_datum_t *y);
+@@ -987,65 +995,71 @@
+  */
+ 
+ #define GNUTLS_PKCS8_PLAIN GNUTLS_PKCS_PLAIN
+ #define GNUTLS_PKCS8_USE_PKCS12_3DES GNUTLS_PKCS_PKCS12_3DES
+ #define GNUTLS_PKCS8_USE_PKCS12_ARCFOUR GNUTLS_PKCS_PKCS12_ARCFOUR
+ #define GNUTLS_PKCS8_USE_PKCS12_RC2_40 GNUTLS_PKCS_PKCS12_RC2_40
+ 
+ /**
+  * gnutls_pkcs_encrypt_flags_t:
+  * @GNUTLS_PKCS_PLAIN: Unencrypted private key.
+  * @GNUTLS_PKCS_NULL_PASSWORD: Some schemas distinguish between an empty and a NULL password.
+  * @GNUTLS_PKCS_PKCS12_3DES: PKCS-12 3DES.
+  * @GNUTLS_PKCS_PKCS12_ARCFOUR: PKCS-12 ARCFOUR.
+  * @GNUTLS_PKCS_PKCS12_RC2_40: PKCS-12 RC2-40.
+  * @GNUTLS_PKCS_PBES2_3DES: PBES2 3DES.
+  * @GNUTLS_PKCS_PBES2_AES_128: PBES2 AES-128.
+  * @GNUTLS_PKCS_PBES2_AES_192: PBES2 AES-192.
+  * @GNUTLS_PKCS_PBES2_AES_256: PBES2 AES-256.
+  * @GNUTLS_PKCS_PBES2_DES: PBES2 single DES.
+  * @GNUTLS_PKCS_PBES1_DES_MD5: PBES1 with single DES; for compatibility with openssl only.
++ * @GNUTLS_PKCS_PBES1_DES_SHA1: PBES1 with single DES; for compatibility purposes only.
+  * @GNUTLS_PKCS_PBES2_GOST_TC26Z: PBES2 GOST 28147-89 CFB with TC26-Z S-box.
+  * @GNUTLS_PKCS_PBES2_GOST_CPA: PBES2 GOST 28147-89 CFB with CryptoPro-A S-box.
+  * @GNUTLS_PKCS_PBES2_GOST_CPB: PBES2 GOST 28147-89 CFB with CryptoPro-B S-box.
+  * @GNUTLS_PKCS_PBES2_GOST_CPC: PBES2 GOST 28147-89 CFB with CryptoPro-C S-box.
+  * @GNUTLS_PKCS_PBES2_GOST_CPD: PBES2 GOST 28147-89 CFB with CryptoPro-D S-box.
++ * @GNUTLS_PKCS_MLDSA_SEED: Emit seed as an ML-DSA private key.
++ * @GNUTLS_PKCS_MLDSA_EXPANDED: Emit an expanded ML-DSA private key.
+  *
+  * Enumeration of different PKCS encryption flags.
+  */
+ typedef enum gnutls_pkcs_encrypt_flags_t {
+ 	GNUTLS_PKCS_PLAIN = 1,
+ 	GNUTLS_PKCS_PKCS12_3DES = 1 << 1,
+ 	GNUTLS_PKCS_PKCS12_ARCFOUR = 1 << 2,
+ 	GNUTLS_PKCS_PKCS12_RC2_40 = 1 << 3,
+ 	GNUTLS_PKCS_PBES2_3DES = 1 << 4,
+ 	GNUTLS_PKCS_PBES2_AES_128 = 1 << 5,
+ 	GNUTLS_PKCS_PBES2_AES_192 = 1 << 6,
+ 	GNUTLS_PKCS_PBES2_AES_256 = 1 << 7,
+ 	GNUTLS_PKCS_NULL_PASSWORD = 1 << 8,
+ 	GNUTLS_PKCS_PBES2_DES = 1 << 9,
+ 	GNUTLS_PKCS_PBES1_DES_MD5 = 1 << 10,
+ 	GNUTLS_PKCS_PBES2_GOST_TC26Z = 1 << 11,
+ 	GNUTLS_PKCS_PBES2_GOST_CPA = 1 << 12,
+ 	GNUTLS_PKCS_PBES2_GOST_CPB = 1 << 13,
+ 	GNUTLS_PKCS_PBES2_GOST_CPC = 1 << 14,
+-	GNUTLS_PKCS_PBES2_GOST_CPD = 1 << 15
++	GNUTLS_PKCS_PBES2_GOST_CPD = 1 << 15,
++	GNUTLS_PKCS_PBES1_DES_SHA1 = 1 << 16,
++	GNUTLS_PKCS_MLDSA_SEED = 1 << 17,
++	GNUTLS_PKCS_MLDSA_EXPANDED = 1 << 18,
+ } gnutls_pkcs_encrypt_flags_t;
+ 
+ #define GNUTLS_PKCS_CIPHER_MASK(x) ((x) & (~(GNUTLS_PKCS_NULL_PASSWORD)))
+ 
+ #define GNUTLS_PKCS_USE_PKCS12_3DES GNUTLS_PKCS_PKCS12_3DES
+ #define GNUTLS_PKCS_USE_PKCS12_ARCFOUR GNUTLS_PKCS_PKCS12_ARCFOUR
+ #define GNUTLS_PKCS_USE_PKCS12_RC2_40 GNUTLS_PKCS_PKCS12_RC2_40
+ #define GNUTLS_PKCS_USE_PBES2_3DES GNUTLS_PKCS_PBES2_3DES
+ #define GNUTLS_PKCS_USE_PBES2_AES_128 GNUTLS_PKCS_PBES2_AES_128
+ #define GNUTLS_PKCS_USE_PBES2_AES_192 GNUTLS_PKCS_PBES2_AES_192
+ #define GNUTLS_PKCS_USE_PBES2_AES_256 GNUTLS_PKCS_PBES2_AES_256
+ #define GNUTLS_PKCS_USE_PBES2_GOST_TC26Z GNUTLS_PKCS_PBES2_GOST_TC26Z
+ #define GNUTLS_PKCS_USE_PBES2_GOST_CPA GNUTLS_PKCS_PBES2_GOST_CPA
+ #define GNUTLS_PKCS_USE_PBES2_GOST_CPB GNUTLS_PKCS_PBES2_GOST_CPB
+ #define GNUTLS_PKCS_USE_PBES2_GOST_CPC GNUTLS_PKCS_PBES2_GOST_CPC
+ #define GNUTLS_PKCS_USE_PBES2_GOST_CPD GNUTLS_PKCS_PBES2_GOST_CPD
+ 
+ const char *gnutls_pkcs_schema_get_name(unsigned int schema);
+ const char *gnutls_pkcs_schema_get_oid(unsigned int schema);
  

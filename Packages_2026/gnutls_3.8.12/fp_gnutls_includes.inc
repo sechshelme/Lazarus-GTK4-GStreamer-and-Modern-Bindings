@@ -11,13 +11,11 @@
 {$include gnutls/tpm.inc}
 {$include gnutls/socket.inc}
 {$include gnutls/crypto.inc}
-{$include gnutls/dane.inc}
 {$include gnutls/dtls.inc}
 {$include gnutls/openpgp.inc}
 {$include gnutls/self_test.inc}
 {$include gnutls/system_keys.inc}
 {$include gnutls/urls.inc}
 {$include gnutls/abstract.inc}
-{$include gnutls/openssl.inc}
 
 

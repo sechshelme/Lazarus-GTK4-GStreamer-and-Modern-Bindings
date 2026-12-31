@@ -214,6 +214,8 @@ function gnutls_x509_spki_init(spki: Pgnutls_x509_spki_t): longint; cdecl; exter
 procedure gnutls_x509_spki_deinit(spki: Tgnutls_x509_spki_t); cdecl; external libgnutls;
 function gnutls_x509_spki_get_rsa_pss_params(spki: Tgnutls_x509_spki_t; dig: Pgnutls_digest_algorithm_t; salt_size: Pdword): longint; cdecl; external libgnutls;
 procedure gnutls_x509_spki_set_rsa_pss_params(spki: Tgnutls_x509_spki_t; dig: Tgnutls_digest_algorithm_t; salt_size: dword); cdecl; external libgnutls;
+function gnutls_x509_spki_set_rsa_oaep_params(spki: Tgnutls_x509_spki_t; dig: Tgnutls_digest_algorithm_t; label_: Pgnutls_datum_t): longint; cdecl; external libgnutls;
+function gnutls_x509_spki_get_rsa_oaep_params(spki: Tgnutls_x509_spki_t; dig: Pgnutls_digest_algorithm_t; label_: Pgnutls_datum_t): longint; cdecl; external libgnutls;
 function gnutls_x509_crt_get_pk_algorithm(cert: Tgnutls_x509_crt_t; bits: Pdword): longint; cdecl; external libgnutls;
 function gnutls_x509_crt_set_spki(crt: Tgnutls_x509_crt_t; spki: Tgnutls_x509_spki_t; flags: dword): longint; cdecl; external libgnutls;
 function gnutls_x509_crt_get_spki(cert: Tgnutls_x509_crt_t; spki: Tgnutls_x509_spki_t; flags: dword): longint; cdecl; external libgnutls;
@@ -492,6 +494,9 @@ const
   GNUTLS_PKCS_PBES2_GOST_CPB = 1 shl 13;
   GNUTLS_PKCS_PBES2_GOST_CPC = 1 shl 14;
   GNUTLS_PKCS_PBES2_GOST_CPD = 1 shl 15;
+  GNUTLS_PKCS_PBES1_DES_SHA1 = 1 shl 16;
+  GNUTLS_PKCS_MLDSA_SEED = 1 shl 17;
+  GNUTLS_PKCS_MLDSA_EXPANDED = 1 shl 18;
 
 const
   GNUTLS_PKCS8_PLAIN = GNUTLS_PKCS_PLAIN;

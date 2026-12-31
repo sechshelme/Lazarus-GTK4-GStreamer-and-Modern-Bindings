@@ -2,11 +2,11 @@
 
 
 const
-  GNUTLS_VERSION = '3.8.3';
+  GNUTLS_VERSION = '3.8.12';
   GNUTLS_VERSION_MAJOR = 3;
   GNUTLS_VERSION_MINOR = 8;
-  GNUTLS_VERSION_PATCH = 3;
-  GNUTLS_VERSION_NUMBER = $030803;
+  GNUTLS_VERSION_PATCH = 12;
+  GNUTLS_VERSION_NUMBER = $03080c;
 
 type
   Pgnutls_cipher_algorithm = ^Tgnutls_cipher_algorithm;
@@ -57,6 +57,9 @@ const
   GNUTLS_CIPHER_KUZNYECHIK_CTR_ACPKM = 41;
   GNUTLS_CIPHER_AES_128_SIV_GCM = 42;
   GNUTLS_CIPHER_AES_256_SIV_GCM = 43;
+  GNUTLS_CIPHER_AES_128_CFB = 44;
+  GNUTLS_CIPHER_AES_192_CFB = 45;
+  GNUTLS_CIPHER_AES_256_CFB = 46;
   GNUTLS_CIPHER_IDEA_PGP_CFB = 200;
   GNUTLS_CIPHER_3DES_PGP_CFB = 201;
   GNUTLS_CIPHER_CAST5_PGP_CFB = 202;
@@ -156,6 +159,7 @@ const
   GNUTLS_MAC_SHAKE_256 = 210;
   GNUTLS_MAC_MAGMA_OMAC = 211;
   GNUTLS_MAC_KUZNYECHIK_OMAC = 212;
+  GNUTLS_MAC_PBMAC1 = 213;
 
 type
   Pgnutls_digest_algorithm_t = ^Tgnutls_digest_algorithm_t;
@@ -439,7 +443,15 @@ const
   GNUTLS_PK_GOST_12_512 = 10;
   GNUTLS_PK_ECDH_X448 = 11;
   GNUTLS_PK_EDDSA_ED448 = 12;
-  GNUTLS_PK_MAX = GNUTLS_PK_EDDSA_ED448;
+  GNUTLS_PK_RSA_OAEP = 13;
+  GNUTLS_PK_MLKEM768 = 14;
+  GNUTLS_PK_MLDSA44 = 15;
+  GNUTLS_PK_MLDSA65 = 16;
+  GNUTLS_PK_MLDSA87 = 17;
+  GNUTLS_PK_MLKEM1024 = 18;
+  GNUTLS_PK_MAX = GNUTLS_PK_MLKEM1024;
+  GNUTLS_PK_EXP_KYBER768 = 256;
+  GNUTLS_PK_EXP_MAX = GNUTLS_PK_EXP_KYBER768;
 
 const
   GNUTLS_PK_ECC = GNUTLS_PK_ECDSA;
@@ -501,7 +513,10 @@ const
   GNUTLS_SIGN_GOST_256 = 44;
   GNUTLS_SIGN_GOST_512 = 45;
   GNUTLS_SIGN_EDDSA_ED448 = 46;
-  GNUTLS_SIGN_MAX = GNUTLS_SIGN_EDDSA_ED448;
+  GNUTLS_SIGN_MLDSA44 = 47;
+  GNUTLS_SIGN_MLDSA65 = 48;
+  GNUTLS_SIGN_MLDSA87 = 49;
+  GNUTLS_SIGN_MAX = GNUTLS_SIGN_MLDSA87;
 
 type
   Pgnutls_ecc_curve_t = ^Tgnutls_ecc_curve_t;
@@ -558,6 +573,15 @@ const
   GNUTLS_GROUP_FFDHE8192 = 259;
   GNUTLS_GROUP_FFDHE6144 = 260;
   GNUTLS_GROUP_MAX = GNUTLS_GROUP_FFDHE6144;
+  GNUTLS_GROUP_EXP_X25519_KYBER768 = 512;
+  GNUTLS_GROUP_EXP_SECP256R1_MLKEM768 = 513;
+  GNUTLS_GROUP_EXP_SECP384R1_MLKEM1024 = 518;
+  GNUTLS_GROUP_EXP_X25519_MLKEM768 = 514;
+  GNUTLS_GROUP_EXP_KYBER768 = 515;
+  GNUTLS_GROUP_EXP_MLKEM768 = 516;
+  GNUTLS_GROUP_EXP_MLKEM1024 = 517;
+  GNUTLS_GROUP_EXP_MIN = GNUTLS_GROUP_EXP_X25519_KYBER768;
+  GNUTLS_GROUP_EXP_MAX = GNUTLS_GROUP_EXP_SECP384R1_MLKEM1024;
 
 function GNUTLS_CURVE_TO_BITS(curve: longint): dword;
 function GNUTLS_BITS_TO_CURVE(bits: longint): longint;
@@ -683,6 +707,7 @@ const
   GNUTLS_KU_PEER = 1;
 
 function gnutls_session_key_update(session: Tgnutls_session_t; flags: dword): longint; cdecl; external libgnutls;
+function gnutls_handshake_update_receiving_key(session: Tgnutls_session_t): LongInt; cdecl; external libgnutls;
 function gnutls_alert_get(session: Tgnutls_session_t): Tgnutls_alert_description_t; cdecl; external libgnutls;
 function gnutls_alert_send(session: Tgnutls_session_t; level: Tgnutls_alert_level_t; desc: Tgnutls_alert_description_t): longint; cdecl; external libgnutls;
 function gnutls_alert_send_appropriate(session: Tgnutls_session_t; err: longint): longint; cdecl; external libgnutls;
@@ -844,6 +869,7 @@ function gnutls_record_get_max_early_data_size(session: Tgnutls_session_t): Tsiz
 function gnutls_record_set_max_early_data_size(session: Tgnutls_session_t; size: Tsize_t): longint; cdecl; external libgnutls;
 function gnutls_record_send_early_data(session: Tgnutls_session_t; data: pointer; length: Tsize_t): Tssize_t; cdecl; external libgnutls;
 function gnutls_record_recv_early_data(session: Tgnutls_session_t; data: pointer; data_size: Tsize_t): Tssize_t; cdecl; external libgnutls;
+function gnutls_record_get_max_send_size(session: Tgnutls_session_t): Tsize_t; cdecl; external libgnutls;
 procedure gnutls_session_force_valid(session: Tgnutls_session_t); cdecl; external libgnutls;
 function gnutls_prf(session: Tgnutls_session_t; label_size: Tsize_t; _label: pchar; server_random_first: longint; extra_size: Tsize_t; extra: pchar; outsize: Tsize_t; out_: pchar): longint; cdecl; external libgnutls;
 function gnutls_prf_rfc5705(session: Tgnutls_session_t; label_size: Tsize_t; _label: pchar; context_size: Tsize_t; context: pchar; outsize: Tsize_t; out_: pchar): longint; cdecl; external libgnutls;
@@ -1411,10 +1437,12 @@ const
   GNUTLS_PSK_KEY_EXT = 1 shl 1;
 
 procedure gnutls_psk_free_client_credentials(sc: Tgnutls_psk_client_credentials_t); cdecl; external libgnutls;
+function gnutls_psk_allocate_client_credentials2(sc: Pgnutls_psk_client_credentials_t; mac: Tgnutls_mac_algorithm_t): LongInt; cdecl; external libgnutls;
 function gnutls_psk_allocate_client_credentials(sc: Pgnutls_psk_client_credentials_t): longint; cdecl; external libgnutls;
 function gnutls_psk_set_client_credentials(res: Tgnutls_psk_client_credentials_t; username: pchar; key: Pgnutls_datum_t; flags: Tgnutls_psk_key_flags): longint; cdecl; external libgnutls;
 function gnutls_psk_set_client_credentials2(res: Tgnutls_psk_client_credentials_t; username: Pgnutls_datum_t; key: Pgnutls_datum_t; flags: Tgnutls_psk_key_flags): longint; cdecl; external libgnutls;
 procedure gnutls_psk_free_server_credentials(sc: Tgnutls_psk_server_credentials_t); cdecl; external libgnutls;
+function gnutls_psk_allocate_server_credentials2(sc: Pgnutls_psk_server_credentials_t; mac: Tgnutls_mac_algorithm_t): LongInt; cdecl; external libgnutls;
 function gnutls_psk_allocate_server_credentials(sc: Pgnutls_psk_server_credentials_t): longint; cdecl; external libgnutls;
 function gnutls_psk_set_server_credentials_file(res: Tgnutls_psk_server_credentials_t; password_file: pchar): longint; cdecl; external libgnutls;
 function gnutls_psk_set_server_credentials_hint(res: Tgnutls_psk_server_credentials_t; hint: pchar): longint; cdecl; external libgnutls;
@@ -1464,6 +1492,7 @@ const
   GNUTLS_SAN_OTHERNAME_XMPP = 1000;
   GNUTLS_SAN_OTHERNAME_KRB5PRINCIPAL = 1001;
   GNUTLS_SAN_OTHERNAME_MSUSERPRINCIPAL = 1002;
+  GNUTLS_SAN_OTHERNAME_SRV = 1003;
 
 type
   Tgnutls_openpgp_crt_int = record
@@ -1784,6 +1813,9 @@ function gnutls_fips140_get_operation_state(context: Tgnutls_fips140_context_t):
 function gnutls_fips140_push_context(context: Tgnutls_fips140_context_t): longint; cdecl; external libgnutls;
 function gnutls_fips140_pop_context: longint; cdecl; external libgnutls;
 function gnutls_fips140_run_self_tests: longint; cdecl; external libgnutls;
+procedure gnutls_audit_push_context(context: Tclong); cdecl; external libgnutls;
+procedure gnutls_audit_pop_context; cdecl; external libgnutls;
+function gnutls_audit_current_context: Tclong; cdecl; external libgnutls;
 
 type
   Pgnutls_transport_ktls_enable_flags_t = ^Tgnutls_transport_ktls_enable_flags_t;
@@ -1856,6 +1888,7 @@ const
   GNUTLS_E_TOO_MANY_HANDSHAKE_PACKETS = -(81);
   GNUTLS_E_RECEIVED_DISALLOWED_NAME = -(82);
   GNUTLS_E_CERTIFICATE_REQUIRED = -(112);
+  GNUTLS_E_UNSUPPORTED_ENCRYPTION_ALGORITHM = (-113);
   GNUTLS_E_NO_TEMPORARY_RSA_PARAMS = -(84);
   GNUTLS_E_NO_COMPRESSION_ALGORITHMS = -(86);
   GNUTLS_E_NO_CIPHER_SUITES = -(87);

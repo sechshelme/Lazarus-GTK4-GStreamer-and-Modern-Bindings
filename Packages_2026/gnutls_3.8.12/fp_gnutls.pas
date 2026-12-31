@@ -45,8 +45,8 @@ type
 
   Pgiovec_t = Pointer;
 
-  PMD5_CTX = Pointer;  // openssl/md5h.h
-  PRIPEMD160_CTX = Pointer;  // openssl/ripemd.h
+//  PMD5_CTX = Pointer;  // openssl/md5h.h
+//  PRIPEMD160_CTX = Pointer;  // openssl/ripemd.h
 
   {$DEFINE read_interface}
   {$include fp_gnutls_includes.inc}
@@ -56,6 +56,6 @@ implementation
 
 {$DEFINE read_implementation}
 {$include fp_gnutls_includes.inc}
-{$UNDEF read_interface}
+{$UNDEF read_implementation}
 
 end.

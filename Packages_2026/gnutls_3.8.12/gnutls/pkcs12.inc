@@ -19,8 +19,17 @@ function gnutls_pkcs12_export(pkcs12: Tgnutls_pkcs12_t; format: Tgnutls_x509_crt
 function gnutls_pkcs12_export2(pkcs12: Tgnutls_pkcs12_t; format: Tgnutls_x509_crt_fmt_t; out_: Pgnutls_datum_t): longint; cdecl; external libgnutls;
 function gnutls_pkcs12_get_bag(pkcs12: Tgnutls_pkcs12_t; indx: longint; bag: Tgnutls_pkcs12_bag_t): longint; cdecl; external libgnutls;
 function gnutls_pkcs12_set_bag(pkcs12: Tgnutls_pkcs12_t; bag: Tgnutls_pkcs12_bag_t): longint; cdecl; external libgnutls;
+
+type
+  Pgnutls_pkcs12_flags_t = ^Tgnutls_pkcs12_flags_t;
+  Tgnutls_pkcs12_flags_t = longint;
+
+const
+  GNUTLS_PKCS12_USE_PBMAC1 = 1;
+
 function gnutls_pkcs12_generate_mac(pkcs12: Tgnutls_pkcs12_t; pass: pchar): longint; cdecl; external libgnutls;
 function gnutls_pkcs12_generate_mac2(pkcs12: Tgnutls_pkcs12_t; mac: Tgnutls_mac_algorithm_t; pass: pchar): longint; cdecl; external libgnutls;
+function gnutls_pkcs12_generate_mac3(pkcs12: Tgnutls_pkcs12_t; mac: Tgnutls_mac_algorithm_t; pass: PChar; flags: dword): longint; cdecl; external libgnutls;
 function gnutls_pkcs12_verify_mac(pkcs12: Tgnutls_pkcs12_t; pass: pchar): longint; cdecl; external libgnutls;
 function gnutls_pkcs12_bag_decrypt(bag: Tgnutls_pkcs12_bag_t; pass: pchar): longint; cdecl; external libgnutls;
 function gnutls_pkcs12_bag_encrypt(bag: Tgnutls_pkcs12_bag_t; pass: pchar; flags: dword): longint; cdecl; external libgnutls;

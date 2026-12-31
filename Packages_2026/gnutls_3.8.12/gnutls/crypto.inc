@@ -81,6 +81,7 @@ procedure gnutls_hash_deinit(handle: Tgnutls_hash_hd_t; digest: pointer); cdecl;
 function gnutls_hash_get_len(algorithm: Tgnutls_digest_algorithm_t): dword; cdecl; external libgnutls;
 function gnutls_hash_fast(algorithm: Tgnutls_digest_algorithm_t; text: pointer; textlen: Tsize_t; digest: pointer): longint; cdecl; external libgnutls;
 function gnutls_hash_copy(handle: Tgnutls_hash_hd_t): Tgnutls_hash_hd_t; cdecl; external libgnutls;
+function gnutls_hash_squeeze(handle: Tgnutls_hash_hd_t; output: Pointer; length: Tsize_t): Integer; cdecl; external libgnutls;
 function gnutls_hkdf_extract(mac: Tgnutls_mac_algorithm_t; key: Pgnutls_datum_t; salt: Pgnutls_datum_t; output: pointer): longint; cdecl; external libgnutls;
 function gnutls_hkdf_expand(mac: Tgnutls_mac_algorithm_t; key: Pgnutls_datum_t; info: Pgnutls_datum_t; output: pointer; length: Tsize_t): longint; cdecl; external libgnutls;
 function gnutls_pbkdf2(mac: Tgnutls_mac_algorithm_t; key: Pgnutls_datum_t; salt: Pgnutls_datum_t; iter_count: dword; output: pointer;
@@ -157,7 +158,6 @@ function gnutls_decode_gost_rs_value(sig_value: Pgnutls_datum_t; r: Pgnutls_datu
 
 
 {$IFDEF read_implementation}
-
 
 
 {$ENDIF read_implementation}

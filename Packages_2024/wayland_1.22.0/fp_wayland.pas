@@ -3,6 +3,7 @@ unit fp_wayland;
 interface
 
   {$IFDEF Linux}
+const
   libwayland_client = 'wayland-client';
   libwayland_server = 'wayland-server';
   libwayland_cursor = 'wayland-cursor';
