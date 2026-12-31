@@ -1,154 +1,58 @@
-diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtkhex_46.0xxx/C-include/gtkhex-4/gtkhex.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtkhex_46.3/C-include/gtkhex-4/gtkhex.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtkhex_46.0xxx/C-include/gtkhex-4/gtkhex.h	2024-03-22 06:14:59.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtkhex_46.3/C-include/gtkhex-4/gtkhex.h	2025-11-04 17:48:42.000000000 +0100
-@@ -1,32 +1,32 @@
- /* vim: ts=4 sw=4 colorcolumn=80
-  * -*- Mode: C; tab-width: 4; indent-tabs-mode: t; c-basic-offset: 4 -*- */
- /* gtkhex.h - declaration of a HexWidget widget
- 
-    Copyright © 1997 - 2004 Free Software Foundation
- 
-    Copyright © 2005-2020 Various individual contributors, including
-    but not limited to: Jonathon Jongsma, Kalev Lember, who continued
-    to maintain the source code under the licensing terms described
-    herein and below.
- 
--   Copyright © 2021 Logan Rathbone <poprocks@gmail.com>
-+   Copyright © 2021-2025 Logan Rathbone <poprocks@gmail.com>
- 
-    GHex is free software; you can redistribute it and/or
-    modify it under the terms of the GNU General Public License as
-    published by the Free Software Foundation; either version 2 of the
-    License, or (at your option) any later version.
- 
-    GHex is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
-    General Public License for more details.
- 
-    You should have received a copy of the GNU General Public License
-    along with GHex; see the file COPYING.
-    If not, write to the Free Software Foundation, Inc.,
-    51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
- 
-    Original Author: Jaka Mocnik <jaka@gnu.org>
- */
- 
- #ifndef GTKHEX_H
-@@ -91,40 +91,43 @@
- void hex_widget_show_ascii_column (HexWidget *self, gboolean show);
- 
- gboolean hex_widget_get_insert_mode (HexWidget *gh);
- void hex_widget_set_insert_mode (HexWidget *gh, gboolean insert);
- 
- void hex_widget_set_geometry (HexWidget *gh, int cpl, int vis_lines);
- 
- void hex_widget_copy_to_clipboard (HexWidget *gh);
- void hex_widget_cut_to_clipboard (HexWidget *gh);
- void hex_widget_paste_from_clipboard (HexWidget *gh);
- 
- void hex_widget_set_selection (HexWidget *gh, gint64 start, gint64 end);
- gboolean hex_widget_get_selection (HexWidget *gh, gint64 *start, gint64 *end);
- void hex_widget_clear_selection (HexWidget *gh);
- void hex_widget_delete_selection (HexWidget *gh);
- void hex_widget_zero_selection (HexWidget *gh);
- 
- void hex_widget_set_fade_zeroes (HexWidget *self, gboolean fade);
- gboolean hex_widget_get_fade_zeroes (HexWidget *self);
- 
-+void hex_widget_set_display_control_characters (HexWidget *self, gboolean display);
-+gboolean hex_widget_get_display_control_characters (HexWidget *self);
-+
- HexWidgetAutoHighlight *
- hex_widget_insert_autohighlight (HexWidget *gh, const char *search, int len);
- HexWidgetAutoHighlight *
- hex_widget_insert_autohighlight_full (HexWidget *self, const char *search,
- 		int len, HexSearchFlags flags);
- void hex_widget_delete_autohighlight (HexWidget *gh, HexWidgetAutoHighlight *ahl);
- 
- GtkAdjustment *hex_widget_get_adjustment(HexWidget *gh);
- HexDocument *hex_widget_get_document (HexWidget *gh);
- 
- HexWidgetMark *hex_widget_add_mark (HexWidget *self, gint64 start, gint64 end,
- 		GdkRGBA *color);
- void hex_widget_delete_mark (HexWidget *self, HexWidgetMark *mark);
- void hex_widget_goto_mark (HexWidget *self, HexWidgetMark *mark);
- void hex_widget_set_mark_custom_color (HexWidget *self, HexWidgetMark *mark,
- 		GdkRGBA *color);
- void hex_widget_mark_get_custom_color (HexWidgetMark *mark, GdkRGBA *color);
- gboolean hex_widget_mark_get_have_custom_color (HexWidgetMark *mark);
- gint64 hex_widget_mark_get_start_offset (HexWidgetMark *mark);
- gint64 hex_widget_mark_get_end_offset (HexWidgetMark *mark);
-diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtkhex_46.0xxx/C-include/gtkhex-4/hex-document.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtkhex_46.3/C-include/gtkhex-4/hex-document.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtkhex_46.0xxx/C-include/gtkhex-4/hex-document.h	2024-03-22 06:14:59.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtkhex_46.3/C-include/gtkhex-4/hex-document.h	2025-11-04 17:48:42.000000000 +0100
-@@ -109,63 +109,68 @@
- 	/*< private >*/
- 	gpointer padding1[5];
- 	gint64 padding2[5];
- 	int padding3[5];
- } HexDocumentFindData;
- 
- /**
-  * HexChangeData:
-  * @start: start offset of the payload, in bytes
-  * @end: end offset of the payload, in bytes
-  * @rep_len: amount of data to replace at @start, or 0 for data to be inserted
-  *   without any overwriting
-  * @lower_nibble: %TRUE if targetting the lower nibble (2nd hex digit) %FALSE
-  *   if targetting the upper nibble (1st hex digit)
-  * @insert: %TRUE if the operation should be insert mode, %FALSE if in
-  *   overwrite mode
-  * @type: [enum@Hex.ChangeType] representing the type of change (ie, a string
-  *   or a single byte)
-  * @v_string: string of the data representing a change, or %NULL
-  * @v_byte: character representing a single byte to be changed, if applicable
-+ * @external_file_change: whether the change came externally (typically from
-+ *   another program) (Since: 4.10)
-  *
-  * A structure containing metadata about a change made to a
-  * [class@Hex.Document].
+
+
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview: gtksourceannotation.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview: gtksourceannotationprovider.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview: gtksourceannotations.h.
+
+
+
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtksourceview-5.12.0/C-include/gtksourcetypes.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview/gtksourcetypes.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtksourceview-5.12.0/C-include/gtksourcetypes.h	2024-03-15 23:13:04.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview/gtksourcetypes.h	2025-09-13 02:21:54.000000000 +0200
+@@ -18,40 +18,43 @@
   */
- #define HEX_TYPE_CHANGE_DATA (hex_change_data_get_type ())
- GType hex_change_data_get_type (void) G_GNUC_CONST;
  
- typedef struct
- {
- 	gint64 start, end;
- 	/* `replace length`: length to replace (overwrite); (0 to insert without
- 	 * overwriting) */
- 	size_t rep_len;
- 	gboolean lower_nibble;
- 	gboolean insert;
- 	HexChangeType type;
- 	char *v_string;
- 	char v_byte;
+ #pragma once
  
- 	/*< private >*/
- 	gpointer padding1[5];
- 	gint64 padding2[5];
--	int padding3[5];
-+	/*< public >*/
-+	gboolean external_file_change;
-+	/*< private >*/
-+	int padding3[4];
- } HexChangeData;
+ #if !defined (GTK_SOURCE_H_INSIDE) && !defined (GTK_SOURCE_COMPILATION)
+ #error "Only <gtksourceview/gtksource.h> can be included directly."
+ #endif
  
+ #include <glib.h>
  
- HexDocument	*hex_document_new (void);
- HexDocument	*hex_document_new_from_file (GFile *file);
- void		hex_document_set_data (HexDocument *doc, gint64 offset, size_t len,
- 		size_t rep_len, char *data, gboolean undoable);
- void		hex_document_set_byte (HexDocument *doc, char val, gint64 offset,
- 		gboolean insert, gboolean undoable);
- void		hex_document_set_nibble (HexDocument *doc, char val, gint64 offset,
- 		gboolean lower_nibble, gboolean insert, gboolean undoable);
- void		hex_document_delete_data (HexDocument *doc, gint64 offset, 
- 		size_t len, gboolean undoable);
- /* TODO - Reimplement  void		hex_document_read (HexDocument *doc); */
+ #include "gtksourceversion.h"
  
- void	hex_document_read_async (HexDocument *doc, GCancellable *cancellable,
- 		GAsyncReadyCallback callback, gpointer user_data);
- gboolean hex_document_read_finish (HexDocument *doc, GAsyncResult   *result,
- 		GError        **error);
+ G_BEGIN_DECLS
  
+ /* This header exists to avoid cycles in header inclusions, when header A needs
+  * the type B and header B needs the type A. For an alternative way to solve
+  * this problem (in C11), see:
+  * https://bugzilla.gnome.org/show_bug.cgi?id=679424#c20
+  */
+ 
++typedef struct _GtkSourceAnnotation                GtkSourceAnnotation;
++typedef struct _GtkSourceAnnotations               GtkSourceAnnotations;
++typedef struct _GtkSourceAnnotationProvider        GtkSourceAnnotationProvider;
+ typedef struct _GtkSourceBuffer                    GtkSourceBuffer;
+ typedef struct _GtkSourceCompletion                GtkSourceCompletion;
+ typedef struct _GtkSourceCompletionCell            GtkSourceCompletionCell;
+ typedef struct _GtkSourceCompletionContext         GtkSourceCompletionContext;
+ typedef struct _GtkSourceCompletionProposal        GtkSourceCompletionProposal;
+ typedef struct _GtkSourceCompletionProvider        GtkSourceCompletionProvider;
+ typedef struct _GtkSourceEncoding                  GtkSourceEncoding;
+ typedef struct _GtkSourceFile                      GtkSourceFile;
+ typedef struct _GtkSourceFileLoader                GtkSourceFileLoader;
+ typedef struct _GtkSourceFileSaver                 GtkSourceFileSaver;
+ typedef struct _GtkSourceGutter                    GtkSourceGutter;
+ typedef struct _GtkSourceGutterLines               GtkSourceGutterLines;
+ typedef struct _GtkSourceGutterRenderer            GtkSourceGutterRenderer;
+ typedef struct _GtkSourceGutterRendererPixbuf      GtkSourceGutterRendererPixbuf;
+ typedef struct _GtkSourceGutterRendererText        GtkSourceGutterRendererText;
+ typedef struct _GtkSourceHover                     GtkSourceHover;
+ typedef struct _GtkSourceHoverContext              GtkSourceHoverContext;
+ typedef struct _GtkSourceHoverDisplay              GtkSourceHoverDisplay;
+ typedef struct _GtkSourceHoverProvider             GtkSourceHoverProvider;
+ typedef struct _GtkSourceVimIMContext              GtkSourceVimIMContext;
+
+ 
+
