@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceSearchContext = type Pointer;
-
   TGtkSourceSearchContextClass = record
     parent_class: TGObjectClass;
   end;

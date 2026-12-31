@@ -1,8 +1,5 @@
 {$IFDEF read_interface}
 
-type
-  PGtkSourceEncoding = type Pointer;
-
 function gtk_source_encoding_get_type: TGType; cdecl; external libgtksourceview5;
 function gtk_source_encoding_get_from_charset(charset: Pgchar): PGtkSourceEncoding; cdecl; external libgtksourceview5;
 function gtk_source_encoding_to_string(enc: PGtkSourceEncoding): Pgchar; cdecl; external libgtksourceview5;

@@ -19,8 +19,6 @@ const
   GTK_SOURCE_FILE_SAVER_FLAGS_CREATE_BACKUP = 1 shl 2;
 
 type
-  PGtkSourceFileSaver = type Pointer;
-
   TGtkSourceFileSaverClass = record
     parent_class: TGObjectClass;
   end;

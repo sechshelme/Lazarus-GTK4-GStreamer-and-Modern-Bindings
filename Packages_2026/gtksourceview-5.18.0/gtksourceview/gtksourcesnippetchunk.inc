@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceSnippetChunk = type Pointer;
-
   TGtkSourceSnippetChunkClass = record
     parent_class: TGInitiallyUnownedClass;
   end;

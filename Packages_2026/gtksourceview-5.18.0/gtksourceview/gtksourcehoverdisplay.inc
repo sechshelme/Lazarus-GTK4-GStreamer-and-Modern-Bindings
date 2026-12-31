@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceHoverDisplay = type Pointer;
-
   TGtkSourceHoverDisplayClass = record
     parent_class: TGtkWidgetClass;
   end;

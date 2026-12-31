@@ -25,8 +25,6 @@ const
   GTK_SOURCE_COMPRESSION_TYPE_GZIP = 1;
 
 type
-  PGtkSourceFile = type Pointer;
-
   PGtkSourceMountOperationFactory = ^TGtkSourceMountOperationFactory;
   TGtkSourceMountOperationFactory = function(file_: PGtkSourceFile; userdata: Tgpointer): PGMountOperation; cdecl;
 

@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceHoverProvider = type Pointer;
-
   TGtkSourceHoverProviderInterface = record
     parent_iface: TGTypeInterface;
     populate: function(self: PGtkSourceHoverProvider; context: PGtkSourceHoverContext; display: PGtkSourceHoverDisplay; error: PPGError): Tgboolean; cdecl;

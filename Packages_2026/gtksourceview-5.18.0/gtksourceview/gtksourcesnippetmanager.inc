@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceSnippetManager = type Pointer;
-
   TGtkSourceSnippetManagerClass = record
     parent_class: TGObjectClass;
   end;

@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceVimIMContext = type Pointer;
-
   TGtkSourceVimIMContextClass = record
     parent_class: TGtkIMContextClass;
   end;

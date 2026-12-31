@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceStyleSchemeChooser = type Pointer;
-
   TGtkSourceStyleSchemeChooserInterface = record
     base_interface: TGTypeInterface;
     get_style_scheme: function(chooser: PGtkSourceStyleSchemeChooser): PGtkSourceStyleScheme; cdecl;

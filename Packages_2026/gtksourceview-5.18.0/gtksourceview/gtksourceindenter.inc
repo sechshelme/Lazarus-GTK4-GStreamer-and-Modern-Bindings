@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceIndenter = type Pointer;
-
   TGtkSourceIndenterInterface = record
     parent_iface: TGTypeInterface;
     is_trigger: function(self: PGtkSourceIndenter; view: PGtkSourceView; location: PGtkTextIter; state: TGdkModifierType; keyval: Tguint): Tgboolean; cdecl;

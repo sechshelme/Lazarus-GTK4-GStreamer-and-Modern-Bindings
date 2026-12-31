@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceLanguageManager = type Pointer;
-
   TGtkSourceLanguageManagerClass = record
     parent_class: TGObjectClass;
   end;

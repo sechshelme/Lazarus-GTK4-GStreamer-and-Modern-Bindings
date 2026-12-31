@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceStyleSchemeChooserWidget = type Pointer;
-
   TGtkSourceStyleSchemeChooserWidgetClass = record
     parent: TGtkWidgetClass;
     _reserved: array[0..9] of Tgpointer;

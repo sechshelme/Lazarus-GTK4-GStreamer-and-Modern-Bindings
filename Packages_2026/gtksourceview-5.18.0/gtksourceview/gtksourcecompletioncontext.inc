@@ -11,8 +11,6 @@ const
   GTK_SOURCE_COMPLETION_ACTIVATION_USER_REQUESTED = 2;
 
 type
-  PGtkSourceCompletionContext = type Pointer;
-
   TGtkSourceCompletionContextClass = record
     parent_class: TGObjectClass;
   end;

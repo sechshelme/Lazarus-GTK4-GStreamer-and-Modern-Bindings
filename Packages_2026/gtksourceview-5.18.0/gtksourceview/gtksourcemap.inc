@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceMap = type Pointer;
-
   TGtkSourceMapClass = record
     parent_class: TGtkSourceViewClass;
     _reserved: array[0..9] of Tgpointer;

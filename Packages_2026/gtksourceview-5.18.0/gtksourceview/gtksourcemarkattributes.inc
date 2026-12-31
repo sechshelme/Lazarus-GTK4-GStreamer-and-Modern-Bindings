@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceMarkAttributes = type Pointer;
-
   TGtkSourceMarkAttributesClass = record
     parent_class: TGObjectClass;
   end;

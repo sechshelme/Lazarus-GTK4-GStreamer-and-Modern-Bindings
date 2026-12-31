@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourcePrintCompositor = type Pointer;
-
   TGtkSourcePrintCompositorClass = record
     parent_class: TGObjectClass;
     _reserved: array[0..9] of Tgpointer;

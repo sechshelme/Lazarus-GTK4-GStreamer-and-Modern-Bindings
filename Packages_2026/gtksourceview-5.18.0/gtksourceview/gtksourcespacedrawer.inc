@@ -24,8 +24,6 @@ const
   GTK_SOURCE_SPACE_LOCATION_ALL = $7;
 
 type
-  PGtkSourceSpaceDrawer = type Pointer;
-
   TGtkSourceSpaceDrawerClass = record
     parent_class: TGObjectClass;
   end;

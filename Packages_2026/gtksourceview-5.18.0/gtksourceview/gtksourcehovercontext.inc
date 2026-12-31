@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceHoverContext = type Pointer;
-
   TGtkSourceHoverContextClass = record
     parent_class: TGObjectClass;
   end;

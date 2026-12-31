@@ -10,8 +10,6 @@ const
   GTK_SOURCE_FILE_LOADER_ERROR_CONVERSION_FALLBACK = 2;
 
 type
-  PGtkSourceFileLoader = type Pointer;
-
   TGtkSourceFileLoaderClass = record
     parent_class: TGObjectClass;
   end;

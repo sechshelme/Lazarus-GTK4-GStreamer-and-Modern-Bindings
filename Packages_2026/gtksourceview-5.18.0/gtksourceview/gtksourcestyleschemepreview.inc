@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceStyleSchemePreview = type Pointer;
-
   TGtkSourceStyleSchemePreviewClass = record
     parent_class: TGtkWidgetClass;
   end;

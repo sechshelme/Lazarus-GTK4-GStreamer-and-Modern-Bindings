@@ -14,8 +14,6 @@ const
   GTK_SOURCE_COMPLETION_COLUMN_DETAILS = 5;
 
 type
-  PGtkSourceCompletionCell = type Pointer;
-
   TGtkSourceCompletionCellClass = record
     parent_class: TGtkWidgetClass;
   end;

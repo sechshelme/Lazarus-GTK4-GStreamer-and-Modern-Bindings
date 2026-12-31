@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceGutter = type Pointer;
-
   TGtkSourceGutterClass = record
     parent_class: TGtkWidgetClass;
   end;

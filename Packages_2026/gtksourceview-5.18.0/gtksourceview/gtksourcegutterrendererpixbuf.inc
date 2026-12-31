@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceGutterRendererPixbuf = type Pointer;
-
   TGtkSourceGutterRendererPixbufClass = record
     parent_class: TGtkSourceGutterRendererClass;
     _reserved: array[0..9] of Tgpointer;

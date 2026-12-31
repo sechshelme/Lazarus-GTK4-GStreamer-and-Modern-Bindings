@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceSearchSettings = type Pointer;
-
   TGtkSourceSearchSettingsClass = record
     parent_class: TGObjectClass;
     _reserved: array[0..9] of Tgpointer;

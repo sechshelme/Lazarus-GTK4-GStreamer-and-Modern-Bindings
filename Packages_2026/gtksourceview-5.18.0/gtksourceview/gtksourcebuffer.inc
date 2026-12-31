@@ -33,8 +33,6 @@ const
   SOURCE_SORT_FLAGS_FILENAME = 1 shl 3;
 
 type
-  PGtkSourceBuffer = type Pointer;
-
   TGtkSourceBufferClass = record
     parent_class: TGtkTextBufferClass;
     bracket_matched: procedure(buffer: PGtkSourceBuffer; iter: PGtkTextIter; state: TGtkSourceBracketMatchType); cdecl;

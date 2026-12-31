@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceCompletionProposal = type Pointer;
-
   TGtkSourceCompletionProposalInterface = record
     parent_iface: TGTypeInterface;
     get_typed_text: function(proposal: PGtkSourceCompletionProposal): pchar; cdecl;

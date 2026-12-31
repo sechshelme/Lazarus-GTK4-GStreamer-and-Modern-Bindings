@@ -10,8 +10,6 @@ const
   GTK_SOURCE_GUTTER_RENDERER_ALIGNMENT_MODE_LAST = 2;
 
 type
-  PGtkSourceGutterRenderer = type Pointer;
-
   TGtkSourceGutterRendererClass = record
     parent_class: TGtkWidgetClass;
     query_data: procedure(renderer: PGtkSourceGutterRenderer; Lines: PGtkSourceGutterLines; line: Tguint); cdecl;

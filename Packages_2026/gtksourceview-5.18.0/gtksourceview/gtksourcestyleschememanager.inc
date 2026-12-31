@@ -2,8 +2,6 @@
 
 
 type
-  PGtkSourceStyleSchemeManager = type Pointer;
-
   TGtkSourceStyleSchemeManagerClass = record
     parent_class: TGObjectClass;
   end;
