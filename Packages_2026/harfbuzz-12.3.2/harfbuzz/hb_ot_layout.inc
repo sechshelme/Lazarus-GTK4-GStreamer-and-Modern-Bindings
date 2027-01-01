@@ -78,7 +78,7 @@ function hb_ot_layout_feature_with_variations_get_lookups(face: Phb_face_t; tabl
 function hb_ot_layout_has_substitution(face: Phb_face_t): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_ot_layout_lookup_get_glyph_alternates(face: Phb_face_t; lookup_index: dword; glyph: Thb_codepoint_t; start_offset: dword; alternate_count: Pdword;
   alternate_glyphs: Phb_codepoint_t): dword; cdecl; external libharfbuzz;
-function hb_ot_layout_lookup_collect_glyph_alternates(face: Phb_face_t; lookup_index: cuint;
+function hb_ot_layout_lookup_collect_glyph_alternates(face: Phb_face_t; lookup_index: uint32;
   alternate_count: Phb_map_t; alternate_glyphs: Phb_map_t): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_ot_layout_lookup_would_substitute(face: Phb_face_t; lookup_index: dword; glyphs: Phb_codepoint_t; glyphs_length: dword; zero_context: Thb_bool_t): Thb_bool_t; cdecl; external libharfbuzz;
 procedure hb_ot_layout_lookup_substitute_closure(face: Phb_face_t; lookup_index: dword; glyphs: Phb_set_t); cdecl; external libharfbuzz;

@@ -38,7 +38,7 @@ function hb_font_get_glyph_v_kerning(font: Phb_font_t; top_glyph: Thb_codepoint_
 type
   Thb_font_get_glyph_shape_func_t = procedure(font: Phb_font_t; font_data: pointer; glyph: Thb_codepoint_t; draw_funcs: Phb_draw_funcs_t; draw_data: pointer; user_data: pointer); cdecl;
   Thb_font_draw_glyph_func_t = procedure(font: Phb_font_t; font_data: Pointer; glyph: Thb_codepoint_t; draw_funcs: Phb_draw_funcs_t; draw_data: Pointer; user_data: Pointer); cdecl;
-  Thb_font_paint_glyph_func_t = function(font: Phb_font_t; font_data: Pointer; glyph: Thb_codepoint_t; paint_funcs: Phb_paint_funcs_t; paint_data: Pointer; palette_index: cuint; foreground: Thb_color_t; user_data: Pointer): Thb_bool_t; cdecl;
+  Thb_font_paint_glyph_func_t = function(font: Phb_font_t; font_data: Pointer; glyph: Thb_codepoint_t; paint_funcs: Phb_paint_funcs_t; paint_data: Pointer; palette_index: UInt32; foreground: Thb_color_t; user_data: Pointer): Thb_bool_t; cdecl;
 
 procedure hb_font_funcs_set_glyph_shape_func(ffuncs: Phb_font_funcs_t; func: Thb_font_get_glyph_shape_func_t; user_data: pointer; Destroy: Thb_destroy_func_t); cdecl; external libharfbuzz;
 procedure hb_font_funcs_set_draw_glyph_func(ffuncs: Phb_font_funcs_t;  func: Thb_font_draw_glyph_func_t; user_data: Pointer; destroy: Thb_destroy_func_t); cdecl; external libharfbuzz; deprecated;

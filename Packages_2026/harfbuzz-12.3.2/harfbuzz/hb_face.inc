@@ -5,10 +5,10 @@ type
 
 function hb_face_count(blob: Phb_blob_t): dword; cdecl; external libharfbuzz;
 function hb_face_create(blob: Phb_blob_t; index: dword): Phb_face_t; cdecl; external libharfbuzz;
-function hb_face_create_or_fail(blob: Phb_blob_t; index: cuint): Phb_face_t; cdecl; external libharfbuzz;
-function hb_face_create_or_fail_using(blob: Phb_blob_t; index: cuint; loader_name: PAnsiChar): Phb_face_t; cdecl; external libharfbuzz;
-function hb_face_create_from_file_or_fail(file_name: PAnsiChar; index: cuint): Phb_face_t; cdecl; external libharfbuzz;
-function hb_face_create_from_file_or_fail_using(file_name: PAnsiChar; index: cuint; loader_name: PAnsiChar): Phb_face_t; cdecl; external libharfbuzz;
+function hb_face_create_or_fail(blob: Phb_blob_t; index: UInt32): Phb_face_t; cdecl; external libharfbuzz;
+function hb_face_create_or_fail_using(blob: Phb_blob_t; index: UInt32; loader_name: PAnsiChar): Phb_face_t; cdecl; external libharfbuzz;
+function hb_face_create_from_file_or_fail(file_name: PAnsiChar; index: UInt32): Phb_face_t; cdecl; external libharfbuzz;
+function hb_face_create_from_file_or_fail_using(file_name: PAnsiChar; index: uint32; loader_name: PAnsiChar): Phb_face_t; cdecl; external libharfbuzz;
 function hb_face_list_loaders: PPAnsiChar; cdecl; external libharfbuzz;
 
 type
@@ -33,7 +33,7 @@ procedure hb_face_set_glyph_count(face: Phb_face_t; glyph_count: dword); cdecl; 
 function hb_face_get_glyph_count(face: Phb_face_t): dword; cdecl; external libharfbuzz;
 
 type
-  Thb_get_table_tags_func_t = function(face: Phb_face_t; start_offset: cuint; table_count: Pcuint; table_tags: Phb_tag_t; user_data: Pointer): cuint; cdecl;
+  Thb_get_table_tags_func_t = function(face: Phb_face_t; start_offset: uint32; table_count: PUInt32; table_tags: Phb_tag_t; user_data: Pointer): uint32; cdecl;
 
 procedure hb_face_set_get_table_tags_func(face: Phb_face_t; func: Thb_get_table_tags_func_t;
   user_data: Pointer; destroy: Thb_destroy_func_t); cdecl; external libharfbuzz;

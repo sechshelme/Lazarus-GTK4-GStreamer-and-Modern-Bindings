@@ -57,7 +57,7 @@ type
   Thb_font_get_glyph_h_origin_func_t = Thb_font_get_glyph_origin_func_t;
 
 type
-  Thb_font_get_glyph_origins_func_t = function(font: Phb_font_t; font_data: Pointer;    count: UInt32;    first_glyph: Phb_codepoint_t;    glyph_stride: cuint;    first_x: Phb_position_t;    x_stride: UInt32;    first_y: Phb_position_t;    y_stride: cuint;    user_data: Pointer): Thb_bool_t; cdecl;
+  Thb_font_get_glyph_origins_func_t = function(font: Phb_font_t; font_data: Pointer;    count: UInt32;    first_glyph: Phb_codepoint_t;    glyph_stride: uint32;    first_x: Phb_position_t;    x_stride: UInt32;    first_y: Phb_position_t;    y_stride: uint32;    user_data: Pointer): Thb_bool_t; cdecl;
   Thb_font_get_glyph_h_origins_func_t = Thb_font_get_glyph_origins_func_t;
   Thb_font_get_glyph_v_origins_func_t = Thb_font_get_glyph_origins_func_t;
   Phb_font_get_glyph_v_origin_func_t = ^Thb_font_get_glyph_v_origin_func_t;
@@ -72,7 +72,7 @@ type
   Thb_font_get_glyph_name_func_t = function(font: Phb_font_t; font_data: pointer; glyph: Thb_codepoint_t; Name: pchar; size: dword; user_data: pointer): Thb_bool_t; cdecl;
   Thb_font_get_glyph_from_name_func_t = function(font: Phb_font_t; font_data: pointer; Name: pchar; len: longint; glyph: Phb_codepoint_t; user_data: pointer): Thb_bool_t; cdecl;
   Thb_font_draw_glyph_or_fail_func_t = function(font: Phb_font_t; font_data: Pointer; glyph: Thb_codepoint_t; draw_funcs: Phb_draw_funcs_t; draw_data: Pointer; user_data: Pointer): Thb_bool_t; cdecl;
-  Thb_font_paint_glyph_or_fail_func_t = function(font: Phb_font_t; font_data: Pointer; glyph: Thb_codepoint_t; paint_funcs: Phb_paint_funcs_t; paint_data: Pointer; palette_index: cuint; foreground: Thb_color_t; user_data: Pointer): Thb_bool_t; cdecl;
+  Thb_font_paint_glyph_or_fail_func_t = function(font: Phb_font_t; font_data: Pointer; glyph: Thb_codepoint_t; paint_funcs: Phb_paint_funcs_t; paint_data: Pointer; palette_index: uint32; foreground: Thb_color_t; user_data: Pointer): Thb_bool_t; cdecl;
 
 procedure hb_font_funcs_set_font_h_extents_func(ffuncs: Phb_font_funcs_t; func: Thb_font_get_font_h_extents_func_t; user_data: pointer; Destroy: Thb_destroy_func_t); cdecl; external libharfbuzz;
 procedure hb_font_funcs_set_font_v_extents_func(ffuncs: Phb_font_funcs_t; func: Thb_font_get_font_v_extents_func_t; user_data: pointer; Destroy: Thb_destroy_func_t); cdecl; external libharfbuzz;
@@ -118,7 +118,7 @@ function hb_font_get_glyph_contour_point(font: Phb_font_t; glyph: Thb_codepoint_
 function hb_font_get_glyph_name(font: Phb_font_t; glyph: Thb_codepoint_t; Name: pchar; size: dword): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_font_get_glyph_from_name(font: Phb_font_t; Name: pchar; len: longint; glyph: Phb_codepoint_t): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_font_draw_glyph_or_fail(font: Phb_font_t; glyph: Thb_codepoint_t; dfuncs: Phb_draw_funcs_t; draw_data: Pointer): Thb_bool_t; cdecl; external libharfbuzz;
-function hb_font_paint_glyph_or_fail(font: Phb_font_t; glyph: Thb_codepoint_t; pfuncs: Phb_paint_funcs_t; paint_data: Pointer; palette_index: cuint;
+function hb_font_paint_glyph_or_fail(font: Phb_font_t; glyph: Thb_codepoint_t; pfuncs: Phb_paint_funcs_t; paint_data: Pointer; palette_index: uint32;
   foreground: Thb_color_t): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_font_get_glyph(font: Phb_font_t; unicode: Thb_codepoint_t; variation_selector: Thb_codepoint_t; glyph: Phb_codepoint_t): Thb_bool_t; cdecl; external libharfbuzz;
 procedure hb_font_get_extents_for_direction(font: Phb_font_t; direction: Thb_direction_t; extents: Phb_font_extents_t); cdecl; external libharfbuzz;
@@ -137,7 +137,7 @@ procedure hb_font_glyph_to_string(font: Phb_font_t; glyph: Thb_codepoint_t; s: p
 function hb_font_glyph_from_string(font: Phb_font_t; s: pchar; len: longint; glyph: Phb_codepoint_t): Thb_bool_t; cdecl; external libharfbuzz;
 procedure hb_font_draw_glyph(font: Phb_font_t; glyph: Thb_codepoint_t; dfuncs: Phb_draw_funcs_t; draw_data: Pointer); cdecl; external libharfbuzz;
 procedure hb_font_paint_glyph(font: Phb_font_t; glyph: Thb_codepoint_t; pfuncs: Phb_paint_funcs_t; paint_data: Pointer;
-  palette_index: cuint; foreground: Thb_color_t); cdecl; external libharfbuzz;
+  palette_index: uint32; foreground: Thb_color_t); cdecl; external libharfbuzz;
 function hb_font_create(face: Phb_face_t): Phb_font_t; cdecl; external libharfbuzz;
 function hb_font_create_sub_font(parent: Phb_font_t): Phb_font_t; cdecl; external libharfbuzz;
 function hb_font_get_empty: Phb_font_t; cdecl; external libharfbuzz;

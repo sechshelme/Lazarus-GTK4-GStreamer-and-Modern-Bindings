@@ -162,19 +162,19 @@ type
   end;
   Phb_glyph_extents_t = ^Thb_glyph_extents_t;
 
-function HB_DIRECTION_IS_VALID(dir: cuint): boolean;
-function HB_DIRECTION_IS_HORIZONTAL(dir: cuint): boolean;
-function HB_DIRECTION_IS_VERTICAL(dir: cuint): boolean;
-function HB_DIRECTION_IS_FORWARD(dir: cuint): boolean;
-function HB_DIRECTION_IS_BACKWARD(dir: cuint): boolean;
+function HB_DIRECTION_IS_VALID(dir: UInt32): boolean;
+function HB_DIRECTION_IS_HORIZONTAL(dir: UInt32): boolean;
+function HB_DIRECTION_IS_VERTICAL(dir: UInt32): boolean;
+function HB_DIRECTION_IS_FORWARD(dir: UInt32): boolean;
+function HB_DIRECTION_IS_BACKWARD(dir: UInt32): boolean;
 
-function HB_DIRECTION_REVERSE(direction: cuint): Thb_direction_t;
+function HB_DIRECTION_REVERSE(direction: UInt32): Thb_direction_t;
 function HB_COLOR(b, g, r, a: byte): Thb_color_t;
 
 const
   HB_CODEPOINT_INVALID = Thb_codepoint_t(-1);
   HB_LANGUAGE_INVALID = Thb_language_t(0);
-  HB_FEATURE_GLOBAL_END = cuint(-1);
+  HB_FEATURE_GLOBAL_END = UInt32(-1);
 
 function hb_malloc(size: Tsize_t): Pointer; cdecl; external libharfbuzz;
 function hb_calloc(nmemb: Tsize_t; size: Tsize_t): Pointer; cdecl; external libharfbuzz;
@@ -191,34 +191,34 @@ procedure hb_free(ptr: Pointer); cdecl; external libharfbuzz;
 {$IFDEF read_implementation}
 
 
-function HB_DIRECTION_IS_VALID(dir: cuint): boolean;
+function HB_DIRECTION_IS_VALID(dir: UInt32): boolean;
 begin
   HB_DIRECTION_IS_VALID := ((dword(dir)) and (not (3))) = 4;
 end;
 
-function HB_DIRECTION_IS_HORIZONTAL(dir: cuint): boolean;
+function HB_DIRECTION_IS_HORIZONTAL(dir: UInt32): boolean;
 begin
   HB_DIRECTION_IS_HORIZONTAL := ((dword(dir)) and (not (1))) = 4;
 end;
 
-function HB_DIRECTION_IS_VERTICAL(dir: cuint): boolean;
+function HB_DIRECTION_IS_VERTICAL(dir: UInt32): boolean;
 begin
   HB_DIRECTION_IS_VERTICAL := ((dword(dir)) and (not (1))) = 6;
 end;
 
-function HB_DIRECTION_IS_FORWARD(dir: cuint): boolean;
+function HB_DIRECTION_IS_FORWARD(dir: UInt32): boolean;
 begin
   HB_DIRECTION_IS_FORWARD := ((dword(dir)) and (not (2))) = 4;
 end;
 
-function HB_DIRECTION_IS_BACKWARD(dir: cuint): boolean;
+function HB_DIRECTION_IS_BACKWARD(dir: UInt32): boolean;
 begin
   HB_DIRECTION_IS_BACKWARD := ((dword(dir)) and (not (2))) = 5;
 end;
 
-function HB_DIRECTION_REVERSE(direction: cuint): Thb_direction_t;
+function HB_DIRECTION_REVERSE(direction: UInt32): Thb_direction_t;
 begin
-  HB_DIRECTION_REVERSE := Thb_direction_t(cuint(direction) xor 1);
+  HB_DIRECTION_REVERSE := Thb_direction_t(uint32(direction) xor 1);
 end;
 
 function HB_COLOR(b, g, r, a: byte): Thb_color_t;

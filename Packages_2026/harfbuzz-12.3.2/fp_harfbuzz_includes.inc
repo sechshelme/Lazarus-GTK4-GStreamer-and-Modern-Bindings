@@ -35,8 +35,8 @@
 {$include harfbuzz/hb_subset.inc}
 {$include harfbuzz/hb_cairo.inc}
 {$include harfbuzz/hb_icu.inc}
-{$include harfbuzz/hb_subset_repacker.inc}
-//{$include harfbuzz/hb_deprecated.inc}
+{$include harfbuzz/hb_subset_serialize.inc}
+{$include harfbuzz/hb_deprecated.inc}
 {$include harfbuzz/hb_ot_deprecated.inc}
 
 

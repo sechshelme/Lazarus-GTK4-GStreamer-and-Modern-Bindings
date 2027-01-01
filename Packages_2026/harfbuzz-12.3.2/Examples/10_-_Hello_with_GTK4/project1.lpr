@@ -3,22 +3,54 @@ program project1;
 uses
   fp_glib2,
   fp_harfbuzz,
-  fp_FreeType2,
   fp_cairo,
   fp_GTK4;
 
 type
-  TAppDate = record
-    ft_library: TFT_Library;
-    ft_face: TFT_Face;
+  TAppData = record
+    hb_face: Phb_face_t;
     hb_font: Phb_font_t;
     hb_buffer: Phb_buffer_t;
+    draw_funcs: Phb_draw_funcs_t;
   end;
-  PAppDate = ^TAppDate;
+  PAppData = ^TAppData;
 
 const
   font_path = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
-  scale = 64;
+  font_size = 42.0; // Schriftgröße in Pixeln
+  SCALE = 64;
+
+  // --- HarfBuzz Draw-Callbacks für Cairo ---
+
+  procedure move_to_cb(dfuncs: Phb_draw_funcs_t; draw_data: Pointer; st: Phb_draw_state_t; to_x, to_y: Single; user_data: Pointer); cdecl;
+  var
+    cr: Pcairo_t absolute draw_data;
+  begin
+    cairo_move_to(cr, to_x / SCALE, -to_y / SCALE);
+  end;
+
+  procedure line_to_cb(dfuncs: Phb_draw_funcs_t; draw_data: Pointer; st: Phb_draw_state_t; to_x, to_y: Single; user_data: Pointer); cdecl;
+  var
+    cr: Pcairo_t absolute draw_data;
+  begin
+    cairo_line_to(cr, to_x / SCALE, -to_y / SCALE);
+  end;
+
+  procedure cubic_to_cb(dfuncs: Phb_draw_funcs_t; draw_data: Pointer; st: Phb_draw_state_t; control1_x, control1_y, control2_x, control2_y, to_x, to_y: Single; user_data: Pointer); cdecl;
+  var
+    cr: Pcairo_t absolute draw_data;
+  begin
+    cairo_curve_to(cr, control1_x / SCALE, -control1_y / SCALE, control2_x / SCALE, -control2_y / SCALE, to_x / SCALE, -to_y / SCALE);
+  end;
+
+  procedure close_path_cb(dfuncs: Phb_draw_funcs_t; draw_data: Pointer; st: Phb_draw_state_t; user_data: Pointer); cdecl;
+  var
+    cr: Pcairo_t absolute draw_data;
+  begin
+    cairo_close_path(cr);
+  end;
+
+  // --- GTK4 Callbacks ---
 
   procedure quit_cp(widget: PGtkWidget; Data: Tgpointer); cdecl;
   var
@@ -30,125 +62,90 @@ const
 
   procedure draw_func(drawing_area: PGtkDrawingArea; cr: Pcairo_t; Width: longint; Height: longint; user_data: Tgpointer); cdecl;
   const
-    // text = 'السلام عليكم HarfBuzz يعمل!';
-    // text = 'السلام عليكم';
     text = 'Hello World ! 😀  😄  ☺️';
-
+    counter: int64 = 0;
   var
-    appData: PAppDate absolute user_data;
-
-    ft_slot: TFT_GlyphSlot;
-    ft_bmp: PFT_Bitmap;
-
+    appData: PAppData absolute user_data;
     hb_info: Phb_glyph_info_t;
     hb_pos: Phb_glyph_position_t;
-    hb_gid: Thb_codepoint_t;
     hb_len: DWord = 0;
-
     x, y, text_width: double;
-    i, row: integer;
-
-    cr_stride, needed: longint;
-    cr_copy: pbyte = nil;
-    cr_surface: Pcairo_surface_t;
-
+    i: integer;
     s: string;
-    current_buffer_size: Tgsize = 64 * 64;
-  const
-    counter: int64 = 0;
-
   begin
     inc(counter);
     WriteStr(s, text, ' (', counter, ')');
 
-    cr_copy := g_malloc0(current_buffer_size);
-
-    // Hintergrund
     cairo_set_source_rgb(cr, 0.95, 0.55, 0.55);
     cairo_paint(cr);
 
-    // Schrift und Text
+    // Text mit HarfBuzz formen (Shaping)
     hb_buffer_clear_contents(appData^.hb_buffer);
-
-    hb_buffer_add_utf8(appData^.hb_buffer, pchar(s), -1, 0, -1);
+    hb_buffer_add_utf8(appData^.hb_buffer, PChar(s), -1, 0, -1);
     hb_buffer_guess_segment_properties(appData^.hb_buffer);
     hb_shape(appData^.hb_font, appData^.hb_buffer, nil, 0);
+
     hb_info := hb_buffer_get_glyph_infos(appData^.hb_buffer, @hb_len);
     hb_pos := hb_buffer_get_glyph_positions(appData^.hb_buffer, @hb_len);
 
-    text_width := 0.0;
-    for i := 0 to hb_len - 1 do begin
-      text_width += hb_pos[i].x_advance / scale;
-    end;
+    if hb_len = 0 then
+      Exit;
 
-    x := (width - text_width) * 0.5 + 20;
-    y := height * 0.75;
+    text_width := 0.0;
+    for i := 0 to hb_len - 1 do
+      text_width += hb_pos[i].x_advance / SCALE;
+
+    x := (Width - text_width) * 0.5;
+    y := Height * 0.70;
     cairo_set_source_rgb(cr, 0.1, 0.2, 0.6);
 
     for i := 0 to hb_len - 1 do begin
-      hb_gid := hb_info[i].codepoint;
+      cairo_save(cr);
+      cairo_translate(cr, x + (hb_pos[i].x_offset / SCALE), y - (hb_pos[i].y_offset / SCALE));
+      cairo_new_path(cr);
 
-      if FT_Load_Glyph(appData^.ft_face, hb_gid, FT_LOAD_RENDER) = 0 then begin
-        ft_slot := appData^.ft_face^.glyph;
-        ft_bmp := @ft_slot^.bitmap;
+      hb_font_draw_glyph_or_fail(appData^.hb_font, hb_info[i].codepoint, appData^.draw_funcs, cr);
 
-        if (ft_bmp^.width > 0) and (ft_bmp^.rows > 0) then begin
-          cr_stride := cairo_format_stride_for_width(CAIRO_FORMAT_A8, ft_bmp^.width);
-          needed := cr_stride * ft_bmp^.rows;
+      cairo_fill(cr);
+      cairo_restore(cr);
 
-          if needed > current_buffer_size then begin
-            current_buffer_size := needed;
-            cr_copy := g_realloc(cr_copy, current_buffer_size);
-          end;
-          FillChar(cr_copy[0], needed, $00);
-
-          for row := 0 to ft_bmp^.rows - 1 do begin
-            move(ft_bmp^.buffer[row * ft_bmp^.pitch], cr_copy[row * cr_stride], ft_bmp^.width);
-          end;
-
-          cr_surface := cairo_image_surface_create_for_data(cr_copy, CAIRO_FORMAT_A8, ft_bmp^.width, ft_bmp^.rows, cr_stride);
-          cairo_save(cr);
-          cairo_translate(cr, x + ft_slot^.bitmap_left + (hb_pos[i].x_offset / scale), y - ft_slot^.bitmap_top - (hb_pos[i].y_offset / scale));
-          cairo_mask_surface(cr, cr_surface, 0, 0);
-          cairo_restore(cr);
-
-          cairo_surface_destroy(cr_surface);
-        end;
-      end;
-
-      x += hb_pos[i].x_advance / scale;
+      x += hb_pos[i].x_advance / SCALE;
     end;
   end;
 
   procedure startup(app: PGtkApplication; user_data: Tgpointer); cdecl;
   var
-    appData: PAppDate absolute user_data;
+    appData: PAppData absolute user_data;
+    font_scale: Integer;
   begin
-    if FT_Init_FreeType(@appData^.ft_library) <> 0 then begin
-      g_printf('[Fehler] Konnte FreeType nicht initialisieren'#10);
-      Exit;;
-    end;
-
-    if FT_New_Face(appData^.ft_library, font_path, 0, @appData^.ft_face) <> 0 then begin
+    appData^.hb_face := hb_face_create_from_file_or_fail(font_path, 0);
+    if appData^.hb_face = nil then begin
       g_printf('[Fehler] Konnte Schrift nicht laden: %s'#10, font_path);
-      FT_Done_FreeType(appData^.ft_library);
       Exit;
     end;
 
-    FT_Set_Char_Size(appData^.ft_face, 0, 32 * scale, 0, 0);
+    appData^.hb_font := hb_font_create(appData^.hb_face);
+    font_scale := Round(font_size * SCALE);
+    hb_font_set_scale(appData^.hb_font, font_scale, font_scale);
 
-    appData^.hb_font := hb_ft_font_create(appData^.ft_face, nil);
     appData^.hb_buffer := hb_buffer_create;
+
+    appData^.draw_funcs := hb_draw_funcs_create;
+    hb_draw_funcs_set_move_to_func(appData^.draw_funcs, @move_to_cb, nil, nil);
+    hb_draw_funcs_set_line_to_func(appData^.draw_funcs, @line_to_cb, nil, nil);
+    hb_draw_funcs_set_cubic_to_func(appData^.draw_funcs, @cubic_to_cb, nil, nil);
+    hb_draw_funcs_set_close_path_func(appData^.draw_funcs, @close_path_cb, nil, nil);
+    hb_draw_funcs_make_immutable(appData^.draw_funcs);
   end;
 
   procedure activate(app: PGtkApplication; user_data: Tgpointer); cdecl;
   var
-    appData: PAppDate absolute user_data;
+    appData: PAppData absolute user_data;
     window, box, button, drawing_area: PGtkWidget;
   begin
     window := gtk_application_window_new(app);
-    gtk_window_set_title(GTK_WINDOW(window), 'Harfbuzz-Example');
-    gtk_window_set_default_size(GTK_WINDOW(window), 500, 200);
+    gtk_window_set_title(GTK_WINDOW(window), 'HarfBuzz Pure Vector Example');
+    gtk_window_set_default_size(GTK_WINDOW(window), 550, 200);
 
     box := gtk_box_new(GTK_ORIENTATION_VERTICAL, 5);
     gtk_window_set_child(GTK_WINDOW(window), box);
@@ -161,8 +158,7 @@ const
     gtk_widget_set_size_request(drawing_area, 600, 100);
     gtk_box_append(GTK_BOX(box), drawing_area);
 
-    button := gtk_button_new_with_label('Hello World');
-
+    button := gtk_button_new_with_label('Quit');
     g_signal_connect(button, 'clicked', G_CALLBACK(@quit_cp), nil);
     gtk_box_append(GTK_BOX(box), button);
 
@@ -171,19 +167,18 @@ const
 
   procedure shutdown(app: PGtkApplication; user_data: Tgpointer); cdecl;
   var
-    appData: PAppDate absolute user_data;
+    appData: PAppData absolute user_data;
   begin
+    hb_draw_funcs_destroy(appData^.draw_funcs);
     hb_buffer_destroy(appData^.hb_buffer);
     hb_font_destroy(appData^.hb_font);
-
-    FT_Done_Face(appData^.ft_face);
-    FT_Done_FreeType(appData^.ft_library);
+    hb_face_destroy(appData^.hb_face);
   end;
 
   procedure main;
   var
     app: PGtkApplication;
-    appData: TAppDate;
+    appData: TAppData;
   begin
     app := gtk_application_new('org.gtk.example', G_APPLICATION_DEFAULT_FLAGS);
     g_signal_connect(app, 'startup', G_CALLBACK(@startup), @appData);
@@ -196,3 +191,4 @@ const
 begin
   main;
 end.
+

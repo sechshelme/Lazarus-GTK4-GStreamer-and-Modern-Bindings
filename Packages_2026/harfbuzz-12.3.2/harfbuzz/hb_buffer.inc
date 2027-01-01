@@ -130,8 +130,8 @@ procedure hb_buffer_set_not_found_glyph(buffer: Phb_buffer_t; not_found: Thb_cod
 function hb_buffer_get_not_found_glyph(buffer: Phb_buffer_t): Thb_codepoint_t; cdecl; external libharfbuzz;
 procedure hb_buffer_set_not_found_variation_selector_glyph(buffer: Phb_buffer_t; not_found_variation_selector: Thb_codepoint_t); cdecl; external libharfbuzz;
 function hb_buffer_get_not_found_variation_selector_glyph(buffer: Phb_buffer_t): Thb_codepoint_t; cdecl; external libharfbuzz;
-procedure hb_buffer_set_random_state(buffer: Phb_buffer_t; state: cuint); cdecl; external libharfbuzz;
-function hb_buffer_get_random_state(buffer: Phb_buffer_t): cuint; cdecl; external libharfbuzz;
+procedure hb_buffer_set_random_state(buffer: Phb_buffer_t; state: uint32); cdecl; external libharfbuzz;
+function hb_buffer_get_random_state(buffer: Phb_buffer_t): uint32; cdecl; external libharfbuzz;
 procedure hb_buffer_clear_contents(buffer: Phb_buffer_t); cdecl; external libharfbuzz;
 function hb_buffer_pre_allocate(buffer: Phb_buffer_t; size: dword): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_buffer_allocation_successful(buffer: Phb_buffer_t): Thb_bool_t; cdecl; external libharfbuzz;
@@ -222,21 +222,24 @@ function HB_BUFFER_CLUSTER_LEVEL_IS_CHARACTERS(level: Thb_buffer_cluster_level_t
 
 {$IFDEF read_implementation}
 
-function HB_BUFFER_CLUSTER_LEVEL_IS_MONOTONE(level: Thb_buffer_cluster_level_t): boolean; inline;
+function HB_BUFFER_CLUSTER_LEVEL_IS_MONOTONE(level: Thb_buffer_cluster_level_t
+  ): Boolean;
 begin
   Result := ((1 shl level) and
     ((1 shl HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES) or
     (1 shl HB_BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS))) <> 0;
 end;
 
-function HB_BUFFER_CLUSTER_LEVEL_IS_GRAPHEMES(level: Thb_buffer_cluster_level_t): boolean; inline;
+function HB_BUFFER_CLUSTER_LEVEL_IS_GRAPHEMES(level: Thb_buffer_cluster_level_t
+  ): Boolean;
 begin
   Result := ((1 shl level) and
     ((1 shl HB_BUFFER_CLUSTER_LEVEL_MONOTONE_GRAPHEMES) or
     (1 shl HB_BUFFER_CLUSTER_LEVEL_GRAPHEMES))) <> 0;
 end;
 
-function HB_BUFFER_CLUSTER_LEVEL_IS_CHARACTERS(level: Thb_buffer_cluster_level_t): boolean; inline;
+function HB_BUFFER_CLUSTER_LEVEL_IS_CHARACTERS(level: Thb_buffer_cluster_level_t
+  ): Boolean;
 begin
   Result := ((1 shl level) and
     ((1 shl HB_BUFFER_CLUSTER_LEVEL_MONOTONE_CHARACTERS) or

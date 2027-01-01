@@ -59,13 +59,13 @@ procedure hb_subset_input_set_flags(input: Phb_subset_input_t; Value: dword); cd
 function hb_subset_input_pin_all_axes_to_default(input: Phb_subset_input_t; face: Phb_face_t): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_subset_input_pin_axis_to_default(input: Phb_subset_input_t; face: Phb_face_t; axis_tag: Thb_tag_t): Thb_bool_t; cdecl; external libharfbuzzsubset;
 function hb_subset_input_pin_axis_location(input: Phb_subset_input_t; face: Phb_face_t; axis_tag: Thb_tag_t; axis_value: single): Thb_bool_t; cdecl; external libharfbuzzsubset;
-function hb_subset_input_get_axis_range(input: Phb_subset_input_t; axis_tag: Thb_tag_t; axis_min_value: Pcfloat; axis_max_value: Pcfloat; axis_def_value: Pcfloat): Thb_bool_t; cdecl; external libharfbuzz;
+function hb_subset_input_get_axis_range(input: Phb_subset_input_t; axis_tag: Thb_tag_t; axis_min_value: PSingle; axis_max_value: PSingle; axis_def_value: PSingle): Thb_bool_t; cdecl; external libharfbuzz;
 function hb_subset_input_set_axis_range(input: Phb_subset_input_t; face: Phb_face_t; axis_tag: Thb_tag_t; axis_min_value: single; axis_max_value: single;
   axis_def_value: Psingle): Thb_bool_t; cdecl; external libharfbuzzsubset;
-function hb_subset_axis_range_from_string(str: PAnsiChar; len: cint; axis_min_value: Pcfloat;
-  axis_max_value: Pcfloat; axis_def_value: Pcfloat): Thb_bool_t; cdecl; external libharfbuzz;
+function hb_subset_axis_range_from_string(str: PChar; len: LongInt; axis_min_value: PSingle;
+  axis_max_value: PSingle; axis_def_value: PSingle): Thb_bool_t; cdecl; external libharfbuzz;
 procedure hb_subset_axis_range_to_string(input: Phb_subset_input_t;
-  axis_tag: Thb_tag_t; buf: PAnsiChar; size: cuint); cdecl; external libharfbuzz;
+  axis_tag: Thb_tag_t; buf: PAnsiChar; size: uint32); cdecl; external libharfbuzz;
 function hb_subset_input_override_name_table(input: Phb_subset_input_t; name_id: Thb_ot_name_id_t; platform_id: dword; encoding_id: dword; language_id: dword;
   name_str: pchar; str_len: longint): Thb_bool_t; cdecl; external libharfbuzzsubset;
 function hb_subset_cff_get_charstring_data(face: Phb_face_t; glyph_index: Thb_codepoint_t): Phb_blob_t; cdecl; external libharfbuzz;
