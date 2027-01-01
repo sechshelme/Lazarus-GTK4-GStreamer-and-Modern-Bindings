@@ -68,8 +68,8 @@ const
 //  soPath = '/usr/lib/x86_64-linux-gnu/libgtk-4.so';
 //  srcPath = '/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/SDL-3/packages/SDL3';
 //  soPath = '/usr/local/lib/libSDL3.so';
-  srcPath = '/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/sandbox/zlib';
-  soPath = '/usr/lib/x86_64-linux-gnu/libz.so';
+  srcPath = '/n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/adwaita';
+  soPath = '/usr/lib/x86_64-linux-gnu/libadwaita-1.so';
 begin
 
   LibHandle := SafeLoadLibrary(soPath);

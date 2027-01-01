@@ -4,10 +4,6 @@
 
   {G_DECLARE_FINAL_TYPE (AdwToastOverlay, adw_toast_overlay, ADW, TOAST_OVERLAY, GtkWidget) }
 type
-  TAdwToastOverlay = record
-  end;
-  PAdwToastOverlay = ^TAdwToastOverlay;
-
   TAdwToastOverlayClass = record
     parent_class: TGtkWidgetClass;
   end;

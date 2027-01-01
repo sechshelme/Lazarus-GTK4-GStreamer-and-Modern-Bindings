@@ -8,6 +8,11 @@ const
   ADW_TOAST_PRIORITY_NORMAL = 0;
   ADW_TOAST_PRIORITY_HIGH = 1;
 
+type
+  TAdwToastOverlay = record
+  end;
+  PAdwToastOverlay = ^TAdwToastOverlay;
+
   {G_DECLARE_FINAL_TYPE (AdwToast, adw_toast, ADW, TOAST, GObject) }
 type
   TAdwToast = record

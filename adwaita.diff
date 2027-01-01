@@ -1,6 +1,7 @@
 
 
-
+{$include adwaita/adw_animation_util.inc}
+{$include adwaita/adw_main.inc}
 Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-accent-color.h.
 Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-bottom-sheet.h.
 Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-button-row.h.

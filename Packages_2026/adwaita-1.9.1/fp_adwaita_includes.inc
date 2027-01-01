@@ -15,6 +15,7 @@
 {$include adwaita/adw_application_window.inc}
 {$include adwaita/adw_toolbar_view.inc}
 {$include adwaita/adw_header_bar.inc}
+{$include adwaita/adw_accent_color.inc}
 {$include adwaita/adw_style_manager.inc}
 {$include adwaita/adw_application.inc}
 {$include adwaita/adw_window.inc}
@@ -70,4 +71,24 @@
 {$include adwaita/adw_bin.inc}
 {$include adwaita/adw_animation_util.inc}
 {$include adwaita/adw_main.inc}
+{$include adwaita/adw_bottom_sheet.inc}
+{$include adwaita/adw_button_row.inc}
+{$include adwaita/adw_inline_view_switcher.inc}
+{$include adwaita/adw_layout.inc}
+{$include adwaita/adw_layout_slot.inc}
+{$include adwaita/adw_multi_layout_view.inc}
+{$include adwaita/adw_shortcut_label.inc}
+{$include adwaita/adw_shortcuts_item.inc}
+{$include adwaita/adw_shortcuts_section.inc}
+{$include adwaita/adw_shortcuts_dialog.inc}
+{$include adwaita/adw_sidebar_item.inc}
+{$include adwaita/adw_sidebar.inc}
+{$include adwaita/adw_sidebar_section.inc}
+{$include adwaita/adw_spinner.inc}
+{$include adwaita/adw_spinner_paintable.inc}
+{$include adwaita/adw_toggle_group.inc}
+{$include adwaita/adw_view_switcher_sidebar.inc}
+{$include adwaita/adw_wrap_layout.inc}
+{$include adwaita/adw_wrap_box.inc}
+
 
