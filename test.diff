@@ -1,58 +1,2201 @@
-
-
-Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview: gtksourceannotation.h.
-Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview: gtksourceannotationprovider.h.
-Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview: gtksourceannotations.h.
-
-
-
-diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtksourceview-5.12.0/C-include/gtksourcetypes.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview/gtksourcetypes.h
---- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/gtksourceview-5.12.0/C-include/gtksourcetypes.h	2024-03-15 23:13:04.000000000 +0100
-+++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/gtksourceview-5.18.0/C-include/gtksourceview/gtksourcetypes.h	2025-09-13 02:21:54.000000000 +0200
-@@ -18,40 +18,43 @@
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-about-dialog.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-about-dialog.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-about-dialog.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-about-dialog.h	2026-09-22 17:15:17.000000000 +0200
+@@ -14,40 +14,43 @@
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
+ 
+ #include "adw-dialog.h"
+ 
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_ABOUT_DIALOG (adw_about_dialog_get_type())
+ 
+ ADW_AVAILABLE_IN_1_5
+ G_DECLARE_FINAL_TYPE (AdwAboutDialog, adw_about_dialog, ADW, ABOUT_DIALOG, AdwDialog)
+ 
+ ADW_AVAILABLE_IN_1_5
+ AdwDialog *adw_about_dialog_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_1_5
+ AdwDialog *adw_about_dialog_new_from_appdata (const char *resource_path,
+                                               const char *release_notes_version) G_GNUC_WARN_UNUSED_RESULT;
+ 
++ADW_AVAILABLE_IN_1_9
++const char *adw_about_dialog_get_appdata_resource_path (AdwAboutDialog *self);
++
+ ADW_AVAILABLE_IN_1_5
+ const char *adw_about_dialog_get_application_name (AdwAboutDialog *self);
+ ADW_AVAILABLE_IN_1_5
+ void        adw_about_dialog_set_application_name (AdwAboutDialog *self,
+                                                    const char     *application_name);
+ 
+ ADW_AVAILABLE_IN_1_5
+ const char *adw_about_dialog_get_application_icon (AdwAboutDialog *self);
+ ADW_AVAILABLE_IN_1_5
+ void        adw_about_dialog_set_application_icon (AdwAboutDialog *self,
+                                                    const char     *application_icon);
+ 
+ ADW_AVAILABLE_IN_1_5
+ const char *adw_about_dialog_get_developer_name (AdwAboutDialog *self);
+ ADW_AVAILABLE_IN_1_5
+ void        adw_about_dialog_set_developer_name (AdwAboutDialog *self,
+                                                  const char     *developer_name);
+ 
+ ADW_AVAILABLE_IN_1_5
+ const char *adw_about_dialog_get_version (AdwAboutDialog *self);
+@@ -156,33 +159,39 @@
+ 
+ ADW_AVAILABLE_IN_1_5
+ GtkLicense adw_about_dialog_get_license_type (AdwAboutDialog *self);
+ ADW_AVAILABLE_IN_1_5
+ void       adw_about_dialog_set_license_type (AdwAboutDialog *self,
+                                               GtkLicense      license_type);
+ 
+ ADW_AVAILABLE_IN_1_5
+ const char *adw_about_dialog_get_license (AdwAboutDialog *self);
+ ADW_AVAILABLE_IN_1_5
+ void        adw_about_dialog_set_license (AdwAboutDialog *self,
+                                           const char     *license);
+ 
+ ADW_AVAILABLE_IN_1_5
+ void adw_about_dialog_add_legal_section (AdwAboutDialog *self,
+                                          const char     *title,
+                                          const char     *copyright,
+                                          GtkLicense      license_type,
+                                          const char     *license);
+ 
++ADW_AVAILABLE_IN_1_7
++void adw_about_dialog_add_other_app (AdwAboutDialog *self,
++                                     const char     *appid,
++                                     const char     *name,
++                                     const char     *summary);
++
+ ADW_AVAILABLE_IN_1_5
+ void adw_show_about_dialog (GtkWidget  *parent,
+                             const char *first_property_name,
+                             ...) G_GNUC_NULL_TERMINATED;
+ 
+ ADW_AVAILABLE_IN_1_5
+ void adw_show_about_dialog_from_appdata (GtkWidget  *parent,
+                                          const char *resource_path,
+                                          const char *release_notes_version,
+                                          const char *first_property_name,
+                                          ...) G_GNUC_NULL_TERMINATED;
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-about-window.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-about-window.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-about-window.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-about-window.h	2026-09-22 17:15:17.000000000 +0200
+@@ -2,185 +2,185 @@
+  * Copyright (C) 2021-2022 Purism SPC
+  *
+  * SPDX-License-Identifier: LGPL-2.1-or-later
   */
  
  #pragma once
  
- #if !defined (GTK_SOURCE_H_INSIDE) && !defined (GTK_SOURCE_COMPILATION)
- #error "Only <gtksourceview/gtksource.h> can be included directly."
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
+ #include "adw-window.h"
+ 
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_ABOUT_WINDOW (adw_about_window_get_type())
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(AdwAboutDialog)
+ G_DECLARE_FINAL_TYPE (AdwAboutWindow, adw_about_window, ADW, ABOUT_WINDOW, AdwWindow)
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_new)
+ GtkWidget *adw_about_window_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+-ADW_AVAILABLE_IN_1_4
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_new_from_appdata)
+ GtkWidget *adw_about_window_new_from_appdata (const char *resource_path,
+                                               const char *release_notes_version) G_GNUC_WARN_UNUSED_RESULT;
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_application_name)
+ const char *adw_about_window_get_application_name (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_application_name)
+ void        adw_about_window_set_application_name (AdwAboutWindow *self,
+                                                    const char     *application_name);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_application_icon)
+ const char *adw_about_window_get_application_icon (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_application_icon)
+ void        adw_about_window_set_application_icon (AdwAboutWindow *self,
+                                                    const char     *application_icon);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_developer_name)
+ const char *adw_about_window_get_developer_name (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_developer_name)
+ void        adw_about_window_set_developer_name (AdwAboutWindow *self,
+                                                  const char     *developer_name);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_version)
+ const char *adw_about_window_get_version (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_version)
+ void        adw_about_window_set_version (AdwAboutWindow *self,
+                                           const char     *version);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_release_notes_version)
+ const char *adw_about_window_get_release_notes_version (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_release_notes_version)
+ void        adw_about_window_set_release_notes_version (AdwAboutWindow *self,
+                                                         const char     *version);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_release_notes)
+ const char *adw_about_window_get_release_notes (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_release_notes)
+ void        adw_about_window_set_release_notes (AdwAboutWindow *self,
+                                                 const char     *release_notes);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_comments)
+ const char *adw_about_window_get_comments (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_comments)
+ void        adw_about_window_set_comments (AdwAboutWindow *self,
+                                            const char     *comments);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_website)
+ const char *adw_about_window_get_website (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_website)
+ void        adw_about_window_set_website (AdwAboutWindow *self,
+                                           const char     *website);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_support_url)
+ const char *adw_about_window_get_support_url (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_support_url)
+ void        adw_about_window_set_support_url (AdwAboutWindow *self,
+                                               const char     *support_url);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_issue_url)
+ const char *adw_about_window_get_issue_url (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_issue_url)
+ void        adw_about_window_set_issue_url (AdwAboutWindow *self,
+                                             const char     *issue_url);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_add_link)
+ void adw_about_window_add_link (AdwAboutWindow *self,
+                                 const char     *title,
+                                 const char     *url);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_debug_info)
+ const char *adw_about_window_get_debug_info (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_debug_info)
+ void        adw_about_window_set_debug_info (AdwAboutWindow *self,
+                                              const char     *debug_info);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_debug_info_filename)
+ const char *adw_about_window_get_debug_info_filename (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_debug_info_filename)
+ void        adw_about_window_set_debug_info_filename (AdwAboutWindow *self,
+                                                       const char     *filename);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_developers)
+ const char * const *adw_about_window_get_developers (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_developers)
+ void                adw_about_window_set_developers (AdwAboutWindow  *self,
+                                                      const char     **developers);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_designers)
+ const char * const *adw_about_window_get_designers (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_designers)
+ void                adw_about_window_set_designers (AdwAboutWindow  *self,
+                                                     const char     **designers);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_artists)
+ const char * const *adw_about_window_get_artists (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_artists)
+ void                adw_about_window_set_artists (AdwAboutWindow  *self,
+                                                   const char     **artists);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_documenters)
+ const char * const *adw_about_window_get_documenters (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_documenters)
+ void                adw_about_window_set_documenters (AdwAboutWindow  *self,
+                                                       const char     **documenters);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_translator_credits)
+ const char *adw_about_window_get_translator_credits (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_translator_credits)
+ void        adw_about_window_set_translator_credits (AdwAboutWindow *self,
+                                                      const char     *translator_credits);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_add_credit_section)
+ void adw_about_window_add_credit_section (AdwAboutWindow  *self,
+                                           const char      *name,
+                                           const char     **people);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_add_acknowledgement_section)
+ void adw_about_window_add_acknowledgement_section (AdwAboutWindow  *self,
+                                                    const char      *name,
+                                                    const char     **people);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_copyright)
+ const char *adw_about_window_get_copyright (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_copyright)
+ void        adw_about_window_set_copyright (AdwAboutWindow *self,
+                                             const char     *copyright);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_license_type)
+ GtkLicense adw_about_window_get_license_type (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_license_type)
+ void       adw_about_window_set_license_type (AdwAboutWindow *self,
+                                               GtkLicense      license_type);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_get_license)
+ const char *adw_about_window_get_license (AdwAboutWindow *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_set_license)
+ void        adw_about_window_set_license (AdwAboutWindow *self,
+                                           const char     *license);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_about_dialog_add_legal_section)
+ void adw_about_window_add_legal_section (AdwAboutWindow *self,
+                                          const char     *title,
+                                          const char     *copyright,
+                                          GtkLicense      license_type,
+                                          const char     *license);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_show_about_dialog)
+ void adw_show_about_window (GtkWindow  *parent,
+                             const char *first_property_name,
+                             ...) G_GNUC_NULL_TERMINATED;
+ 
+-ADW_AVAILABLE_IN_1_4
++ADW_DEPRECATED_IN_1_6_FOR(adw_show_about_dialog_from_appdata)
+ void adw_show_about_window_from_appdata (GtkWindow  *parent,
+                                          const char *resource_path,
+                                          const char *release_notes_version,
+                                          const char *first_property_name,
+                                          ...) G_GNUC_NULL_TERMINATED;
+ 
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-accent-color.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adwaita.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adwaita.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adwaita.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adwaita.h	2026-09-22 17:15:17.000000000 +0200
+@@ -1,95 +1,115 @@
+ /*
+  * Copyright (C) 2017 Purism SPC
+  *
+  * SPDX-License-Identifier: LGPL-2.1-or-later
+  */
+ 
+ #pragma once
+ 
+ #include <gtk/gtk.h>
+ 
+ G_BEGIN_DECLS
+ 
+-#if !GTK_CHECK_VERSION(4, 13, 4)
+-# error "libadwaita requires gtk4 >= 4.13.4"
++#if !GTK_CHECK_VERSION(4, 21, 1)
++# error "libadwaita requires gtk4 >= 4.21.1"
+ #endif
+ 
+-#if !GLIB_CHECK_VERSION(2, 76, 0)
+-# error "libadwaita requires glib-2.0 >= 2.76.0"
++#if !GLIB_CHECK_VERSION(2, 84, 0)
++# error "libadwaita requires glib-2.0 >= 2.84.0"
+ #endif
+ 
+ #define _ADWAITA_INSIDE
+ 
+ #include "adw-version.h"
+ #include "adw-about-dialog.h"
+ #include "adw-about-window.h"
++#include "adw-accent-color.h"
+ #include "adw-action-row.h"
+ #include "adw-alert-dialog.h"
+ #include "adw-animation.h"
+ #include "adw-animation-target.h"
+ #include "adw-animation-util.h"
+ #include "adw-application.h"
+ #include "adw-application-window.h"
+ #include "adw-avatar.h"
+ #include "adw-banner.h"
+ #include "adw-bin.h"
++#include "adw-bottom-sheet.h"
+ #include "adw-breakpoint.h"
+ #include "adw-breakpoint-bin.h"
+ #include "adw-button-content.h"
++#include "adw-button-row.h"
+ #include "adw-carousel.h"
+ #include "adw-carousel-indicator-dots.h"
+ #include "adw-carousel-indicator-lines.h"
+ #include "adw-clamp.h"
+ #include "adw-clamp-layout.h"
+ #include "adw-clamp-scrollable.h"
+ #include "adw-combo-row.h"
+ #include "adw-dialog.h"
+ #include "adw-easing.h"
+ #include "adw-entry-row.h"
+ #include "adw-enum-list-model.h"
+ #include "adw-expander-row.h"
+ #include "adw-flap.h"
+ #include "adw-fold-threshold-policy.h"
+ #include "adw-header-bar.h"
++#include "adw-inline-view-switcher.h"
++#include "adw-layout.h"
++#include "adw-layout-slot.h"
+ #include "adw-leaflet.h"
+ #include "adw-length-unit.h"
+ #include "adw-main.h"
+ #include "adw-message-dialog.h"
++#include "adw-multi-layout-view.h"
+ #include "adw-navigation-direction.h"
+ #include "adw-navigation-split-view.h"
+ #include "adw-navigation-view.h"
+ #include "adw-overlay-split-view.h"
+ #include "adw-password-entry-row.h"
+ #include "adw-preferences-dialog.h"
+ #include "adw-preferences-group.h"
+ #include "adw-preferences-page.h"
+ #include "adw-preferences-row.h"
+ #include "adw-preferences-window.h"
++#include "adw-shortcut-label.h"
++#include "adw-shortcuts-dialog.h"
++#include "adw-shortcuts-item.h"
++#include "adw-shortcuts-section.h"
++#include "adw-sidebar.h"
++#include "adw-sidebar-item.h"
++#include "adw-sidebar-section.h"
+ #include "adw-spin-row.h"
++#include "adw-spinner.h"
++#include "adw-spinner-paintable.h"
+ #include "adw-split-button.h"
+ #include "adw-spring-animation.h"
+ #include "adw-spring-params.h"
+ #include "adw-squeezer.h"
+ #include "adw-status-page.h"
+ #include "adw-style-manager.h"
+ #include "adw-swipe-tracker.h"
+ #include "adw-swipeable.h"
+ #include "adw-switch-row.h"
+ #include "adw-tab-bar.h"
+ #include "adw-tab-button.h"
+ #include "adw-tab-overview.h"
+ #include "adw-tab-view.h"
+ #include "adw-timed-animation.h"
+ #include "adw-toast-overlay.h"
+ #include "adw-toast.h"
++#include "adw-toggle-group.h"
+ #include "adw-toolbar-view.h"
+ #include "adw-view-stack.h"
+ #include "adw-view-switcher.h"
+ #include "adw-view-switcher-bar.h"
++#include "adw-view-switcher-sidebar.h"
+ #include "adw-view-switcher-title.h"
+ #include "adw-window.h"
+ #include "adw-window-title.h"
++#include "adw-wrap-box.h"
++#include "adw-wrap-layout.h"
+ 
+ #undef _ADWAITA_INSIDE
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-alert-dialog.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-alert-dialog.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-alert-dialog.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-alert-dialog.h	2026-09-22 17:15:17.000000000 +0200
+@@ -81,40 +81,46 @@
+ ADW_AVAILABLE_IN_1_5
+ void     adw_alert_dialog_set_body_use_markup (AdwAlertDialog *self,
+                                                gboolean        use_markup);
+ 
+ ADW_AVAILABLE_IN_1_5
+ void adw_alert_dialog_format_body (AdwAlertDialog *self,
+                                    const char     *format,
+                                    ...) G_GNUC_PRINTF (2, 3);
+ 
+ ADW_AVAILABLE_IN_1_5
+ void adw_alert_dialog_format_body_markup (AdwAlertDialog *self,
+                                           const char     *format,
+                                           ...) G_GNUC_PRINTF (2, 3);
+ 
+ ADW_AVAILABLE_IN_1_5
+ GtkWidget *adw_alert_dialog_get_extra_child (AdwAlertDialog *self);
+ ADW_AVAILABLE_IN_1_5
+ void       adw_alert_dialog_set_extra_child (AdwAlertDialog *self,
+                                              GtkWidget      *child);
+ 
++ADW_AVAILABLE_IN_1_6
++gboolean adw_alert_dialog_get_prefer_wide_layout (AdwAlertDialog *self);
++ADW_AVAILABLE_IN_1_6
++void     adw_alert_dialog_set_prefer_wide_layout (AdwAlertDialog *self,
++                                                  gboolean        prefer_wide_layout);
++
+ ADW_AVAILABLE_IN_1_5
+ void adw_alert_dialog_add_response (AdwAlertDialog *self,
+                                     const char     *id,
+                                     const char     *label);
+ 
+ ADW_AVAILABLE_IN_1_5
+ void adw_alert_dialog_add_responses (AdwAlertDialog *self,
+                                      const char     *first_id,
+                                      ...) G_GNUC_NULL_TERMINATED;
+ 
+ ADW_AVAILABLE_IN_1_5
+ void adw_alert_dialog_remove_response (AdwAlertDialog *self,
+                                        const char     *id);
+ 
+ ADW_AVAILABLE_IN_1_5
+ const char *adw_alert_dialog_get_response_label (AdwAlertDialog *self,
+                                                  const char     *response);
+ ADW_AVAILABLE_IN_1_5
+ void        adw_alert_dialog_set_response_label (AdwAlertDialog *self,
+                                                  const char     *response,
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-animation-target.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-animation-target.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-animation-target.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-animation-target.h	2026-09-22 17:15:17.000000000 +0200
+@@ -4,40 +4,47 @@
+  * SPDX-License-Identifier: LGPL-2.1-or-later
+  */
+ 
+ #pragma once
+ 
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
+ 
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_ANIMATION_TARGET (adw_animation_target_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ GDK_DECLARE_INTERNAL_TYPE (AdwAnimationTarget, adw_animation_target, ADW, ANIMATION_TARGET, GObject)
+ 
++#define ADW_TYPE_NONE_ANIMATION_TARGET (adw_none_animation_target_get_type())
++
++ADW_AVAILABLE_IN_1_9
++GDK_DECLARE_INTERNAL_TYPE (AdwNoneAnimationTarget, adw_none_animation_target, ADW, NONE_ANIMATION_TARGET, AdwAnimationTarget)
++
++ADW_AVAILABLE_IN_1_9
++AdwAnimationTarget *adw_none_animation_target_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ /**
+  * AdwAnimationTargetFunc:
+  * @value: The animation value
+  * @user_data: (nullable): The user data provided when creating the target
+  *
+  * Prototype for animation targets based on user callbacks.
+  */
+ typedef void (*AdwAnimationTargetFunc) (double   value,
+                                         gpointer user_data);
+ 
+ #define ADW_TYPE_CALLBACK_ANIMATION_TARGET (adw_callback_animation_target_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ GDK_DECLARE_INTERNAL_TYPE (AdwCallbackAnimationTarget, adw_callback_animation_target, ADW, CALLBACK_ANIMATION_TARGET, AdwAnimationTarget)
+ 
+ ADW_AVAILABLE_IN_ALL
+ AdwAnimationTarget *adw_callback_animation_target_new (AdwAnimationTargetFunc callback,
+                                                        gpointer               user_data,
+                                                        GDestroyNotify         destroy) G_GNUC_WARN_UNUSED_RESULT;
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-application-window.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-application-window.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-application-window.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-application-window.h	2026-09-22 17:15:17.000000000 +0200
+@@ -37,21 +37,27 @@
+ 
+ ADW_AVAILABLE_IN_ALL
+ void       adw_application_window_set_content (AdwApplicationWindow *self,
+                                                GtkWidget            *content);
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_application_window_get_content (AdwApplicationWindow *self);
+ 
+ ADW_AVAILABLE_IN_1_4
+ void adw_application_window_add_breakpoint (AdwApplicationWindow *self,
+                                             AdwBreakpoint        *breakpoint);
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwBreakpoint *adw_application_window_get_current_breakpoint (AdwApplicationWindow *self);
+ 
+ ADW_AVAILABLE_IN_1_5
+ GListModel *adw_application_window_get_dialogs (AdwApplicationWindow *self);
+ 
+ ADW_AVAILABLE_IN_1_5
+ AdwDialog *adw_application_window_get_visible_dialog (AdwApplicationWindow *self);
+ 
++ADW_AVAILABLE_IN_1_7
++gboolean adw_application_window_get_adaptive_preview (AdwApplicationWindow *self);
++ADW_AVAILABLE_IN_1_7
++void     adw_application_window_set_adaptive_preview (AdwApplicationWindow *self,
++                                                      gboolean              adaptive_preview);
++
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-banner.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-banner.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-banner.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-banner.h	2026-09-22 17:15:17.000000000 +0200
+@@ -1,52 +1,63 @@
+ /*
+  * Copyright (C) 2022 Jamie Murphy <hello@itsjamie.dev>
+  *
+  * SPDX-License-Identifier: LGPL-2.1-or-later
+  */
+ 
+ #pragma once
+ 
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
+ #include "adw-enums.h"
+ 
+ G_BEGIN_DECLS
+ 
++typedef enum {
++  ADW_BANNER_BUTTON_DEFAULT,
++  ADW_BANNER_BUTTON_SUGGESTED,
++} AdwBannerButtonStyle;
++
+ #define ADW_TYPE_BANNER (adw_banner_get_type())
+ 
+ ADW_AVAILABLE_IN_1_3
+ G_DECLARE_FINAL_TYPE (AdwBanner, adw_banner, ADW, BANNER, GtkWidget)
+ 
+ ADW_AVAILABLE_IN_1_3
+ GtkWidget *adw_banner_new (const char *title) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_1_3
+ const char  *adw_banner_get_title (AdwBanner *self);
+ ADW_AVAILABLE_IN_1_3
+ void         adw_banner_set_title (AdwBanner  *self,
+                                    const char *title);
+ 
+ ADW_AVAILABLE_IN_1_3
+ const char  *adw_banner_get_button_label (AdwBanner *self);
+ ADW_AVAILABLE_IN_1_3
+ void         adw_banner_set_button_label (AdwBanner  *self,
+                                           const char *label);
+ 
+ ADW_AVAILABLE_IN_1_3
+ gboolean adw_banner_get_revealed (AdwBanner *self);
+ ADW_AVAILABLE_IN_1_3
+ void     adw_banner_set_revealed (AdwBanner *self,
+                                   gboolean   revealed);
+ 
+ ADW_AVAILABLE_IN_1_3
+ gboolean adw_banner_get_use_markup (AdwBanner *self);
+ ADW_AVAILABLE_IN_1_3
+ void     adw_banner_set_use_markup (AdwBanner *self,
+                                     gboolean   use_markup);
+ 
++ADW_AVAILABLE_IN_1_7
++AdwBannerButtonStyle adw_banner_get_button_style (AdwBanner            *self);
++ADW_AVAILABLE_IN_1_7
++void                 adw_banner_set_button_style (AdwBanner            *self,
++                                                  AdwBannerButtonStyle  style);
++
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-bottom-sheet.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-button-row.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-clamp.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-clamp.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-clamp.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-clamp.h	2026-09-22 17:15:17.000000000 +0200
+@@ -27,27 +27,27 @@
+ GtkWidget *adw_clamp_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_clamp_get_child (AdwClamp  *self);
+ ADW_AVAILABLE_IN_ALL
+ void       adw_clamp_set_child (AdwClamp  *self,
+                                 GtkWidget *child);
+ 
+ ADW_AVAILABLE_IN_ALL
+ int  adw_clamp_get_maximum_size (AdwClamp *self);
+ ADW_AVAILABLE_IN_ALL
+ void adw_clamp_set_maximum_size (AdwClamp *self,
+                                  int       maximum_size);
+ 
+ ADW_AVAILABLE_IN_ALL
+ int  adw_clamp_get_tightening_threshold (AdwClamp *self);
+ ADW_AVAILABLE_IN_ALL
+ void adw_clamp_set_tightening_threshold (AdwClamp *self,
+                                          int       tightening_threshold);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_AVAILABLE_IN_1_4
+ AdwLengthUnit adw_clamp_get_unit (AdwClamp      *self);
+-ADW_AVAILABLE_IN_ALL
++ADW_AVAILABLE_IN_1_4
+ void          adw_clamp_set_unit (AdwClamp      *self,
+                                   AdwLengthUnit  unit);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-clamp-layout.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-clamp-layout.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-clamp-layout.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-clamp-layout.h	2026-09-22 17:15:17.000000000 +0200
+@@ -21,27 +21,27 @@
+ #define ADW_TYPE_CLAMP_LAYOUT (adw_clamp_layout_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ G_DECLARE_FINAL_TYPE (AdwClampLayout, adw_clamp_layout, ADW, CLAMP_LAYOUT, GtkLayoutManager)
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkLayoutManager *adw_clamp_layout_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ int  adw_clamp_layout_get_maximum_size (AdwClampLayout *self);
+ ADW_AVAILABLE_IN_ALL
+ void adw_clamp_layout_set_maximum_size (AdwClampLayout *self,
+                                         int             maximum_size);
+ 
+ ADW_AVAILABLE_IN_ALL
+ int  adw_clamp_layout_get_tightening_threshold (AdwClampLayout *self);
+ ADW_AVAILABLE_IN_ALL
+ void adw_clamp_layout_set_tightening_threshold (AdwClampLayout *self,
+                                                 int             tightening_threshold);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_AVAILABLE_IN_1_4
+ AdwLengthUnit adw_clamp_layout_get_unit (AdwClampLayout *self);
+-ADW_AVAILABLE_IN_ALL
++ADW_AVAILABLE_IN_1_4
+ void          adw_clamp_layout_set_unit (AdwClampLayout *self,
+                                          AdwLengthUnit   unit);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-clamp-scrollable.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-clamp-scrollable.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-clamp-scrollable.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-clamp-scrollable.h	2026-09-22 17:15:17.000000000 +0200
+@@ -27,27 +27,27 @@
+ GtkWidget *adw_clamp_scrollable_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_clamp_scrollable_get_child (AdwClampScrollable *self);
+ ADW_AVAILABLE_IN_ALL
+ void       adw_clamp_scrollable_set_child (AdwClampScrollable *self,
+                                            GtkWidget          *child);
+ 
+ ADW_AVAILABLE_IN_ALL
+ int  adw_clamp_scrollable_get_maximum_size (AdwClampScrollable *self);
+ ADW_AVAILABLE_IN_ALL
+ void adw_clamp_scrollable_set_maximum_size (AdwClampScrollable *self,
+                                             int                 maximum_size);
+ 
+ ADW_AVAILABLE_IN_ALL
+ int  adw_clamp_scrollable_get_tightening_threshold (AdwClampScrollable *self);
+ ADW_AVAILABLE_IN_ALL
+ void adw_clamp_scrollable_set_tightening_threshold (AdwClampScrollable *self,
+                                                     int                 tightening_threshold);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_AVAILABLE_IN_1_4
+ AdwLengthUnit adw_clamp_scrollable_get_unit (AdwClampScrollable *self);
+-ADW_AVAILABLE_IN_ALL
++ADW_AVAILABLE_IN_1_4
+ void          adw_clamp_scrollable_set_unit (AdwClampScrollable *self,
+                                              AdwLengthUnit       unit);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-combo-row.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-combo-row.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-combo-row.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-combo-row.h	2026-09-22 17:15:17.000000000 +0200
+@@ -41,45 +41,57 @@
+ GListModel *adw_combo_row_get_model (AdwComboRow *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_combo_row_set_model (AdwComboRow *self,
+                                      GListModel  *model);
+ 
+ ADW_AVAILABLE_IN_ALL
+ guint adw_combo_row_get_selected (AdwComboRow *self);
+ ADW_AVAILABLE_IN_ALL
+ void  adw_combo_row_set_selected (AdwComboRow *self,
+                                   guint        position);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gpointer adw_combo_row_get_selected_item (AdwComboRow *self);
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkListItemFactory *adw_combo_row_get_factory (AdwComboRow        *self);
+ ADW_AVAILABLE_IN_ALL
+ void                adw_combo_row_set_factory (AdwComboRow        *self,
+                                                GtkListItemFactory *factory);
+ 
++ADW_AVAILABLE_IN_1_6
++GtkListItemFactory *adw_combo_row_get_header_factory (AdwComboRow        *self);
++ADW_AVAILABLE_IN_1_6
++void                adw_combo_row_set_header_factory (AdwComboRow        *self,
++                                                      GtkListItemFactory *factory);
++
+ ADW_AVAILABLE_IN_ALL
+ GtkListItemFactory *adw_combo_row_get_list_factory (AdwComboRow        *self);
+ ADW_AVAILABLE_IN_ALL
+ void                adw_combo_row_set_list_factory (AdwComboRow        *self,
+                                                     GtkListItemFactory *factory);
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkExpression *adw_combo_row_get_expression (AdwComboRow   *self);
+ ADW_AVAILABLE_IN_ALL
+ void           adw_combo_row_set_expression (AdwComboRow   *self,
+                                              GtkExpression *expression);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_combo_row_get_use_subtitle (AdwComboRow *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_combo_row_set_use_subtitle (AdwComboRow *self,
+                                          gboolean     use_subtitle);
+ 
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_combo_row_get_enable_search (AdwComboRow *self);
+ ADW_AVAILABLE_IN_1_4
+ void     adw_combo_row_set_enable_search (AdwComboRow *self,
+                                           gboolean     enable_search);
+ 
++ADW_AVAILABLE_IN_1_6
++void                     adw_combo_row_set_search_match_mode (AdwComboRow              *self,
++                                                              GtkStringFilterMatchMode  search_match_mode);
++ADW_AVAILABLE_IN_1_6
++GtkStringFilterMatchMode adw_combo_row_get_search_match_mode (AdwComboRow              *self);
++
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-easing.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-easing.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-easing.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-easing.h	2026-09-22 17:15:17.000000000 +0200
+@@ -34,27 +34,31 @@
+   ADW_EASE_OUT_QUINT,
+   ADW_EASE_IN_OUT_QUINT,
+   ADW_EASE_IN_SINE,
+   ADW_EASE_OUT_SINE,
+   ADW_EASE_IN_OUT_SINE,
+   ADW_EASE_IN_EXPO,
+   ADW_EASE_OUT_EXPO,
+   ADW_EASE_IN_OUT_EXPO,
+   ADW_EASE_IN_CIRC,
+   ADW_EASE_OUT_CIRC,
+   ADW_EASE_IN_OUT_CIRC,
+   ADW_EASE_IN_ELASTIC,
+   ADW_EASE_OUT_ELASTIC,
+   ADW_EASE_IN_OUT_ELASTIC,
+   ADW_EASE_IN_BACK,
+   ADW_EASE_OUT_BACK,
+   ADW_EASE_IN_OUT_BACK,
+   ADW_EASE_IN_BOUNCE,
+   ADW_EASE_OUT_BOUNCE,
+   ADW_EASE_IN_OUT_BOUNCE,
++  ADW_EASE,
++  ADW_EASE_IN,
++  ADW_EASE_OUT,
++  ADW_EASE_IN_OUT
+ } AdwEasing;
+ 
+ ADW_AVAILABLE_IN_ALL
+ double adw_easing_ease (AdwEasing self,
+                         double    value);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-entry-row.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-entry-row.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-entry-row.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-entry-row.h	2026-09-22 17:15:17.000000000 +0200
+@@ -66,24 +66,32 @@
+ gboolean adw_entry_row_get_enable_emoji_completion (AdwEntryRow *self);
+ ADW_AVAILABLE_IN_1_2
+ void     adw_entry_row_set_enable_emoji_completion (AdwEntryRow *self,
+                                                     gboolean     enable_emoji_completion);
+ 
+ ADW_AVAILABLE_IN_1_2
+ PangoAttrList *adw_entry_row_get_attributes (AdwEntryRow   *self);
+ ADW_AVAILABLE_IN_1_2
+ void           adw_entry_row_set_attributes (AdwEntryRow   *self,
+                                              PangoAttrList *attributes);
+ 
+ ADW_AVAILABLE_IN_1_2
+ gboolean adw_entry_row_get_activates_default (AdwEntryRow *self);
+ ADW_AVAILABLE_IN_1_2
+ void     adw_entry_row_set_activates_default (AdwEntryRow *self,
+                                               gboolean     activates);
+ 
+ ADW_AVAILABLE_IN_1_5
+ guint adw_entry_row_get_text_length (AdwEntryRow *self);
+ 
++
++ADW_AVAILABLE_IN_1_6
++int  adw_entry_row_get_max_length (AdwEntryRow *self);
++ADW_AVAILABLE_IN_1_6
++void adw_entry_row_set_max_length (AdwEntryRow *self,
++                                   int          max_length);
++
++
+ ADW_AVAILABLE_IN_1_3
+ gboolean adw_entry_row_grab_focus_without_selecting (AdwEntryRow *self);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-enums.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-enums.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-enums.h	2024-03-31 03:39:13.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-enums.h	2026-09-22 17:15:17.000000000 +0200
+@@ -1,47 +1,58 @@
+ 
+ /* This file is generated by glib-mkenums, do not modify it. This code is licensed under the same license as the containing project. Note that it links to GLib, so must comply with the LGPL linking clauses. */
+ 
+ #pragma once
+ 
+             #include <glib-object.h>
+             #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+-
+             G_BEGIN_DECLS
+ 
++/* enumerations from "adw-accent-color.h" */
++
++ADW_AVAILABLE_IN_ALL
++GType adw_accent_color_get_type (void);
++#define ADW_TYPE_ACCENT_COLOR (adw_accent_color_get_type())
++
+ /* enumerations from "adw-alert-dialog.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_response_appearance_get_type (void);
+ #define ADW_TYPE_RESPONSE_APPEARANCE (adw_response_appearance_get_type())
+ 
+ /* enumerations from "adw-animation.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_animation_state_get_type (void);
+ #define ADW_TYPE_ANIMATION_STATE (adw_animation_state_get_type())
+ 
++/* enumerations from "adw-banner.h" */
++
++ADW_AVAILABLE_IN_ALL
++GType adw_banner_button_style_get_type (void);
++#define ADW_TYPE_BANNER_BUTTON_STYLE (adw_banner_button_style_get_type())
++
+ /* enumerations from "adw-breakpoint.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_breakpoint_condition_length_type_get_type (void);
+ #define ADW_TYPE_BREAKPOINT_CONDITION_LENGTH_TYPE (adw_breakpoint_condition_length_type_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_breakpoint_condition_ratio_type_get_type (void);
+ #define ADW_TYPE_BREAKPOINT_CONDITION_RATIO_TYPE (adw_breakpoint_condition_ratio_type_get_type())
+ 
+ /* enumerations from "adw-dialog.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_dialog_presentation_mode_get_type (void);
+ #define ADW_TYPE_DIALOG_PRESENTATION_MODE (adw_dialog_presentation_mode_get_type())
+ 
+ /* enumerations from "adw-easing.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_easing_get_type (void);
+@@ -52,78 +63,104 @@
+ ADW_AVAILABLE_IN_ALL
+ GType adw_flap_fold_policy_get_type (void);
+ #define ADW_TYPE_FLAP_FOLD_POLICY (adw_flap_fold_policy_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_flap_transition_type_get_type (void);
+ #define ADW_TYPE_FLAP_TRANSITION_TYPE (adw_flap_transition_type_get_type())
+ 
+ /* enumerations from "adw-fold-threshold-policy.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_fold_threshold_policy_get_type (void);
+ #define ADW_TYPE_FOLD_THRESHOLD_POLICY (adw_fold_threshold_policy_get_type())
+ 
+ /* enumerations from "adw-header-bar.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_centering_policy_get_type (void);
+ #define ADW_TYPE_CENTERING_POLICY (adw_centering_policy_get_type())
+ 
++/* enumerations from "adw-inline-view-switcher.h" */
++
++ADW_AVAILABLE_IN_ALL
++GType adw_inline_view_switcher_display_mode_get_type (void);
++#define ADW_TYPE_INLINE_VIEW_SWITCHER_DISPLAY_MODE (adw_inline_view_switcher_display_mode_get_type())
++
+ /* enumerations from "adw-leaflet.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_leaflet_transition_type_get_type (void);
+ #define ADW_TYPE_LEAFLET_TRANSITION_TYPE (adw_leaflet_transition_type_get_type())
+ 
+ /* enumerations from "adw-length-unit.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_length_unit_get_type (void);
+ #define ADW_TYPE_LENGTH_UNIT (adw_length_unit_get_type())
+ 
+ /* enumerations from "adw-navigation-direction.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_navigation_direction_get_type (void);
+ #define ADW_TYPE_NAVIGATION_DIRECTION (adw_navigation_direction_get_type())
+ 
++/* enumerations from "adw-sidebar.h" */
++
++ADW_AVAILABLE_IN_ALL
++GType adw_sidebar_mode_get_type (void);
++#define ADW_TYPE_SIDEBAR_MODE (adw_sidebar_mode_get_type())
++
+ /* enumerations from "adw-squeezer.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_squeezer_transition_type_get_type (void);
+ #define ADW_TYPE_SQUEEZER_TRANSITION_TYPE (adw_squeezer_transition_type_get_type())
+ 
+ /* enumerations from "adw-style-manager.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_color_scheme_get_type (void);
+ #define ADW_TYPE_COLOR_SCHEME (adw_color_scheme_get_type())
+ 
+ /* enumerations from "adw-tab-view.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_tab_view_shortcuts_get_type (void);
+ #define ADW_TYPE_TAB_VIEW_SHORTCUTS (adw_tab_view_shortcuts_get_type())
+ 
+ /* enumerations from "adw-toast.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_toast_priority_get_type (void);
+ #define ADW_TYPE_TOAST_PRIORITY (adw_toast_priority_get_type())
+ 
+ /* enumerations from "adw-toolbar-view.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_toolbar_style_get_type (void);
+ #define ADW_TYPE_TOOLBAR_STYLE (adw_toolbar_style_get_type())
+ 
+ /* enumerations from "adw-view-switcher.h" */
+ 
+ ADW_AVAILABLE_IN_ALL
+ GType adw_view_switcher_policy_get_type (void);
+ #define ADW_TYPE_VIEW_SWITCHER_POLICY (adw_view_switcher_policy_get_type())
+ 
++/* enumerations from "adw-wrap-layout.h" */
++
++ADW_AVAILABLE_IN_ALL
++GType adw_justify_mode_get_type (void);
++#define ADW_TYPE_JUSTIFY_MODE (adw_justify_mode_get_type())
++
++ADW_AVAILABLE_IN_ALL
++GType adw_pack_direction_get_type (void);
++#define ADW_TYPE_PACK_DIRECTION (adw_pack_direction_get_type())
++
++ADW_AVAILABLE_IN_ALL
++GType adw_wrap_policy_get_type (void);
++#define ADW_TYPE_WRAP_POLICY (adw_wrap_policy_get_type())
++
+ G_END_DECLS
+ 
+ /* Generated data ends here */
+ 
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-expander-row.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-expander-row.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-expander-row.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-expander-row.h	2026-09-22 17:15:17.000000000 +0200
+@@ -68,32 +68,32 @@
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_expander_row_get_expanded (AdwExpanderRow *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_expander_row_set_expanded (AdwExpanderRow *self,
+                                         gboolean        expanded);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_expander_row_get_enable_expansion (AdwExpanderRow *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_expander_row_set_enable_expansion (AdwExpanderRow *self,
+                                                 gboolean        enable_expansion);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_expander_row_get_show_enable_switch (AdwExpanderRow *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_expander_row_set_show_enable_switch (AdwExpanderRow *self,
+                                                   gboolean        show_enable_switch);
+ 
+ ADW_AVAILABLE_IN_1_3
+-gboolean adw_expander_row_get_title_lines (AdwExpanderRow *self);
++int  adw_expander_row_get_title_lines (AdwExpanderRow *self);
+ ADW_AVAILABLE_IN_1_3
+ void     adw_expander_row_set_title_lines (AdwExpanderRow *self,
+                                            int             title_lines);
+ 
+ ADW_AVAILABLE_IN_1_3
+-gboolean adw_expander_row_get_subtitle_lines (AdwExpanderRow *self);
++int  adw_expander_row_get_subtitle_lines (AdwExpanderRow *self);
+ ADW_AVAILABLE_IN_1_3
+ void     adw_expander_row_set_subtitle_lines (AdwExpanderRow *self,
+                                               int             subtitle_lines);
+ 
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-inline-view-switcher.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-layout.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-layout-slot.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-message-dialog.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-message-dialog.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-message-dialog.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-message-dialog.h	2026-09-22 17:15:17.000000000 +0200
+@@ -5,158 +5,158 @@
+  *
+  * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
+  */
+ 
+ #pragma once
+ 
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
+ 
+ #include "adw-alert-dialog.h"
+ 
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_MESSAGE_DIALOG (adw_message_dialog_get_type())
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(AdwAlertDialog)
+ G_DECLARE_DERIVABLE_TYPE (AdwMessageDialog, adw_message_dialog, ADW, MESSAGE_DIALOG, GtkWindow)
+ 
+ struct _AdwMessageDialogClass
+ {
+   GtkWindowClass parent_class;
+ 
+   void (* response) (AdwMessageDialog *self,
+                      const char       *response);
+ 
+   /*< private >*/
+   gpointer padding[4];
+ };
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_new)
+ GtkWidget *adw_message_dialog_new (GtkWindow  *parent,
+                                    const char *heading,
+                                    const char *body);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_heading)
+ const char *adw_message_dialog_get_heading (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_heading)
+ void        adw_message_dialog_set_heading (AdwMessageDialog *self,
+                                             const char       *heading);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_heading_use_markup)
+ gboolean adw_message_dialog_get_heading_use_markup (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_heading_use_markup)
+ void     adw_message_dialog_set_heading_use_markup (AdwMessageDialog *self,
+                                                     gboolean          use_markup);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_format_heading)
+ void adw_message_dialog_format_heading (AdwMessageDialog *self,
+                                         const char       *format,
+                                         ...) G_GNUC_PRINTF (2, 3);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_format_heading_markup)
+ void adw_message_dialog_format_heading_markup (AdwMessageDialog *self,
+                                                const char       *format,
+                                                ...) G_GNUC_PRINTF (2, 3);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_body)
+ const char *adw_message_dialog_get_body (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_body)
+ void        adw_message_dialog_set_body (AdwMessageDialog *self,
+                                          const char       *body);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_body_use_markup)
+ gboolean adw_message_dialog_get_body_use_markup (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_body_use_markup)
+ void     adw_message_dialog_set_body_use_markup (AdwMessageDialog *self,
+                                                  gboolean          use_markup);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_format_body)
+ void adw_message_dialog_format_body (AdwMessageDialog *self,
+                                      const char       *format,
+                                      ...) G_GNUC_PRINTF (2, 3);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_format_body_markup)
+ void adw_message_dialog_format_body_markup (AdwMessageDialog *self,
+                                             const char       *format,
+                                             ...) G_GNUC_PRINTF (2, 3);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_extra_child)
+ GtkWidget *adw_message_dialog_get_extra_child (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_extra_child)
+ void       adw_message_dialog_set_extra_child (AdwMessageDialog *self,
+                                                GtkWidget        *child);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_add_response)
+ void adw_message_dialog_add_response (AdwMessageDialog *self,
+                                       const char       *id,
+                                       const char       *label);
+ 
+-ADW_AVAILABLE_IN_1_5
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_remove_response)
+ void adw_message_dialog_remove_response (AdwMessageDialog *self,
+                                          const char       *id);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_add_responses)
+ void adw_message_dialog_add_responses (AdwMessageDialog *self,
+                                        const char       *first_id,
+                                        ...) G_GNUC_NULL_TERMINATED;
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_response_label)
+ const char *adw_message_dialog_get_response_label (AdwMessageDialog *self,
+                                                    const char       *response);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_response_label)
+ void        adw_message_dialog_set_response_label (AdwMessageDialog *self,
+                                                    const char       *response,
+                                                    const char       *label);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_response_appearance)
+ AdwResponseAppearance adw_message_dialog_get_response_appearance (AdwMessageDialog      *self,
+                                                                   const char            *response);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_response_appearance)
+ void                  adw_message_dialog_set_response_appearance (AdwMessageDialog      *self,
+                                                                   const char            *response,
+                                                                   AdwResponseAppearance  appearance);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_response_enabled)
+ gboolean adw_message_dialog_get_response_enabled (AdwMessageDialog *self,
+                                                   const char       *response);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_response_enabled)
+ void     adw_message_dialog_set_response_enabled (AdwMessageDialog *self,
+                                                   const char       *response,
+                                                   gboolean          enabled);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_default_response)
+ const char *adw_message_dialog_get_default_response (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_default_response)
+ void        adw_message_dialog_set_default_response (AdwMessageDialog *self,
+                                                      const char       *response);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_get_close_response)
+ const char *adw_message_dialog_get_close_response (AdwMessageDialog *self);
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_set_close_response)
+ void        adw_message_dialog_set_close_response (AdwMessageDialog *self,
+                                                    const char       *response);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6
+ void adw_message_dialog_response (AdwMessageDialog *self,
+                                   const char       *response);
+ 
+-ADW_AVAILABLE_IN_1_2
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_has_response)
+ gboolean adw_message_dialog_has_response (AdwMessageDialog *self,
+                                           const char       *response);
+ 
+-ADW_AVAILABLE_IN_1_3
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_choose)
+ void        adw_message_dialog_choose        (AdwMessageDialog    *self,
+                                               GCancellable        *cancellable,
+                                               GAsyncReadyCallback  callback,
+                                               gpointer             user_data);
+ 
+-ADW_AVAILABLE_IN_1_3
++ADW_DEPRECATED_IN_1_6_FOR(adw_alert_dialog_choose_finish)
+ const char *adw_message_dialog_choose_finish (AdwMessageDialog    *self,
+                                               GAsyncResult        *result);
+ 
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-multi-layout-view.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-navigation-split-view.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-navigation-split-view.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-navigation-split-view.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-navigation-split-view.h	2026-09-22 17:15:17.000000000 +0200
+@@ -24,40 +24,46 @@
+ #define ADW_TYPE_NAVIGATION_SPLIT_VIEW (adw_navigation_split_view_get_type())
+ 
+ ADW_AVAILABLE_IN_1_4
+ G_DECLARE_FINAL_TYPE (AdwNavigationSplitView, adw_navigation_split_view, ADW, NAVIGATION_SPLIT_VIEW, GtkWidget)
+ 
+ ADW_AVAILABLE_IN_1_4
+ GtkWidget *adw_navigation_split_view_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwNavigationPage *adw_navigation_split_view_get_sidebar (AdwNavigationSplitView *self);
+ ADW_AVAILABLE_IN_1_4
+ void               adw_navigation_split_view_set_sidebar (AdwNavigationSplitView *self,
+                                                           AdwNavigationPage      *sidebar);
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwNavigationPage *adw_navigation_split_view_get_content (AdwNavigationSplitView *self);
+ ADW_AVAILABLE_IN_1_4
+ void               adw_navigation_split_view_set_content (AdwNavigationSplitView *self,
+                                                           AdwNavigationPage      *content);
+ 
++ADW_AVAILABLE_IN_1_7
++GtkPackType adw_navigation_split_view_get_sidebar_position (AdwNavigationSplitView *self);
++ADW_AVAILABLE_IN_1_7
++void        adw_navigation_split_view_set_sidebar_position (AdwNavigationSplitView *self,
++                                                            GtkPackType             position);
++
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_navigation_split_view_get_collapsed (AdwNavigationSplitView *self);
+ ADW_AVAILABLE_IN_1_4
+ void     adw_navigation_split_view_set_collapsed (AdwNavigationSplitView *self,
+                                                   gboolean                collapsed);
+ 
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_navigation_split_view_get_show_content (AdwNavigationSplitView *self);
+ ADW_AVAILABLE_IN_1_4
+ void     adw_navigation_split_view_set_show_content (AdwNavigationSplitView *self,
+                                                      gboolean                show_content);
+ 
+ ADW_AVAILABLE_IN_1_4
+ double adw_navigation_split_view_get_min_sidebar_width (AdwNavigationSplitView *self);
+ ADW_AVAILABLE_IN_1_4
+ void   adw_navigation_split_view_set_min_sidebar_width (AdwNavigationSplitView *self,
+                                                         double                  width);
+ 
+ ADW_AVAILABLE_IN_1_4
+ double adw_navigation_split_view_get_max_sidebar_width (AdwNavigationSplitView *self);
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-navigation-view.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-navigation-view.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-navigation-view.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-navigation-view.h	2026-09-22 17:15:17.000000000 +0200
+@@ -142,41 +142,55 @@
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_navigation_view_pop_to_page (AdwNavigationView *self,
+                                           AdwNavigationPage *page);
+ 
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_navigation_view_pop_to_tag (AdwNavigationView *self,
+                                          const char        *tag);
+ 
+ ADW_AVAILABLE_IN_1_4
+ void adw_navigation_view_replace (AdwNavigationView  *self,
+                                   AdwNavigationPage **pages,
+                                   int                 n_pages);
+ 
+ ADW_AVAILABLE_IN_1_4
+ void adw_navigation_view_replace_with_tags (AdwNavigationView  *self,
+                                             const char * const *tags,
+                                             int                 n_tags);
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwNavigationPage *adw_navigation_view_get_visible_page (AdwNavigationView *self);
++ADW_AVAILABLE_IN_1_7
++const char        *adw_navigation_view_get_visible_page_tag (AdwNavigationView *self);
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwNavigationPage *adw_navigation_view_get_previous_page (AdwNavigationView *self,
+                                                           AdwNavigationPage *page);
+ 
++ADW_AVAILABLE_IN_1_7
++gboolean adw_navigation_view_get_hhomogeneous (AdwNavigationView *self);
++ADW_AVAILABLE_IN_1_7
++void     adw_navigation_view_set_hhomogeneous (AdwNavigationView *self,
++                                               gboolean           hhomogeneous);
++
++ADW_AVAILABLE_IN_1_7
++gboolean adw_navigation_view_get_vhomogeneous (AdwNavigationView *self);
++ADW_AVAILABLE_IN_1_7
++void     adw_navigation_view_set_vhomogeneous (AdwNavigationView *self,
++                                               gboolean           vhomogeneous);
++
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_navigation_view_get_animate_transitions (AdwNavigationView *self);
+ ADW_AVAILABLE_IN_1_4
+ void     adw_navigation_view_set_animate_transitions (AdwNavigationView *self,
+                                                       gboolean           animate_transitions);
+ 
+ ADW_AVAILABLE_IN_1_4
+ gboolean adw_navigation_view_get_pop_on_escape (AdwNavigationView *self);
+ ADW_AVAILABLE_IN_1_4
+ void     adw_navigation_view_set_pop_on_escape (AdwNavigationView *self,
+                                                 gboolean           pop_on_escape);
+ 
+ ADW_AVAILABLE_IN_1_4
+ GListModel *adw_navigation_view_get_navigation_stack (AdwNavigationView *self);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-preferences-group.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-preferences-group.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-preferences-group.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-preferences-group.h	2026-09-22 17:15:17.000000000 +0200
+@@ -26,39 +26,56 @@
+  * @parent_class: The parent class
+  */
+ struct _AdwPreferencesGroupClass
+ {
+   GtkWidgetClass parent_class;
+ 
+   /*< private >*/
+   gpointer padding[4];
+ };
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_preferences_group_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ void adw_preferences_group_add    (AdwPreferencesGroup *self,
+                                    GtkWidget           *child);
+ ADW_AVAILABLE_IN_ALL
+ void adw_preferences_group_remove (AdwPreferencesGroup *self,
+                                    GtkWidget           *child);
+ 
++ADW_AVAILABLE_IN_1_8
++GtkWidget *adw_preferences_group_get_row (AdwPreferencesGroup *self,
++                                          guint                index);
++
+ ADW_AVAILABLE_IN_ALL
+ const char *adw_preferences_group_get_title (AdwPreferencesGroup *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_preferences_group_set_title (AdwPreferencesGroup *self,
+                                              const char          *title);
+ 
+ ADW_AVAILABLE_IN_ALL
+ const char *adw_preferences_group_get_description (AdwPreferencesGroup *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_preferences_group_set_description (AdwPreferencesGroup *self,
+                                                    const char          *description);
+ 
+ ADW_AVAILABLE_IN_1_1
+ GtkWidget *adw_preferences_group_get_header_suffix (AdwPreferencesGroup *self);
+ ADW_AVAILABLE_IN_1_1
+ void       adw_preferences_group_set_header_suffix (AdwPreferencesGroup *self,
+                                                     GtkWidget           *suffix);
+ 
++ADW_AVAILABLE_IN_1_6
++gboolean adw_preferences_group_get_separate_rows (AdwPreferencesGroup *self);
++ADW_AVAILABLE_IN_1_6
++void     adw_preferences_group_set_separate_rows (AdwPreferencesGroup *self,
++                                                  gboolean             separate_rows);
++
++ADW_AVAILABLE_IN_1_8
++void adw_preferences_group_bind_model (AdwPreferencesGroup        *self,
++                                       GListModel                 *model,
++                                       GtkListBoxCreateWidgetFunc  create_row_func,
++                                       gpointer                    user_data,
++                                       GDestroyNotify              user_data_free_func);
++
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-preferences-page.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-preferences-page.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-preferences-page.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-preferences-page.h	2026-09-22 17:15:17.000000000 +0200
+@@ -1,80 +1,101 @@
+ /*
+  * Copyright (C) 2019 Purism SPC
+  *
+  * SPDX-License-Identifier: LGPL-2.1-or-later
+  */
+ 
+ #pragma once
+ 
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
++#include "adw-banner.h"
+ #include "adw-preferences-group.h"
+ 
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_PREFERENCES_PAGE (adw_preferences_page_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ G_DECLARE_DERIVABLE_TYPE (AdwPreferencesPage, adw_preferences_page, ADW, PREFERENCES_PAGE, GtkWidget)
+ 
+ /**
+  * AdwPreferencesPageClass
+  * @parent_class: The parent class
+  */
+ struct _AdwPreferencesPageClass
+ {
+   GtkWidgetClass parent_class;
+ 
+   /*< private >*/
+   gpointer padding[4];
+ };
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_preferences_page_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ void adw_preferences_page_add    (AdwPreferencesPage  *self,
+                                   AdwPreferencesGroup *group);
+ ADW_AVAILABLE_IN_ALL
+ void adw_preferences_page_remove (AdwPreferencesPage  *self,
+                                   AdwPreferencesGroup *group);
+ 
++ADW_AVAILABLE_IN_1_8
++void adw_preferences_page_insert (AdwPreferencesPage  *self,
++                                  AdwPreferencesGroup *group,
++                                  int                  index);
++
++ADW_AVAILABLE_IN_1_8
++AdwPreferencesGroup *adw_preferences_page_get_group (AdwPreferencesPage *self,
++                                                     guint               index);
++
+ ADW_AVAILABLE_IN_ALL
+ const char *adw_preferences_page_get_icon_name (AdwPreferencesPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_preferences_page_set_icon_name (AdwPreferencesPage *self,
+                                                 const char         *icon_name);
+ 
+ ADW_AVAILABLE_IN_ALL
+ const char *adw_preferences_page_get_title (AdwPreferencesPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_preferences_page_set_title (AdwPreferencesPage *self,
+                                             const char         *title);
+ 
+ ADW_AVAILABLE_IN_1_4
+ const char *adw_preferences_page_get_description (AdwPreferencesPage *self);
+ ADW_AVAILABLE_IN_1_4
+ void        adw_preferences_page_set_description (AdwPreferencesPage *self,
+                                                   const char         *description);
+ 
+ ADW_AVAILABLE_IN_ALL
+ const char *adw_preferences_page_get_name (AdwPreferencesPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_preferences_page_set_name (AdwPreferencesPage *self,
+                                            const char         *name);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_preferences_page_get_use_underline (AdwPreferencesPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_preferences_page_set_use_underline (AdwPreferencesPage *self,
+                                                  gboolean            use_underline);
++ADW_AVAILABLE_IN_1_6
++gboolean adw_preferences_page_get_description_centered (AdwPreferencesPage *self);
++ADW_AVAILABLE_IN_1_6
++void     adw_preferences_page_set_description_centered (AdwPreferencesPage *self,
++                                                        gboolean            centered);
++
++ADW_AVAILABLE_IN_1_7
++AdwBanner *adw_preferences_page_get_banner (AdwPreferencesPage *self);
++ADW_AVAILABLE_IN_1_7
++void       adw_preferences_page_set_banner (AdwPreferencesPage *self,
++                                            AdwBanner          *banner);
+ 
+ ADW_AVAILABLE_IN_1_3
+ void adw_preferences_page_scroll_to_top (AdwPreferencesPage *self);
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-preferences-window.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-preferences-window.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-preferences-window.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-preferences-window.h	2026-09-22 17:15:17.000000000 +0200
+@@ -5,86 +5,86 @@
+  */
+ 
+ #pragma once
+ 
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
+ #include "adw-navigation-view.h"
+ #include "adw-preferences-page.h"
+ #include "adw-toast.h"
+ #include "adw-window.h"
+ 
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_PREFERENCES_WINDOW (adw_preferences_window_get_type())
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(AdwPreferencesDialog)
+ G_DECLARE_DERIVABLE_TYPE (AdwPreferencesWindow, adw_preferences_window, ADW, PREFERENCES_WINDOW, AdwWindow)
+ 
+ /**
+  * AdwPreferencesWindowClass
+  * @parent_class: The parent class
+  */
+ struct _AdwPreferencesWindowClass
+ {
+   AdwWindowClass parent_class;
+ 
+   /*< private >*/
+   gpointer padding[4];
+ };
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_new)
+ GtkWidget *adw_preferences_window_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_add)
+ void adw_preferences_window_add    (AdwPreferencesWindow *self,
+                                     AdwPreferencesPage   *page);
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_remove)
+ void adw_preferences_window_remove (AdwPreferencesWindow *self,
+                                     AdwPreferencesPage   *page);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_get_visible_page)
+ AdwPreferencesPage *adw_preferences_window_get_visible_page (AdwPreferencesWindow *self);
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_set_visible_page)
+ void                adw_preferences_window_set_visible_page (AdwPreferencesWindow *self,
+                                                              AdwPreferencesPage   *page);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_get_visible_page_name)
+ const char *adw_preferences_window_get_visible_page_name (AdwPreferencesWindow *self);
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_set_visible_page_name)
+ void        adw_preferences_window_set_visible_page_name (AdwPreferencesWindow *self,
+                                                           const char           *name);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_get_search_enabled)
+ gboolean adw_preferences_window_get_search_enabled (AdwPreferencesWindow *self);
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_set_search_enabled)
+ void     adw_preferences_window_set_search_enabled (AdwPreferencesWindow *self,
+                                                     gboolean              search_enabled);
+ 
+ ADW_DEPRECATED_IN_1_4_FOR (adw_navigation_page_get_can_pop)
+ gboolean adw_preferences_window_get_can_navigate_back (AdwPreferencesWindow *self);
+ ADW_DEPRECATED_IN_1_4_FOR (adw_navigation_page_set_can_pop)
+ void     adw_preferences_window_set_can_navigate_back (AdwPreferencesWindow *self,
+                                                        gboolean              can_navigate_back);
+ 
+ ADW_DEPRECATED_IN_1_4_FOR (adw_preferences_window_push_subpage)
+ void adw_preferences_window_present_subpage (AdwPreferencesWindow *self,
+                                              GtkWidget            *subpage);
+ ADW_DEPRECATED_IN_1_4_FOR (adw_preferences_window_pop_subpage)
+ void adw_preferences_window_close_subpage   (AdwPreferencesWindow *self);
+ 
+-ADW_AVAILABLE_IN_1_4
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_push_subpage)
+ void     adw_preferences_window_push_subpage (AdwPreferencesWindow *self,
+                                               AdwNavigationPage    *page);
+-ADW_AVAILABLE_IN_1_4
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_pop_subpage)
+ gboolean adw_preferences_window_pop_subpage  (AdwPreferencesWindow *self);
+ 
+-ADW_AVAILABLE_IN_ALL
++ADW_DEPRECATED_IN_1_6_FOR(adw_preferences_dialog_add_toast)
+ void adw_preferences_window_add_toast (AdwPreferencesWindow *self,
+                                        AdwToast             *toast);
+ 
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-shortcut-label.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-shortcuts-dialog.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-shortcuts-item.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-shortcuts-section.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-sidebar.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-sidebar-item.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-sidebar-section.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-spinner.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-spinner-paintable.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-style-manager.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-style-manager.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-style-manager.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-style-manager.h	2026-09-22 17:15:17.000000000 +0200
+@@ -1,57 +1,74 @@
+ /*
+  * Copyright (C) 2021 Purism SPC
+  *
+  * SPDX-License-Identifier: LGPL-2.1-or-later
+  *
+  * Author: Alice Mikhaylenko <alice.mikhaylenko@puri.sm>
+  */
+ 
+ #pragma once
+ 
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
+ #endif
+ 
+ #include "adw-version.h"
+ 
+ #include <gtk/gtk.h>
++
++#include "adw-accent-color.h"
+ #include "adw-enums.h"
+ 
+ G_BEGIN_DECLS
+ 
+ typedef enum {
+   ADW_COLOR_SCHEME_DEFAULT,
+   ADW_COLOR_SCHEME_FORCE_LIGHT,
+   ADW_COLOR_SCHEME_PREFER_LIGHT,
+   ADW_COLOR_SCHEME_PREFER_DARK,
+   ADW_COLOR_SCHEME_FORCE_DARK,
+ } AdwColorScheme;
+ 
+ #define ADW_TYPE_STYLE_MANAGER (adw_style_manager_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ G_DECLARE_FINAL_TYPE (AdwStyleManager, adw_style_manager, ADW, STYLE_MANAGER, GObject)
+ 
+ ADW_AVAILABLE_IN_ALL
+ AdwStyleManager *adw_style_manager_get_default (void);
+ ADW_AVAILABLE_IN_ALL
+ AdwStyleManager *adw_style_manager_get_for_display (GdkDisplay *display);
+ 
+ ADW_AVAILABLE_IN_ALL
+ GdkDisplay *adw_style_manager_get_display (AdwStyleManager *self);
+ 
+ ADW_AVAILABLE_IN_ALL
+ AdwColorScheme adw_style_manager_get_color_scheme (AdwStyleManager *self);
+ ADW_AVAILABLE_IN_ALL
+ void           adw_style_manager_set_color_scheme (AdwStyleManager *self,
+                                                    AdwColorScheme   color_scheme);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_style_manager_get_system_supports_color_schemes (AdwStyleManager *self);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_style_manager_get_dark          (AdwStyleManager *self);
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_style_manager_get_high_contrast (AdwStyleManager *self);
+ 
++ADW_AVAILABLE_IN_1_6
++gboolean adw_style_manager_get_system_supports_accent_colors (AdwStyleManager *self);
++
++ADW_AVAILABLE_IN_1_6
++AdwAccentColor adw_style_manager_get_accent_color (AdwStyleManager *self);
++
++ADW_AVAILABLE_IN_1_6
++GdkRGBA *adw_style_manager_get_accent_color_rgba (AdwStyleManager *self);
++
++ADW_AVAILABLE_IN_1_7
++const char *adw_style_manager_get_document_font_name (AdwStyleManager *self);
++
++ADW_AVAILABLE_IN_1_7
++const char *adw_style_manager_get_monospace_font_name (AdwStyleManager *self);
++
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-toast-overlay.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-toast-overlay.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-toast-overlay.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-toast-overlay.h	2026-09-22 17:15:17.000000000 +0200
+@@ -18,21 +18,24 @@
+ G_BEGIN_DECLS
+ 
+ #define ADW_TYPE_TOAST_OVERLAY (adw_toast_overlay_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ G_DECLARE_FINAL_TYPE (AdwToastOverlay, adw_toast_overlay, ADW, TOAST_OVERLAY, GtkWidget)
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_toast_overlay_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_toast_overlay_get_child (AdwToastOverlay *self);
+ ADW_AVAILABLE_IN_ALL
+ void       adw_toast_overlay_set_child (AdwToastOverlay *self,
+                                         GtkWidget       *child);
+ 
+ ADW_AVAILABLE_IN_ALL
+ void adw_toast_overlay_add_toast (AdwToastOverlay *self,
+                                   AdwToast        *toast);
+ 
++ADW_AVAILABLE_IN_1_7
++void adw_toast_overlay_dismiss_all (AdwToastOverlay *self);
++
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-toggle-group.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-version.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-version.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-version.h	2024-03-31 03:39:13.000000000 +0200
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-version.h	2026-09-22 17:15:17.000000000 +0200
+@@ -9,63 +9,63 @@
+ #if !defined(_ADWAITA_INSIDE) && !defined(ADWAITA_COMPILATION)
+ #error "Only <adwaita.h> can be included directly."
  #endif
  
  #include <glib.h>
  
- #include "gtksourceversion.h"
- 
  G_BEGIN_DECLS
  
- /* This header exists to avoid cycles in header inclusions, when header A needs
-  * the type B and header B needs the type A. For an alternative way to solve
-  * this problem (in C11), see:
-  * https://bugzilla.gnome.org/show_bug.cgi?id=679424#c20
+ /**
+  * ADW_MAJOR_VERSION:
+  *
+  * Adwaita major version component (e.g. 1 if the version is 1.2.3).
   */
+ #define ADW_MAJOR_VERSION              (1)
  
-+typedef struct _GtkSourceAnnotation                GtkSourceAnnotation;
-+typedef struct _GtkSourceAnnotations               GtkSourceAnnotations;
-+typedef struct _GtkSourceAnnotationProvider        GtkSourceAnnotationProvider;
- typedef struct _GtkSourceBuffer                    GtkSourceBuffer;
- typedef struct _GtkSourceCompletion                GtkSourceCompletion;
- typedef struct _GtkSourceCompletionCell            GtkSourceCompletionCell;
- typedef struct _GtkSourceCompletionContext         GtkSourceCompletionContext;
- typedef struct _GtkSourceCompletionProposal        GtkSourceCompletionProposal;
- typedef struct _GtkSourceCompletionProvider        GtkSourceCompletionProvider;
- typedef struct _GtkSourceEncoding                  GtkSourceEncoding;
- typedef struct _GtkSourceFile                      GtkSourceFile;
- typedef struct _GtkSourceFileLoader                GtkSourceFileLoader;
- typedef struct _GtkSourceFileSaver                 GtkSourceFileSaver;
- typedef struct _GtkSourceGutter                    GtkSourceGutter;
- typedef struct _GtkSourceGutterLines               GtkSourceGutterLines;
- typedef struct _GtkSourceGutterRenderer            GtkSourceGutterRenderer;
- typedef struct _GtkSourceGutterRendererPixbuf      GtkSourceGutterRendererPixbuf;
- typedef struct _GtkSourceGutterRendererText        GtkSourceGutterRendererText;
- typedef struct _GtkSourceHover                     GtkSourceHover;
- typedef struct _GtkSourceHoverContext              GtkSourceHoverContext;
- typedef struct _GtkSourceHoverDisplay              GtkSourceHoverDisplay;
- typedef struct _GtkSourceHoverProvider             GtkSourceHoverProvider;
- typedef struct _GtkSourceVimIMContext              GtkSourceVimIMContext;
-
+ /**
+  * ADW_MINOR_VERSION:
+  *
+  * Adwaita minor version component (e.g. 2 if the version is 1.2.3).
+  */
+-#define ADW_MINOR_VERSION              (5)
++#define ADW_MINOR_VERSION              (9)
  
-
+ /**
+  * ADW_MICRO_VERSION:
+  *
+  * Adwaita micro version component (e.g. 3 if the version is 1.2.3).
+  */
+-#define ADW_MICRO_VERSION              (0)
++#define ADW_MICRO_VERSION              (1)
+ 
+ /**
+  * ADW_VERSION:
+  *
+  * Adwaita version (e.g. 1.2.3).
+  */
+-#define ADW_VERSION                    (1.5.0)
++#define ADW_VERSION                    (1.9.1)
+ 
+ /**
+  * ADW_VERSION_S:
+  *
+  * Adwaita version, encoded as a string, useful for printing and
+  * concatenation.
+  */
+-#define ADW_VERSION_S                  "1.5.0"
++#define ADW_VERSION_S                  "1.9.1"
+ 
+ #define ADW_ENCODE_VERSION(major,minor,micro) \
+         ((major) << 24 | (minor) << 16 | (micro) << 8)
+ 
+ /**
+  * ADW_VERSION_HEX:
+  *
+  * Adwaita version, encoded as an hexadecimal number, useful for
+  * integer comparisons.
+  */
+ #define ADW_VERSION_HEX \
+         (ADW_ENCODE_VERSION (ADW_MAJOR_VERSION, ADW_MINOR_VERSION, ADW_MICRO_VERSION))
+ 
+ /**
+  * ADW_CHECK_VERSION:
+  * @major: required major version
+  * @minor: required minor version
+  * @micro: required micro version
+  *
+  * Compile-time version checking. Evaluates to `TRUE` if the version
+@@ -110,62 +110,102 @@
+ /**
+  * ADW_VERSION_1_4:
+  *
+  * A macro that evaluates to the 1.4 version of Adwaita, in a format
+  * that can be used by the C pre-processor.
+  *
+  * Since: 1.4
+  */
+ #define ADW_VERSION_1_4 (ADW_ENCODE_VERSION (1, 4, 0))
+ 
+ /**
+  * ADW_VERSION_1_5:
+  *
+  * A macro that evaluates to the 1.5 version of Adwaita, in a format
+  * that can be used by the C pre-processor.
+  *
+  * Since: 1.5
+  */
+ #define ADW_VERSION_1_5 (ADW_ENCODE_VERSION (1, 5, 0))
+ 
++/**
++ * ADW_VERSION_1_6:
++ *
++ * A macro that evaluates to the 1.6 version of Adwaita, in a format
++ * that can be used by the C pre-processor.
++ *
++ * Since: 1.6
++ */
++#define ADW_VERSION_1_6 (ADW_ENCODE_VERSION (1, 6, 0))
++
++/**
++ * ADW_VERSION_1_7:
++ *
++ * A macro that evaluates to the 1.7 version of Adwaita, in a format
++ * that can be used by the C pre-processor.
++ *
++ * Since: 1.7
++ */
++#define ADW_VERSION_1_7 (ADW_ENCODE_VERSION (1, 7, 0))
++
++/**
++ * ADW_VERSION_1_8:
++ *
++ * A macro that evaluates to the 1.8 version of Adwaita, in a format
++ * that can be used by the C pre-processor.
++ *
++ * Since: 1.8
++ */
++#define ADW_VERSION_1_8 (ADW_ENCODE_VERSION (1, 8, 0))
++
++/**
++ * ADW_VERSION_1_9:
++ *
++ * A macro that evaluates to the 1.9 version of Adwaita, in a format
++ * that can be used by the C pre-processor.
++ *
++ * Since: 1.9
++ */
++#define ADW_VERSION_1_9 (ADW_ENCODE_VERSION (1, 9, 0))
++
+ #ifndef _ADW_EXTERN
+ #define _ADW_EXTERN extern
+ #endif
+ 
+ #if defined(ADW_DISABLE_DEPRECATION_WARNINGS) || defined(ADWAITA_COMPILATION)
+ #  define _ADW_DEPRECATED             _ADW_EXTERN
+ #  define _ADW_DEPRECATED_FOR(f)      _ADW_EXTERN
+ #  define _ADW_DEPRECATED_TYPE
+ #  define _ADW_DEPRECATED_TYPE_FOR(f)
+ #else
+ #  define _ADW_DEPRECATED             G_DEPRECATED        _ADW_EXTERN
+ #  define _ADW_DEPRECATED_FOR(f)      G_DEPRECATED_FOR(f) _ADW_EXTERN
+ #  define _ADW_DEPRECATED_TYPE        G_DEPRECATED
+ #  define _ADW_DEPRECATED_TYPE_FOR(f) G_DEPRECATED_FOR(f)
+ #endif
+ 
+ #ifndef ADW_VERSION_MAX_ALLOWED
+-# define ADW_VERSION_MAX_ALLOWED ADW_VERSION_1_5
++# define ADW_VERSION_MAX_ALLOWED ADW_VERSION_1_9
+ #endif
+ 
+ #ifndef ADW_VERSION_MIN_REQUIRED
+-# define ADW_VERSION_MIN_REQUIRED ADW_VERSION_1_5
++# define ADW_VERSION_MIN_REQUIRED ADW_VERSION_1_9
+ #endif
+ 
+ #if ADW_VERSION_MAX_ALLOWED < ADW_VERSION_1_1
+ # define ADW_AVAILABLE_IN_1_1 ADW_UNAVAILABLE(1, 1)
+ #else
+ # define ADW_AVAILABLE_IN_1_1 _ADW_EXTERN
+ #endif
+ 
+ #if ADW_VERSION_MIN_REQUIRED >= ADW_VERSION_1_1
+ # define ADW_DEPRECATED_IN_1_1             _ADW_DEPRECATED
+ # define ADW_DEPRECATED_IN_1_1_FOR(f)      _ADW_DEPRECATED_FOR(f)
+ # define ADW_DEPRECATED_TYPE_IN_1_1        _ADW_DEPRECATED_TYPE
+ # define ADW_DEPRECATED_TYPE_IN_1_1_FOR(f) _ADW_DEPRECATED_TYPE_FOR(f)
+ #else
+ # define ADW_DEPRECATED_IN_1_1             _ADW_EXTERN
+ # define ADW_DEPRECATED_IN_1_1_FOR(f)      _ADW_EXTERN
+ # define ADW_DEPRECATED_TYPE_IN_1_1
+ # define ADW_DEPRECATED_TYPE_IN_1_1_FOR(f)
+ #endif
+ 
+@@ -224,32 +264,104 @@
+ #endif
+ 
+ #if ADW_VERSION_MAX_ALLOWED < ADW_VERSION_1_5
+ # define ADW_AVAILABLE_IN_1_5 ADW_UNAVAILABLE(1, 5)
+ #else
+ # define ADW_AVAILABLE_IN_1_5 _ADW_EXTERN
+ #endif
+ 
+ #if ADW_VERSION_MIN_REQUIRED >= ADW_VERSION_1_5
+ # define ADW_DEPRECATED_IN_1_5             _ADW_DEPRECATED
+ # define ADW_DEPRECATED_IN_1_5_FOR(f)      _ADW_DEPRECATED_FOR(f)
+ # define ADW_DEPRECATED_TYPE_IN_1_5        _ADW_DEPRECATED_TYPE
+ # define ADW_DEPRECATED_TYPE_IN_1_5_FOR(f) _ADW_DEPRECATED_TYPE_FOR(f)
+ #else
+ # define ADW_DEPRECATED_IN_1_5             _ADW_EXTERN
+ # define ADW_DEPRECATED_IN_1_5_FOR(f)      _ADW_EXTERN
+ # define ADW_DEPRECATED_TYPE_IN_1_5
+ # define ADW_DEPRECATED_TYPE_IN_1_5_FOR(f)
+ #endif
+ 
++#if ADW_VERSION_MAX_ALLOWED < ADW_VERSION_1_6
++# define ADW_AVAILABLE_IN_1_6 ADW_UNAVAILABLE(1, 6)
++#else
++# define ADW_AVAILABLE_IN_1_6 _ADW_EXTERN
++#endif
++
++#if ADW_VERSION_MIN_REQUIRED >= ADW_VERSION_1_6
++# define ADW_DEPRECATED_IN_1_6             _ADW_DEPRECATED
++# define ADW_DEPRECATED_IN_1_6_FOR(f)      _ADW_DEPRECATED_FOR(f)
++# define ADW_DEPRECATED_TYPE_IN_1_6        _ADW_DEPRECATED_TYPE
++# define ADW_DEPRECATED_TYPE_IN_1_6_FOR(f) _ADW_DEPRECATED_TYPE_FOR(f)
++#else
++# define ADW_DEPRECATED_IN_1_6             _ADW_EXTERN
++# define ADW_DEPRECATED_IN_1_6_FOR(f)      _ADW_EXTERN
++# define ADW_DEPRECATED_TYPE_IN_1_6
++# define ADW_DEPRECATED_TYPE_IN_1_6_FOR(f)
++#endif
++
++#if ADW_VERSION_MAX_ALLOWED < ADW_VERSION_1_7
++# define ADW_AVAILABLE_IN_1_7 ADW_UNAVAILABLE(1, 7)
++#else
++# define ADW_AVAILABLE_IN_1_7 _ADW_EXTERN
++#endif
++
++#if ADW_VERSION_MIN_REQUIRED >= ADW_VERSION_1_7
++# define ADW_DEPRECATED_IN_1_7             _ADW_DEPRECATED
++# define ADW_DEPRECATED_IN_1_7_FOR(f)      _ADW_DEPRECATED_FOR(f)
++# define ADW_DEPRECATED_TYPE_IN_1_7        _ADW_DEPRECATED_TYPE
++# define ADW_DEPRECATED_TYPE_IN_1_7_FOR(f) _ADW_DEPRECATED_TYPE_FOR(f)
++#else
++# define ADW_DEPRECATED_IN_1_7             _ADW_EXTERN
++# define ADW_DEPRECATED_IN_1_7_FOR(f)      _ADW_EXTERN
++# define ADW_DEPRECATED_TYPE_IN_1_7
++# define ADW_DEPRECATED_TYPE_IN_1_7_FOR(f)
++#endif
++
++#if ADW_VERSION_MAX_ALLOWED < ADW_VERSION_1_8
++# define ADW_AVAILABLE_IN_1_8 ADW_UNAVAILABLE(1, 8)
++#else
++# define ADW_AVAILABLE_IN_1_8 _ADW_EXTERN
++#endif
++
++#if ADW_VERSION_MIN_REQUIRED >= ADW_VERSION_1_8
++# define ADW_DEPRECATED_IN_1_8             _ADW_DEPRECATED
++# define ADW_DEPRECATED_IN_1_8_FOR(f)      _ADW_DEPRECATED_FOR(f)
++# define ADW_DEPRECATED_TYPE_IN_1_8        _ADW_DEPRECATED_TYPE
++# define ADW_DEPRECATED_TYPE_IN_1_8_FOR(f) _ADW_DEPRECATED_TYPE_FOR(f)
++#else
++# define ADW_DEPRECATED_IN_1_8             _ADW_EXTERN
++# define ADW_DEPRECATED_IN_1_8_FOR(f)      _ADW_EXTERN
++# define ADW_DEPRECATED_TYPE_IN_1_8
++# define ADW_DEPRECATED_TYPE_IN_1_8_FOR(f)
++#endif
++
++#if ADW_VERSION_MAX_ALLOWED < ADW_VERSION_1_9
++# define ADW_AVAILABLE_IN_1_9 ADW_UNAVAILABLE(1, 9)
++#else
++# define ADW_AVAILABLE_IN_1_9 _ADW_EXTERN
++#endif
++
++#if ADW_VERSION_MIN_REQUIRED >= ADW_VERSION_1_9
++# define ADW_DEPRECATED_IN_1_9             _ADW_DEPRECATED
++# define ADW_DEPRECATED_IN_1_9_FOR(f)      _ADW_DEPRECATED_FOR(f)
++# define ADW_DEPRECATED_TYPE_IN_1_9        _ADW_DEPRECATED_TYPE
++# define ADW_DEPRECATED_TYPE_IN_1_9_FOR(f) _ADW_DEPRECATED_TYPE_FOR(f)
++#else
++# define ADW_DEPRECATED_IN_1_9             _ADW_EXTERN
++# define ADW_DEPRECATED_IN_1_9_FOR(f)      _ADW_EXTERN
++# define ADW_DEPRECATED_TYPE_IN_1_9
++# define ADW_DEPRECATED_TYPE_IN_1_9_FOR(f)
++#endif
++
+ #define ADW_UNAVAILABLE(major, minor) G_UNAVAILABLE(major, minor) _ADW_EXTERN
+ 
+ #define ADW_AVAILABLE_IN_ALL _ADW_EXTERN
+ 
+ ADW_AVAILABLE_IN_ALL
+ guint adw_get_major_version (void) G_GNUC_CONST;
+ ADW_AVAILABLE_IN_ALL
+ guint adw_get_minor_version (void) G_GNUC_CONST;
+ ADW_AVAILABLE_IN_ALL
+ guint adw_get_micro_version (void) G_GNUC_CONST;
+ 
+ G_END_DECLS
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-view-stack.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-view-stack.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-view-stack.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-view-stack.h	2026-09-22 17:15:17.000000000 +0200
+@@ -55,40 +55,52 @@
+                                                const char       *icon_name);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_view_stack_page_get_needs_attention (AdwViewStackPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_view_stack_page_set_needs_attention (AdwViewStackPage *self,
+                                                   gboolean          needs_attention);
+ 
+ ADW_AVAILABLE_IN_ALL
+ guint adw_view_stack_page_get_badge_number (AdwViewStackPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void  adw_view_stack_page_set_badge_number (AdwViewStackPage *self,
+                                             guint             badge_number);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_view_stack_page_get_visible (AdwViewStackPage *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_view_stack_page_set_visible (AdwViewStackPage *self,
+                                           gboolean          visible);
+ 
++ADW_AVAILABLE_IN_1_9
++gboolean adw_view_stack_page_get_starts_section (AdwViewStackPage *self);
++ADW_AVAILABLE_IN_1_9
++void     adw_view_stack_page_set_starts_section (AdwViewStackPage *self,
++                                                 gboolean          starts_section);
++
++ADW_AVAILABLE_IN_1_9
++const char *adw_view_stack_page_get_section_title (AdwViewStackPage *self);
++ADW_AVAILABLE_IN_1_9
++void        adw_view_stack_page_set_section_title (AdwViewStackPage *self,
++                                                   const char       *section_title);
++
+ #define ADW_TYPE_VIEW_STACK (adw_view_stack_get_type())
+ 
+ ADW_AVAILABLE_IN_ALL
+ G_DECLARE_FINAL_TYPE (AdwViewStack, adw_view_stack, ADW, VIEW_STACK, GtkWidget)
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_view_stack_new (void) G_GNUC_WARN_UNUSED_RESULT;
+ 
+ ADW_AVAILABLE_IN_ALL
+ AdwViewStackPage *adw_view_stack_add       (AdwViewStack *self,
+                                             GtkWidget    *child);
+ ADW_AVAILABLE_IN_ALL
+ AdwViewStackPage *adw_view_stack_add_named (AdwViewStack *self,
+                                             GtkWidget    *child,
+                                             const char   *name);
+ ADW_AVAILABLE_IN_ALL
+ AdwViewStackPage *adw_view_stack_add_titled (AdwViewStack *self,
+                                              GtkWidget    *child,
+                                              const char   *name,
+                                              const char   *title);
+@@ -118,35 +130,50 @@
+                                              GtkWidget    *child);
+ 
+ ADW_AVAILABLE_IN_ALL
+ const char *adw_view_stack_get_visible_child_name (AdwViewStack *self);
+ ADW_AVAILABLE_IN_ALL
+ void        adw_view_stack_set_visible_child_name (AdwViewStack *self,
+                                                    const char   *name);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_view_stack_get_hhomogeneous (AdwViewStack *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_view_stack_set_hhomogeneous (AdwViewStack *self,
+                                           gboolean      hhomogeneous);
+ 
+ ADW_AVAILABLE_IN_ALL
+ gboolean adw_view_stack_get_vhomogeneous (AdwViewStack *self);
+ ADW_AVAILABLE_IN_ALL
+ void     adw_view_stack_set_vhomogeneous (AdwViewStack *self,
+                                           gboolean      vhomogeneous);
+ 
++ADW_AVAILABLE_IN_1_7
++gboolean adw_view_stack_get_enable_transitions (AdwViewStack *self);
++ADW_AVAILABLE_IN_1_7
++void     adw_view_stack_set_enable_transitions (AdwViewStack *self,
++                                                gboolean      enable_transitions);
++
++ADW_AVAILABLE_IN_1_7
++guint adw_view_stack_get_transition_duration (AdwViewStack *self);
++ADW_AVAILABLE_IN_1_7
++void  adw_view_stack_set_transition_duration (AdwViewStack *self,
++                                              guint         duration);
++
++ADW_AVAILABLE_IN_1_7
++gboolean adw_view_stack_get_transition_running (AdwViewStack *self);
++
+ ADW_AVAILABLE_IN_ALL
+ GtkSelectionModel *adw_view_stack_get_pages (AdwViewStack *self);
+ 
+ #define ADW_TYPE_VIEW_STACK_PAGES (adw_view_stack_pages_get_type ())
+ 
+ ADW_AVAILABLE_IN_1_4
+ G_DECLARE_FINAL_TYPE (AdwViewStackPages, adw_view_stack_pages, ADW, VIEW_STACK_PAGES, GObject)
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwViewStackPage *adw_view_stack_pages_get_selected_page (AdwViewStackPages *self);
+ ADW_AVAILABLE_IN_1_4
+ void              adw_view_stack_pages_set_selected_page (AdwViewStackPages *self,
+                                                           AdwViewStackPage  *page);
+ 
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-view-switcher-sidebar.h.
+diff -r -w -B -U20 /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-window.h /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-window.h
+--- /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2024/adwaita-1.5.0xxx/C-include/adw-window.h	2024-03-15 16:17:36.000000000 +0100
++++ /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1/adw-window.h	2026-09-22 17:15:17.000000000 +0200
+@@ -37,21 +37,27 @@
+ 
+ ADW_AVAILABLE_IN_ALL
+ GtkWidget *adw_window_get_content (AdwWindow *self);
+ ADW_AVAILABLE_IN_ALL
+ void       adw_window_set_content (AdwWindow *self,
+                                    GtkWidget *content);
+ 
+ ADW_AVAILABLE_IN_1_4
+ void adw_window_add_breakpoint (AdwWindow     *self,
+                                 AdwBreakpoint *breakpoint);
+ 
+ ADW_AVAILABLE_IN_1_4
+ AdwBreakpoint *adw_window_get_current_breakpoint (AdwWindow *self);
+ 
+ ADW_AVAILABLE_IN_1_5
+ GListModel *adw_window_get_dialogs (AdwWindow *self);
+ 
+ ADW_AVAILABLE_IN_1_5
+ AdwDialog *adw_window_get_visible_dialog (AdwWindow *self);
+ 
++ADW_AVAILABLE_IN_1_7
++gboolean adw_window_get_adaptive_preview (AdwWindow *self);
++ADW_AVAILABLE_IN_1_7
++void     adw_window_set_adaptive_preview (AdwWindow *self,
++                                          gboolean   adaptive_preview);
++
+ G_END_DECLS
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-wrap-box.h.
+Nur in /n4800/DATEN/Programmierung/mit_GIT/Lazarus/Tutorial/GNOME/Packages_2026/adwaita-1.9.1/C-include/libadwaita-1: adw-wrap-layout.h.

@@ -82,9 +82,8 @@ end;
 
 procedure PrintAdapterInfo(adapter: TWGPUAdapter);
 var
-  info: TWGPUAdapterInfo;
+  info: TWGPUAdapterInfo = ();
 begin
-  FillChar(info, SizeOf(info), 0);
   wgpuAdapterGetInfo(adapter, @info);
   WriteLn('--- Adapter Info ---');
   WriteLn('Device:       ', info.device.data);
@@ -98,7 +97,7 @@ end;
 
 procedure RecreateDepthTexture(ctx: PWGPUContext);
 var
-  texDesc: TWGPUTextureDescriptor;
+  texDesc: TWGPUTextureDescriptor = ();
 begin
   if ctx^.depthView <> nil then begin
     wgpuTextureViewRelease(ctx^.depthView);
@@ -107,7 +106,6 @@ begin
     wgpuTextureRelease(ctx^.depthTexture);
   end;
 
-  FillChar(texDesc, SizeOf(texDesc), 0);
   texDesc.usage := WGPUTextureUsage_RenderAttachment;
   texDesc.dimension := WGPUTextureDimension_2D;
   texDesc.size.width := ctx^.config.width;
@@ -123,14 +121,12 @@ end;
 
 function InitWGPUContext(ctx: PWGPUContext; width, height: integer; title: PChar): boolean;
 var
-  adapterOpts: TWGPURequestAdapterOptions;
-  adapterCbInfo: TWGPURequestAdapterCallbackInfo;
-  deviceDesc: TWGPUDeviceDescriptor;
-  deviceCbInfo: TWGPURequestDeviceCallbackInfo;
+  adapterOpts: TWGPURequestAdapterOptions = ();
+  adapterCbInfo: TWGPURequestAdapterCallbackInfo = ();
+  deviceDesc: TWGPUDeviceDescriptor = ();
+  deviceCbInfo: TWGPURequestDeviceCallbackInfo = ();
 begin
   Result := False;
-  FillChar(ctx^, SizeOf(TWGPUContext), 0);
-
   if glfwInit() = 0 then begin
     Exit;
   end;
@@ -145,10 +141,8 @@ begin
   ctx^.instance := wgpuCreateInstance(nil);
   ctx^.surface := glfwCreateWindowWGPUSurface(ctx^.instance, ctx^.window);
 
-  FillChar(adapterOpts, SizeOf(adapterOpts), 0);
   adapterOpts.compatibleSurface := ctx^.surface;
 
-  FillChar(adapterCbInfo, SizeOf(adapterCbInfo), 0);
   adapterCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
   adapterCbInfo.callback := @on_adapter;
   adapterCbInfo.userdata1 := ctx;
@@ -159,10 +153,8 @@ begin
 
   PrintAdapterInfo(ctx^.adapter);
 
-  FillChar(deviceDesc, SizeOf(deviceDesc), 0);
   deviceDesc.uncapturedErrorCallbackInfo.callback := @on_device_error;
 
-  FillChar(deviceCbInfo, SizeOf(deviceCbInfo), 0);
   deviceCbInfo.mode := WGPUCallbackMode_AllowSpontaneous;
   deviceCbInfo.callback := @on_device;
   deviceCbInfo.userdata1 := ctx;
@@ -173,11 +165,9 @@ begin
 
   ctx^.queue := wgpuDeviceGetQueue(ctx^.device);
 
-  FillChar(ctx^.caps, SizeOf(ctx^.caps), 0);
   wgpuSurfaceGetCapabilities(ctx^.surface, ctx^.adapter, @ctx^.caps);
 
   glfwGetFramebufferSize(ctx^.window, @Width, @Height);
-  FillChar(ctx^.config, SizeOf(ctx^.config), 0);
   ctx^.config.device := ctx^.device;
   ctx^.config.usage := WGPUTextureUsage_RenderAttachment;
   ctx^.config.format := ctx^.caps.formats[0];
@@ -189,7 +179,6 @@ begin
 
   RecreateDepthTexture(ctx);
 
-  FillChar(ctx^.depthState, SizeOf(ctx^.depthState), 0);
   ctx^.depthState.format := WGPUTextureFormat_Depth24Plus;
   ctx^.depthState.depthWriteEnabled := WGPUOptionalBool_True;
   ctx^.depthState.depthCompare := WGPUCompareFunction_Less;
@@ -228,24 +217,21 @@ end;
 
 function CreateShaderFromWGSL(device: TWGPUDevice; code: PChar): TWGPUShaderModule;
 var
-  wgsl: TWGPUShaderSourceWGSL;
-  shaderDesc: TWGPUShaderModuleDescriptor;
+  wgsl: TWGPUShaderSourceWGSL = ();
+  shaderDesc: TWGPUShaderModuleDescriptor = ();
 begin
-  FillChar(wgsl, SizeOf(wgsl), 0);
   wgsl.chain.sType := WGPUSType_ShaderSourceWGSL;
   wgsl.code.data := PChar(code);
   wgsl.code.length := WGPU_STRLEN;
 
-  FillChar(shaderDesc, SizeOf(shaderDesc), 0);
   shaderDesc.nextInChain := @wgsl.chain;
   Result := wgpuDeviceCreateShaderModule(device, @shaderDesc);
 end;
 
 function CreateVertexBuffer(device: TWGPUDevice; queue: TWGPUQueue; data: pointer; size: uint64): TWGPUBuffer;
 var
-  bufDesc: TWGPUBufferDescriptor;
+  bufDesc: TWGPUBufferDescriptor = ();
 begin
-  FillChar(bufDesc, SizeOf(bufDesc), 0);
   bufDesc.usage := WGPUBufferUsage_Vertex or WGPUBufferUsage_CopyDst;
   bufDesc.size := size;
   Result := wgpuDeviceCreateBuffer(device, @bufDesc);
@@ -256,9 +242,8 @@ end;
 
 function CreateIndexBuffer(device: TWGPUDevice; queue: TWGPUQueue; data: pointer; size: uint64): TWGPUBuffer;
 var
-  bufDesc: TWGPUBufferDescriptor;
+  bufDesc: TWGPUBufferDescriptor = ();
 begin
-  FillChar(bufDesc, SizeOf(bufDesc), 0);
   bufDesc.usage := WGPUBufferUsage_Index or WGPUBufferUsage_CopyDst;
   bufDesc.size := size;
   Result := wgpuDeviceCreateBuffer(device, @bufDesc);
@@ -269,9 +254,8 @@ end;
 
 function CreateUniformBuffer(device: TWGPUDevice; size: uint64): TWGPUBuffer;
 var
-  bufDesc: TWGPUBufferDescriptor;
+  bufDesc: TWGPUBufferDescriptor = ();
 begin
-  FillChar(bufDesc, SizeOf(bufDesc), 0);
   bufDesc.usage := WGPUBufferUsage_Uniform or WGPUBufferUsage_CopyDst;
   bufDesc.size := size;
   Result := wgpuDeviceCreateBuffer(device, @bufDesc);
@@ -279,29 +263,25 @@ end;
 
 function CreateUniformBindGroup(device: TWGPUDevice; buffer: TWGPUBuffer; size: uint64; stage: TWGPUShaderStage; out layout: TWGPUBindGroupLayout): TWGPUBindGroup;
 var
-  bglEntry: TWGPUBindGroupLayoutEntry;
-  bglDesc: TWGPUBindGroupLayoutDescriptor;
-  bgEntry: TWGPUBindGroupEntry;
-  bgDesc: TWGPUBindGroupDescriptor;
+  bglEntry: TWGPUBindGroupLayoutEntry = ();
+  bglDesc: TWGPUBindGroupLayoutDescriptor = ();
+  bgEntry: TWGPUBindGroupEntry = ();
+  bgDesc: TWGPUBindGroupDescriptor = ();
 begin
-  FillChar(bglEntry, SizeOf(bglEntry), 0);
   bglEntry.binding := 0;
   bglEntry.visibility := stage;
   bglEntry.buffer._type := WGPUBufferBindingType_Uniform;
   bglEntry.buffer.minBindingSize := size;
 
-  FillChar(bglDesc, SizeOf(bglDesc), 0);
   bglDesc.entryCount := 1;
   bglDesc.entries := @bglEntry;
   layout := wgpuDeviceCreateBindGroupLayout(device, @bglDesc);
 
-  FillChar(bgEntry, SizeOf(bgEntry), 0);
   bgEntry.binding := 0;
   bgEntry.buffer := buffer;
   bgEntry.offset := 0;
   bgEntry.size := size;
 
-  FillChar(bgDesc, SizeOf(bgDesc), 0);
   bgDesc.layout := layout;
   bgDesc.entryCount := 1;
   bgDesc.entries := @bgEntry;
@@ -310,12 +290,11 @@ end;
 
 function BeginFrame(ctx: PWGPUContext; frame: PWGPUFrame; r, g, b, a: double; useDepth: boolean = True): boolean;
 var
-  colorAttach: TWGPURenderPassColorAttachment;
-  depthAttach: TWGPURenderPassDepthStencilAttachment;
-  passDesc: TWGPURenderPassDescriptor;
+  colorAttach: TWGPURenderPassColorAttachment = ();
+  depthAttach: TWGPURenderPassDepthStencilAttachment = ();
+  passDesc: TWGPURenderPassDescriptor = ();
 begin
   Result := False;
-  FillChar(frame^, SizeOf(TWGPUFrame), 0);
 
   wgpuSurfaceGetCurrentTexture(ctx^.surface, @frame^.tex);
   if (frame^.tex.status <> WGPUSurfaceGetCurrentTextureStatus_SuccessOptimal) and
@@ -329,7 +308,6 @@ begin
   frame^.view := wgpuTextureCreateView(frame^.tex.texture, nil);
   frame^.encoder := wgpuDeviceCreateCommandEncoder(ctx^.device, nil);
 
-  FillChar(colorAttach, SizeOf(colorAttach), 0);
   colorAttach.view := frame^.view;
   colorAttach.loadOp := WGPULoadOp_Clear;
   colorAttach.storeOp := WGPUStoreOp_Store;
@@ -339,12 +317,10 @@ begin
   colorAttach.clearValue.b := b;
   colorAttach.clearValue.a := a;
 
-  FillChar(passDesc, SizeOf(passDesc), 0);
   passDesc.colorAttachmentCount := 1;
   passDesc.colorAttachments := @colorAttach;
 
   if useDepth then begin
-    FillChar(depthAttach, SizeOf(depthAttach), 0);
     depthAttach.view := ctx^.depthView;
     depthAttach.depthLoadOp := WGPULoadOp_Clear;
     depthAttach.depthStoreOp := WGPUStoreOp_Store;

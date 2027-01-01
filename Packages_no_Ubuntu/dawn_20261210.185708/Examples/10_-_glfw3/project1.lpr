@@ -157,8 +157,8 @@ type
       -0.5, -0.5, -0.5, 0.0, -1.0, 0.0, 0.9, 0.2, 0.9,
       0.5, -0.5, -0.5, 0.0, -1.0, 0.0, 0.9, 0.2, 0.9,
       0.5, -0.5, 0.5, 0.0, -1.0, 0.0, 0.9, 0.2, 0.9,
-      -0.5, -0.5, 0.5, 0.0, -1.0, 0.0, 0.9, 0.2, 0.9
-      );
+      -0.5, -0.5, 0.5, 0.0, -1.0, 0.0, 0.9, 0.2, 0.9);
+
     indices: array[0..35] of uint16 = (
       0, 1, 2, 2, 3, 0,
       4, 5, 6, 6, 7, 4,
@@ -168,15 +168,15 @@ type
       20, 21, 22, 22, 23, 20
       );
   var
-    attributes: array[0..2] of TWGPUVertexAttribute;
-    bufferLayout: TWGPUVertexBufferLayout;
-    pipelineLayoutDesc: TWGPUPipelineLayoutDescriptor;
-    colorTarget: TWGPUColorTargetState;
-    fragState: TWGPUFragmentState;
-    pipelineDesc: TWGPURenderPipelineDescriptor;
+    attributes: array[0..2] of TWGPUVertexAttribute = ((), (), ());
+    bufferLayout: TWGPUVertexBufferLayout = ();
+    pipelineLayoutDesc: TWGPUPipelineLayoutDescriptor = ();
+    colorTarget: TWGPUColorTargetState = ();
+    fragState: TWGPUFragmentState = ();
+    pipelineDesc: TWGPURenderPipelineDescriptor = ();
   begin
     Result := False;
-    FillChar(app, SizeOf(app), 0);
+    //    FillChar(app, SizeOf(app), 0);
     app.zoom := 3.0;
     app.vertexBufferSize := SizeOf(vertices);
     app.indexBufferSize := SizeOf(indices);
@@ -196,7 +196,6 @@ type
     app.vertexBuffer := CreateVertexBuffer(app.gpu.device, app.gpu.queue, @vertices[0], app.vertexBufferSize);
     app.indexBuffer := CreateIndexBuffer(app.gpu.device, app.gpu.queue, @indices[0], app.indexBufferSize);
 
-    FillChar(attributes, SizeOf(attributes), 0);
     attributes[0].format := WGPUVertexFormat_Float32x3;
     attributes[0].offset := 0;
     attributes[0].shaderLocation := 0;
@@ -209,7 +208,6 @@ type
     attributes[2].offset := 6 * SizeOf(single);
     attributes[2].shaderLocation := 2;
 
-    FillChar(bufferLayout, SizeOf(bufferLayout), 0);
     bufferLayout.arrayStride := 9 * SizeOf(single);
     bufferLayout.stepMode := WGPUVertexStepMode_Vertex;
     bufferLayout.attributeCount := 3;
@@ -218,23 +216,19 @@ type
     app.uniformBuffer := CreateUniformBuffer(app.gpu.device, SizeOf(TUniforms));
     app.bindGroup := CreateUniformBindGroup(app.gpu.device, app.uniformBuffer, SizeOf(TUniforms), WGPUShaderStage_Vertex, app.bindGroupLayout);
 
-    FillChar(pipelineLayoutDesc, SizeOf(pipelineLayoutDesc), 0);
     pipelineLayoutDesc.bindGroupLayoutCount := 1;
     pipelineLayoutDesc.bindGroupLayouts := @app.bindGroupLayout;
     app.layout := wgpuDeviceCreatePipelineLayout(app.gpu.device, @pipelineLayoutDesc);
 
-    FillChar(colorTarget, SizeOf(colorTarget), 0);
     colorTarget.format := app.gpu.config.format;
     colorTarget.writeMask := WGPUColorWriteMask_All;
 
-    FillChar(fragState, SizeOf(fragState), 0);
     fragState.module := app.shader;
     fragState.entryPoint.data := 'fs_main';
     fragState.entryPoint.length := WGPU_STRLEN;
     fragState.targetCount := 1;
     fragState.targets := @colorTarget;
 
-    FillChar(pipelineDesc, SizeOf(pipelineDesc), 0);
     pipelineDesc.layout := app.layout;
     pipelineDesc.vertex.module := app.shader;
     pipelineDesc.vertex.entryPoint.data := 'vs_main';
@@ -257,7 +251,7 @@ type
   procedure RenderFrame(var app: TApp);
   var
     uniforms: TUniforms;
-    frame: TWGPUFrame;
+    frame: TWGPUFrame = ();
     currentTime, deltaTime: double;
     w, h: single;
   begin
@@ -326,7 +320,7 @@ type
 
   procedure main;
   var
-    app: TApp;
+    app: TApp = ();
   begin
     if not InitApp(app) then begin
       WriteLn('Fehler bei der Initialisierung!');
