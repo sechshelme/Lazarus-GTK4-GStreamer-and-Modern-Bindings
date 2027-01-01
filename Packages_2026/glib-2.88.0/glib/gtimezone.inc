@@ -2,6 +2,7 @@
 
 type
   PGTimeZone = type Pointer;
+  PPGTimeZone = ^PGTimeZone;
 
 type
   PGTimeType = ^TGTimeType;
