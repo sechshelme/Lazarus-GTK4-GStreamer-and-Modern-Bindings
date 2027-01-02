@@ -38,7 +38,6 @@
 
 {$include hdf5/H5FDwindows.inc}
 
-{$include hdf5/H5DSpublic.inc}
 
 
 //{$include hdf5/H5FDdirect.inc}       // libhdf5_serial.so

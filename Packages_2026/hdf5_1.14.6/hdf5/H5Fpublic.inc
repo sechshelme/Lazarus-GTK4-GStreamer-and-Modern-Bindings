@@ -77,13 +77,16 @@ type
 
 type
   PH5F_libver_t = ^TH5F_libver_t;
-  TH5F_libver_t = longint;
+  TH5F_libver_t = LongInt;
+
 const
-  H5F_LIBVER_ERROR = -(1);
+  H5F_LIBVER_ERROR = -1;
   H5F_LIBVER_EARLIEST = 0;
   H5F_LIBVER_V18 = 1;
   H5F_LIBVER_V110 = 2;
-  H5F_LIBVER_NBOUNDS = 3;
+  H5F_LIBVER_V112 = 3;
+  H5F_LIBVER_V114 = 4;
+  H5F_LIBVER_NBOUNDS = 5;
 
   H5F_LIBVER_LATEST = H5F_LIBVER_V110;
 
@@ -121,15 +124,32 @@ type
   TH5F_flush_cb_t = function(object_id: Thid_t; udata: pointer): Therr_t; cdecl;
   PH5F_flush_cb_t = ^TH5F_flush_cb_t;
 
+const
+  H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS = $0001;
+  H5F_RFIC_ALL = H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS;
+
 function H5Fis_hdf5(filename: pchar): Thtri_t; cdecl; external libhdf5_serial;
+function H5Fis_accessible(container_name: PChar; fapl_id: Thid_t): Thtri_t; cdecl; external libhdf5_serial;
 function H5Fcreate(filename: pchar; flags: dword; fcpl_id: Thid_t; fapl_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
+function H5Fcreate_async(app_file: PChar; app_func: PChar; app_line: DWord; filename: PChar; flags: DWord; fcpl_id: Thid_t; fapl_id: Thid_t;
+  es_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Fopen(filename: pchar; flags: dword; fapl_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
+function H5Fopen_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  filename: PChar; flags: DWord; access_plist: Thid_t; es_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Freopen(file_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
+function H5Freopen_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  file_id: Thid_t; es_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Fflush(object_id: Thid_t; scope: TH5F_scope_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Fflush_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  object_id: Thid_t; scope: TH5F_scope_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Fclose(file_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Fclose_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  file_id: Thid_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Fget_create_plist(file_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Fget_access_plist(file_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Fget_intent(file_id: Thid_t; intent: Pdword): Therr_t; cdecl; external libhdf5_serial;
+function H5Fget_fileno(file_id: Thid_t; fileno: PQWord): Therr_t; cdecl; external libhdf5_serial;
+
 function H5Fget_obj_count(file_id: Thid_t; types: dword): Tssize_t; cdecl; external libhdf5_serial;
 function H5Fget_obj_ids(file_id: Thid_t; types: dword; max_objs: Tsize_t; obj_id_list: Phid_t): Tssize_t; cdecl; external libhdf5_serial;
 function H5Fget_vfd_handle(file_id: Thid_t; fapl: Thid_t; file_handle: Ppointer): Therr_t; cdecl; external libhdf5_serial;

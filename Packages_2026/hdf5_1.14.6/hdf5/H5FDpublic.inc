@@ -30,6 +30,7 @@ const
   H5FD_MEM_FARRAY_DBLK_PAGE = H5FD_MEM_LHEAP;
 
 const
+  H5_VFD_MAX = 65535;
   H5FD_FEAT_AGGREGATE_METADATA = $00000001;
   H5FD_FEAT_ACCUMULATE_METADATA_WRITE = $00000002;
   H5FD_FEAT_ACCUMULATE_METADATA_READ = $00000004;
@@ -47,6 +48,24 @@ const
   H5FD_FEAT_USE_ALLOC_SIZE = $00002000;
   H5FD_FEAT_PAGED_AGGR = $00004000;
   H5FD_FEAT_DEFAULT_VFD_COMPATIBLE = $00008000;
+
+const
+  H5FD_FEAT_MEMMANAGE = $00010000;
+  H5FD_CTL_OPC_RESERVED = 512;
+  H5FD_CTL_OPC_EXPER_MIN = H5FD_CTL_OPC_RESERVED;
+  H5FD_CTL_OPC_EXPER_MAX = H5FD_CTL_OPC_RESERVED + 511;
+  H5FD_CTL_INVALID_OPCODE = 0;
+  H5FD_CTL_TEST_OPCODE = 1;
+  H5FD_CTL_GET_MPI_COMMUNICATOR_OPCODE = 2;
+  H5FD_CTL_GET_MPI_INFO_OPCODE = 9;
+  H5FD_CTL_GET_MPI_RANK_OPCODE = 3;
+  H5FD_CTL_GET_MPI_SIZE_OPCODE = 4;
+  H5FD_CTL_MEM_ALLOC = 5;
+  H5FD_CTL_MEM_FREE = 6;
+  H5FD_CTL_MEM_COPY = 7;
+  H5FD_CTL_GET_MPI_FILE_SYNC_OPCODE = 8;
+  H5FD_CTL_FAIL_IF_UNKNOWN_FLAG = $0001;
+  H5FD_CTL_ROUTE_TO_TERMINAL_VFD_FLAG = $0002;
 
 type
   PH5FD_t = ^TH5FD_t;
@@ -134,6 +153,21 @@ type
     udata: pointer;
   end;
 
+type
+  TH5FD_class_value_t = LongInt;
+  PH5FD_class_value_t = ^TH5FD_class_value_t;
+
+  TH5FD_ctl_memcpy_args_t = record
+    dstbuf: Pointer;
+    dst_off: Thsize_t;
+    srcbuf: Pointer;
+    src_off: Thsize_t;
+    len: Tsize_t;
+  end;
+  PH5FD_ctl_memcpy_args_t = ^TH5FD_ctl_memcpy_args_t;
+  TH5FD_init_func_t = function: Thid_t; cdecl;
+
+function H5FDperform_init(init: TH5FD_init_func_t): Thid_t; cdecl; external libhdf5_serial;
 function H5FDregister(cls: PH5FD_class_t): Thid_t; cdecl; external libhdf5_serial;
 function H5FDunregister(driver_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5FDopen(name: pchar; flags: dword; fapl_id: Thid_t; maxaddr: Thaddr_t): PH5FD_t; cdecl; external libhdf5_serial;

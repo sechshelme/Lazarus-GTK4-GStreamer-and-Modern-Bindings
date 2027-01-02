@@ -20,13 +20,23 @@ type
   end;
 
 function H5Gcreate2(loc_id: Thid_t; name: pchar; lcpl_id: Thid_t; gcpl_id: Thid_t; gapl_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
+function H5Gcreate_async(app_file: PChar; app_func: PChar; app_line: DWord;  loc_id: Thid_t; name: PChar; lcpl_id: Thid_t; gcpl_id: Thid_t;
+  gapl_id: Thid_t; es_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Gcreate_anon(loc_id: Thid_t; gcpl_id: Thid_t; gapl_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Gopen2(loc_id: Thid_t; name: pchar; gapl_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
+function H5Gopen_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  loc_id: Thid_t; name: PChar; gapl_id: Thid_t; es_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Gget_create_plist(group_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Gget_info(loc_id: Thid_t; ginfo: PH5G_info_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Gget_info_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  loc_id: Thid_t; ginfo: PH5G_info_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Gget_info_by_name(loc_id: Thid_t; name: pchar; ginfo: PH5G_info_t; lapl_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Gget_info_by_name_async(app_file: PChar; app_func: PChar; app_line: DWord; loc_id: Thid_t; name: PChar; ginfo: PH5G_info_t;
+  lapl_id: Thid_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Gget_info_by_idx(loc_id: Thid_t; group_name: pchar; idx_type: TH5_index_t; order: TH5_iter_order_t; n: Thsize_t;
   ginfo: PH5G_info_t; lapl_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Gget_info_by_idx_async(app_file: PChar; app_func: PChar; app_line: DWord; loc_id: Thid_t; group_name: PChar; idx_type: TH5_index_t;
+  order: TH5_iter_order_t; n: Thsize_t; ginfo: PH5G_info_t; lapl_id: Thid_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Gflush(group_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Grefresh(group_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Gclose(group_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
