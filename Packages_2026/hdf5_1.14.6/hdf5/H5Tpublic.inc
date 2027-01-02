@@ -217,6 +217,7 @@ var
   H5T_STD_B64LE_g: Thid_t; cvar;external libhdf5_serial;
   H5T_STD_REF_OBJ_g: Thid_t; cvar;external libhdf5_serial;
   H5T_STD_REF_DSETREG_g: Thid_t; cvar;external libhdf5_serial;
+  H5T_STD_REF_g: Thid_t; cvar;external libhdf5_serial;
   H5T_UNIX_D32BE_g: Thid_t; cvar;external libhdf5_serial;
   H5T_UNIX_D32LE_g: Thid_t; cvar;external libhdf5_serial;
   H5T_UNIX_D64BE_g: Thid_t; cvar;external libhdf5_serial;
@@ -237,6 +238,7 @@ var
   H5T_NATIVE_ULONG_g: Thid_t; cvar;external libhdf5_serial;
   H5T_NATIVE_LLONG_g: Thid_t; cvar;external libhdf5_serial;
   H5T_NATIVE_ULLONG_g: Thid_t; cvar;external libhdf5_serial;
+  H5T_NATIVE_FLOAT16_g: Thid_t; cvar;external libhdf5_serial;
   H5T_NATIVE_FLOAT_g: Thid_t; cvar;external libhdf5_serial;
   H5T_NATIVE_DOUBLE_g: Thid_t; cvar;external libhdf5_serial;
 
@@ -280,11 +282,16 @@ var
 function H5Tcreate(_type: TH5T_class_t; size: Tsize_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Tcopy(type_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Tclose(type_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Tclose_async(app_file: PChar; app_func: PChar; app_line: DWord; type_id: Thid_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Tequal(type1_id: Thid_t; type2_id: Thid_t): Thtri_t; cdecl; external libhdf5_serial;
 function H5Tlock(type_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Tcommit2(loc_id: Thid_t; name: pchar; type_id: Thid_t; lcpl_id: Thid_t; tcpl_id: Thid_t;
   tapl_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Tcommit_async(app_file: PChar; app_func: PChar; app_line: DWord; loc_id: Thid_t; name: PChar; type_id: Thid_t; lcpl_id: Thid_t;
+  tcpl_id: Thid_t; tapl_id: Thid_t; es_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Topen2(loc_id: Thid_t; name: pchar; tapl_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
+function H5Topen_async(app_file: PChar; app_func: PChar; app_line: DWord;
+  loc_id: Thid_t; name: PChar; tapl_id: Thid_t; es_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Tcommit_anon(loc_id: Thid_t; type_id: Thid_t; tcpl_id: Thid_t; tapl_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Tget_create_plist(type_id: Thid_t): Thid_t; cdecl; external libhdf5_serial;
 function H5Tcommitted(type_id: Thid_t): Thtri_t; cdecl; external libhdf5_serial;
@@ -345,8 +352,8 @@ function H5Tregister(pers: TH5T_pers_t; name: pchar; src_id: Thid_t; dst_id: Thi
 function H5Tunregister(pers: TH5T_pers_t; name: pchar; src_id: Thid_t; dst_id: Thid_t; func: TH5T_conv_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Tfind(src_id: Thid_t; dst_id: Thid_t; pcdata: PPH5T_cdata_t): TH5T_conv_t; cdecl; external libhdf5_serial;
 function H5Tcompiler_conv(src_id: Thid_t; dst_id: Thid_t): Thtri_t; cdecl; external libhdf5_serial;
-function H5Tconvert(src_id: Thid_t; dst_id: Thid_t; nelmts: Tsize_t; buf: pointer; background: pointer;
-  plist_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Tconvert(src_id: Thid_t; dst_id: Thid_t; nelmts: Tsize_t; buf: pointer; background: pointer; plist_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
+function H5Treclaim(type_id: Thid_t; space_id: Thid_t; plist_id: Thid_t;  buf: Pointer): Therr_t; cdecl; external libhdf5_serial;
 function H5Tcommit1(loc_id: Thid_t; name: pchar; type_id: Thid_t): Therr_t; cdecl; external libhdf5_serial;
 function H5Topen1(loc_id: Thid_t; name: pchar): Thid_t; cdecl; external libhdf5_serial;
 function H5Tarray_create1(base_id: Thid_t; ndims: longint; dim: Phsize_t; perm: Plongint): Thid_t; cdecl; external libhdf5_serial;

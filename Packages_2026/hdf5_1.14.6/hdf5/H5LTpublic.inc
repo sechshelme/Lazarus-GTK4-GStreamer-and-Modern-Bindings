@@ -47,6 +47,7 @@ function H5LTset_attribute_uint(loc_id: Thid_t; obj_name: pchar; attr_name: pcha
 function H5LTset_attribute_long(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; buffer: Plongint; size: Tsize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTset_attribute_long_long(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; buffer: Pint64; size: Tsize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTset_attribute_ulong(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; buffer: Pdword; size: Tsize_t): Therr_t; cdecl; external libhdf5_serial_hl;
+function H5LTset_attribute_ullong(loc_id: Thid_t; obj_name: PChar; attr_name: PChar; buffer: PQWord; size: Tsize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTset_attribute_float(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; buffer: Psingle; size: Tsize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTset_attribute_double(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; buffer: Pdouble; size: Tsize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTget_attribute(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; mem_type_id: Thid_t; data: pointer): Therr_t; cdecl; external libhdf5_serial_hl;
@@ -60,11 +61,11 @@ function H5LTget_attribute_uint(loc_id: Thid_t; obj_name: pchar; attr_name: pcha
 function H5LTget_attribute_long(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; data: Plongint): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTget_attribute_long_long(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; data: Pint64): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTget_attribute_ulong(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; data: Pdword): Therr_t; cdecl; external libhdf5_serial_hl;
+function H5LTget_attribute_ullong(loc_id: Thid_t; obj_name: PChar; attr_name: PChar; data: PQWord): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTget_attribute_float(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; data: Psingle): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTget_attribute_double(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; data: Pdouble): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTget_attribute_ndims(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; rank: Plongint): Therr_t; cdecl; external libhdf5_serial_hl;
-function H5LTget_attribute_info(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; dims: Phsize_t; type_class: PH5T_class_t;
-  type_size: Psize_t): Therr_t; cdecl; external libhdf5_serial_hl;
+function H5LTget_attribute_info(loc_id: Thid_t; obj_name: pchar; attr_name: pchar; dims: Phsize_t; type_class: PH5T_class_t;type_size: Psize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTtext_to_dtype(text: pchar; lang_type: TH5LT_lang_t): Thid_t; cdecl; external libhdf5_serial_hl;
 function H5LTdtype_to_text(dtype: Thid_t; str: pchar; lang_type: TH5LT_lang_t; len: Psize_t): Therr_t; cdecl; external libhdf5_serial_hl;
 function H5LTfind_attribute(loc_id: Thid_t; name: pchar): Therr_t; cdecl; external libhdf5_serial_hl;

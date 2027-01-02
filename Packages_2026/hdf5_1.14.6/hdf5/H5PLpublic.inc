@@ -6,14 +6,18 @@ const
 
 type
   PH5PL_type_t = ^TH5PL_type_t;
-  TH5PL_type_t = longint;
-const
-  H5PL_TYPE_ERROR = -(1);
-  H5PL_TYPE_FILTER = 0;
-  H5PL_TYPE_NONE = 1;
+  TH5PL_type_t = LongInt;
 
 const
+  H5PL_TYPE_ERROR = -1;
+  H5PL_TYPE_FILTER = 0;
+  H5PL_TYPE_VOL = 1;
+  H5PL_TYPE_VFD = 2;
+  H5PL_TYPE_NONE = 3;
+
   H5PL_FILTER_PLUGIN = $0001;
+  H5PL_VOL_PLUGIN = $0002;
+  H5PL_VFD_PLUGIN = $0004;
   H5PL_ALL_PLUGIN = $FFFF;
 
 function H5PLset_loading_state(plugin_control_mask: dword): Therr_t; cdecl; external libhdf5_serial;

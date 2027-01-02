@@ -74,6 +74,11 @@ type
   TMPI_Info = type Pointer;
   PMPI_Info = ^TMPI_Info;
 
+//type
+//  TH5O_token_t=Integer;
+
+
+
 
 
   {$IFDEF FPC}
